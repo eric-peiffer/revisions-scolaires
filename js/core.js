@@ -245,14 +245,14 @@ export function mascotSVG(mood = 'happy') {
   if (mood === 'sleep') {
     // lying down, curled up: long low body, tail wrapped around the front, head resting on the paws
     return `${open}
-    <ellipse cx="62" cy="128" rx="46" ry="5" fill="rgba(0,0,0,.12)"/>
+    <ellipse cx="62" cy="128" rx="48" ry="5" fill="rgba(0,0,0,.12)"/>
     <g class="wolf">
-      <g class="body"><ellipse cx="70" cy="111" rx="40" ry="16" fill="${FUR}" stroke="${LINE}" stroke-width="3"/>
-        <ellipse cx="66" cy="116" rx="22" ry="8" fill="${LIGHT}"/></g>
-      <g class="tail"><path d="M108 110 Q112 130 70 128 Q40 127 30 120 Q60 124 78 120 Q100 117 108 110 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M30 120 Q38 126 48 126 Q40 122 36 120 Z" fill="${LIGHT}"/></g>
-      <g class="head" transform="translate(40 100) scale(.62) rotate(-12) translate(-60 -58)">${head}</g>
-      <ellipse cx="22" cy="124" rx="9" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/><ellipse cx="38" cy="125" rx="9" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/>
+      <g class="body"><path d="M24 124 Q22 92 66 90 Q108 90 106 118 Q104 126 90 126 L30 126 Q24 126 24 124 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M70 96 q14 2 18 12" stroke="${LINE}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+      <g class="tail"><path d="M104 116 Q114 128 92 130 L46 130 Q36 129 38 124 Q60 126 86 122 Q100 120 104 116 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M38 124 Q44 129 54 129 Q46 126 44 124 Z" fill="${LIGHT}"/></g>
+      <ellipse cx="22" cy="125" rx="9" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/><ellipse cx="40" cy="126" rx="9" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/>
+      <g class="head" transform="translate(36 98) scale(.72) rotate(-10) translate(-60 -58)">${head}</g>
     </g>${extra}
   </svg>`;
   }
