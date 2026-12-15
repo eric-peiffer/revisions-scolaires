@@ -1,14 +1,20 @@
 // Core utilities: state persistence, sound, confetti, mascot, helpers.
+import { migrateStorage } from './storage.js';
 
 // Test profile: any URL with ?test (e.g. http://host:8642/?test=1#/exam) reads and writes its own
 // storage key and never touches the child's real progress. Hash routing keeps the query string.
 export const TEST_MODE = (() => {
   try { return new URLSearchParams(location.search).has('test'); } catch { return false; }
 })();
-const REAL_KEY = 'revisions6e.v1';
-const STORE_KEY = TEST_MODE ? 'revisions6e.test.v1' : REAL_KEY;
+// storage key per namespace; data of the former "Révisions 6e" app is migrated once (see storage.js)
+const STORE_KEY = (() => {
+  let storage = null;
+  try { storage = globalThis.localStorage; } catch { /* access denied (private mode, sandbox) */ }
+  return migrateStorage(storage || { getItem: () => null, setItem() {} }, TEST_MODE).key;
+})();
 
 const DEFAULT_STATE = {
+  level: null,        // chosen school year (id in registry LEVELS); null = ask on first launch
   xp: 0,
   stars: {},          // levelId -> best stars (0..3)
   plays: {},          // levelId -> number of rounds played

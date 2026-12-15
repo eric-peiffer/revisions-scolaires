@@ -1,0 +1,12 @@
+{
+  "name": "Révisions scolaires",
+  "short_name": "Révisions",
+  "description": "Révisions ludiques du CP à la Terminale, avec Loupio le louveteau.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#a29bfe",
+  "theme_color": "#6c5ce7",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

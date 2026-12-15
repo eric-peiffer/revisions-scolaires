@@ -184,6 +184,8 @@ async function main() {
     const errors = [];
     const { ctx, page } = await newPage(browser, profile, errors);
     await page.goto(`${BASE}/?test=1`);
+    await page.waitForSelector('.node, .level-picker');
+    if (await page.locator('.level-picker').count()) await tap(page, profile, page.locator('.level-tile[data-level="6e"]')); // first launch
     await page.waitForSelector('.node');
     await page.screenshot({ path: `${SHOTS}/${profile.name}-home.png`, fullPage: profile.name === 'phone-portrait' });
     const lessons = await page.evaluate(() => window.__rev6.allLessons().map((l) => l.id));

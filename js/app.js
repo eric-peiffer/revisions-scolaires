@@ -3,7 +3,7 @@ import { state, save, sfx, el, mascotSVG, confetti, shuffle, resetProgress, dayK
 import { refreshTopbar, registerChapters, BADGES, checkBadges, addXP, removeFromReview, addToReview, liveStreak, levelInfo } from './progress.js';
 import { runLesson, renderQ, showFeedback } from './runner.js';
 import { ENGINES } from './engines/index.js';
-import { SUBJECTS, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
+import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
 import { initKeypad } from './keypad.js';
 
 const app = document.getElementById('app');
@@ -28,6 +28,10 @@ function home() {
   const playedToday = state.streak.last === dayKey();
   const greet = playedToday ? `Bravo, tu as déjà révisé aujourd'hui ! Série : ${streak} jour${streak > 1 ? 's' : ''} 🔥`
     : streak ? `Ta série est de ${streak} jour${streak > 1 ? 's' : ''} : termine une leçon aujourd'hui pour la garder !` : `Salut ! Je suis ${MASCOT_NAME}. Choisis une leçon sur le chemin, et c'est parti !`;
+  const level = levelById(state.level);
+  const chip = el(`<button class="level-chip" aria-label="Changer de classe (actuellement ${level.long})"><span class="lc-ico">🎒</span><span class="lc-name">${level.name}</span><span class="lc-change">Changer de classe</span></button>`);
+  chip.onclick = () => { sfx.click(); go('#/niveau'); };
+  app.appendChild(chip);
   app.appendChild(el(`<div class="hero">${mascotSVG(playedToday ? 'happy' : 'neutral')}<div class="bubble">${greet}</div></div>`));
   const actions = el(`<div class="quick-actions">
     <button class="qa review"><span class="qa-ico">🔁</span><span>Révisions</span><span class="qa-badge">${state.review.length}</span></button>
@@ -40,7 +44,8 @@ function home() {
   app.appendChild(actions);
 
   // subject tabs
-  const current = sessionStorage.getItem('subject') || SUBJECTS[0].id;
+  const SUBJECTS = subjectsOf(level.id);
+  const current = SUBJECTS.some((s) => s.id === sessionStorage.getItem('subject')) ? sessionStorage.getItem('subject') : SUBJECTS[0].id;
   const tabs = el(`<div class="subject-tabs">${SUBJECTS.map((s) => `<button data-s="${s.id}" class="${s.id === current ? 'on' : ''}" style="--c:${s.color};--cd:${s.colorDark}">${s.icon} ${s.name}</button>`).join('')}</div>`);
   app.appendChild(tabs);
   tabs.querySelectorAll('button').forEach((b) => (b.onclick = () => { sfx.click(); sessionStorage.setItem('subject', b.dataset.s); home(); }));
@@ -77,6 +82,32 @@ function home() {
   }
   app.appendChild(el(`<div class="center" style="margin-top:2rem"><button class="btn secondary small reset">♻️ Remettre à zéro ma progression</button></div>`));
   app.querySelector('.reset').onclick = () => { if (confirm('Effacer toute la progression (XP, étoiles, badges, révisions) ?')) resetProgress(); };
+}
+
+/* ======================= level picker ======================= */
+function levelPicker() {
+  app.innerHTML = '';
+  const first = !state.level;
+  const box = el(`<div class="level-picker">
+    <div class="hero">${mascotSVG(first ? 'happy' : 'neutral')}<div class="bubble">${first
+    ? `Bienvenue ! Je suis ${MASCOT_NAME}. <b>En quelle classe es-tu ?</b>`
+    : '<b>Change de classe</b> quand tu veux : tes étoiles et ton XP sont gardés.'}</div></div>
+    ${CYCLES.map((cy) => `<section class="cycle"><h2>${cy}</h2><div class="level-grid">${LEVELS.filter((l) => l.cycle === cy).map((l) => {
+      const on = hasContent(l);
+      const n = l.subjects.filter((s) => s.chapters.length).length;
+      return `<button class="level-tile ${on ? '' : 'soon'}" data-level="${l.id}" ${on ? '' : 'disabled'} aria-pressed="${state.level === l.id}"
+        aria-label="${l.long}${on ? '' : ' (bientôt)'}"><span class="lt-name">${l.name}</span>
+        <span class="lt-sub">${on ? `${n} matière${n > 1 ? 's' : ''}` : 'bientôt'}</span></button>`;
+    }).join('')}</div></section>`).join('')}
+  </div>`);
+  box.querySelectorAll('.level-tile:not([disabled])').forEach((b) => (b.onclick = () => {
+    if (state.level !== b.dataset.level) sessionStorage.removeItem('subject');
+    state.level = b.dataset.level;
+    save();
+    sfx.good(1);
+    go('#/');
+  }));
+  app.appendChild(box);
 }
 
 function openLessonCard(nodeWrap, lesson, subject) {
@@ -171,7 +202,7 @@ async function review() {
 /* ======================= mock test (contrôle blanc) ======================= */
 function examSetup() {
   app.innerHTML = '';
-  const chapters = allChapters();
+  const chapters = allChapters(state.level);
   const box = el(`<div class="panel">
     <h1>📝 Contrôle blanc</h1>
     <div class="hero">${mascotSVG('think')}<div class="bubble">20 questions mélangées, <b>sans aide pendant le contrôle</b>. À la fin : ta note sur 20, la correction expliquée et la liste des points à revoir.</div></div>
@@ -285,7 +316,8 @@ function route() {
     const l = findLesson(arg);
     sessionStorage.setItem('subject', l.chapter.subjectInfo.id);
     runLesson(app, l, () => go('#/'));
-  } else if (page === 'exam') examSetup();
+  } else if (page === 'niveau' || !hasContent(levelById(state.level))) levelPicker();
+  else if (page === 'exam') examSetup();
   else if (page === 'review') review();
   else if (page === 'badges') badges();
   else home();
@@ -306,4 +338,4 @@ refreshTopbar();
 window.addEventListener('hashchange', route);
 route();
 // expose for automated tests
-window.__rev6 = { state, ENGINES, allLessons, buildExam, validateContent: () => validateContent(ENGINES) };
+window.__rev6 = { state, ENGINES, allLessons, buildExam, LEVELS, validateContent: () => validateContent(ENGINES) };

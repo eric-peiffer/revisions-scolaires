@@ -1,0 +1,41 @@
+// Storage keys and the one-way migration from the former single-level app ("Révisions 6e").
+// No side effects on import: core.js calls migrateStorage() once at start-up, tests call it on a fake storage.
+
+export const KEYS = {
+  real: 'revisions-scolaires.v1',
+  test: 'revisions-scolaires.test.v1',
+};
+/** Keys of the former app, per namespace. The test namespace only ever migrates test data. */
+export const LEGACY_KEYS = {
+  real: ['revisions6e.v1'],
+  test: ['revisions6e.test.v1'],
+};
+/** Level of all the content that existed before levels were introduced. */
+export const LEGACY_LEVEL = '6e';
+
+/**
+ * Copy the progress of the former app into the new key, once.
+ * - Never overwrites an existing new key, never deletes the old key (kept as a backup).
+ * - Progress is stored per lesson id, which did not change: stars, XP, badges, review queue
+ *   and stats carry over as they are; `level` is set to 6e (the only level that existed).
+ * - Real and test namespaces are separate: test mode never reads nor writes a real key.
+ * Returns { key, migratedFrom } (migratedFrom = null when nothing was migrated).
+ */
+export function migrateStorage(storage, testMode) {
+  const ns = testMode ? 'test' : 'real';
+  const key = KEYS[ns];
+  try {
+    if (storage.getItem(key) != null) return { key, migratedFrom: null };
+    for (const old of LEGACY_KEYS[ns]) {
+      const raw = storage.getItem(old);
+      if (raw == null) continue;
+      let data;
+      try { data = JSON.parse(raw); } catch { continue; } // unreadable: leave it alone
+      if (!data || typeof data !== 'object') continue;
+      const migrated = { ...data, level: data.level || LEGACY_LEVEL, migratedFrom: old };
+      storage.setItem(key, JSON.stringify(migrated));
+      return { key, migratedFrom: old };
+    }
+  } catch { /* storage disabled */ }
+  return { key, migratedFrom: null };
+}

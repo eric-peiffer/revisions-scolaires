@@ -4,7 +4,7 @@ import { ENGINES } from '../js/engines/index.js';
 import { allLessons, validateContent } from '../js/content/registry.js';
 import { longDivision, digitsOf } from '../js/engines/posed.js';
 import { evaluate } from '../js/engines/priorities.js';
-import { genPriorities, genShift, genOrdre, genProblem } from '../js/content/maths/ch6.js';
+import { genPriorities, genShift, genOrdre, genProblem } from '../js/content/6e/maths/ch6.js';
 
 let failures = 0;
 const fail = (msg) => { failures++; console.error('❌', msg); };

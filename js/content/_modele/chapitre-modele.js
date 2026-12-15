@@ -1,5 +1,6 @@
-// TEMPLATE – copy this file to js/content/<subject>/<chapter>.js, fill it in, then register it
-// in js/content/registry.js. See docs/AJOUTER-UN-CHAPITRE.md. This template itself is NOT registered.
+// TEMPLATE – copy this file to js/content/<level>/<subject>/<chapter>.js, fill it in, then register it
+// in js/content/<level>/index.js. See docs/AJOUTER-UN-CHAPITRE.md. This template itself is NOT registered.
+// Lesson ids must be unique across ALL levels (progress is stored per lesson id): prefix them, e.g. '5e-m1-quiz'.
 
 // 1. A question bank. `answer` is the index of the right choice (choices are shuffled on screen).
 //    Always write an `explain`: the mascot shows it after a mistake.
@@ -28,7 +29,7 @@ function generate() {
 
 export default {
   id: 'matiere-chX',            // unique id
-  subject: 'maths',             // id of the subject in registry.js
+  subject: 'maths',             // id of the subject in js/content/<level>/index.js (informative)
   title: 'Chapitre X – Titre du chapitre',
   short: 'Ch. X',
   lessons: [

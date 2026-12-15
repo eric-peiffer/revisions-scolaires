@@ -734,3 +734,35 @@ body.kp-open #app { padding-bottom: 180px; }
   body.kp-open #app { padding-bottom: 170px; }
 }
 body.card-open #app { padding-bottom: 340px; }
+
+/* =================== levels: home chip + picker =================== */
+.level-chip {
+  display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; padding: .35rem .9rem .35rem .45rem; min-height: 48px;
+  border: none; border-radius: 999px; background: rgba(255, 255, 255, .92); box-shadow: 0 4px 0 rgba(0, 0, 0, .12); color: var(--ink);
+}
+.level-chip .lc-ico { font-size: 1.4rem; }
+.level-chip .lc-name { background: var(--primary); color: #fff; font-weight: bold; border-radius: 999px; padding: .15rem .7rem; font-size: 1.1rem; }
+.level-chip .lc-change { font-size: 1rem; font-weight: bold; color: var(--primary-d); }
+.level-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .12); }
+
+.level-picker { max-width: 720px; margin: 0 auto; }
+.level-picker .hero { margin-bottom: .6rem; }
+.level-picker .cycle { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: .8rem; margin-bottom: .9rem; }
+.level-picker .cycle h2 { font-size: 1.1rem; margin: 0 0 .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .6rem; }
+.level-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 84px;
+  border: 3px solid var(--primary); border-radius: 18px; background: #f3f0ff; color: var(--primary-d);
+  box-shadow: 0 5px 0 var(--primary); font-weight: bold;
+}
+.level-tile .lt-name { font-size: 1.6rem; line-height: 1; }
+.level-tile .lt-sub { font-size: .85rem; color: var(--ink); }
+.level-tile[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.level-tile[aria-pressed="true"] .lt-sub { color: #fff; }
+.level-tile:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary); }
+.level-tile.soon { border: 3px dashed #b2bec3; background: #f5f6fa; color: #95a0a6; box-shadow: none; cursor: default; }
+.level-tile.soon .lt-sub { color: #95a0a6; font-style: italic; }
+@media (max-width: 600px) {
+  .level-grid { grid-template-columns: repeat(3, 1fr); }
+  .level-tile { min-height: 76px; }
+}

@@ -1,6 +1,7 @@
-# Révisions 6e – L'aventure des contrôles 🐺
+# Révisions scolaires 🐺
 
-Application de révision ludique pour un élève de 6e, avec Loupio, le louveteau qui explique chaque correction.
+Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
+Au premier lancement, l'élève choisit sa classe (modifiable ensuite depuis l'accueil, bouton « 🎒 Changer de classe »). Contenu disponible aujourd'hui : **6e** (mathématiques ch. 6, physique-chimie ch. 2 et 3) ; les autres classes sont affichées « bientôt ».
 100 % statique (HTML, CSS, JavaScript), **sans Internet** : rien n'est chargé depuis l'extérieur. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
@@ -16,10 +17,13 @@ Python vient de `nix` (rien n'est installé sur la machine). Sans nix : `python3
 
 ### Profil de test
 
-Ajouter `?test=1` à l'adresse (`http://192.168.1.20:8642/?test=1#/exam`) : un badge « MODE TEST » s'affiche et la progression est enregistrée à part (clé `revisions6e.test.v1`). La progression de l'enfant (clé `revisions6e.v1`) n'est ni lue ni modifiée. Les tests automatiques utilisent ce profil.
+Ajouter `?test=1` à l'adresse (`http://192.168.1.20:8642/?test=1#/exam`) : un badge « MODE TEST » s'affiche et la progression est enregistrée à part (clé `revisions-scolaires.test.v1`). La progression de l'enfant (clé `revisions-scolaires.v1`) n'est ni lue ni modifiée. Les tests automatiques utilisent ce profil.
 Astuce : sur tablette, « Ajouter à l'écran d'accueil » donne une icône comme une appli.
 
 ## Contenu
+
+Organisation : **classe → matière → chapitre → leçon** (du CP à la Terminale). Classe disponible : **6e**.
+
 
 - **Maths – Chapitre 6** : multiplication et division posées pas à pas (retenues, produits partiels, division euclidienne et décimale), priorités opératoires, ordre de grandeur en chrono, × et ÷ par 10, 100, 1 000 et × 0,1 / 0,01 / 0,001 (glisse-nombre), problèmes.
 - **Physique-chimie – Chapitre 2** : corps pur et mélanges, décantation, filtration, évaporation, distillation (schéma à légender), dissolution, transformation chimique.
@@ -29,14 +33,22 @@ Autour : parcours de leçons, cœurs, XP et niveaux, étoiles, série de jours �
 
 Tout se joue au doigt : glisser-déposer tactile, gros boutons, pavé numérique intégré (avec la virgule), portrait et paysage.
 
-## Ajouter un chapitre
+## Ajouter un chapitre, une matière ou une classe
 
 Un fichier de données + deux lignes dans le registre, sans toucher aux jeux : voir [docs/AJOUTER-UN-CHAPITRE.md](docs/AJOUTER-UN-CHAPITRE.md).
+
+## Progression et migration
+
+La progression est enregistrée par identifiant de leçon sous la clé `revisions-scolaires.v1`, avec la classe choisie.
+Au premier lancement de cette version, la progression de l'ancienne appli « Révisions 6e » (clé `revisions6e.v1`) est
+recopiée telle quelle (XP, étoiles, badges, révisions, série) et la classe est réglée sur 6e : rien n'est perdu,
+et l'ancienne clé est conservée en sauvegarde. Voir `js/storage.js` et `tests/migration.test.mjs`.
 
 ## Tests
 
 ```bash
 node tests/content.test.mjs   # contenu : réponses, générateurs, divisions, priorités…
+node tests/migration.test.mjs # reprise de la progression de « Révisions 6e »
 ./tests/run-dom.sh            # joue chaque leçon au toucher dans un DOM simulé (jsdom), 0 erreur attendue
 ./tests/run-e2e.sh            # idem dans un vrai Chromium (Playwright), téléphone/tablette/ordinateur
 ```

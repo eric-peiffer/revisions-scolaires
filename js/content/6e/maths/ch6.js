@@ -1,7 +1,7 @@
 // Mathématiques – Chapitre 6 : calculs (opérations posées, priorités, ordre de grandeur, ×/÷ par 10…, problèmes).
 // All exercises are randomly generated so they never run out.
-import { rnd, pick, fmt, clean } from '../../core.js';
-import { evaluate } from '../../engines/priorities.js';
+import { rnd, pick, fmt, clean } from '../../../core.js';
+import { evaluate } from '../../../engines/priorities.js';
 
 /* ---------- helpers ---------- */
 const digits = (len, noZero = false) => { let s = ''; for (let k = 0; k < len; k++) s += rnd(k === 0 || noZero ? 1 : 0, 9); return s; };

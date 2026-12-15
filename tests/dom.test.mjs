@@ -37,9 +37,10 @@ w.confirm = () => true;
 w.structuredClone ??= structuredClone;
 if (!w.PointerEvent) w.PointerEvent = w.MouseEvent;
 // the child's real progress (sentinel) must survive a full test run untouched
-const REAL_KEY = 'revisions6e.v1';
+// (both the current real key and the former app's key)
+const REAL_KEYS = ['revisions-scolaires.v1', 'revisions6e.v1'];
 const SENTINEL = JSON.stringify({ xp: 4242, stars: { sentinel: 3 } });
-w.localStorage.setItem(REAL_KEY, SENTINEL);
+REAL_KEYS.forEach((k) => w.localStorage.setItem(k, SENTINEL));
 w.eval(bundle);
 
 const sleep = (ms) => new Promise((r) => realSetTimeout(r, ms));
@@ -136,6 +137,31 @@ const go = async (hash) => { w.location.hash = hash; await sleep(30); };
 const results = [];
 let failed = 0;
 await sleep(50);
+// first launch (empty test profile): the level picker comes first
+{
+  const tiles = $$('.level-picker .level-tile');
+  const active = tiles.filter((t) => !t.disabled);
+  const soon = tiles.filter((t) => t.disabled && /bientôt/.test(t.textContent));
+  const ok = tiles.length === 12 && active.length === w.__rev6.LEVELS.filter((l) => l.subjects.some((s) => s.chapters.length)).length && soon.length === 12 - active.length;
+  results.push(`${ok ? '✅' : '❌'} premier lancement : choix de la classe (${tiles.length} classes, ${active.length} active(s) : ${active.map((t) => t.dataset.level).join(', ')}, ${soon.length} « bientôt »)`);
+  if (!ok) failed++;
+  tap(d.querySelector('.level-tile[data-level="cp"]')); // disabled: nothing happens
+  await sleep(30);
+  const stillPicker = !!$('.level-picker') && w.__rev6.state.level === null;
+  tap(d.querySelector('.level-tile[data-level="6e"]'));
+  await sleep(50);
+  const ok2 = stillPicker && w.__rev6.state.level === '6e' && !!$('.node') && /6e/.test($('.level-chip')?.textContent || '');
+  results.push(`${ok2 ? '✅' : '❌'} classe « bientôt » inactive ; 6e choisie → parcours affiché, bouton « 🎒 6e Changer de classe »`);
+  if (!ok2) failed++;
+  // changing later from the home chip
+  tap($('.level-chip'));
+  await sleep(50);
+  const ok3 = !!$('.level-picker') && d.querySelector('.level-tile[data-level="6e"]').getAttribute('aria-pressed') === 'true';
+  tap(d.querySelector('.level-tile[data-level="6e"]'));
+  await sleep(50);
+  results.push(`${ok3 && $('.node') ? '✅' : '❌'} « Changer de classe » rouvre le choix (6e cochée) puis revient au parcours`);
+  if (!(ok3 && $('.node'))) failed++;
+}
 if (!$('.node')) { console.error('❌ la page d\'accueil ne s\'affiche pas'); process.exit(1); }
 results.push(`✅ accueil : ${$$('.node').length} nœuds sur le parcours, ${$$('.subject-tabs button').length} matières`);
 
@@ -192,8 +218,30 @@ results.push(`ℹ️ état : ${st.xp} XP, série ${st.streak.count ?? JSON.strin
 console.log(results.join('\n'));
 console.log('Interactions :', JSON.stringify(used));
 if (errors.length) { failed += errors.length; console.log('Erreurs :\n' + [...new Set(errors)].slice(0, 30).join('\n')); } else console.log('✅ 0 erreur console');
-console.log(failed ? `\n❌ ${failed} problème(s)` : '\n✅ Tous les tests DOM passent');
-if (w.localStorage.getItem(REAL_KEY) !== SENTINEL) { failed++; console.log('❌ le mode test a modifié la progression réelle'); }
-else if (!w.localStorage.getItem('revisions6e.test.v1') || !d.querySelector('.test-badge')) { failed++; console.log('❌ profil de test non utilisé'); }
+if (REAL_KEYS.some((k) => w.localStorage.getItem(k) !== SENTINEL)) { failed++; console.log('❌ le mode test a modifié la progression réelle'); }
+else if (!w.localStorage.getItem('revisions-scolaires.test.v1') || !d.querySelector('.test-badge')) { failed++; console.log('❌ profil de test non utilisé'); }
 else console.log('✅ mode test : progression réelle intacte');
+
+// migration in a real (non-test) page: progress of the former "Révisions 6e" app is kept
+{
+  const OLD = JSON.stringify({ xp: 361, stars: { 'm6-mult': 3, 'pc2-sep': 2 }, badges: ['first'], review: [], streak: { count: 1, last: null }, stats: { answered: 10, correct: 8, bestCombo: 5, exams: [], reviewDone: 0 } });
+  const vc2 = new VirtualConsole();
+  const errs2 = [];
+  vc2.on('jsdomError', (e) => errs2.push(e.message)); vc2.on('error', (...a) => errs2.push(a.join(' ')));
+  const dom2 = new JSDOM(html, { url: 'http://rev6.local/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc2 });
+  const w2 = dom2.window;
+  w2.scrollTo = () => {}; w2.matchMedia = w.matchMedia; w2.HTMLCanvasElement.prototype.getContext = w.HTMLCanvasElement.prototype.getContext;
+  w2.structuredClone ??= structuredClone;
+  w2.localStorage.setItem('revisions6e.v1', OLD);
+  w2.eval(bundle);
+  await sleep(60);
+  const now = JSON.parse(w2.localStorage.getItem('revisions-scolaires.v1') || '{}');
+  const d2 = w2.document;
+  const ok = now.xp === 361 && now.stars['m6-mult'] === 3 && now.stars['pc2-sep'] === 2 && now.level === '6e'
+    && w2.localStorage.getItem('revisions6e.v1') === OLD && !!d2.querySelector('.node') && !d2.querySelector('.level-picker')
+    && d2.getElementById('xp-text').textContent === '361 XP' && d2.querySelectorAll('.node.done').length === 1 /* m6-mult in the Maths tab */ && !errs2.length;
+  console.log(`${ok ? '✅' : '❌'} migration « Révisions 6e » → ${now.xp} XP, ${Object.keys(now.stars || {}).length} leçons étoilées, classe ${now.level}, accueil direct sans choix de classe, ancienne clé conservée`);
+  if (!ok) { failed++; console.log(errs2.join('\n')); }
+}
+console.log(failed ? `\n❌ ${failed} problème(s)` : '\n✅ Tous les tests DOM passent');
 process.exit(failed ? 1 : 0);

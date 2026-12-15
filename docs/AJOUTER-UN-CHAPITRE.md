@@ -1,27 +1,61 @@
-# Ajouter un chapitre
+# Ajouter un chapitre, une matière ou une classe
 
-Les jeux (les « moteurs ») sont génériques. Un chapitre, c'est **un fichier de données** et **deux lignes** dans le registre. On ne touche à aucun moteur.
+Les jeux (les « moteurs ») sont génériques. Le contenu est rangé en quatre étages :
+**classe (niveau) → matière → chapitre → leçon**. On ne touche à aucun moteur.
 
 ```
-js/content/registry.js          ← liste des matières et de leurs chapitres
-js/content/<matière>/<ch>.js    ← un fichier par chapitre (questions + leçons)
-js/content/_modele/chapitre-modele.js  ← modèle à copier
-js/engines/                     ← les mini-jeux (à ne pas modifier)
+js/content/registry.js                 ← liste de TOUTES les classes (CP … Tle), dans l'ordre
+js/content/<classe>/index.js           ← les matières d'une classe et leurs chapitres
+js/content/<classe>/<matière>/<ch>.js  ← un fichier par chapitre (questions + leçons)
+js/content/_modele/chapitre-modele.js  ← modèle de chapitre à copier
+js/content/_modele/niveau-modele.js    ← modèle de classe (index.js) à copier
+js/engines/                            ← les mini-jeux (à ne pas modifier)
 ```
 
-## En 4 étapes
+Identifiants des classes : `cp`, `ce1`, `ce2`, `cm1`, `cm2`, `6e`, `5e`, `4e`, `3e`, `2de`, `1re`, `tle`.
+Une classe sans contenu s'affiche « bientôt » (grisée) dans le choix de la classe ; elle devient
+sélectionnable dès qu'une de ses matières a au moins un chapitre.
+
+> ⚠️ Les identifiants de leçon (`id`) doivent être **uniques dans toute l'application**, toutes classes
+> confondues : la progression (étoiles) est enregistrée par identifiant de leçon. Préfixez-les par la
+> classe, par exemple `5e-m1-quiz`. Ne renommez jamais l'`id` d'une leçon existante : ses étoiles seraient perdues.
+
+## Ajouter un chapitre (4 étapes)
 
 1. **Copier le modèle**
-   `cp js/content/_modele/chapitre-modele.js js/content/maths/ch7.js`
+   `cp js/content/_modele/chapitre-modele.js js/content/6e/maths/ch7.js`
 2. **Remplir** l'identifiant, le titre, les questions et la liste des leçons (voir l'exemple plus bas).
-3. **Enregistrer** le chapitre dans `js/content/registry.js` :
+3. **Enregistrer** le chapitre dans le fichier de sa classe, `js/content/6e/index.js` :
    ```js
    import mathsCh7 from './maths/ch7.js';        // en haut du fichier
    // …
    chapters: [mathsCh6, mathsCh7],               // dans la matière « maths »
    ```
-   Nouvelle matière ? Ajoutez un objet `{ id, name, icon, color, colorDark, chapters: [...] }` dans `SUBJECTS` : un onglet apparaît sur l'accueil.
-4. **Vérifier** : `node tests/content.test.mjs` (identifiants uniques, moteurs connus, réponses valides), puis rechargez la page : le chapitre apparaît sur le parcours, et ses questions entrent automatiquement dans le **contrôle blanc** et les **révisions**.
+4. **Vérifier** : `node tests/content.test.mjs` (identifiants uniques, moteurs connus, réponses valides), puis rechargez la page : le chapitre apparaît sur le parcours, et ses questions entrent automatiquement dans le **contrôle blanc** (de cette classe) et les **révisions**.
+
+## Ajouter une matière à une classe
+
+Dans `js/content/<classe>/index.js`, ajoutez un objet à la liste :
+
+```js
+{ id: 'francais', name: 'Français', icon: '📖', color: '#e17055', colorDark: '#b3553f', chapters: [francaisCh1] },
+```
+
+`id` unique dans la classe ; `color` / `colorDark` = couleur du bandeau et des ronds du parcours.
+Un onglet apparaît sur l'accueil de cette classe.
+
+## Ajouter une classe (niveau)
+
+1. Créer le dossier et son `index.js` à partir du modèle :
+   `mkdir -p js/content/5e/maths && cp js/content/_modele/niveau-modele.js js/content/5e/index.js`
+2. Ajouter au moins un chapitre (section précédente), par exemple `js/content/5e/maths/ch1.js`, et l'importer dans `js/content/5e/index.js`.
+3. Dans `js/content/registry.js`, importer la classe et la brancher sur sa ligne de `LEVELS` :
+   ```js
+   import cinquieme from './5e/index.js';          // en haut du fichier
+   // …
+   { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: cinquieme },
+   ```
+4. Vérifier : `node tests/content.test.mjs`, puis recharger : la tuile « 5e » n'est plus grisée dans le choix de la classe (accueil → « 🎒 Changer de classe »).
 
 ## Une leçon
 
@@ -70,11 +104,11 @@ js/engines/                     ← les mini-jeux (à ne pas modifier)
 | `shifter` | glisse-nombre ×/÷ 10, 100, 1 000… | `generate` |
 | `mix` | enchaîner plusieurs jeux (défi) | `parts: [{engine, params}]` |
 
-Le format exact de chaque jeu est décrit en commentaire en haut de `js/engines/<jeu>.js`, et les chapitres existants (`js/content/maths/ch6.js`, `js/content/physique-chimie/ch2.js`, `ch3.js`) servent d'exemples complets.
+Le format exact de chaque jeu est décrit en commentaire en haut de `js/engines/<jeu>.js`, et les chapitres existants (`js/content/6e/maths/ch6.js`, `js/content/6e/physique-chimie/ch2.js`, `ch3.js`) servent d'exemples complets.
 
 ## Exemple complet : un mini-chapitre « Les angles »
 
-Fichier `js/content/maths/ch7.js` :
+Fichier `js/content/6e/maths/ch7.js` :
 
 ```js
 const QUESTIONS = [
@@ -104,8 +138,8 @@ export default {
 };
 ```
 
-Puis dans `js/content/registry.js` : `import mathsCh7 from './maths/ch7.js';` et `chapters: [mathsCh6, mathsCh7]`. C'est tout.
+Puis dans `js/content/6e/index.js` : `import mathsCh7 from './maths/ch7.js';` et `chapters: [mathsCh6, mathsCh7]`. C'est tout.
 
 ## En cas de problème
 
-Au démarrage, l'application vérifie le contenu et écrit les erreurs dans la console du navigateur (identifiant en double, moteur inconnu…). `node tests/content.test.mjs` fait la même vérification et teste en plus 200 tirages de chaque leçon.
+Au démarrage, l'application vérifie le contenu et écrit les erreurs dans la console du navigateur (identifiant en double, moteur inconnu, classe ou matière invalide…). `node tests/content.test.mjs` fait la même vérification et teste en plus 200 tirages de chaque leçon.

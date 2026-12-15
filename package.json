@@ -1,8 +1,8 @@
 {
-  "name": "revisions-6e",
+  "name": "revisions-scolaires",
   "private": true,
   "type": "module",
-  "description": "Application de révision ludique pour la 6e (100 % statique, hors ligne).",
+  "description": "Révisions scolaires : application de révision ludique du CP à la Terminale (100 % statique, hors ligne).",
   "scripts": {
     "test": "node tests/content.test.mjs"
   }

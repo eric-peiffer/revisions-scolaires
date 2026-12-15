@@ -1,37 +1,56 @@
-// Content registry: subjects → chapters → lessons.
-// To add a chapter: create js/content/<subject>/<chapter>.js (see docs/AJOUTER-UN-CHAPITRE.md),
-// import it below and add it to the `chapters` list of its subject. No engine code to change.
-import mathsCh6 from './maths/ch6.js';
-import pcCh2 from './physique-chimie/ch2.js';
-import pcCh3 from './physique-chimie/ch3.js';
+// Content registry: niveaux (school years) → matières (subjects) → chapitres → leçons.
+// Each level with content has a folder js/content/<level>/ whose index.js exports its subjects.
+// To add a level or a subject, see docs/AJOUTER-UN-CHAPITRE.md. No engine code to change.
+import sixieme from './6e/index.js';
 
-export const SUBJECTS = [
-  {
-    id: 'maths',
-    name: 'Mathématiques',
-    icon: '🧮',
-    color: '#0984e3',
-    colorDark: '#0761a8',
-    chapters: [mathsCh6],
-  },
-  {
-    id: 'pc',
-    name: 'Physique-chimie',
-    icon: '⚗️',
-    color: '#00a884',
-    colorDark: '#007a60',
-    chapters: [pcCh2, pcCh3],
-  },
+/**
+ * Every school year from CP to Terminale, in order. `subjects: []` = no content yet: the level
+ * is shown as « bientôt » in the picker. Lesson ids must stay unique across ALL levels
+ * (progress is stored per lesson id).
+ */
+export const LEVELS = [
+  { id: 'cp', name: 'CP', long: 'Cours préparatoire', cycle: 'Primaire', subjects: [] },
+  { id: 'ce1', name: 'CE1', long: 'Cours élémentaire 1', cycle: 'Primaire', subjects: [] },
+  { id: 'ce2', name: 'CE2', long: 'Cours élémentaire 2', cycle: 'Primaire', subjects: [] },
+  { id: 'cm1', name: 'CM1', long: 'Cours moyen 1', cycle: 'Primaire', subjects: [] },
+  { id: 'cm2', name: 'CM2', long: 'Cours moyen 2', cycle: 'Primaire', subjects: [] },
+  { id: '6e', name: '6e', long: 'Sixième', cycle: 'Collège', subjects: sixieme },
+  { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: [] },
+  { id: '4e', name: '4e', long: 'Quatrième', cycle: 'Collège', subjects: [] },
+  { id: '3e', name: '3e', long: 'Troisième', cycle: 'Collège', subjects: [] },
+  { id: '2de', name: '2de', long: 'Seconde', cycle: 'Lycée', subjects: [] },
+  { id: '1re', name: '1re', long: 'Première', cycle: 'Lycée', subjects: [] },
+  { id: 'tle', name: 'Tle', long: 'Terminale', cycle: 'Lycée', subjects: [] },
 ];
 
 /* ---------- lookups (do not edit) ---------- */
-export const allChapters = () => SUBJECTS.flatMap((s) => s.chapters.map((c) => ({ ...c, subjectInfo: s })));
-export const allLessons = () => allChapters().flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c })));
+export const CYCLES = [...new Set(LEVELS.map((l) => l.cycle))];
+export const levelById = (id) => LEVELS.find((l) => l.id === id);
+export const hasContent = (level) => !!level && level.subjects.some((s) => s.chapters.length);
+export const activeLevels = () => LEVELS.filter(hasContent);
+/** Subjects of a level (empty list for an unknown or empty level). */
+export const subjectsOf = (levelId) => levelById(levelId)?.subjects || [];
+/** Chapters of one level, or of every level when levelId is omitted. */
+export const allChapters = (levelId) => LEVELS.filter((lv) => !levelId || lv.id === levelId)
+  .flatMap((lv) => lv.subjects.flatMap((s) => s.chapters.map((c) => ({ ...c, subjectInfo: s, levelInfo: lv }))));
+export const allLessons = (levelId) => allChapters(levelId).flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c })));
 export const findLesson = (id) => allLessons().find((l) => l.id === id);
 
 /** Sanity checks run at start-up: unique ids, known engines. Returns a list of problems. */
 export function validateContent(engines) {
   const problems = [];
+  const levelIds = new Set();
+  for (const lv of LEVELS) {
+    if (!lv.id || !lv.name || !lv.cycle || !Array.isArray(lv.subjects)) problems.push(`Niveau invalide : ${lv.id || '?'}`);
+    if (levelIds.has(lv.id)) problems.push(`Niveau en double : ${lv.id}`);
+    levelIds.add(lv.id);
+    const subjectIds = new Set();
+    for (const s of lv.subjects || []) {
+      if (!s.id || !s.name || !Array.isArray(s.chapters)) problems.push(`Matière invalide dans ${lv.id} : ${s.id || '?'}`);
+      if (subjectIds.has(s.id)) problems.push(`Matière en double dans ${lv.id} : ${s.id}`);
+      subjectIds.add(s.id);
+    }
+  }
   const ids = new Set();
   for (const c of allChapters()) {
     if (!c.id || !c.title || !Array.isArray(c.lessons)) problems.push(`Chapitre invalide : ${c.id || '?'}`);

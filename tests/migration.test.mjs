@@ -1,0 +1,49 @@
+// Migration of the former "Révisions 6e" progress to the multi-level app, on a fake storage.
+// Run: node tests/migration.test.mjs
+import { migrateStorage, KEYS, LEGACY_KEYS } from '../js/storage.js';
+
+let failed = 0;
+const check = (ok, msg) => { console.log(`${ok ? '✅' : '❌'} ${msg}`); if (!ok) failed++; };
+const fakeStorage = (init = {}) => {
+  const m = new Map(Object.entries(init));
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), map: m };
+};
+
+// a realistic progress of the former app (lesson ids unchanged)
+const OLD = {
+  xp: 361, stars: { 'm6-mult': 3, 'pc2-sep': 2 }, plays: { 'm6-mult': 4 }, badges: ['first', 'combo5'], muted: true,
+  review: [{ prompt: 'Combien font 2 × 3 ?', answer: 6, kind: 'num', topic: 'Calcul' }],
+  streak: { count: 1, last: '2026-12-15' }, stats: { answered: 40, correct: 31, bestCombo: 7, exams: [{ date: 1, score: 2 }], reviewDone: 3 },
+};
+
+{ // real namespace: old progress is copied, level set to 6e, old key kept as backup
+  const s = fakeStorage({ [LEGACY_KEYS.real[0]]: JSON.stringify(OLD) });
+  const r = migrateStorage(s, false);
+  const now = JSON.parse(s.getItem(KEYS.real));
+  check(r.key === KEYS.real && r.migratedFrom === 'revisions6e.v1', 'clé réelle migrée depuis revisions6e.v1');
+  const { level, migratedFrom, ...rest } = now;
+  check(JSON.stringify(rest) === JSON.stringify(OLD), 'XP, étoiles, badges, révisions, série et stats repris à l\'identique');
+  check(level === '6e' && migratedFrom === 'revisions6e.v1', 'classe réglée sur 6e');
+  check(s.getItem('revisions6e.v1') === JSON.stringify(OLD), 'ancienne clé conservée intacte (sauvegarde)');
+  check(!s.map.has(KEYS.test), 'aucune clé de test écrite');
+}
+{ // runs only once: never overwrites newer progress
+  const s = fakeStorage({ [LEGACY_KEYS.real[0]]: JSON.stringify(OLD), [KEYS.real]: JSON.stringify({ xp: 999, level: '5e' }) });
+  const r = migrateStorage(s, false);
+  check(r.migratedFrom === null && JSON.parse(s.getItem(KEYS.real)).xp === 999, 'migration ignorée si la nouvelle clé existe déjà');
+}
+{ // test namespace: migrates only test data, never touches real keys
+  const s = fakeStorage({ 'revisions6e.v1': JSON.stringify(OLD), 'revisions6e.test.v1': JSON.stringify({ xp: 20 }) });
+  const r = migrateStorage(s, true);
+  check(r.key === KEYS.test && JSON.parse(s.getItem(KEYS.test)).xp === 20, 'mode test : reprend seulement l\'ancien profil de test');
+  check(!s.map.has(KEYS.real) && s.getItem('revisions6e.v1') === JSON.stringify(OLD), 'mode test : clés réelles ni lues ni modifiées');
+}
+{ // fresh install and corrupted data
+  const s = fakeStorage();
+  check(migrateStorage(s, false).migratedFrom === null && s.map.size === 0, 'première installation : rien à migrer, rien d\'écrit');
+  const bad = fakeStorage({ 'revisions6e.v1': '{oops' });
+  check(migrateStorage(bad, false).migratedFrom === null && !bad.map.has(KEYS.real), 'données illisibles : laissées telles quelles');
+}
+
+console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Migration OK');
+process.exit(failed ? 1 : 0);
