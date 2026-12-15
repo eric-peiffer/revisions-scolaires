@@ -14,6 +14,10 @@ import diagram from './diagram.js';
 import hunt from './hunt.js';
 import lab from './lab.js';
 import mix from './mix.js';
+import nest from './nest.js';
+import numberline from './numberline.js';
+import protractor from './protractor.js';
+import grid from './grid.js';
 
 export const ENGINES = {
   quiz,          // QCM / numeric answer with explanation
@@ -31,4 +35,8 @@ export const ENGINES = {
   hunt,          // find the dangers in a scene
   lab,           // virtual lab experiment + interpretation
   mix,           // chain several engines
+  nest,          // nested groups (classification by shared attributes)
+  numberline,    // place a number on a graduated line
+  protractor,    // build an angle with a protractor
+  grid,          // axial symmetry on a square grid
 };

@@ -1,0 +1,262 @@
+// SVT – Chapitre 5 : la planète Terre et l'environnement (système solaire, météo et climat, séismes et volcans,
+// peuplement des milieux et impact des activités humaines). Hand-written question bank.
+
+const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
+
+// ---------- 1. La Terre dans le système solaire ----------
+
+const SOLAR_SEQUENCES = [
+  { title: '🪐 Les 8 planètes, de la plus proche du Soleil à la plus éloignée', steps: ['Mercure', 'Vénus', 'Terre', 'Mars', 'Jupiter', 'Saturne', 'Uranus', 'Neptune'],
+    explain: "Moyen mnémotechnique : « <b>M</b>e <b>V</b>oici <b>T</b>oute <b>M</b>ouillée, <b>J</b>e <b>S</b>uis <b>U</b>n <b>N</b>uage »." },
+  { title: '🪨 Les planètes rocheuses, de la plus proche du Soleil à la plus éloignée', steps: ['Mercure', 'Vénus', 'Terre', 'Mars'],
+    explain: "Les 4 planètes les plus proches du Soleil sont <b>rocheuses</b> (telluriques)." },
+  { title: '🌀 Les planètes géantes gazeuses, de la plus proche du Soleil à la plus éloignée', steps: ['Jupiter', 'Saturne', 'Uranus', 'Neptune'],
+    explain: "Les 4 planètes éloignées sont des <b>géantes</b> faites surtout de gaz (et de glaces)." },
+  { title: '📏 Du plus petit au plus grand', steps: ['🌙 Lune', '🌍 Terre', '🪐 Jupiter', '☀️ Soleil'],
+    explain: "La Lune est 4 fois plus petite que la Terre ; le <b>Soleil</b>, une étoile, est environ 109 fois plus large que la Terre." },
+  { title: '⏱️ De la durée la plus courte à la plus longue', steps: ['Rotation de la Terre sur elle-même (24 h)', 'Une semaine (7 jours)', 'Révolution de la Lune autour de la Terre (environ 27 jours)', 'Révolution de la Terre autour du Soleil (environ 365 jours)'],
+    explain: "24 h → jour et nuit ; environ un mois → la Lune ; environ <b>365,25 jours</b> → une année." },
+];
+
+const SOLAR_QUIZ = [
+  Q('Le Soleil est…', ['une étoile', 'une planète', 'un satellite', 'une comète'],
+    "Le Soleil est une <b>étoile</b> : il produit sa propre lumière."),
+  Q('La Lune est…', ['le satellite naturel de la Terre', 'une étoile', 'une planète', 'une partie du Soleil'],
+    "La Lune tourne autour de la Terre : c'est son <b>satellite</b> naturel."),
+  Q('La Lune brille parce que…', ['elle est éclairée par le Soleil', 'elle produit sa propre lumière', 'elle est en feu', 'elle reflète la lumière des villes'],
+    "La Lune ne produit pas de lumière : elle <b>renvoie</b> celle du Soleil."),
+  Q('Combien de temps met la Terre pour faire un tour sur elle-même ?', ['Environ 24 heures', 'Environ 365 jours', 'Environ 1 heure', 'Environ 1 mois'],
+    "Ce mouvement s'appelle la <b>rotation</b> : il dure environ 24 heures."),
+  Q('Qu\'est-ce qui provoque l\'alternance du jour et de la nuit ?', ['La rotation de la Terre sur elle-même', 'Le Soleil qui s\'éteint la nuit', 'La Lune qui cache le Soleil', 'La révolution de la Terre autour du Soleil'],
+    "En tournant sur elle-même, la Terre présente tour à tour chaque face au Soleil : <b>jour</b> du côté éclairé, <b>nuit</b> de l'autre."),
+  Q('Combien de temps met la Terre pour faire le tour du Soleil ?', ['Environ 365 jours et 6 heures', 'Environ 24 heures', 'Environ 30 jours', 'Environ 10 ans'],
+    "La <b>révolution</b> de la Terre dure environ <b>365,25 jours</b> : c'est une année."),
+  Q('Pourquoi ajoute-t-on un 29 février tous les 4 ans ?', ['Pour rattraper les quarts de jour qui s\'accumulent', 'Pour avoir plus de vacances', 'Parce que la Lune va plus vite', 'Pour fêter les anniversaires'],
+    "4 × 0,25 jour = 1 jour : on l'ajoute dans les années <b>bissextiles</b>."),
+  Q('Quelle est la place de la Terre dans le système solaire ?', ['3e planète à partir du Soleil', '1re planète', '5e planète', 'Dernière planète'],
+    "Mercure, Vénus, puis la <b>Terre</b> : 3e planète."),
+  Q('Combien de planètes compte le système solaire ?', ['8', '9', '7', '12'],
+    "Il y a <b>8 planètes</b>. Pluton est une planète naine depuis 2006."),
+  Q('Quelle est la plus grande planète du système solaire ?', ['Jupiter', 'La Terre', 'Mars', 'Mercure'],
+    "<b>Jupiter</b> est une géante gazeuse : plus de 1 000 Terres pourraient y tenir."),
+  Q('Pourquoi la Terre est-elle la seule planète connue à abriter la vie ?', ['Elle a de l\'eau liquide et une température adaptée', 'Elle est la plus grande', 'Elle est la plus proche du Soleil', 'Elle n\'a pas d\'atmosphère'],
+    "Sa distance au Soleil permet l'<b>eau liquide</b> ; son atmosphère protège et garde une température douce."),
+  Q('Le Soleil semble se lever…', ['du côté de l\'est', 'du côté de l\'ouest', 'au nord', 'au sud'],
+    "La Terre tourne d'ouest en est : le Soleil semble se lever à l'<b>est</b> et se coucher à l'ouest."),
+  Q('Quand il fait jour en France, il peut faire nuit…', ['de l\'autre côté de la Terre (en Australie, par exemple)', 'partout', 'nulle part', 'seulement sur la Lune'],
+    "Seule la moitié de la Terre tournée vers le Soleil est éclairée : de l'autre côté, c'est la <b>nuit</b>."),
+  Q('Autour de quoi tournent les planètes du système solaire ?', ['Autour du Soleil', 'Autour de la Terre', 'Autour de la Lune', 'Autour de Jupiter'],
+    "Toutes les planètes tournent autour du <b>Soleil</b>, au centre du système solaire."),
+  Q('Lequel de ces astres est le plus proche de la Terre ?', ['La Lune', 'Le Soleil', 'Mars', 'Jupiter'],
+    "La <b>Lune</b> est à environ 384 000 km, alors que le Soleil est à environ 150 millions de km."),
+];
+
+// ---------- 2. Météo et climat ----------
+
+const METEO_PAIRS = [
+  { a: '🌡️ Thermomètre', b: 'Température de l\'air', explain: "Le <b>thermomètre</b> mesure la température, en degrés Celsius (°C)." },
+  { a: '🌧️ Pluviomètre', b: 'Quantité de pluie tombée', explain: "Le <b>pluviomètre</b> mesure la hauteur de pluie, en millimètres (mm)." },
+  { a: '🌀 Anémomètre', b: 'Vitesse du vent', explain: "Les coupelles de l'<b>anémomètre</b> tournent d'autant plus vite que le vent est fort (km/h)." },
+  { a: '🧭 Girouette', b: 'Direction du vent', explain: "La <b>girouette</b> indique d'où vient le vent (nord, sud, est, ouest)." },
+  { a: '⏲️ Baromètre', b: 'Pression de l\'air', explain: "Le <b>baromètre</b> mesure la pression atmosphérique (en hectopascals) : quand elle baisse, le mauvais temps arrive souvent." },
+  { a: '💧 Hygromètre', b: 'Humidité de l\'air', explain: "L'<b>hygromètre</b> mesure la quantité de vapeur d'eau dans l'air." },
+];
+
+const MC_BINS = [
+  { id: 'meteo', label: 'Météo', icon: '⛅', desc: 'le temps à un moment et un lieu donnés' },
+  { id: 'climat', label: 'Climat', icon: '📊', desc: 'moyenne sur au moins 30 ans' },
+];
+
+const MC_ITEMS = [
+  { label: 'Demain, il pleuvra à Lille.', bin: 'meteo', explain: "Un lieu, un jour précis : c'est la <b>météo</b>." },
+  { label: 'Ce matin, il fait 3 °C à Strasbourg.', bin: 'meteo', explain: "Un moment et un lieu donnés : <b>météo</b>." },
+  { label: 'Un orage éclate cet après-midi.', bin: 'meteo', explain: "Un événement ponctuel : <b>météo</b>." },
+  { label: 'Ce week-end, vent fort en Bretagne.', bin: 'meteo', explain: "Prévision pour un lieu et un moment : <b>météo</b>." },
+  { label: 'Il a neigé hier à Grenoble.', bin: 'meteo', explain: "Un jour, un lieu : <b>météo</b>." },
+  { label: 'Hier, 12 mm de pluie à Brest.', bin: 'meteo', explain: "Une mesure d'un jour donné : <b>météo</b>." },
+  { label: 'Il y a du brouillard ce matin sur l\'autoroute.', bin: 'meteo', explain: "Un moment donné : <b>météo</b>." },
+  { label: 'À Nice, les étés sont en général chauds et secs.', bin: 'climat', explain: "« En général », sur de nombreuses années : <b>climat</b> (méditerranéen)." },
+  { label: 'Le désert du Sahara reçoit très peu de pluie chaque année.', bin: 'climat', explain: "Une moyenne sur de longues années : <b>climat</b> désertique." },
+  { label: 'En Bretagne, les hivers sont doux et humides.', bin: 'climat', explain: "Une tendance moyenne : <b>climat</b> océanique." },
+  { label: 'Au pôle Nord, il fait froid toute l\'année.', bin: 'climat', explain: "Sur des dizaines d'années : <b>climat</b> polaire." },
+  { label: 'La température moyenne de la Terre augmente depuis 150 ans.', bin: 'climat', explain: "Une évolution sur une longue période : c'est le <b>changement climatique</b>." },
+  { label: 'En forêt amazonienne, il pleut beaucoup toute l\'année.', bin: 'climat', explain: "Une moyenne sur de nombreuses années : <b>climat</b> équatorial." },
+  { label: 'Moyenne des températures de Paris de 1991 à 2020', bin: 'climat', explain: "Une moyenne sur 30 ans : <b>climat</b>." },
+  { label: 'À la montagne, il fait plus froid en moyenne qu\'en plaine.', bin: 'climat', explain: "Une moyenne : <b>climat</b> montagnard." },
+];
+
+const MC_QUIZ = [
+  Q('Quelle est la différence entre météo et climat ?', ['La météo : le temps un jour donné ; le climat : la moyenne sur au moins 30 ans', 'C\'est exactement la même chose', 'La météo dure 30 ans', 'Le climat change chaque heure'],
+    "La <b>météo</b> décrit le temps à un moment et un lieu ; le <b>climat</b> est la moyenne sur au moins 30 ans."),
+  Q('Un hiver très froid prouve-t-il que le climat ne se réchauffe pas ?', ['Non : une saison est de la météo, le climat se mesure sur des dizaines d\'années', 'Oui, forcément', 'Oui, si il neige', 'Non, car il n\'y a plus d\'hiver'],
+    "Une seule saison, c'est de la <b>météo</b>. Pour le climat, on regarde les <b>moyennes</b> sur au moins 30 ans."),
+  Q('Où place-t-on un thermomètre pour mesurer la température de l\'air ?', ['À l\'ombre, à l\'abri, à environ 1,5 m du sol', 'En plein soleil sur le sol', 'Dans l\'eau', 'Dans sa poche'],
+    "Au soleil, le thermomètre chaufferait lui-même : on le met dans un <b>abri</b> à l'ombre."),
+  Q('Quelle unité utilise-t-on pour la pluie tombée ?', ['Le millimètre (mm)', 'Le degré Celsius', 'Le kilomètre par heure', 'Le kilogramme'],
+    "1 <b>mm</b> de pluie = 1 litre d'eau sur 1 m² de sol."),
+  Q('Qui prévoit le temps qu\'il fera en France ?', ['Météo-France, grâce à des mesures et des calculs', 'Les astronomes uniquement', 'Personne, c\'est impossible', 'Les pompiers'],
+    "<b>Météo-France</b> utilise des stations, des satellites, des ballons et des ordinateurs."),
+  Q('Quel est le climat du sud-est de la France (Marseille, Nice) ?', ['Méditerranéen : étés chauds et secs', 'Polaire', 'Équatorial', 'Désertique'],
+    "Le climat <b>méditerranéen</b> : étés chauds et secs, hivers doux."),
+  Q('Une vigilance « rouge orages » signifie…', ['un danger important : il faut se protéger et suivre les consignes', 'qu\'il fera beau', 'une alerte pour les jardiniers seulement', 'qu\'il n\'y aura pas de vent'],
+    "La <b>vigilance météo</b> (vert, jaune, orange, rouge) prévient des dangers. Rouge = danger très important."),
+  Q('Les satellites météo servent à…', ['observer les nuages et suivre les tempêtes', 'faire pleuvoir', 'mesurer la Lune', 'chauffer l\'atmosphère'],
+    "Depuis l'espace, les <b>satellites</b> photographient les nuages et aident à prévoir le temps."),
+];
+
+// ---------- 3. Séismes et volcans ----------
+
+const SV_BINS = [
+  { id: 'seisme', label: 'Séisme', icon: '🏚️' },
+  { id: 'volcan', label: 'Volcan', icon: '🌋' },
+];
+
+const SV_ITEMS = [
+  { label: 'Coulée de lave', bin: 'volcan', explain: "La <b>lave</b> est du magma sorti du volcan." },
+  { label: 'Cratère', bin: 'volcan', explain: "Le <b>cratère</b> est l'ouverture au sommet du volcan." },
+  { label: 'Nuage de cendres', bin: 'volcan', explain: "Les volcans explosifs projettent des <b>cendres</b> très haut." },
+  { label: 'Magma', bin: 'volcan', explain: "Roche fondue en profondeur : le <b>magma</b> alimente les volcans." },
+  { label: 'Bombes volcaniques', bin: 'volcan', explain: "Morceaux de lave projetés qui refroidissent en l'air : <b>volcan</b>." },
+  { label: 'Nuée ardente', bin: 'volcan', explain: "Avalanche brûlante de gaz et de cendres d'un volcan <b>explosif</b>." },
+  { label: 'Cheminée', bin: 'volcan', explain: "Le conduit par lequel monte le magma : la <b>cheminée</b> du volcan." },
+  { label: 'Épicentre', bin: 'seisme', explain: "Point de la surface situé juste au-dessus du foyer : <b>séisme</b>." },
+  { label: 'Foyer (en profondeur)', bin: 'seisme', explain: "Lieu, sous terre, où les roches cassent : le <b>foyer</b> du séisme." },
+  { label: 'Secousses et vibrations du sol', bin: 'seisme', explain: "Un <b>séisme</b> fait vibrer le sol." },
+  { label: 'Sismomètre', bin: 'seisme', explain: "Appareil qui enregistre les vibrations du sol : <b>séisme</b>." },
+  { label: 'Magnitude', bin: 'seisme', explain: "La <b>magnitude</b> mesure l'énergie libérée par un séisme." },
+  { label: 'Faille', bin: 'seisme', explain: "Cassure des roches le long de laquelle elles glissent : <b>séisme</b>." },
+  { label: 'Bâtiments parasismiques', bin: 'seisme', explain: "Construits pour résister aux secousses : prévention des <b>séismes</b>." },
+  { label: 'Fumerolles (gaz chauds)', bin: 'volcan', explain: "Des gaz chauds s'échappent du sol volcanique : <b>volcan</b>." },
+];
+
+const SV_QUIZ = [
+  Q('Que nous montrent les séismes et les volcans ?', ['Que l\'intérieur de la Terre est actif', 'Que la Terre est morte', 'Que la Lune attire le sol', 'Que le Soleil chauffe le sol'],
+    "Séismes et volcans sont des <b>indices de l'activité interne</b> de la Terre."),
+  Q('Qu\'est-ce qu\'un séisme ?', ['Des vibrations du sol dues à la cassure brutale de roches en profondeur', 'Une forte pluie', 'Une éruption de lave', 'Un vent violent'],
+    "Les roches, sous tension, <b>cassent</b> brusquement : les vibrations se propagent jusqu'à la surface."),
+  Q('Un volcan effusif produit surtout…', ['des coulées de lave fluide', 'de violentes explosions', 'des tornades', 'de la neige'],
+    "Volcan <b>effusif</b> : lave fluide qui coule (ex. Piton de la Fournaise, à La Réunion)."),
+  Q('Un volcan explosif produit surtout…', ['des explosions, des cendres et des nuées ardentes', 'des coulées de lave très fluide', 'des pluies d\'eau douce', 'rien'],
+    "Volcan <b>explosif</b> : lave épaisse, gaz bloqués, explosions (ex. montagne Pelée, en Martinique)."),
+  Q('Que faire pendant un séisme si on est en classe ?', ['S\'abriter sous une table solide, loin des fenêtres', 'Sortir en courant par l\'escalier', 'Prendre l\'ascenseur', 'Se mettre près des vitres'],
+    "On se <b>protège la tête</b> sous un meuble solide et on attend la fin des secousses."),
+  Q('Après un séisme, il faut…', ['sortir calmement et s\'éloigner des bâtiments', 'rentrer chercher ses affaires', 'prendre l\'ascenseur', 'rester sous un balcon'],
+    "Des <b>répliques</b> peuvent avoir lieu : on s'éloigne des bâtiments et des fils électriques."),
+  Q('Comment surveille-t-on un volcan ?', ['Avec des capteurs : sismomètres, mesures de gaz et de déformation du sol', 'On ne peut pas', 'En écoutant les oiseaux', 'Avec un thermomètre de cuisine'],
+    "Des <b>observatoires volcanologiques</b> mesurent en continu ; ils peuvent prévoir une éruption et faire évacuer."),
+  Q('Peut-on prévoir le jour exact d\'un séisme ?', ['Non, mais on sait quelles régions sont à risque', 'Oui, toujours', 'Oui, grâce à la météo', 'Oui, grâce à la Lune'],
+    "On ne sait pas prévoir la date. La <b>prévention</b> consiste à connaître les zones à risque et à construire parasismique."),
+  Q('Qu\'est-ce qu\'un risque naturel ?', ['Un phénomène naturel qui peut toucher des personnes ou des biens', 'Un phénomène sans aucun danger', 'Un accident de voiture', 'Une maladie'],
+    "Un volcan dans un désert vide est peu risqué ; près d'une ville, le <b>risque</b> est grand."),
+  Q('Un séisme sous la mer peut provoquer…', ['un tsunami (une très grande vague)', 'une tempête de neige', 'une éruption sur la Lune', 'un orage'],
+    "Le fond de la mer bouge et soulève l'eau : un <b>tsunami</b> peut frapper les côtes."),
+  Q('Où se forme le magma ?', ['En profondeur, à l\'intérieur de la Terre', 'Dans les nuages', 'Au fond des rivières', 'Dans le cratère seulement'],
+    "Le <b>magma</b> est de la roche fondue qui se forme en profondeur et remonte par la cheminée."),
+  Q('En France, quelle région a des volcans actifs ?', ['La Réunion et les Antilles', 'La Bretagne', 'L\'Île-de-France', 'La Normandie'],
+    "Le Piton de la Fournaise (<b>La Réunion</b>) et la montagne Pelée (<b>Martinique</b>) sont actifs."),
+];
+
+// ---------- 4. Peuplement des milieux et impact humain ----------
+
+const SEASON_QUIZ = [
+  Q('Que fait la marmotte en hiver ?', ['Elle hiberne dans son terrier', 'Elle migre vers l\'Afrique', 'Elle perd ses feuilles', 'Elle pond des œufs'],
+    "La marmotte <b>hiberne</b> : sa température baisse, elle vit au ralenti sur ses réserves de graisse."),
+  Q('Pourquoi l\'hirondelle quitte-t-elle la France à l\'automne ?', ['Elle migre vers l\'Afrique où elle trouve des insectes', 'Elle a trop chaud', 'Elle hiberne', 'Elle est chassée'],
+    "En hiver, les insectes volants dont elle se nourrit deviennent très rares en France : l'hirondelle <b>migre</b> vers l'Afrique."),
+  Q('Pourquoi beaucoup d\'arbres perdent-ils leurs feuilles en automne ?', ['Pour limiter les pertes d\'eau et résister au froid', 'Parce qu\'ils meurent', 'Parce que les animaux les mangent', 'Pour faire des fruits'],
+    "En perdant leurs feuilles, ils passent l'hiver en <b>vie ralentie</b> ; les bourgeons protègent les futures feuilles."),
+  Q('Sous quelle forme passent l\'hiver beaucoup d\'insectes ?', ['Œufs, larves ou nymphes cachés à l\'abri', 'Ils migrent tous en avion', 'Ils grossissent', 'Ils deviennent des plantes'],
+    "Beaucoup d'insectes passent l'hiver sous forme d'<b>œufs</b>, de <b>larves</b> ou de <b>nymphes</b>."),
+  Q('Les plantes annuelles (comme le coquelicot) passent l\'hiver sous forme de…', ['graines', 'fleurs', 'fruits mûrs', 'feuilles vertes'],
+    "La plante meurt, mais ses <b>graines</b> en vie ralentie germeront au printemps."),
+  Q('Pourquoi le peuplement d\'une mare change-t-il au fil des saisons ?', ['Les conditions (température, lumière, nourriture) changent', 'Les animaux s\'ennuient', 'L\'eau devient salée', 'Il ne change jamais'],
+    "Le <b>peuplement</b> d'un milieu varie avec les saisons : migrations, hibernation, vie ralentie."),
+  Q('Lequel de ces gestes réduit vraiment la pollution ?', ['Trier ses déchets pour qu\'ils soient recyclés', 'Jeter ses piles à la poubelle normale', 'Laisser la lumière allumée', 'Brûler ses déchets dans le jardin'],
+    "Le <b>tri</b> permet de recycler : moins de déchets et moins de matières premières prélevées."),
+  Q('Pourquoi faut-il rapporter les piles usagées en magasin ?', ['Elles contiennent des métaux qui polluent le sol et l\'eau', 'Pour les recharger', 'Pour gagner de l\'argent', 'Elles sentent mauvais'],
+    "Les <b>piles</b> contiennent des métaux toxiques : elles sont recyclées dans une filière spéciale."),
+  Q('Prendre le vélo plutôt que la voiture pour un petit trajet permet de…', ['rejeter moins de gaz polluants et de dioxyde de carbone', 'consommer plus de pétrole', 'polluer davantage', 'abîmer la route'],
+    "Le vélo ne brûle pas de carburant : moins de <b>pollution</b> et moins de gaz à effet de serre."),
+  Q('Pourquoi éviter de laisser couler l\'eau en se brossant les dents ?', ['L\'eau douce est précieuse et sa potabilisation coûte de l\'énergie', 'L\'eau est infinie', 'Pour faire du bruit', 'Pour salir le lavabo'],
+    "Fermer le robinet économise jusqu'à 10 L à chaque brossage : <b>préserver la ressource</b>."),
+  Q('Que signifie « ressource non renouvelable » ?', ['Une ressource dont les stocks ne se reforment pas à l\'échelle humaine', 'Une ressource infinie', 'Une ressource qui repousse en un an', 'Une ressource vivante'],
+    "Le pétrole a mis des millions d'années à se former : une fois utilisé, il ne se <b>renouvelle</b> pas à notre échelle."),
+  Q('Les engrais en excès dans les champs peuvent…', ['polluer les rivières et faire proliférer les algues', 'purifier l\'eau', 'faire pleuvoir', 'n\'avoir aucun effet'],
+    "Entraînés par la pluie, les <b>engrais</b> font proliférer les algues qui étouffent les rivières."),
+];
+
+const RES_BINS = [
+  { id: 'renouv', label: 'Renouvelable', icon: '♻️', desc: 'se reforme rapidement' },
+  { id: 'non', label: 'Non renouvelable', icon: '⛏️', desc: 'stock limité, ne se reforme pas à notre échelle' },
+];
+
+const RES_ITEMS = [
+  { label: 'Pétrole', icon: '🛢️', bin: 'non', explain: "Formé en millions d'années : <b>non renouvelable</b>." },
+  { label: 'Charbon', icon: '⚫', bin: 'non', explain: "Formé à partir de végétaux enfouis il y a des millions d'années : <b>non renouvelable</b>." },
+  { label: 'Gaz naturel', icon: '🔥', bin: 'non', explain: "Comme le pétrole : <b>non renouvelable</b>." },
+  { label: 'Minerai de fer', icon: '⛏️', bin: 'non', explain: "Les gisements de minerai s'épuisent : <b>non renouvelable</b> (d'où l'intérêt de recycler les métaux)." },
+  { label: 'Uranium', icon: '☢️', bin: 'non', explain: "Extrait des mines, stock limité : <b>non renouvelable</b>." },
+  { label: 'Sable des carrières', icon: '🏖️', bin: 'non', explain: "Il se forme beaucoup plus lentement qu'on ne l'utilise pour le béton : <b>non renouvelable</b> à notre échelle." },
+  { label: 'Lumière du Soleil', icon: '☀️', bin: 'renouv', explain: "Elle arrive chaque jour : <b>renouvelable</b>." },
+  { label: 'Vent', icon: '🌬️', bin: 'renouv', explain: "Le vent se renouvelle sans cesse : <b>renouvelable</b>." },
+  { label: 'Bois d\'une forêt bien gérée', icon: '🌲', bin: 'renouv', explain: "Si on ne coupe pas plus de bois que la forêt n'en produit en grandissant, le bois est <b>renouvelable</b>." },
+  { label: 'Eau des rivières', icon: '🏞️', bin: 'renouv', explain: "Renouvelée par la pluie (cycle de l'eau) : <b>renouvelable</b>, mais à ne pas gaspiller ni polluer." },
+  { label: 'Coton cultivé', icon: '🌱', bin: 'renouv', explain: "On peut le recultiver chaque année : <b>renouvelable</b>." },
+  { label: 'Poissons pêchés raisonnablement', icon: '🐟', bin: 'renouv', explain: "Si on laisse les poissons se reproduire, la ressource est <b>renouvelable</b>." },
+];
+
+export default {
+  id: 'svt-ch5',
+  subject: 'svt',
+  title: 'Chapitre 5 – La planète Terre et l\'environnement',
+  short: 'Ch. 5',
+  lessons: [
+    {
+      id: 'svt5-systeme', title: 'La Terre dans le système solaire', icon: '🪐', engine: 'mix', topic: 'La Terre dans le système solaire',
+      params: {
+        parts: [
+          { engine: 'order', params: { sequences: SOLAR_SEQUENCES, count: 2 } },
+          { engine: 'quiz', params: { questions: SOLAR_QUIZ, count: 5 } },
+        ],
+      },
+    },
+    {
+      id: 'svt5-meteo', title: 'Météo et climat', icon: '⛅', engine: 'mix', topic: 'Météorologie et climat',
+      params: {
+        parts: [
+          { engine: 'memory', params: { pairs: METEO_PAIRS.map((p) => ({ ...p, aText: p.a, bText: p.b })), perGame: 5, prompt: 'Associe chaque instrument à ce qu\'il mesure !' } },
+          { engine: 'sort', params: { bins: MC_BINS, items: MC_ITEMS, perRound: 6, prompt: 'Cette phrase parle de météo ou de climat ?' } },
+          { engine: 'quiz', params: { questions: MC_QUIZ, count: 3 } },
+        ],
+      },
+    },
+    {
+      id: 'svt5-seismes', title: 'Séismes et volcans', icon: '🌋', engine: 'mix', topic: 'Séismes, volcans et risques',
+      params: {
+        parts: [
+          { engine: 'sort', params: { bins: SV_BINS, items: SV_ITEMS, perRound: 6, prompt: 'Ce mot concerne un séisme ou un volcan ?' } },
+          { engine: 'quiz', params: { questions: SV_QUIZ, count: 5 } },
+        ],
+      },
+    },
+    {
+      id: 'svt5-milieux', title: 'Les milieux et les activités humaines', icon: '🌳', engine: 'mix', topic: 'Peuplement des milieux et impact humain',
+      params: {
+        parts: [
+          { engine: 'quiz', params: { questions: SEASON_QUIZ, count: 5 } },
+          { engine: 'sort', params: { bins: RES_BINS, items: RES_ITEMS, perRound: 6, prompt: 'Ressource renouvelable ou non renouvelable ?' } },
+        ],
+      },
+    },
+    {
+      id: 'svt5-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'La planète Terre et l\'environnement (révision)', boss: true,
+      params: {
+        parts: [
+          { engine: 'order', params: { sequences: SOLAR_SEQUENCES.slice(1), count: 1 } },
+          { engine: 'sort', params: { bins: MC_BINS, items: MC_ITEMS, perRound: 4 } },
+          { engine: 'quiz', params: { questions: [...SOLAR_QUIZ, ...SV_QUIZ, ...SEASON_QUIZ], count: 5 } },
+        ],
+      },
+    },
+  ],
+};

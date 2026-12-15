@@ -1,7 +1,7 @@
 # Révisions scolaires 🐺
 
 Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
-Au premier lancement, l'élève choisit sa classe (modifiable ensuite depuis l'accueil, bouton « 🎒 Changer de classe »). Contenu disponible aujourd'hui : **6e** (mathématiques ch. 6, physique-chimie ch. 2 et 3) ; les autres classes sont affichées « bientôt ».
+Au premier lancement, l'élève choisit sa classe (modifiable ensuite depuis l'accueil, bouton « 🎒 Changer de classe »). Contenu disponible aujourd'hui : **6e**, programme complet de mathématiques, physique-chimie et SVT ; les autres classes sont affichées « bientôt ».
 100 % statique (HTML, CSS, JavaScript), **sans Internet** : rien n'est chargé depuis l'extérieur. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
@@ -25,9 +25,13 @@ Astuce : sur tablette, « Ajouter à l'écran d'accueil » donne une icône comm
 Organisation : **classe → matière → chapitre → leçon** (du CP à la Terminale). Classe disponible : **6e**.
 
 
-- **Maths – Chapitre 6** : multiplication et division posées pas à pas (retenues, produits partiels, division euclidienne et décimale), priorités opératoires, ordre de grandeur en chrono, × et ÷ par 10, 100, 1 000 et × 0,1 / 0,01 / 0,001 (glisse-nombre), problèmes.
-- **Physique-chimie – Chapitre 2** : corps pur et mélanges, décantation, filtration, évaporation, distillation (schéma à légender), dissolution, transformation chimique.
-- **Physique-chimie – Chapitre 3** : produits ménagers dangereux, les 9 pictogrammes de danger, règles de sécurité, liquides non miscibles.
+Programme officiel de 6e en vigueur en 2026-2027 (sources et plan détaillé : [docs/programme-6e.md](docs/programme-6e.md)). Technologie hors périmètre.
+
+- **Mathématiques (9 chapitres)** : nombres entiers et décimaux (droite graduée interactive) ; fractions ; droites, cercle et médiatrice ; angles (rapporteur à double graduation : lire et construire) ; triangles, quadrilatères et symétrie axiale (quadrillage à colorier) ; calculs posés et priorités (ch. 6) ; longueurs, périmètres, aires, volumes, durées ; proportionnalité et pourcentages ; données, probabilités et programmation par blocs (robot). Questions générées au hasard.
+- **Physique-chimie (6 chapitres)** : états de la matière, masse et volume ; mélanges et séparations (ch. 2) ; sécurité et liquides non miscibles (ch. 3) ; mouvements et vitesse ; énergie ; signaux, lumière, ombres et circuit électrique.
+- **SVT (5 chapitres)** : le vivant et sa classification en groupes emboîtés ; se nourrir ; nutrition des végétaux et chaînes alimentaires ; développement et reproduction ; la planète Terre et l'environnement.
+
+Chaque chapitre se termine par un **Défi du chapitre**, et chaque réponse est expliquée par Loupio.
 
 Autour : parcours de leçons, cœurs, XP et niveaux, étoiles, série de jours 🔥, combos, badges, sons (coupables 🔊), confettis, **contrôle blanc noté sur 20** avec points à revoir, et **Révisions 🔁** qui reprend les questions ratées.
 

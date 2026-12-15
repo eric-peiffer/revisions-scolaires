@@ -98,6 +98,16 @@ async function act() {
     if (Math.random() < 0.6) { drag(card, bins[rand(bins.length)]); use('sort-drag'); } else { tap(card); tap(bins[rand(bins.length)]); use('sort-tap'); }
     return;
   }
+  const nestBoxes = $$('.nest-box');
+  const ncard = $('.cards .dcard:not(.placed-ok):not(.placed-bad)');
+  if (nestBoxes.length && ncard) {
+    const target = nestBoxes[rand(nestBoxes.length)];
+    if (Math.random() < 0.5) { drag(ncard, target); use('nest-drag'); } else { tap(ncard); tap(target); use('nest-tap'); }
+    return;
+  }
+  if ((x = $$('.nl-hit')).length && $('.nl-check')) { tap(x[rand(x.length)]); tap($('.nl-check')); return use('numberline'); }
+  if ((x = $$('.pr-btn:not([disabled])')).length) { for (let i = 0; i < 1 + rand(5); i++) tap(x[rand(x.length)]); tap($('.pr-check')); return use('protractor'); }
+  if ((x = $$('.grid-cell')).length && $('.grid-check:not([disabled])')) { for (let i = 0; i < 1 + rand(4); i++) tap(x[rand(x.length)]); tap($('.grid-check')); return use('grid'); }
   if ($('.order-slot')) {
     const pool = $('.cards .dcard');
     if (pool) {

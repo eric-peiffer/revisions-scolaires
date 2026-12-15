@@ -102,6 +102,10 @@ Un onglet apparaît sur l'accueil de cette classe.
 | `posed-mult` / `posed-div` | opérations posées pas à pas | `rounds: [() => ({a, b})]` ou `({a, d, mode})` |
 | `priorities` | priorités opératoires pas à pas | `generate: () => '3 + 4 × 5'` |
 | `shifter` | glisse-nombre ×/÷ 10, 100, 1 000… | `generate` |
+| `nest` | classer en groupes emboîtés (SVT) | `root: {id, label, children}`, `items: [{label, group, explain}]` |
+| `numberline` | placer un nombre sur une droite graduée | `generate: () => ({prompt, ticks, labels, target, answerText, wrongTexts, explain})` |
+| `protractor` | construire un angle au rapporteur | `generate: () => ({angle, base: 'right'\|'left'})` |
+| `grid` | symétrie axiale sur quadrillage | `generate: () => ({cols, rows, axis: {type: 'v'\|'h'\|'d', at}, given})` |
 | `mix` | enchaîner plusieurs jeux (défi) | `parts: [{engine, params}]` |
 
 Le format exact de chaque jeu est décrit en commentaire en haut de `js/engines/<jeu>.js`, et les chapitres existants (`js/content/6e/maths/ch6.js`, `js/content/6e/physique-chimie/ch2.js`, `ch3.js`) servent d'exemples complets.

@@ -61,7 +61,7 @@ export function shuffle(arr) {
 export const sample = (arr, n) => shuffle(arr).slice(0, n);
 
 /** Round away floating point noise. */
-export const clean = (x) => Math.round(x * 1e9) / 1e9;
+export const clean = (x) => (Number.isInteger(x) ? x : Math.abs(x) < 1e6 ? Math.round(x * 1e9) / 1e9 : parseFloat(x.toPrecision(15)));
 
 /** French number formatting: comma decimal separator, space thousands separator. */
 export function fmt(x) {
