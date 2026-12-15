@@ -74,6 +74,25 @@ export function renderQ(area, q, { reveal = true } = {}) {
  * when it shows an explanation: the child taps "Continuer". `auto` is only honoured for a bare
  * "correct!" without any explanation (timed games). `container` is kept for API compatibility.
  */
+/**
+ * The sheet covers the bottom of the screen: scroll the page so the corrected figure (the last
+ * element marked .reveal, else the last drawing of the stage: line, grid, protractor…) sits just above it.
+ */
+function revealVisual(fb) {
+  requestAnimationFrame(() => {
+    const figs = document.querySelectorAll('.stage svg');
+    const v = document.querySelector('.stage .reveal') || figs[figs.length - 1]; // .reveal: the card just placed
+    if (!v || !fb.isConnected) return;
+    const r = v.getBoundingClientRect();
+    if (!r.height) return;
+    const sheetTop = window.innerHeight - fb.offsetHeight;
+    const need = r.bottom + 8 - sheetTop;
+    if (need <= 0) return;
+    const top = Math.min(need, r.top - 64); // never push the top of the figure under the header
+    if (top > 0) window.scrollBy({ top, behavior: 'smooth' });
+  });
+}
+
 export function showFeedback(container, ok, explain, { auto = false, title } = {}) {
   return new Promise((resolve) => {
     const t = title || (ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : OOPS[Math.floor(Math.random() * OOPS.length)]);
@@ -85,6 +104,7 @@ export function showFeedback(container, ok, explain, { auto = false, title } = {
     </div>`);
     document.body.appendChild(fb);
     document.body.classList.add('fb-open');
+    revealVisual(fb);
     let done = false;
     const finish = () => {
       if (done) return;
@@ -138,6 +158,10 @@ export async function runLesson(app, lesson, onExit) {
   const cleanup = () => { cleanupFns.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); };
 
   screen.querySelector('.quit').onclick = () => { stopped = 'quit'; cleanup(); onExit(); };
+  // leaving the screen any other way (home button, browser back, new URL) stops the lesson too:
+  // otherwise its timers keep running and pop feedback over the next screen
+  const onLeave = () => { if (!stopped) { stopped = 'quit'; cleanup(); } };
+  window.addEventListener('hashchange', onLeave);
 
   const updateHud = () => {
     comboEl.textContent = `🔥 x${combo}`;
@@ -201,8 +225,9 @@ export async function runLesson(app, lesson, onExit) {
   try {
     await engine.play(stage, api, lesson.params || {});
   } catch (e) {
-    if (!(e instanceof LessonStop)) { cleanup(); throw e; }
+    if (!(e instanceof LessonStop)) { window.removeEventListener('hashchange', onLeave); cleanup(); throw e; }
   }
+  window.removeEventListener('hashchange', onLeave);
   cleanup();
   if (stopped === 'quit') return;
   showLessonEnd(app, { lesson, correct, total, xpGained, bestCombo, seconds: Math.round((Date.now() - t0) / 1000), outOfHearts: stopped === 'hearts' }, onExit);

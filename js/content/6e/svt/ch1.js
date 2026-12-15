@@ -66,7 +66,7 @@ const CELL_SVG = `
   </g>
   <ellipse cx="325" cy="85" rx="15" ry="13" fill="#a29bfe" stroke="#6c5ce7" stroke-width="2"/>
   <path d="M36 70 L84 100 M36 198 L54 172 M216 120 L243 110 M364 30 L362 46" stroke="#2d3436" stroke-width="2"/>
-  <text x="100" y="222" font-size="14" text-anchor="middle" fill="#2d3436">Cellule animale (joue)</text>
+  <text x="44" y="222" font-size="14" text-anchor="start" fill="#2d3436">Cellule animale (joue)</text>
   <text x="300" y="222" font-size="14" text-anchor="middle" fill="#2d3436">Cellule végétale (élodée)</text>`;
 
 const CELL_QUIZ = [

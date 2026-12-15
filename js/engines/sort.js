@@ -33,6 +33,8 @@ export default {
       const right = box.querySelector(`.bin[data-drop="${it.bin}"]`);
       card.classList.remove('selected');
       card.classList.add(ok ? 'placed-ok' : 'placed-bad');
+      stage.querySelectorAll('.reveal').forEach((x) => x.classList.remove('reveal'));
+      card.classList.add('reveal'); // the feedback sheet scrolls it into view
       right.appendChild(card);
       card.style.pointerEvents = 'none';
       const reviewQ = mcq(params.topic || api.lesson.topic, `${it.icon || ''} <b>${it.label}</b> : dans quelle catégorie ?`,

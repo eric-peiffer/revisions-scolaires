@@ -52,6 +52,8 @@ export default {
       const right = all.find((x) => x.g.id === it.group);
       card.classList.remove('selected');
       card.classList.add(ok ? 'placed-ok' : 'placed-bad');
+      stage.querySelectorAll('.reveal').forEach((x) => x.classList.remove('reveal'));
+      card.classList.add('reveal'); // the feedback sheet scrolls it into view
       box.querySelector(`.nest-box[data-drop="${it.group}"] > .nest-label`).after(card);
       card.style.pointerEvents = 'none';
       const path = right.path.map((x) => `<b>${x.label}</b>`).join(' ⊃ ');
