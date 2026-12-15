@@ -184,6 +184,12 @@ export const MASCOT_NAME = 'Loupio';
  * mood: 'neutral' | 'happy' (correct) | 'sad' (wrong, encouraging) | 'think' (hint)
  *       | 'party' (end of lesson) | 'sleep' (no hearts left)
  */
+/**
+ * Loupio, the wolf cub. Moods: neutral, happy, sad, think, party (celebration: crouch-and-hop),
+ * howl (lesson complete: head up, « Aouuu ! »), sleep (lying down, curled up).
+ * Parts are grouped (.wolf > .tail, .body, .head > .eyes, .ear) so CSS animates them like a wolf:
+ * tail wag, ear flick, head tilt, blinking, soft breathing. No bouncing.
+ */
 export function mascotSVG(mood = 'happy') {
   const FUR = '#8fa8c8', LINE = '#5b7494', LIGHT = '#f3f6fb', INK = '#2d3436', PINK = '#f7b8c8';
   const openEye = (cx, dx = 0, dy = 0) => `<circle cx="${cx}" cy="56" r="9.5" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>
@@ -196,6 +202,7 @@ export function mascotSVG(mood = 'happy') {
     sad: openEye(46, 0, 2) + openEye(74, 0, 2),
     think: openEye(46, 3, -3) + openEye(74, 3, -3),
     party: smileEye(46) + smileEye(74),
+    howl: sleepEye(46) + sleepEye(74),
     sleep: sleepEye(46) + sleepEye(74),
   }[mood] || openEye(46) + openEye(74);
   const brows = {
@@ -209,35 +216,56 @@ export function mascotSVG(mood = 'happy') {
     sad: `<path d="M60 72 v3 M53 82 q7 -6 14 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
     think: `<path d="M60 72 v3 M55 79 q6 -1 11 -3" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
     party: `<path d="M49 75 q11 16 22 0 z" fill="#c0392b" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M55 82 q5 5 10 0 z" fill="#ff7675"/>`,
+    howl: `<ellipse cx="60" cy="80" rx="6" ry="7.5" fill="#c0392b" stroke="${INK}" stroke-width="2.5"/>`,
     sleep: `<ellipse cx="60" cy="78" rx="3" ry="2.4" fill="${INK}"/>`,
   }[mood] || '';
+  const hat = mood === 'party' ? `<g class="hat"><path d="M47 22 L60 -6 L73 22 Z" fill="#fd79a8" stroke="#e84393" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="-6" r="4" fill="#fdcb6e"/></g>` : '';
   const extra = {
-    party: `<g class="hat"><path d="M47 22 L60 -6 L73 22 Z" fill="#fd79a8" stroke="#e84393" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="-6" r="4" fill="#fdcb6e"/></g>
-      <circle cx="14" cy="20" r="3" fill="#fdcb6e"/><circle cx="106" cy="14" r="3" fill="#55efc4"/><rect x="100" y="40" width="5" height="5" fill="#a29bfe" transform="rotate(20 102 42)"/><rect x="10" y="44" width="5" height="5" fill="#ff7675" transform="rotate(-20 12 46)"/>`,
+    party: `<circle cx="14" cy="20" r="3" fill="#fdcb6e"/><circle cx="106" cy="14" r="3" fill="#55efc4"/><rect x="100" y="40" width="5" height="5" fill="#a29bfe" transform="rotate(20 102 42)"/><rect x="10" y="44" width="5" height="5" fill="#ff7675" transform="rotate(-20 12 46)"/>`,
     think: '<circle cx="100" cy="30" r="3.5" fill="#fff" stroke="#b2bec3"/><circle cx="108" cy="17" r="5.5" fill="#fff" stroke="#b2bec3"/>',
-    sleep: `<g class="zzz" fill="${LINE}" font-family="Trebuchet MS, sans-serif" font-weight="bold"><text x="90" y="26" font-size="14">z</text><text x="100" y="12" font-size="18">z</text></g>`,
+    howl: `<text class="howl-txt" x="118" y="4" text-anchor="end" font-size="15" font-weight="bold" font-family="Trebuchet MS, sans-serif" fill="${LINE}">Aouuu !</text>`,
+    sleep: `<g class="zzz" fill="${LINE}" font-family="Trebuchet MS, sans-serif" font-weight="bold"><text x="78" y="62" font-size="13">z</text><text x="88" y="48" font-size="17">z</text></g>`,
   }[mood] || '';
   const ear = (side) => {
     const m = side === 'l' ? 1 : -1, x = (v) => 60 - m * (60 - v);
     return `<g class="ear ear-${side}"><path d="M${x(29)} 40 L${x(25)} 6 L${x(53)} 25 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
       <path d="M${x(33)} 33 L${x(31)} 15 L${x(46)} 26 Z" fill="${PINK}"/></g>`;
   };
-  return `<svg class="mascot mood-${mood}" viewBox="0 -12 120 144" role="img" aria-label="${MASCOT_NAME}, le louveteau">
+  const cheek = mood === 'sleep' ? .25 : .45;
+  const head = `${ear('l')}${ear('r')}
+      <path d="M27 60 L15 76 L33 74 Z M93 60 L105 76 L87 74 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="60" cy="58" r="34" fill="${FUR}" stroke="${LINE}" stroke-width="3"/>
+      <path d="M60 30 q-6 12 0 22 q6 -10 0 -22 z" fill="${LIGHT}" opacity=".8"/>
+      <ellipse cx="60" cy="77" rx="19" ry="14" fill="${LIGHT}"/>
+      <circle cx="33" cy="72" r="5" fill="#ff7675" opacity="${cheek}"/><circle cx="87" cy="72" r="5" fill="#ff7675" opacity="${cheek}"/>
+      <g class="eyes">${eyes}</g>${brows}
+      <path d="M53 67 Q60 63 67 67 Q60 75 53 67 Z" fill="${INK}"/>
+      ${mouth}${hat}`;
+  const open = `<svg class="mascot mood-${mood}" viewBox="0 -12 120 144" role="img" aria-label="${MASCOT_NAME}, le louveteau${mood === 'sleep' ? ' qui dort' : mood === 'howl' ? ' qui hurle de joie' : ''}">`;
+  if (mood === 'sleep') {
+    // lying down, curled up: long low body, tail wrapped around the front, head resting on the paws
+    return `${open}
+    <ellipse cx="62" cy="128" rx="46" ry="5" fill="rgba(0,0,0,.12)"/>
+    <g class="wolf">
+      <g class="body"><ellipse cx="70" cy="111" rx="40" ry="16" fill="${FUR}" stroke="${LINE}" stroke-width="3"/>
+        <ellipse cx="66" cy="116" rx="22" ry="8" fill="${LIGHT}"/></g>
+      <g class="tail"><path d="M108 110 Q112 130 70 128 Q40 127 30 120 Q60 124 78 120 Q100 117 108 110 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 120 Q38 126 48 126 Q40 122 36 120 Z" fill="${LIGHT}"/></g>
+      <g class="head" transform="translate(40 100) scale(.62) rotate(-12) translate(-60 -58)">${head}</g>
+      <ellipse cx="22" cy="124" rx="9" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/><ellipse cx="38" cy="125" rx="9" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/>
+    </g>${extra}
+  </svg>`;
+  }
+  return `${open}
     <ellipse cx="60" cy="128" rx="30" ry="5" fill="rgba(0,0,0,.12)"/>
-    <g class="tail"><path d="M80 114 Q106 116 108 88 Q100 98 84 104 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M104 98 Q108 92 108 88 Q102 95 98 97 Z" fill="${LIGHT}"/></g>
-    <ellipse cx="60" cy="108" rx="25" ry="18" fill="${FUR}" stroke="${LINE}" stroke-width="3"/>
-    <ellipse cx="60" cy="111" rx="14" ry="11" fill="${LIGHT}"/>
-    <ellipse cx="47" cy="124" rx="8" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/><ellipse cx="73" cy="124" rx="8" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/>
-    ${ear('l')}${ear('r')}
-    <path d="M27 60 L15 76 L33 74 Z M93 60 L105 76 L87 74 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="60" cy="58" r="34" fill="${FUR}" stroke="${LINE}" stroke-width="3"/>
-    <path d="M60 30 q-6 12 0 22 q6 -10 0 -22 z" fill="${LIGHT}" opacity=".8"/>
-    <ellipse cx="60" cy="77" rx="19" ry="14" fill="${LIGHT}"/>
-    <circle cx="33" cy="72" r="5" fill="#ff7675" opacity="${mood === 'sleep' ? .25 : .45}"/><circle cx="87" cy="72" r="5" fill="#ff7675" opacity="${mood === 'sleep' ? .25 : .45}"/>
-    ${eyes}${brows}
-    <path d="M53 67 Q60 63 67 67 Q60 75 53 67 Z" fill="${INK}"/>
-    ${mouth}${extra}
+    <g class="wolf">
+      <g class="tail"><path d="M80 114 Q106 116 108 88 Q100 98 84 104 Z" fill="${FUR}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M104 98 Q108 92 108 88 Q102 95 98 97 Z" fill="${LIGHT}"/></g>
+      <g class="body"><ellipse cx="60" cy="108" rx="25" ry="18" fill="${FUR}" stroke="${LINE}" stroke-width="3"/>
+        <ellipse cx="60" cy="111" rx="14" ry="11" fill="${LIGHT}"/></g>
+      <g class="paws"><ellipse class="paw-l" cx="47" cy="124" rx="8" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/><ellipse class="paw-r" cx="73" cy="124" rx="8" ry="5" fill="${LIGHT}" stroke="${LINE}" stroke-width="2.5"/></g>
+      <g class="head">${head}</g>
+    </g>${extra}
   </svg>`;
 }
 

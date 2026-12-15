@@ -320,7 +320,21 @@ function route() {
   else if (page === 'exam') examSetup();
   else if (page === 'review') review();
   else if (page === 'badges') badges();
+  else if (page === 'loupio' && TEST_MODE) loupioGallery();
   else home();
+}
+
+/** Test mode only (?test=1#/loupio): every mood of the mascot, live, then frozen at a few moments
+ * of its animation (crouch and hop, blink, head tilt…), to check the motion on screenshots. */
+function loupioGallery() {
+  const MOODS = [['neutral', 'calme'], ['happy', 'content'], ['think', 'curieux'], ['sad', 'triste'], ['party', 'fête : accroupi puis petit saut'], ['howl', 'leçon réussie : hurlement'], ['sleep', 'couché, enroulé']];
+  const T = [0.2, 1.64, 1.9, 5.33, 6.75];
+  app.innerHTML = '';
+  app.appendChild(el(`<div class="panel loupio-gallery"><h1>Loupio</h1>
+    <p class="muted">À gauche : animé. Puis figé à ${T.map((t) => `${t} s`).join(', ')}.</p>
+    ${MOODS.map(([m, label]) => `<div class="lg-row"><div class="lg-name"><b>${m}</b><br><small>${label}</small></div>
+      <div class="lg-live">${mascotSVG(m)}</div>${T.map((t) => `<div class="lg-frozen" style="--t:${t}s">${mascotSVG(m)}</div>`).join('')}</div>`).join('')}
+  </div>`));
 }
 
 /* ======================= boot ======================= */

@@ -255,7 +255,7 @@ function showLessonEnd(app, r, onExit) {
   const mm = Math.floor(r.seconds / 60), ss = String(r.seconds % 60).padStart(2, '0');
   app.innerHTML = '';
   const res = el(`<div class="lesson-end">
-    <div class="end-mascot">${mascotSVG(outOfHearts ? 'sleep' : 'party')}</div>
+    <div class="end-mascot">${mascotSVG(outOfHearts ? 'sleep' : stars >= 1 ? 'howl' : 'think')}</div>
     <h1 class="end-title">${outOfHearts ? '💔 Leçon interrompue' : 'Leçon terminée !'}</h1>
     <div class="result-stars">${[1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : 'off'}" style="animation-delay:${i * 0.25}s">⭐</span>`).join('')}</div>
     <div class="stat-cards">
