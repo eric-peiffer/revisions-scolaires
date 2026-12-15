@@ -1,0 +1,111 @@
+# Ajouter un chapitre
+
+Les jeux (les « moteurs ») sont génériques. Un chapitre, c'est **un fichier de données** et **deux lignes** dans le registre. On ne touche à aucun moteur.
+
+```
+js/content/registry.js          ← liste des matières et de leurs chapitres
+js/content/<matière>/<ch>.js    ← un fichier par chapitre (questions + leçons)
+js/content/_modele/chapitre-modele.js  ← modèle à copier
+js/engines/                     ← les mini-jeux (à ne pas modifier)
+```
+
+## En 4 étapes
+
+1. **Copier le modèle**
+   `cp js/content/_modele/chapitre-modele.js js/content/maths/ch7.js`
+2. **Remplir** l'identifiant, le titre, les questions et la liste des leçons (voir l'exemple plus bas).
+3. **Enregistrer** le chapitre dans `js/content/registry.js` :
+   ```js
+   import mathsCh7 from './maths/ch7.js';        // en haut du fichier
+   // …
+   chapters: [mathsCh6, mathsCh7],               // dans la matière « maths »
+   ```
+   Nouvelle matière ? Ajoutez un objet `{ id, name, icon, color, colorDark, chapters: [...] }` dans `SUBJECTS` : un onglet apparaît sur l'accueil.
+4. **Vérifier** : `node tests/content.test.mjs` (identifiants uniques, moteurs connus, réponses valides), puis rechargez la page : le chapitre apparaît sur le parcours, et ses questions entrent automatiquement dans le **contrôle blanc** et les **révisions**.
+
+## Une leçon
+
+```js
+{ id: 'ch7-quiz', title: 'Les fractions', icon: '🍕', engine: 'quiz', topic: 'Fractions',
+  params: { questions: QUESTIONS, count: 6 } }
+```
+
+| Champ | Rôle |
+|---|---|
+| `id` | identifiant unique (sert à mémoriser les étoiles) |
+| `title`, `icon` | nom et émoji du rond sur le parcours |
+| `engine` | le mini-jeu utilisé (liste ci-dessous) |
+| `topic` | la notion : affichée dans les « points à revoir » du contrôle blanc |
+| `params` | les données du jeu |
+| `boss: true` | (facultatif) gros rond « défi » en fin de chapitre |
+
+## Format d'une question
+
+```js
+{ kind: 'mcq', prompt: 'Texte (HTML autorisé)', choices: ['Bonne', 'Fausse', 'Fausse'], answer: 0, explain: 'Pourquoi.' }
+{ kind: 'num', prompt: 'Combien… ?', answer: 12.5, unit: 'cm', explain: 'Pourquoi.' }
+```
+
+- `answer` = position de la bonne réponse dans `choices` (les choix sont mélangés à l'écran).
+- Les nombres décimaux s'écrivent avec un point dans le code (`12.5`) ; l'élève tape une virgule (`12,5`) sur le pavé numérique.
+- **Toujours** une explication `explain` : c'est ce que dit Loupio, la mascotte, après une erreur (il reste affiché jusqu'au bouton « Continuer »).
+- `visual` (facultatif) : un dessin SVG affiché au-dessus de la question.
+
+## Les mini-jeux disponibles
+
+| `engine` | Jeu | `params` principaux |
+|---|---|---|
+| `quiz` | QCM ou réponse numérique, expliqués | `questions`, `generate`, `count`, `generateRatio` |
+| `shooter` | défi chrono : toucher la bonne bulle | `questions` ou `generate` (QCM), `count`, `seconds` |
+| `sort` | ranger des cartes dans des bacs (glisser ou toucher) | `bins`, `items`, `perRound` |
+| `order` | remettre des étapes dans l'ordre | `sequences: [{title, steps, explain}]`, `count` |
+| `memory` | memory de paires | `pairs: [{a, b, explain}]`, `perGame` |
+| `catch` | attraper les bonnes cartes qui tombent | `goal`, `items: [{label, good, explain}]`, `yes`, `no` |
+| `lab` | expérience animée + interprétation | `experiments` |
+| `hunt` | chercher les dangers dans une scène | `scenes` |
+| `diagram` | légender un schéma SVG | `svg`, `viewBox`, `spots`, `extraLabels` |
+| `tube` | empiler des liquides non miscibles | `liquids`, `sets` |
+| `posed-mult` / `posed-div` | opérations posées pas à pas | `rounds: [() => ({a, b})]` ou `({a, d, mode})` |
+| `priorities` | priorités opératoires pas à pas | `generate: () => '3 + 4 × 5'` |
+| `shifter` | glisse-nombre ×/÷ 10, 100, 1 000… | `generate` |
+| `mix` | enchaîner plusieurs jeux (défi) | `parts: [{engine, params}]` |
+
+Le format exact de chaque jeu est décrit en commentaire en haut de `js/engines/<jeu>.js`, et les chapitres existants (`js/content/maths/ch6.js`, `js/content/physique-chimie/ch2.js`, `ch3.js`) servent d'exemples complets.
+
+## Exemple complet : un mini-chapitre « Les angles »
+
+Fichier `js/content/maths/ch7.js` :
+
+```js
+const QUESTIONS = [
+  { kind: 'mcq', prompt: 'Un angle droit mesure…', choices: ['90°', '180°', '45°', '100°'], answer: 0,
+    explain: 'Un angle droit mesure <b>90°</b>, comme le coin d\'une feuille.' },
+  { kind: 'mcq', prompt: 'Un angle de 120° est…', choices: ['obtus', 'aigu', 'droit', 'plat'], answer: 0,
+    explain: 'Entre 90° et 180°, l\'angle est <b>obtus</b>.' },
+];
+
+export default {
+  id: 'maths-ch7', subject: 'maths', title: 'Chapitre 7 – Les angles', short: 'Ch. 7',
+  lessons: [
+    { id: 'm7-quiz', title: 'Quiz des angles', icon: '📐', engine: 'quiz', topic: 'Angles',
+      params: { questions: QUESTIONS, count: 4 } },
+    { id: 'm7-tri', title: 'Aigu ou obtus ?', icon: '🗂️', engine: 'sort', topic: 'Angles',
+      params: {
+        bins: [{ id: 'aigu', label: 'Aigu', icon: '🔺' }, { id: 'obtus', label: 'Obtus', icon: '🔻' }],
+        items: [
+          { label: '30°', bin: 'aigu', explain: '30° < 90° : aigu.' },
+          { label: '150°', bin: 'obtus', explain: '150° est entre 90° et 180° : obtus.' },
+          { label: '89°', bin: 'aigu', explain: '89° < 90° : aigu.' },
+          { label: '91°', bin: 'obtus', explain: '91° > 90° : obtus.' },
+        ],
+        perRound: 4,
+      } },
+  ],
+};
+```
+
+Puis dans `js/content/registry.js` : `import mathsCh7 from './maths/ch7.js';` et `chapters: [mathsCh6, mathsCh7]`. C'est tout.
+
+## En cas de problème
+
+Au démarrage, l'application vérifie le contenu et écrit les erreurs dans la console du navigateur (identifiant en double, moteur inconnu…). `node tests/content.test.mjs` fait la même vérification et teste en plus 200 tirages de chaque leçon.

@@ -1,0 +1,309 @@
+// App shell: lesson path (home), lesson launch, mock test, review queue, badges.
+import { state, save, sfx, el, mascotSVG, confetti, shuffle, resetProgress, dayKey, MASCOT_NAME, TEST_MODE } from './core.js';
+import { refreshTopbar, registerChapters, BADGES, checkBadges, addXP, removeFromReview, addToReview, liveStreak, levelInfo } from './progress.js';
+import { runLesson, renderQ, showFeedback } from './runner.js';
+import { ENGINES } from './engines/index.js';
+import { SUBJECTS, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
+import { initKeypad } from './keypad.js';
+
+const app = document.getElementById('app');
+
+const ENGINE_LABEL = {
+  quiz: 'Quiz expliqué', shooter: 'Défi chrono 🎈', sort: 'Tri à glisser', order: 'Remettre dans l\'ordre', memory: 'Memory',
+  'posed-mult': 'Opération posée', 'posed-div': 'Division posée', priorities: 'Calcul pas à pas', shifter: 'Glisse-nombre',
+  catch: 'Attrape-cartes', tube: 'Labo des liquides', diagram: 'Schéma à légender', hunt: 'Chasse aux dangers', lab: 'Labo virtuel', mix: 'Défi mélangé',
+};
+
+const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
+
+/* ======================= home: the lesson path ======================= */
+function starsHTML(n) {
+  return [1, 2, 3].map((i) => `<span class="${i <= n ? '' : 'off'}">⭐</span>`).join('');
+}
+
+function home() {
+  document.body.classList.remove('has-cta');
+  app.innerHTML = '';
+  const streak = liveStreak();
+  const playedToday = state.streak.last === dayKey();
+  const greet = playedToday ? `Bravo, tu as déjà révisé aujourd'hui ! Série : ${streak} jour${streak > 1 ? 's' : ''} 🔥`
+    : streak ? `Ta série est de ${streak} jour${streak > 1 ? 's' : ''} : termine une leçon aujourd'hui pour la garder !` : `Salut ! Je suis ${MASCOT_NAME}. Choisis une leçon sur le chemin, et c'est parti !`;
+  app.appendChild(el(`<div class="hero">${mascotSVG(playedToday ? 'happy' : 'neutral')}<div class="bubble">${greet}</div></div>`));
+  const actions = el(`<div class="quick-actions">
+    <button class="qa review"><span class="qa-ico">🔁</span><span>Révisions</span><span class="qa-badge">${state.review.length}</span></button>
+    <button class="qa exam"><span class="qa-ico">📝</span><span>Contrôle blanc</span></button>
+    <button class="qa badges"><span class="qa-ico">🏅</span><span>Badges</span><span class="qa-badge">${state.badges.length}/${BADGES.length}</span></button>
+  </div>`);
+  actions.querySelector('.review').onclick = () => go('#/review');
+  actions.querySelector('.exam').onclick = () => go('#/exam');
+  actions.querySelector('.badges').onclick = () => go('#/badges');
+  app.appendChild(actions);
+
+  // subject tabs
+  const current = sessionStorage.getItem('subject') || SUBJECTS[0].id;
+  const tabs = el(`<div class="subject-tabs">${SUBJECTS.map((s) => `<button data-s="${s.id}" class="${s.id === current ? 'on' : ''}" style="--c:${s.color};--cd:${s.colorDark}">${s.icon} ${s.name}</button>`).join('')}</div>`);
+  app.appendChild(tabs);
+  tabs.querySelectorAll('button').forEach((b) => (b.onclick = () => { sfx.click(); sessionStorage.setItem('subject', b.dataset.s); home(); }));
+
+  const subject = SUBJECTS.find((s) => s.id === current) || SUBJECTS[0];
+  for (const ch of subject.chapters) {
+    const unit = el(`<section class="unit" style="--c:${subject.color};--cd:${subject.colorDark}">
+      <div class="unit-banner"><div><div class="unit-kicker">${subject.icon} ${subject.name} · ${ch.short || ''}</div><h2>${ch.title}</h2></div>
+        <div class="unit-progress">${ch.lessons.filter((l) => state.stars[l.id] > 0).length}/${ch.lessons.length}</div></div>
+      <div class="path"></div></section>`);
+    const path = unit.querySelector('.path');
+    const firstTodo = ch.lessons.find((l) => !(state.stars[l.id] > 0));
+    ch.lessons.forEach((l, i) => {
+      const s = state.stars[l.id] || 0;
+      const offset = Math.round(Math.sin(i * 1.1) * 32); // zigzag
+      const node = el(`<div class="node-wrap" style="--x:${offset}%">
+        ${l === firstTodo ? '<div class="start-tip">C\'est parti !</div>' : ''}
+        <button class="node ${s ? 'done' : ''} ${s === 3 ? 'perfect' : ''} ${l === firstTodo ? 'current' : ''} ${l.boss ? 'boss' : ''}" aria-label="${l.title}">
+          <span class="node-ico">${l.icon}</span></button>
+        <div class="node-stars stars">${starsHTML(s)}</div>
+        <div class="node-name">${l.title}</div></div>`);
+      node.querySelector('.node').onclick = () => openLessonCard(node, l, subject);
+      path.appendChild(node);
+    });
+    app.appendChild(unit);
+  }
+  // thumb-reach shortcut to the next lesson of the selected subject
+  const next = subject.chapters.flatMap((c) => c.lessons).find((l) => !(state.stars[l.id] > 0));
+  if (next) {
+    const cta = el(`<div class="home-cta"><button class="btn big ok"><span class="cta-ico">${next.icon}</span><span><small>Leçon suivante</small><br>${next.title}</span><span aria-hidden="true">▶</span></button></div>`);
+    cta.querySelector('button').onclick = () => { sfx.click(); go(`#/lesson/${next.id}`); };
+    app.appendChild(cta);
+    document.body.classList.add('has-cta');
+  }
+  app.appendChild(el(`<div class="center" style="margin-top:2rem"><button class="btn secondary small reset">♻️ Remettre à zéro ma progression</button></div>`));
+  app.querySelector('.reset').onclick = () => { if (confirm('Effacer toute la progression (XP, étoiles, badges, révisions) ?')) resetProgress(); };
+}
+
+function openLessonCard(nodeWrap, lesson, subject) {
+  sfx.click();
+  closeLessonCard();
+  const s = state.stars[lesson.id] || 0;
+  const card = el(`<div class="lesson-card" style="--c:${subject.color};--cd:${subject.colorDark}">
+    <div class="lc-title">${lesson.icon} ${lesson.title}</div>
+    <div class="lc-sub">${ENGINE_LABEL[lesson.engine] || ''} · ${lesson.topic}</div>
+    <div class="stars">${starsHTML(s)}</div>
+    <button class="btn big start">${s ? 'Rejouer' : 'Commencer'} ▶</button></div>`);
+  // phones: bottom sheet in thumb reach (outside the transformed path, which would trap position:fixed);
+  // larger screens: popover under the node, its wrapper raised above the following nodes
+  const sheet = window.matchMedia('(max-width: 600px)').matches;
+  if (sheet) {
+    card.classList.add('as-sheet');
+    document.body.append(el('<div class="lesson-backdrop"></div>'), card);
+  } else {
+    nodeWrap.classList.add('open');
+    nodeWrap.appendChild(card);
+  }
+  card.querySelector('.start').onclick = () => go(`#/lesson/${lesson.id}`);
+  setTimeout(() => {
+    // close on click (capture), not pointerdown: closing changes the page height, which would
+    // otherwise move a tapped node away before its click and swallow it
+    onOutside = (e) => { if (!card.contains(e.target)) closeLessonCard(); };
+    document.addEventListener('click', onOutside, true);
+  }, 0);
+  if (!sheet) {
+    // keep the whole card above the fixed "Leçon suivante" bar (extra room for the last nodes)
+    document.body.classList.add('card-open');
+    const cta = document.querySelector('.home-cta');
+    const limit = (cta ? cta.getBoundingClientRect().top : window.innerHeight) - 12;
+    // offsetTop/offsetHeight ignore the pop-in scale animation, unlike getBoundingClientRect
+    const bottom = nodeWrap.getBoundingClientRect().top + card.offsetTop + card.offsetHeight + 8;
+    if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: 'smooth' });
+  }
+}
+
+let onOutside = null;
+function closeLessonCard() {
+  document.querySelectorAll('.lesson-card, .lesson-backdrop').forEach((c) => c.remove());
+  document.querySelectorAll('.node-wrap.open').forEach((n) => n.classList.remove('open'));
+  document.body.classList.remove('card-open');
+  if (onOutside) document.removeEventListener('click', onOutside, true);
+  onOutside = null;
+}
+
+/* ======================= review queue ======================= */
+async function review() {
+  app.innerHTML = '';
+  if (!state.review.length) {
+    app.appendChild(el(`<div class="panel center"><h1>🔁 Révisions</h1><div class="hero" style="justify-content:center">${mascotSVG('happy')}<div class="bubble">Aucune question à revoir pour l'instant ! Les questions que tu rates dans les leçons arrivent ici.</div></div>
+      <button class="btn big">🗺️ Retour au parcours</button></div>`));
+    app.querySelector('button').onclick = () => go('#/');
+    return;
+  }
+  const batch = state.review.slice(0, 8);
+  const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter">✖</button><div class="progress"><div></div></div><span class="pill">🔁 ${batch.length}</span></div>`);
+  const stage = el('<div class="stage"></div>');
+  const fb = el('<div></div>');
+  app.append(head, el(`<div class="lesson-title"><span>🔁 Révisions : les questions que tu avais ratées</span></div>`), stage, fb);
+  let quit = false;
+  head.querySelector('.quit').onclick = () => { quit = true; go('#/'); };
+  let good = 0;
+  for (let i = 0; i < batch.length; i++) {
+    if (quit) return;
+    head.querySelector('.progress > div').style.width = (i / batch.length) * 100 + '%';
+    const q = batch[i];
+    const { ok } = await renderQ(stage, q);
+    if (quit) return;
+    if (ok) {
+      good++;
+      removeFromReview(q);
+      state.stats.reviewDone++;
+      addXP(8);
+      sfx.good(good);
+    } else { sfx.bad(); addToReview(q); }
+    save();
+    await showFeedback(fb, ok, ok ? `Question retirée de ta liste. ${q.explain || ''}` : q.explain, {});
+  }
+  checkBadges();
+  if (good === batch.length) confetti(150);
+  app.innerHTML = '';
+  app.appendChild(el(`<div class="panel center"><h1>Révision terminée</h1><p style="font-size:1.3rem">${good} / ${batch.length} réussies</p>
+    <p>Il reste <b>${state.review.length}</b> question${state.review.length > 1 ? 's' : ''} dans ta liste.</p>
+    <div class="row center"><button class="btn big again">🔁 Continuer</button><button class="btn big secondary home">🗺️ Parcours</button></div></div>`));
+  app.querySelector('.again').onclick = () => review();
+  app.querySelector('.home').onclick = () => go('#/');
+}
+
+/* ======================= mock test (contrôle blanc) ======================= */
+function examSetup() {
+  app.innerHTML = '';
+  const chapters = allChapters();
+  const box = el(`<div class="panel">
+    <h1>📝 Contrôle blanc</h1>
+    <div class="hero">${mascotSVG('think')}<div class="bubble">20 questions mélangées, <b>sans aide pendant le contrôle</b>. À la fin : ta note sur 20, la correction expliquée et la liste des points à revoir.</div></div>
+    <h3 style="margin-top:1rem">Chapitres à réviser :</h3>
+    <div class="chapter-picks">${chapters.map((c) => `<label class="pick"><input type="checkbox" value="${c.id}" checked><span>${c.subjectInfo.icon} ${c.title}</span></label>`).join('')}</div>
+    <div class="row center" style="margin-top:1rem"><button class="btn big start">C'est parti ! ✏️</button><button class="btn big secondary back">Retour</button></div>
+  </div>`);
+  app.appendChild(box);
+  box.querySelector('.back').onclick = () => go('#/');
+  box.querySelector('.start').onclick = () => {
+    const ids = [...box.querySelectorAll('input:checked')].map((i) => i.value);
+    if (!ids.length) return;
+    exam(chapters.filter((c) => ids.includes(c.id)));
+  };
+}
+
+export function buildExam(chapters, n = 20) {
+  const lessons = shuffle(chapters.flatMap((c) => c.lessons.filter((l) => !l.boss && ENGINES[l.engine].sample)));
+  const out = [];
+  const seen = new Set();
+  for (let guard = 0; out.length < n && guard < n * 20; guard++) {
+    const l = lessons[guard % lessons.length];
+    const q = ENGINES[l.engine].sample({ topic: l.topic, ...l.params });
+    if (!q || seen.has(q.prompt)) continue;
+    seen.add(q.prompt);
+    out.push({ ...q, topic: q.topic || l.topic, lessonId: l.id });
+  }
+  return out;
+}
+
+async function exam(chapters) {
+  const qs = buildExam(chapters);
+  app.innerHTML = '';
+  const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter">✖</button><div class="progress"><div></div></div><span class="pill qn">1/${qs.length}</span></div>`);
+  const stage = el('<div class="stage"></div>');
+  app.append(head, el(`<div class="lesson-title"><span>📝 Contrôle blanc</span></div>`), stage);
+  let quit = false;
+  head.querySelector('.quit').onclick = () => { quit = true; go('#/'); };
+  const results = [];
+  for (let i = 0; i < qs.length; i++) {
+    head.querySelector('.qn').textContent = `${i + 1}/${qs.length}`;
+    head.querySelector('.progress > div').style.width = (i / qs.length) * 100 + '%';
+    const r = await renderQ(stage, qs[i], { reveal: false });
+    if (quit) return;
+    results.push({ q: qs[i], ...r });
+    sfx.click();
+    await new Promise((res) => setTimeout(res, 350));
+  }
+  const score = results.filter((r) => r.ok).length * (20 / qs.length);
+  state.stats.exams.push({ date: Date.now(), score });
+  results.filter((r) => !r.ok).forEach((r) => addToReview(r.q));
+  addXP(Math.round(score * 5));
+  save();
+  checkBadges();
+  refreshTopbar();
+  const mention = score >= 18 ? 'Excellent ! 🏆' : score >= 16 ? 'Très bien ! 🌟' : score >= 14 ? 'Bien ! 👍' : score >= 10 ? 'Assez bien, continue ! 💪' : 'Il faut encore réviser, courage ! 📚';
+  if (score >= 14) { sfx.win(); confetti(220); }
+  const byTopic = {};
+  results.filter((r) => !r.ok).forEach((r) => { byTopic[r.q.topic] = (byTopic[r.q.topic] || 0) + 1; });
+  const topics = Object.entries(byTopic).sort((a, b) => b[1] - a[1]);
+  const lessonFor = (topic) => allLessons().find((l) => l.topic === topic);
+  app.innerHTML = '';
+  const res = el(`<div>
+    <div class="panel center">
+      <h1>Résultat du contrôle blanc</h1>
+      <div class="score20">${Math.round(score * 2) / 2 === score ? String(score).replace('.', ',') : score.toFixed(1).replace('.', ',')} / 20</div>
+      <div style="font-size:1.3rem;font-weight:bold">${mention}</div>
+      <div class="hero" style="justify-content:center;margin-top:.6rem">${mascotSVG(score >= 10 ? 'party' : 'sad')}<div class="bubble">${topics.length ? 'Les questions ratées ont été ajoutées à tes <b>Révisions 🔁</b>.' : 'Aucune erreur, chapeau !'}</div></div>
+    </div>
+    ${topics.length ? `<div class="panel"><h2>📌 Points à revoir</h2><ul class="revise-list">${topics.map(([t, n]) => {
+      const l = lessonFor(t);
+      return `<li><span><b>${t}</b><br><small class="muted">${n} erreur${n > 1 ? 's' : ''}</small></span>${l ? `<button class="btn small" data-l="${l.id}">S'entraîner ▶</button>` : ''}</li>`;
+    }).join('')}</ul></div>` : ''}
+    <div class="panel"><h2>🧾 Correction détaillée</h2>${results.map((r, i) => `<details class="corr ${r.ok ? 'ok' : 'bad'}"><summary>${r.ok ? '✅' : '❌'} Question ${i + 1} — ${r.q.topic}</summary>
+      <div class="corr-body">${r.q.visual ? `<div class="center">${r.q.visual}</div>` : ''}<div>${r.q.prompt}</div>
+      <div>Ta réponse : <b>${r.given}</b>${r.ok ? '' : ` · Bonne réponse : <b>${r.q.kind === 'mcq' ? r.q.choices[r.q.answer] : String(r.q.answer).replace('.', ',') + (r.q.unit ? ' ' + r.q.unit : '')}</b>`}</div>
+      <div class="explain">${r.q.explain || ''}</div></div></details>`).join('')}</div>
+    <div class="row center"><button class="btn big again">🔄 Nouveau contrôle</button><button class="btn big secondary home">🗺️ Parcours</button></div>
+  </div>`);
+  app.appendChild(res);
+  res.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => go(`#/lesson/${b.dataset.l}`)));
+  res.querySelector('.again').onclick = () => exam(chapters);
+  res.querySelector('.home').onclick = () => go('#/');
+}
+
+/* ======================= badges ======================= */
+function badges() {
+  app.innerHTML = '';
+  const { lvl } = levelInfo();
+  const s = state.stats;
+  app.appendChild(el(`<div class="panel"><h1>🏅 Mes badges</h1>
+    <div class="stat-cards">
+      <div class="stat-card xp"><div class="lbl">Niveau</div><div class="val">🦸 ${lvl}</div></div>
+      <div class="stat-card acc"><div class="lbl">Réponses justes</div><div class="val">✔ ${s.correct}/${s.answered}</div></div>
+      <div class="stat-card combo-c"><div class="lbl">Meilleur combo</div><div class="val">🔥 ${s.bestCombo}</div></div>
+      <div class="stat-card time"><div class="lbl">Série</div><div class="val">📅 ${liveStreak()} j</div></div>
+    </div>
+    <div class="badge-grid" style="margin-top:1rem">${BADGES.map((b) => `<div class="badge ${state.badges.includes(b.id) ? '' : 'locked'}"><div class="b-ico">${b.ico}</div><div class="b-name">${b.name}</div><div class="b-desc">${b.desc}</div></div>`).join('')}</div>
+    <div class="row center" style="margin-top:1rem"><button class="btn big">🗺️ Parcours</button></div></div>`));
+  app.querySelector('.btn').onclick = () => go('#/');
+}
+
+/* ======================= router ======================= */
+function route() {
+  document.body.classList.remove('has-cta');
+  closeLessonCard();
+  window.scrollTo(0, 0);
+  const h = location.hash.replace(/^#\/?/, '');
+  const [page, arg] = h.split('/');
+  if (page === 'lesson' && findLesson(arg)) {
+    const l = findLesson(arg);
+    sessionStorage.setItem('subject', l.chapter.subjectInfo.id);
+    runLesson(app, l, () => go('#/'));
+  } else if (page === 'exam') examSetup();
+  else if (page === 'review') review();
+  else if (page === 'badges') badges();
+  else home();
+}
+
+/* ======================= boot ======================= */
+const problems = validateContent(ENGINES);
+if (problems.length) console.error('Problèmes dans le contenu :', problems);
+registerChapters(allChapters().map((c) => c.lessons.map((l) => l.id)));
+document.getElementById('home-btn').onclick = () => { sfx.click(); go('#/'); };
+document.getElementById('mute-btn').onclick = () => { state.muted = !state.muted; save(); refreshTopbar(); sfx.click(); };
+initKeypad();
+if (TEST_MODE) {
+  document.body.classList.add('test-mode');
+  document.body.appendChild(el('<div class="test-badge" role="status">MODE TEST</div>'));
+}
+refreshTopbar();
+window.addEventListener('hashchange', route);
+route();
+// expose for automated tests
+window.__rev6 = { state, ENGINES, allLessons, buildExam, validateContent: () => validateContent(ENGINES) };

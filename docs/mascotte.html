@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loupio – les humeurs de la mascotte</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { padding: 1rem; }
+    .moods { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto; }
+    .mood { background: #fff; border-radius: 18px; padding: .8rem; text-align: center; }
+    .mood .mascot { width: 120px; }
+    .small { display: flex; gap: .6rem; justify-content: center; align-items: center; margin-top: 1rem; background: #fff; border-radius: 18px; padding: .6rem; }
+    .small .mascot { width: 52px; }
+    .fav { width: 32px; height: 32px; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;color:#fff">Loupio, le louveteau</h1>
+  <div class="moods" id="moods"></div>
+  <div class="small" id="small"><img class="fav" src="../favicon.svg" alt="favicon"><span>taille réelle sur téléphone (52 px) et favicon (32 px)</span></div>
+  <script type="module">
+    import { mascotSVG } from '../js/core.js';
+    const MOODS = [['neutral', 'neutre'], ['happy', 'bonne réponse'], ['sad', 'erreur (encourage)'], ['think', 'indice'], ['party', 'fin de leçon'], ['sleep', 'plus de cœurs']];
+    document.getElementById('moods').innerHTML = MOODS.map(([m, l]) => `<div class="mood">${mascotSVG(m)}<div><b>${m}</b><br>${l}</div></div>`).join('');
+    document.getElementById('small').insertAdjacentHTML('afterbegin', MOODS.map(([m]) => mascotSVG(m)).join(''));
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "revisions-6e",
+  "private": true,
+  "type": "module",
+  "description": "Application de révision ludique pour la 6e (100 % statique, hors ligne).",
+  "scripts": {
+    "test": "node tests/content.test.mjs"
+  }
+}
