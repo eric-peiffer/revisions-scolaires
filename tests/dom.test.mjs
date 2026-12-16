@@ -348,6 +348,172 @@ await sleep(50);
 }
 if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche pas'); process.exit(1); }
 {
+  const state = w.__rev6.state;
+  const savedState = structuredClone(state);
+  const testKey = 'revisions-scolaires.test.v1';
+  const NativeDate = w.Date;
+  const previousHearts = w.__REV6_TEST_HEARTS;
+  let timeOffset = 0;
+  w.Date = class extends NativeDate {
+    constructor(...args) { super(...(args.length ? args : [NativeDate.now() + timeOffset])); }
+    static now() { return NativeDate.now() + timeOffset; }
+  };
+  const localDay = (day) => { timeOffset = new NativeDate(2027, 0, day, 12).getTime() - NativeDate.now(); };
+  const savedDays = () => JSON.parse(w.localStorage.getItem(testKey)).revisionDays;
+  const characters = () => $$('.mascot-characters input[type="radio"]');
+  const outfits = () => $$('.mascot-outfits input[type="radio"]');
+  const preview = () => $('.mascot-preview svg');
+  const choose = (input) => tap(input.closest('label'));
+  const review = { kind: 'mcq', topic: 'Mascottes', prompt: 'Choisis Oui.', keepOrder: true, choices: ['Oui', 'Non'], answer: 0, explain: 'Réponds Oui.', level: '6e' };
+
+  await go('#/profil');
+  const initial = characters().length === 1 && characters()[0].checked
+    && outfits().length === 1 && outfits()[0].value === 'classic' && outfits()[0].checked
+    && $('.mascot-preview strong').textContent === 'Loupio · Classique'
+    && $$('.mascot-locked').length === 1 && $('.mascot-locked svg')?.getAttribute('aria-hidden') === 'true'
+    && $('.mascot-locked progress')?.max === 2 && !$('#toast-zone .mascot-reward');
+  localDay(1);
+  await go('#/lesson/5e-fr-heros-lecture');
+  const onlyOpened = savedDays()?.length === 0;
+  tap($('.quit'));
+  await sleep(30);
+  const quitLesson = savedDays()?.length === 0;
+  await go('#/lesson/5e-fr-heros-lecture');
+  const lesson = await until(() => $('.end-title')?.textContent === 'Leçon terminée !', 150);
+  const firstDay = lesson >= 0 && savedDays()?.join() === '2027-01-01';
+  tap($('.lesson-end .again'));
+  const replay = await until(() => $('.lesson-end'), 150);
+  const duplicate = replay >= 0 && savedDays()?.join() === '2027-01-01';
+
+  localDay(2);
+  w.__REV6_TEST_HEARTS = 100;
+  await go('#/lesson/5e-fr-heros-defi');
+  const challenge = await until(() => $('.end-title')?.textContent === 'Défi réussi !', 150);
+  const noChallenge = challenge >= 0 && savedDays()?.join() === '2027-01-01';
+  await go('#/exam');
+  tap($('.start'));
+  const exam = await until(() => $('.score20'), 200);
+  const noExam = exam >= 0 && savedDays()?.join() === '2027-01-01';
+
+  await go('#/niveau');
+  tap($('.level-tile[data-level="6e"]'));
+  await sleep(30);
+  state.review = [review];
+  localDay(4);
+  const wrongReview = async () => {
+    await go('#/review');
+    tap($('.review-start'));
+    tap($$('.choice')[1]);
+    await sleep(5);
+  };
+  await wrongReview();
+  tap($('.quit'));
+  await go('#/');
+  const quitReview = savedDays()?.join() === '2027-01-01';
+  await wrongReview();
+  tap($('.fb-continue'));
+  await Promise.resolve();
+  const announced = $('#toast-zone .mascot-reward')?.textContent.includes('Pistache');
+  const secondDay = $('h1')?.textContent === 'Révision terminée'
+    && savedDays()?.join() === '2027-01-01,2027-01-04';
+
+  await go('#/profil');
+  const unlocked = characters().length === 2 && characters()[0].checked && $('.mascot-locked progress')?.max === 5;
+  choose(characters()[1]);
+  const savedChoice = characters()[1].checked && JSON.parse(w.localStorage.getItem(testKey)).mascotId === 'pistache';
+  await wrongReview();
+  const feedback = $('.feedback .explain b')?.textContent === 'Pistache t’explique :'
+    && $('.feedback .mascot')?.getAttribute('aria-label') === 'Pistache, le lapin';
+  tap($('.quit'));
+  await go('#/niveau');
+  tap($('.level-tile[data-level="ce1"]'));
+  await go('#/profil');
+  const global = characters()[1]?.checked && $('.mascot-locked progress')?.value === 2;
+
+  state.revisionDays = Array.from({ length: 77 }, (_, i) => new NativeDate(NativeDate.UTC(2027, 0, i + 1)).toISOString().slice(0, 10));
+  await go('#/');
+  await go('#/profil');
+  const firstPage = characters().length === 7 && outfits().length === 7
+    && $$('.mascot-collection legend').map((legend) => legend.textContent).join() === 'Personnages,Tenues';
+  const names = ['Loupio', 'Pistache', 'Miette', 'Bulle', 'Plico', 'Spirouette', 'Plumette'];
+  const outfitNames = ['Vagues du Japon', 'Balade en France', 'Nœud papillon n° 1', 'Cape n° 2', 'Toque n° 3'];
+  const fits = outfitNames.map(() => new Set());
+  const allPairs = characters().every((character, i) => {
+    character.focus();
+    character.click(); // Native activation, no pointer event required.
+    choose(outfits()[0]);
+    const classic = preview().innerHTML;
+    return d.activeElement === character && outfits()[0].checked
+      && $('.mascot-preview strong').textContent === `${names[i]} · Classique`
+      && !preview().querySelector('.mascot-outfit')
+      && outfitNames.every((name, j) => {
+        const outfit = outfits()[j + 1];
+        choose(outfit);
+        const svg = preview();
+        const art = svg.querySelector('.mascot-outfit');
+        if (!art) return false;
+        fits[j].add(art.innerHTML);
+        const undressed = svg.cloneNode(true);
+        undressed.querySelector('.mascot-outfit').remove();
+        const thumbnail = outfit.nextElementSibling.querySelector('svg');
+        return character.checked && outfit.checked && svg.namespaceURI === 'http://www.w3.org/2000/svg'
+          && $('.mascot-preview strong').textContent === `${names[i]} · ${name}`
+          && undressed.innerHTML === classic && thumbnail.innerHTML === svg.innerHTML
+          && !svg.querySelector('[id], use, image');
+      });
+  }) && fits.every((fit) => fit.size === 7);
+  tap($('[data-mascot-page="1"]'));
+  const lastPage = characters().length === 7 && outfits().length === 2
+    && outfits()[0].value === 'classic' && outfits()[1].value === 'loupio-tenue-77'
+    && $$('.mascot-locked').length === 1 && $('.mascot-locked progress')?.max === 84;
+  choose(outfits()[1]);
+  const snail = $('.mascot-characters input[value="spirouette"]');
+  choose(snail);
+  const combined = snail.checked && outfits()[1].checked
+    && $('.mascot-preview strong').textContent === 'Spirouette · Cape n° 5';
+
+  const reload = new JSDOM(html, { url: 'http://rev6.local/?test=1#/profil', runScripts: 'outside-only', virtualConsole: vc });
+  reload.window.scrollTo = () => {};
+  reload.window.matchMedia = w.matchMedia;
+  reload.window.structuredClone ??= structuredClone;
+  reload.window.localStorage.setItem(testKey, w.localStorage.getItem(testKey));
+  reload.window.eval(bundle);
+  const reloadedDocument = reload.window.document;
+  const reloaded = reloadedDocument.querySelector('.mascot-characters input:checked')?.value === 'spirouette'
+    && reloadedDocument.querySelector('.mascot-outfits input:checked')?.value === 'loupio-tenue-77'
+    && reloadedDocument.querySelector('.mascot-preview strong')?.textContent === 'Spirouette · Cape n° 5'
+    && reloadedDocument.querySelector('.mascot-locked progress')?.value === 77
+    && !reloadedDocument.querySelector('#toast-zone .mascot-reward');
+  reload.window.close();
+
+  await go('#/niveau');
+  tap($('.level-tile[data-level="6e"]'));
+  await sleep(30);
+  state.review = [review];
+  await wrongReview();
+  const outfitFeedback = $('.feedback .explain b')?.textContent === 'Spirouette t’explique :'
+    && $('.feedback .mascot')?.getAttribute('aria-label') === 'Spirouette, l’escargot, tenue Cape n° 5'
+    && !!$('.feedback .mascot .mascot-outfit');
+  tap($('.quit'));
+
+  for (const [label, passed] of [
+    ['mascottes : silhouette et compteur initial, leçon terminée et répétition le même jour', initial && firstDay && duplicate],
+    ['mascottes : lancement, abandons, défi réussi et contrôle exclus', onlyOpened && quitLesson && quitReview && noChallenge && noExam],
+    ['mascottes : révision à zéro point, jour non consécutif, déblocage annoncé, choix au toucher et feedback', secondDay && announced && unlocked && savedChoice && feedback],
+    ['mascottes : collection globale à travers deux classes, combinaison conservée au rechargement et dans le feedback', global && combined && reloaded && outfitFeedback],
+    ['mascottes : 7 personnages × classique et 5 tenues adaptées, aperçus simultanés et focus natif', allPairs],
+    ['mascottes : pagination des seules tenues, classique toujours présent, silhouette des 84 jours', firstPage && lastPage],
+  ]) {
+    results.push(`${passed ? '✅' : '❌'} ${label}`);
+    if (!passed) failed++;
+  }
+  w.Date = NativeDate;
+  w.__REV6_TEST_HEARTS = previousHearts;
+  Object.assign(state, savedState);
+  w.localStorage.setItem(testKey, JSON.stringify(state));
+  await go('#/');
+}
+{
   const legacy = { kind: 'mcq', topic: '6e', prompt: 'Question d’un ancien profil', choices: ['Oui', 'Non'], answer: 0 };
   const review6e = { ...legacy, prompt: 'Question de 6e', lessonId: 'm1-grands', level: '6e' };
   const removed = { ...review6e, lessonId: 'removed-lesson' };

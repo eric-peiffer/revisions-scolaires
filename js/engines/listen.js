@@ -2,7 +2,7 @@
 // Fallback: without a matching voice the text is on screen (reading comprehension instead).
 // params: { items: [{ say: 'a red apple', choices: ['🍎 une pomme rouge', …], answer: 0, explain, ask?, group? }], count?, lang?: 'en-GB', prompt?, topic? }
 import { icon } from '../icons.js';
-import { shuffle } from '../core.js';
+import { mascotName, shuffle } from '../core.js';
 import { canSpeak, hasRecording, revealSpeechText, sayButton, speechStatus, voiceHint, waitForVoices } from '../speech.js';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -43,7 +43,7 @@ export default {
         continue;
       }
       const prompt = status === 'available' || status === 'pending'
-        ? `${it.ask || params.prompt || 'Écoute Loupio et choisis la bonne réponse.'}<div class="listen-box">${sayButton(it.say, lang, 'Écouter')}
+        ? `${it.ask || params.prompt || `Écoute ${mascotName()} et choisis la bonne réponse.`}<div class="listen-box">${sayButton(it.say, lang, 'Écouter')}
             <button type="button" class="btn secondary small show-text" data-text="${esc(it.say)}" data-text-lang="${lang}">${icon('eye')} Voir le texte</button>
             ${status === 'pending' ? '<div class="muted no-voice" data-voice-wait role="status">Recherche d’une voix… Tu peux aussi afficher le texte.</div>' : ''}</div>`
         : `${it.ask || 'Lis et choisis la bonne réponse.'}<div class="listen-box"><span lang="${lang}" class="said">${esc(it.say)}</span>

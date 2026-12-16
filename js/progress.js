@@ -1,6 +1,7 @@
 // XP, levels, stars, badges and the review queue.
-import { state, save, sfx, toast, confetti, dayKey } from './core.js';
+import { state, save, sfx, toast, confetti, dayKey, mascotSVG } from './core.js';
 import { icon } from './icons.js';
+import { mascotAt, mascotIndexAt } from './mascots.js';
 
 export const xpForLevel = (n) => 50 * (n - 1) * n; // level 2 at 100 XP, 3 at 300, 4 at 600...
 
@@ -39,6 +40,23 @@ export function addXP(n) {
   checkBadges();
   save();
   refreshTopbar();
+}
+
+/** Record a completed ordinary lesson or review session, once per local date. */
+export function recordRevisionDay(date = new Date()) {
+  const day = dayKey(date);
+  if (state.revisionDays.includes(day)) return;
+  const count = state.revisionDays.push(day);
+  save();
+  const reward = mascotAt(mascotIndexAt(count));
+  if (reward.days !== count) return;
+  const portrait = reward.outfit ? mascotSVG('happy', state.mascotId, reward.id) : mascotSVG('happy', reward.id);
+  toast(`<div class="mascot-reward">
+    <span class="mascot-reward-art" aria-hidden="true">${portrait}</span>
+    <span><strong>${count} jours de révision !</strong><br>
+    ${reward.outfit ? 'Nouvelle tenue' : 'Nouveau personnage'} : <b>${reward.name}</b><br>
+    Retrouve ta collection dans Profil.</span>
+  </div>`, 5500);
 }
 
 export const BADGES = [

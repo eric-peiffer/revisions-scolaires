@@ -1,7 +1,7 @@
 // Lesson runner: header (hearts, combo, progress), mascot feedback, end-of-lesson celebration,
 // and the generic question renderer shared by engines, the review queue and the mock test.
-import { state, save, sfx, confetti, mascotSVG, el, parseNum, fmt, floatXP, shuffle, MASCOT_NAME, TEST_MODE } from './core.js';
-import { addXP, addToReview, grantBadge, checkBadges, refreshTopbar, touchStreak, liveStreak } from './progress.js';
+import { state, save, sfx, confetti, mascotSVG, el, parseNum, fmt, floatXP, shuffle, mascotName, TEST_MODE } from './core.js';
+import { addXP, addToReview, grantBadge, checkBadges, refreshTopbar, touchStreak, liveStreak, recordRevisionDay } from './progress.js';
 import { ENGINES } from './engines/index.js';
 import { icon, starsHTML } from './icons.js';
 import { stopSpeech } from './speech.js';
@@ -110,7 +110,7 @@ export function showFeedback(container, ok, explain, { auto = false, title, prof
     if (profile?.readAloud) stopSpeech();
     const fb = el(`<div class="feedback ${ok ? 'ok' : 'bad'}" role="dialog" aria-live="polite">
       <div class="fb-head">${mascotSVG(ok ? 'happy' : profile?.gentleFeedback ? 'think' : 'sad')}<div class="title">${icon(ok ? 'check' : 'bulb')} ${t}</div></div>
-      ${explain ? `<div class="explain">${!ok ? `<b>${MASCOT_NAME} t'explique :</b> ` : ''}${explain}</div>` : ''}
+      ${explain ? `<div class="explain">${!ok ? `<b>${mascotName()} t’explique :</b> ` : ''}${explain}</div>` : ''}
       <button class="btn big fb-continue ${ok ? 'ok' : profile?.gentleFeedback ? 'secondary' : 'danger'}">Continuer ${icon('arrow')}</button>
     </div>`);
     const explanation = fb.querySelector('.explain');
@@ -295,6 +295,7 @@ function showLessonEnd(app, r, onExit) {
   const bonus = stars * 15;
   addXP(bonus);
   const streakUp = !outOfHearts && touchStreak();
+  if (!lesson.boss) recordRevisionDay();
   save();
   grantBadge('first');
   checkBadges();

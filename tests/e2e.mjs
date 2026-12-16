@@ -3,6 +3,7 @@
 // Files are served through request interception (no web server needed).
 // Run: ./tests/run-e2e.sh   (gets Playwright through nix)
 import { createRequire } from 'node:module';
+import { strict as assert } from 'node:assert';
 import { readFile, mkdir } from 'node:fs/promises';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -175,9 +176,68 @@ async function playLesson(page, profile, id, shot) {
   return { ok: false };
 }
 
+// MASCOTS=1 ./tests/run-e2e.sh checks the collection on a small touch screen.
+async function testMascots(browser) {
+  const phone = { ...PROFILES[0], viewport: { width: 320, height: 640 }, colorScheme: 'dark', reducedMotion: 'reduce' };
+  const errors = [];
+  const { ctx, page } = await newPage(browser, phone, errors);
+  const testKey = 'revisions-scolaires.test.v1';
+  const realKey = 'revisions-scolaires.v1';
+  await page.addInitScript(({ testKey, realKey }) => {
+    if (localStorage.getItem(testKey)) return;
+    localStorage.setItem(realKey, JSON.stringify({ level: '6e', xp: 6000 }));
+    localStorage.setItem(testKey, JSON.stringify({
+      level: '6e',
+      revisionDays: ['2027-01-02', '2027-01-06', '2027-01-09', '2027-01-16', '2027-01-21'],
+    }));
+  }, { testKey, realKey });
+  try {
+    await page.goto(`${BASE}/?test=1#/profil`);
+    const collection = page.getByRole('group', { name: 'Mes mascottes' });
+    const choices = collection.getByRole('radio');
+    await choices.first().waitFor();
+    assert.equal(await choices.count(), 3);
+    assert.equal(await choices.first().isChecked(), true);
+    await collection.getByRole('heading', { name: 'Personnages' }).waitFor();
+    await collection.getByRole('heading', { name: 'Tenues' }).waitFor();
+    const progress = collection.getByRole('progressbar', { name: 'Prochaine tenue · À débloquer' });
+    assert.equal(await progress.getAttribute('value'), '5');
+    assert.equal(await progress.getAttribute('max'), '9');
+    assert.equal(await collection.locator('.mascot-locked').count(), 1);
+    assert.equal(await page.locator('#toast-zone .toast').count(), 0);
+
+    await choices.first().focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await choices.nth(1).isChecked(), true);
+    await choices.nth(2).locator('..').tap();
+    assert.equal(await choices.nth(2).isChecked(), true);
+    await page.reload();
+    const japan = collection.getByRole('radio', { name: 'Loupio · Vagues du Japon' });
+    await japan.waitFor();
+    assert.equal(await japan.isChecked(), true);
+    const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(await overflow() <= 1, 'collection sombre sans débordement à 320 px');
+    await page.emulateMedia({ colorScheme: 'light' });
+    assert.ok(await overflow() <= 1, 'collection claire sans débordement à 320 px');
+    assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).xp, realKey), 6000);
+    await page.goto(`${BASE}/#/profil`);
+    await choices.first().waitFor();
+    assert.equal(await choices.count(), 1);
+    assert.equal(await choices.first().getAttribute('aria-label'), 'Loupio');
+    assert.deepEqual(errors, []);
+    console.log('✅ Mascottes : catégories, silhouette, clavier, toucher, rechargement et isolation à 320 px');
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function main() {
   await mkdir(SHOTS, { recursive: true });
   const browser = await ({ chromium, firefox, webkit })[process.env.BROWSER || "chromium"].launch();
+  if (process.env.MASCOTS === '1') {
+    try { await testMascots(browser); } finally { await browser.close(); }
+    return;
+  }
   let failed = 0;
   for (const profile of PROFILES) {
     if (process.env.PROFILE && profile.name !== process.env.PROFILE) continue;

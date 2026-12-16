@@ -1,8 +1,9 @@
 // Browse the school year without entering a game.
-import { dayKey, mascotSVG, save, sfx, state, resetProgress } from './core.js';
+import { chooseMascot, chooseOutfit, dayKey, mascotName, mascotSVG, save, sfx, state, resetProgress } from './core.js';
 import { allLessons, levelById, subjectsOf } from './content/registry.js';
 import { BADGES, levelInfo, liveStreak, reviewsForLevel, totalStars } from './progress.js';
 import { icon, starsHTML } from './icons.js';
+import { CLASSIC_OUTFIT, mascotAt, mascotIndexAt, mascotSilhouette, outfitAt, outfitById, outfitCountAt, unlockedCharacters } from './mascots.js';
 
 const TABS = [
   ['/', 'Matières', 'book'],
@@ -72,7 +73,7 @@ export function home(app) {
   app.innerHTML = `
     <header class="welcome">
       <div><p class="eyebrow">Mon espace · ${level.name}</p><h1>À toi de jouer !</h1>
-        <p>${today ? 'Bravo, tu as déjà révisé aujourd’hui.' : 'Un petit pas chaque jour avec Loupio.'}</p></div>
+        <p>${today ? 'Bravo, tu as déjà révisé aujourd’hui.' : `Un petit pas chaque jour avec ${mascotName()}.`}</p></div>
       ${mascotSVG(today ? 'happy' : 'neutral')}
     </header>
     ${next ? `<a class="resume-card" href="${lessonURL(next)}">
@@ -126,21 +127,121 @@ function stat(label, value, name) {
   return `<div><dt>${icon(name)} ${label}</dt><dd>${value}</dd></div>`;
 }
 
+const OUTFITS_PER_PAGE = 6;
+
+function mascotCard({ id, name, days }, group, portrait, selected) {
+  const value = id ?? 'classic';
+  return `<li><label class="mascot-option">
+    <input type="radio" name="${group}" value="${value}" aria-label="${name}" aria-describedby="mascot-days-${value}"${selected ? ' checked' : ''}>
+    <span class="mascot-portrait" aria-hidden="true">${portrait}</span>
+    <strong>${name}</strong><small id="mascot-days-${value}">${days ? `${days} jours de révision` : group === 'outfit' ? 'Toujours disponible' : 'Mascotte de départ'}</small>
+    <small class="mascot-active" aria-hidden="true">${icon('check')} ${group === 'outfit' ? 'Équipée' : 'Équipé'}</small>
+  </label></li>`;
+}
+
+function renderMascotCollection(collection, days) {
+  const characters = collection.querySelector('.mascot-characters');
+  const outfits = collection.querySelector('.mascot-outfits');
+  const preview = collection.querySelector('.mascot-preview');
+  const previous = collection.querySelector('[data-mascot-page="-1"]');
+  const next = collection.querySelector('[data-mascot-page="1"]');
+  const count = outfitCountAt(days);
+  const lastPage = Math.max(0, Math.ceil(count / OUTFITS_PER_PAGE) - 1);
+  const equipped = outfitById(state.outfitId);
+  let page = equipped ? Math.floor((outfitCountAt(equipped.days) - 1) / OUTFITS_PER_PAGE) : 0;
+
+  function showPreview() {
+    const outfit = outfitById(state.outfitId) || CLASSIC_OUTFIT;
+    preview.querySelector('.mascot-portrait').innerHTML = mascotSVG('neutral');
+    preview.querySelector('strong').textContent = `${mascotName()} · ${outfit.name}`;
+  }
+
+  function outfitPortrait(id) {
+    return mascotSVG('neutral', state.mascotId, id);
+  }
+
+  function showPage() {
+    const first = page * OUTFITS_PER_PAGE;
+    const unlocked = Array.from({ length: Math.min(OUTFITS_PER_PAGE, count - first) }, (_, i) => outfitAt(first + i));
+    outfits.innerHTML = [CLASSIC_OUTFIT, ...unlocked].map((outfit) =>
+      mascotCard(outfit, 'outfit', outfitPortrait(outfit.id), state.outfitId === outfit.id)).join('');
+    previous.setAttribute('aria-disabled', page === 0);
+    next.setAttribute('aria-disabled', page === lastPage);
+    collection.querySelector('.mascot-page-count').textContent = `Page ${page + 1} sur ${lastPage + 1}`;
+  }
+
+  collection.querySelector('.mascot-pages').hidden = lastPage === 0;
+  for (const button of [previous, next]) {
+    button.onclick = () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      page += Number(button.dataset.mascotPage);
+      showPage();
+    };
+  }
+  characters.innerHTML = unlockedCharacters(days).map((character) =>
+    mascotCard(character, 'mascot', mascotSVG('neutral', character.id), state.mascotId === character.id)).join('');
+  characters.onchange = ({ target }) => {
+    if (!chooseMascot(target.value)) return;
+    showPreview();
+    for (const input of outfits.querySelectorAll('input')) {
+      input.nextElementSibling.innerHTML = outfitPortrait(input.value === 'classic' ? null : input.value);
+    }
+  };
+  outfits.onchange = ({ target }) => {
+    if (chooseOutfit(target.value === 'classic' ? null : target.value)) showPreview();
+  };
+  showPreview();
+  showPage();
+}
+
 export function profile(app) {
   const { lvl } = levelInfo();
   const { correct, answered, bestCombo } = state.stats;
+  const days = state.revisionDays.length;
+  const lastUnlocked = mascotIndexAt(days);
+  const next = mascotAt(lastUnlocked + 1);
   app.innerHTML = `${pageTitle('Mes réussites', 'Mon profil', 'Retrouve tes progrès et personnalise ton espace.')}
     <dl class="profile-stats">
       ${stat('Niveau', lvl, 'flag')}${stat('XP', state.xp, 'bolt')}
       ${stat('Étoiles', totalStars(), 'star')}${stat('Jours de suite', liveStreak(), 'flame')}
       ${stat('Réponses justes', `${correct}/${answered}`, 'check')}${stat('Meilleur combo', bestCombo, 'target')}
     </dl>
+    <section class="mascot-collection" aria-labelledby="mascot-heading">
+      <h2 id="mascot-heading">Mes mascottes</h2>
+      <p class="muted">Choisis un personnage et une tenue. Chaque tenue débloquée va à tous tes personnages.</p>
+      <div class="mascot-preview">
+        <span class="mascot-portrait" aria-hidden="true"></span>
+        <div><small>Aperçu de ta mascotte</small><br><strong aria-live="polite"></strong></div>
+      </div>
+      <div class="mascot-locked">
+        <span class="mascot-portrait" aria-hidden="true">${mascotSilhouette(next)}</span>
+        <div><h3 id="mascot-next">${next.outfit ? 'Prochaine tenue' : 'Prochain personnage'} · À débloquer</h3>
+          <p id="mascot-days-next">${days} sur ${next.days} jours de révision cumulés</p>
+          <progress value="${days}" max="${next.days}" aria-labelledby="mascot-next" aria-describedby="mascot-days-next"></progress>
+        </div>
+      </div>
+      <p class="muted">Chaque journée compte une fois quand tu termines une leçon ordinaire ou une séance de Révisions. Les jours n’ont pas besoin de se suivre.</p>
+      <fieldset>
+        <legend>Personnages</legend>
+        <ul class="mascot-grid mascot-characters"></ul>
+      </fieldset>
+      <fieldset>
+        <legend>Tenues</legend>
+        <ul class="mascot-grid mascot-outfits"></ul>
+        <div class="mascot-pages">
+          <button type="button" class="btn secondary" data-mascot-page="-1" aria-label="Page de tenues précédente">${icon('back')}</button>
+          <span class="mascot-page-count" aria-live="polite"></span>
+          <button type="button" class="btn secondary" data-mascot-page="1" aria-label="Page de tenues suivante">${icon('arrow')}</button>
+        </div>
+      </fieldset>
+    </section>
     <ul class="card-list">
       <li><a class="list-card" href="#/badges"><span class="card-icon">${icon('medal')}</span>
         <span><strong>Mes badges</strong><small>${state.badges.length}/${BADGES.length} obtenus</small></span>${icon('chevron')}</a></li>
       <li><a class="list-card" href="#/reglages"><span class="card-icon">${icon('settings')}</span>
         <span><strong>Réglages</strong><small>Apparence, son et classe</small></span>${icon('chevron')}</a></li>
     </ul>`;
+  renderMascotCollection(app.querySelector('.mascot-collection'), days);
 }
 
 export function badges(app) {
@@ -180,7 +281,7 @@ export function settings(app) {
       <a class="list-card" href="#/niveau"><span class="card-icon">${icon('school')}</span>
         <span><strong>Changer de classe</strong><small>Classe actuelle : ${level.name}</small></span>${icon('chevron')}</a>
     </div>
-    <button class="btn secondary reset">${icon('review')} Remettre à zéro ma progression</button>`;
+    <button class="btn secondary reset">${icon('review')} Remettre à zéro mes résultats</button>`;
   app.querySelector('.theme-options').onchange = ({ target }) => {
     state.theme = target.value;
     applyTheme();
@@ -192,6 +293,6 @@ export function settings(app) {
     sfx.click();
   };
   app.querySelector('.reset').onclick = () => {
-    if (confirm('Effacer toute la progression (XP, étoiles, badges, révisions) ?')) resetProgress();
+    if (confirm('Effacer tes résultats (XP, étoiles, badges, révisions) ? Tes jours cumulés et tes mascottes seront gardés.')) resetProgress();
   };
 }

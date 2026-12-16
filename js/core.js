@@ -1,6 +1,7 @@
 // Core utilities: state persistence, sound, confetti, mascot, helpers.
 import { migrateStorage, removeOutdatedMathReviews, removeRetiredTechnology } from './storage.js';
 import { haptic } from './haptics.js';
+import { animalSVG, characterById, outfitById, outfitLabel, outfitSVG, STARTER_MASCOT } from './mascots.js';
 
 // Test profile: any URL with ?test (e.g. http://host:8642/?test=1#/exam) reads and writes its own
 // storage key and never touches the child's real progress. Hash routing keeps the query string.
@@ -17,6 +18,9 @@ const STORE_KEY = (() => {
 const DEFAULT_STATE = {
   level: null,        // chosen school year (id in registry LEVELS); null = ask on first launch
   xp: 0,
+  mascotId: STARTER_MASCOT.id,
+  outfitId: null,      // null is the character's classic appearance
+  revisionDays: [],    // distinct local dates with a completed regular lesson or review session
   stars: {},          // levelId -> best stars (0..3)
   plays: {},          // levelId -> number of rounds played
   badges: [],         // badge ids
@@ -32,12 +36,21 @@ const DEFAULT_STATE = {
  * Saved progress of any former version + defaults for fields added since. Settings that no longer
  * exist are dropped: `haptics` (vibrations used to have an on/off toggle; they are now always on).
  */
-const DROPPED_KEYS = ['haptics'];
+const DROPPED_KEYS = ['haptics', 'mascotLevel']; // mascotLevel was only used in the unpublished XP prototype
 export function normalizeState(s) {
   s = s && typeof s === 'object' ? { ...s } : {};
   DROPPED_KEYS.forEach((k) => delete s[k]);
   const progress = removeRetiredTechnology({ ...structuredClone(DEFAULT_STATE), ...s, stats: { ...DEFAULT_STATE.stats, ...(s.stats || {}) } });
   progress.review = removeOutdatedMathReviews(progress.review);
+  // The old streak includes challenges, and activity totals have no qualifying dates.
+  progress.revisionDays = Array.isArray(progress.revisionDays)
+    ? [...new Set(progress.revisionDays.filter((day) => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day)))]
+    : [];
+  const days = progress.revisionDays.length;
+  // The old single selection stored Loupio's outfit in mascotId.
+  const outfit = outfitById(Object.hasOwn(s, 'outfitId') ? s.outfitId : s.mascotId);
+  progress.outfitId = isUnlocked(outfit, days) ? outfit.id : null;
+  if (!isUnlocked(characterById(progress.mascotId), days)) progress.mascotId = STARTER_MASCOT.id;
   return progress;
 }
 
@@ -58,7 +71,8 @@ export function save() {
 }
 
 export function resetProgress() {
-  localStorage.removeItem(STORE_KEY);
+  const { revisionDays, mascotId, outfitId } = state;
+  localStorage.setItem(STORE_KEY, JSON.stringify({ revisionDays, mascotId, outfitId }));
   location.reload();
 }
 
@@ -201,20 +215,41 @@ export function confetti(amount = 120) {
 }
 
 /* ---------------- mascot ---------------- */
-export const MASCOT_NAME = 'Loupio';
+function isUnlocked(reward, days) {
+  return Boolean(reward && reward.days <= days);
+}
 
-/**
- * Loupio, a wolf cub drawn by hand in SVG (original design).
- * mood: 'neutral' | 'happy' (correct) | 'sad' (wrong, encouraging) | 'think' (hint)
- *       | 'party' (end of lesson) | 'sleep' (défi lost: no hearts left)
- */
+export function chooseMascot(id) {
+  if (!isUnlocked(characterById(id), state.revisionDays.length)) return false;
+  state.mascotId = id;
+  save();
+  return true;
+}
+
+export function chooseOutfit(id) {
+  if (id !== null && !isUnlocked(outfitById(id), state.revisionDays.length)) return false;
+  state.outfitId = id;
+  save();
+  return true;
+}
+
+export function mascotName() {
+  return characterById(state.mascotId).name;
+}
+
+export function mascotSVG(mood = 'happy', id, outfitId = id === undefined ? state.outfitId : null) {
+  const mascot = characterById(id ?? state.mascotId) || STARTER_MASCOT;
+  const outfit = outfitById(outfitId);
+  return mascot.species ? animalSVG(mood, mascot, outfit) : wolfSVG(mood, outfit);
+}
+
 /**
  * Loupio, the wolf cub. Moods: neutral, happy, sad, think, party (celebration: crouch-and-hop),
  * howl (lesson complete: head up, « Aouuu ! »), sleep (lying down, curled up).
  * Parts are grouped (.wolf > .tail, .body, .head > .eyes, .ear) so CSS animates them like a wolf:
  * tail wag, ear flick, head tilt, blinking, soft breathing. No bouncing.
  */
-export function mascotSVG(mood = 'happy') {
+function wolfSVG(mood, outfit) {
   const FUR = '#8fa8c8', LINE = '#5b7494', LIGHT = '#f3f6fb', INK = '#2d3436', PINK = '#f7b8c8';
   const openEye = (cx, dx = 0, dy = 0) => `<circle cx="${cx}" cy="56" r="9.5" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>
     <circle cx="${cx + dx}" cy="${56 + dy}" r="6" fill="${INK}"/><circle cx="${cx + dx + 2}" cy="${53.5 + dy}" r="2.2" fill="#fff"/>`;
@@ -243,7 +278,7 @@ export function mascotSVG(mood = 'happy') {
     howl: `<ellipse cx="60" cy="80" rx="6" ry="7.5" fill="#c0392b" stroke="${INK}" stroke-width="2.5"/>`,
     sleep: `<ellipse cx="60" cy="78" rx="3" ry="2.4" fill="${INK}"/>`,
   }[mood] || '';
-  const hat = mood === 'party' ? `<g class="hat"><path d="M47 22 L60 -6 L73 22 Z" fill="#fd79a8" stroke="#e84393" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="-6" r="4" fill="#fdcb6e"/></g>` : '';
+  const hat = mood === 'party' && !outfit?.headwear ? `<g class="hat"><path d="M47 22 L60 -6 L73 22 Z" fill="#fd79a8" stroke="#e84393" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="-6" r="4" fill="#fdcb6e"/></g>` : '';
   const extra = {
     party: `<circle cx="14" cy="20" r="3" fill="#fdcb6e"/><circle cx="106" cy="14" r="3" fill="#55efc4"/><rect x="100" y="40" width="5" height="5" fill="#a29bfe" transform="rotate(20 102 42)"/><rect x="10" y="44" width="5" height="5" fill="#ff7675" transform="rotate(-20 12 46)"/>`,
     think: '<circle cx="100" cy="30" r="3.5" fill="#fff" stroke="#b2bec3"/><circle cx="108" cy="17" r="5.5" fill="#fff" stroke="#b2bec3"/>',
@@ -264,8 +299,8 @@ export function mascotSVG(mood = 'happy') {
       <circle cx="33" cy="72" r="5" fill="#ff7675" opacity="${cheek}"/><circle cx="87" cy="72" r="5" fill="#ff7675" opacity="${cheek}"/>
       <g class="eyes">${eyes}</g>${brows}
       <path d="M53 67 Q60 63 67 67 Q60 75 53 67 Z" fill="${INK}"/>
-      ${mouth}${hat}`;
-  const open = `<svg class="mascot mood-${mood}" viewBox="0 -12 120 144" role="img" aria-label="${MASCOT_NAME}, le louveteau${mood === 'sleep' ? ' qui dort' : mood === 'howl' ? ' qui hurle de joie' : ''}">`;
+        ${mouth}${outfitSVG(outfit)}${hat}`;
+  const open = `<svg class="mascot mood-${mood}" viewBox="0 -12 120 144" role="img" aria-label="${STARTER_MASCOT.name}, le louveteau${outfitLabel(outfit)}${mood === 'sleep' ? ' qui dort' : mood === 'howl' ? ' qui hurle de joie' : ''}">`;
   if (mood === 'sleep') {
     // lying down, curled up: long low body, tail wrapped around the front, head resting on the paws
     return `${open}

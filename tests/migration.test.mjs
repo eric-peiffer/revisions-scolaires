@@ -46,6 +46,33 @@ const OLD = {
   check(migrateStorage(bad, false).migratedFrom === null && !bad.map.has(KEYS.real), 'données illisibles : laissées telles quelles');
 }
 
+{
+  const previous = normalizeState({ ...OLD, mascotLevel: 3 });
+  check(previous.xp === 361 && previous.streak.count === 1 && previous.revisionDays.length === 0
+    && previous.mascotId === 'loupio' && !('mascotLevel' in previous),
+    'ancien profil : progression intacte, aucun jour déduit de la série ni du prototype XP');
+  const selected = normalizeState({ ...OLD, revisionDays: ['2027-01-01', '2027-01-01', null, '2027-01-03'], mascotId: 'pistache' });
+  check(selected.revisionDays.length === 2 && selected.mascotId === 'pistache' && selected.outfitId === null,
+    'jours distincts et animal débloqué conservés en tenue classique');
+  const legacyLocked = normalizeState({ ...OLD, revisionDays: selected.revisionDays, mascotId: 'loupio-japon' });
+  check(legacyLocked.mascotId === 'loupio' && legacyLocked.outfitId === null,
+    'ancienne tenue verrouillée : retour à Loupio classique');
+  const revisionDays = Array.from({ length: 63 }, (_, i) => new Date(Date.UTC(2027, 0, i + 1)).toISOString().slice(0, 10));
+  for (const id of ['loupio-japon', 'loupio-france', 'loupio-tenue-63']) {
+    const saved = { ...OLD, revisionDays, mascotId: id };
+    const migrated = normalizeState(saved);
+    check(migrated.mascotId === 'loupio' && migrated.outfitId === id && migrated.xp === saved.xp
+      && migrated.stars['m6-mult'] === 3 && migrated.revisionDays.join() === revisionDays.join()
+      && saved.mascotId === id && !Object.hasOwn(saved, 'outfitId'),
+    `ancienne tenue ${id} : Loupio + même identifiant de tenue, progression intacte`);
+  }
+  const invalidOutfit = normalizeState({ ...OLD, revisionDays, mascotId: 'bulle', outfitId: 'loupio-tenue-70' });
+  const invalidCharacter = normalizeState({ ...OLD, revisionDays: revisionDays.slice(0, 9), mascotId: 'bulle', outfitId: 'loupio-france' });
+  check(invalidOutfit.mascotId === 'bulle' && invalidOutfit.outfitId === null
+    && invalidCharacter.mascotId === 'loupio' && invalidCharacter.outfitId === 'loupio-france',
+  'sélections invalides corrigées indépendamment');
+}
+
 { // vibrations are always on: the former on/off setting (`haptics`) is dropped, nothing else is lost
   const st = normalizeState(JSON.parse(JSON.stringify({ ...OLD, level: '6e' })));
   check(!('haptics' in st) && st.muted === true && st.xp === 361 && st.stars['m6-mult'] === 3 && st.stats.reviewDone === 3, 'ancienne progression sans réglage « vibrations » : tout est gardé');

@@ -1,4 +1,4 @@
-const RELEASE = { version: "2f36387fd72cec0b38a03f2724d4e0dc706b4477", assets: [
+const RELEASE = { version: "da61a57d041e7897380eaa3f66b602e7a0962bf1", assets: [
   "css/style.css",
   "css/theme.css",
   "css/ux.css",
@@ -527,6 +527,7 @@ const RELEASE = { version: "2f36387fd72cec0b38a03f2724d4e0dc706b4477", assets: [
   "js/haptics.js",
   "js/icons.js",
   "js/keypad.js",
+  "js/mascots.js",
   "js/navigation.js",
   "js/progress.js",
   "js/pwa.js",

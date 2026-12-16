@@ -1,6 +1,7 @@
 // App shell: lesson path (home), lesson launch, mock test, review queue, badges.
-import { state, save, sfx, el, mascotSVG, confetti, shuffle, MASCOT_NAME, TEST_MODE } from './core.js';
-import { refreshTopbar, registerChapters, checkBadges, addXP, removeFromReview, addToReview, reviewsForLevel } from './progress.js';
+import { state, save, sfx, el, mascotSVG, confetti, shuffle, mascotName, TEST_MODE } from './core.js';
+import { STARTER_MASCOT } from './mascots.js';
+import { refreshTopbar, registerChapters, checkBadges, addXP, removeFromReview, addToReview, reviewsForLevel, recordRevisionDay } from './progress.js';
 import { dismissFeedback, runLesson, renderQ, showFeedback } from './runner.js';
 import { ENGINES } from './engines/index.js';
 import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
@@ -26,7 +27,7 @@ function levelPicker() {
     ${first ? '' : breadcrumbs([['Profil', '#/profil'], ['Réglages', '#/reglages']], 'Classe')}
     ${pageTitle('Mon espace', first ? 'Choisis ta classe' : 'Changer de classe')}
     <div class="hero">${mascotSVG(first ? 'happy' : 'neutral')}<div class="bubble">${first
-    ? `Bienvenue ! Je suis ${MASCOT_NAME}. <b>En quelle classe es-tu ?</b>`
+    ? `Bienvenue ! Je suis ${mascotName()}. <b>En quelle classe es-tu ?</b>`
     : '<b>Change de classe</b> quand tu veux : tes étoiles et ton XP sont gardés.'}</div></div>
     ${CYCLES.map((cy) => `<section class="cycle"><h2>${cy}</h2><div class="level-grid">${LEVELS.filter((l) => l.cycle === cy).map((l) => {
       const on = hasContent(l);
@@ -95,6 +96,7 @@ async function review() {
     await showFeedback(fb, ok, ok ? `Question retirée de ta liste. ${q.explain || ''}` : q.explain, { profile });
   }
   if (!stage.isConnected) return;
+  recordRevisionDay();
   checkBadges();
   if (good === batch.length) confetti(150);
   app.innerHTML = '';
@@ -376,7 +378,7 @@ function loupioGallery() {
   app.appendChild(el(`<div class="panel loupio-gallery"><h1>Loupio</h1>
     <p class="muted">À gauche : animé. Puis figé à ${T.map((t) => `${t} s`).join(', ')}.</p>
     ${MOODS.map(([m, label]) => `<div class="lg-row"><div class="lg-name"><b>${m}</b><br><small>${label}</small></div>
-      <div class="lg-live">${mascotSVG(m)}</div>${T.map((t) => `<div class="lg-frozen" style="--t:${t}s">${mascotSVG(m)}</div>`).join('')}</div>`).join('')}
+      <div class="lg-live">${mascotSVG(m, STARTER_MASCOT.id)}</div>${T.map((t) => `<div class="lg-frozen" style="--t:${t}s">${mascotSVG(m, STARTER_MASCOT.id)}</div>`).join('')}</div>`).join('')}
   </div>`));
 }
 
