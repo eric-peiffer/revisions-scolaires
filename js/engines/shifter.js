@@ -1,5 +1,6 @@
 // Engine "shifter" (glisse-nombre): slide the digits in a place-value table to multiply/divide by 10, 100, 1000, 0,1...
 // params: { generate: () => ({x, op: '×'|'÷', p: 10|100|1000|0.1|0.01|0.001}), count?: number, typedEvery?: number, topic? }
+import { icon } from '../icons.js';
 import { el, sfx, fmt, clean, pick } from '../core.js';
 
 const COLS = ['dizaines de mille', 'milliers', 'centaines', 'dizaines', 'unités', 'dixièmes', 'centièmes', 'millièmes', 'dix-millièmes'];
@@ -59,9 +60,9 @@ export default {
         <div class="question">Fais glisser les chiffres : <span class="hl-op">${fmt(x)} ${op} ${fmt(p)}</span></div>
         <p class="muted" style="margin-top:-.4rem">La virgule (en rouge, après les unités) ne bouge pas : ce sont les chiffres qui glissent !</p>
         <div class="glisseur"></div>
-        <div class="big-arrows"><button class="btn warn la" aria-label="Glisser à gauche">⬅️</button><button class="btn warn ra" aria-label="Glisser à droite">➡️</button></div>
+        <div class="big-arrows"><button class="btn warn la" aria-label="Glisser à gauche">${icon('back')}</button><button class="btn warn ra" aria-label="Glisser à droite">${icon('arrow')}</button></div>
         <div class="live" style="font-size:1.5rem;font-weight:bold;margin:.6rem 0"></div>
-        <button class="btn big check">Valider ✔</button>
+        <button class="btn big check">Valider</button>
       </div>`);
       stage.appendChild(box);
       const tableZone = box.querySelector('.glisseur');

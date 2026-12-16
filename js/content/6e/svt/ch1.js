@@ -6,9 +6,9 @@ const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer:
 // ---------- 1. Vivant, non vivant, d'origine vivante ----------
 
 const VIVANT_BINS = [
-  { id: 'vivant', label: 'Être vivant', icon: '🐞', desc: 'il se nourrit, respire, grandit, se reproduit, meurt' },
-  { id: 'origine', label: 'D\'origine vivante', icon: '🍂', desc: 'fabriqué par un être vivant ou morceau d\'un être vivant' },
-  { id: 'mineral', label: 'Non vivant', icon: '🪨', desc: 'n\'a jamais été vivant (minéral)' },
+  { id: 'vivant', label: 'Être vivant', icon: '🐞', desc: 'organisme formé de cellules' },
+  { id: 'origine', label: 'Non vivant d\'origine vivante', icon: '🍂', desc: 'par exemple une feuille morte ou du bois' },
+  { id: 'mineral', label: 'Non vivant sans origine vivante', icon: '🪨', desc: 'par exemple l\'eau ou une roche' },
 ];
 
 const VIVANT_ITEMS = [
@@ -29,14 +29,14 @@ const VIVANT_ITEMS = [
   { label: 'Un caillou', icon: '🪨', bin: 'mineral', explain: "Un caillou ne se nourrit pas et ne se reproduit pas : il est <b>non vivant</b> (minéral)." },
   { label: 'De l\'eau', icon: '💧', bin: 'mineral', explain: "L'eau est indispensable aux êtres vivants, mais elle-même est <b>non vivante</b>." },
   { label: 'Du sable', icon: '🏖️', bin: 'mineral', explain: "Le sable vient de roches broyées : il est <b>non vivant</b>." },
-  { label: 'Une flamme', icon: '🔥', bin: 'mineral', explain: "Piège ! La flamme bouge et « grandit », mais elle ne se nourrit pas, ne respire pas et ne se reproduit pas : <b>non vivant</b>." },
+  { label: 'La flamme d\'une gazinière', icon: '🔥', bin: 'mineral', explain: "La flamme est le résultat de la combustion du gaz. Elle ne contient pas de cellules : ce n'est pas un être vivant ni une partie d'organisme." },
   { label: 'Un clou en fer', icon: '🔩', bin: 'mineral', explain: "Le fer est un métal extrait des roches : <b>non vivant</b>." },
   { label: 'Un nuage', icon: '☁️', bin: 'mineral', explain: "Un nuage bouge et grossit, mais ce n'est que de l'eau : <b>non vivant</b>." },
 ];
 
 const VIVANT_QUIZ = [
-  Q('Lequel de ces signes montre qu\'un être est vivant ?', ['Il se reproduit', 'Il bouge', 'Il fait du bruit', 'Il est coloré'],
-    "Une voiture bouge et fait du bruit, mais elle n'est pas vivante. Un être vivant <b>se nourrit, respire, grandit, se reproduit et meurt</b>."),
+  Q('Quel phénomène caractérise les êtres vivants plutôt qu\'une machine ?', ['Développer de nouvelles cellules en grandissant', 'Bouger', 'Faire du bruit', 'Être coloré'],
+    "Un être vivant est constitué de <b>cellules</b>. Bouger ou faire du bruit ne suffit pas : une voiture peut faire les deux."),
   Q('Un arbre ne se déplace pas. Est-il vivant ?', ['Oui : il se nourrit, respire, grandit et se reproduit', 'Non : il ne bouge pas', 'Seulement en été', 'Seulement s\'il a des fleurs'],
     "Ne pas se déplacer ne veut pas dire ne pas vivre : l'arbre a toutes les <b>caractéristiques du vivant</b>."),
   Q('Une voiture consomme de l\'essence, rejette des gaz et se déplace. Est-elle vivante ?', ['Non : elle ne grandit pas et ne se reproduit pas', 'Oui : elle se nourrit', 'Oui : elle respire', 'Oui : elle bouge'],
@@ -82,7 +82,7 @@ const CELL_QUIZ = [
     "Le <b>noyau</b> contient les informations (le programme) qui dirigent la cellule."),
   Q('Quelle fine enveloppe entoure toutes les cellules ?', ['La membrane', 'La coquille', 'La paroi', 'Le noyau'],
     "Toute cellule est entourée d'une <b>membrane</b>, qui la sépare de l'extérieur."),
-  Q('Comment s\'appelle le « contenu » de la cellule, entre la membrane et le noyau ?', ['Le cytoplasme', 'Le pollen', 'La sève', 'Le sang'],
+  Q('Dans une cellule avec un noyau, comment s\'appelle le contenu entre la membrane et le noyau ?', ['Le cytoplasme', 'Le pollen', 'La sève', 'Le sang'],
     "Entre la membrane et le noyau se trouve le <b>cytoplasme</b>, où la cellule fabrique et transforme des substances."),
   Q('Qu\'ont en plus les cellules de feuille d\'une plante verte ?', ['Une paroi et des chloroplastes', 'Un cerveau', 'Des poils', 'Un squelette'],
     "Les cellules végétales ont une <b>paroi</b> rigide autour de la membrane, et les cellules vertes ont des <b>chloroplastes</b> (petits grains verts)."),
@@ -110,7 +110,7 @@ const NEST_VERTEBRES = {
     id: 'squel', label: 'Squelette interne', icon: '🦴',
     children: [
       { id: 'nag', label: 'Nageoires rayonnées', icon: '🐟' },
-      { id: 'membres', label: '4 membres', icon: '🦵', children: [
+      { id: 'membres', label: '4 membres chez les ancêtres (tétrapodes)', icon: '🦵', children: [
         { id: 'poils', label: 'Poils', icon: '🐻' },
         { id: 'plumes', label: 'Plumes', icon: '🪶' },
       ] },
@@ -128,7 +128,7 @@ const NEST_VERTEBRES_ITEMS = [
   { label: 'Grenouille', icon: '🐸', group: 'membres', explain: "Squelette interne et <b>4 membres</b>, mais ni poils ni plumes : sa peau est nue." },
   { label: 'Lézard', icon: '🦎', group: 'membres', explain: "Squelette interne, <b>4 membres</b> et des écailles (ni poils, ni plumes)." },
   { label: 'Tortue', icon: '🐢', group: 'membres', explain: "Sa carapace est soudée à son squelette interne ; elle a <b>4 membres</b>, sans poils ni plumes." },
-  { label: 'Couleuvre', icon: '🐍', group: 'squel', explain: "Piège ! Le serpent a un <b>squelette interne</b> (des centaines de vertèbres) mais pas de membres." },
+  { label: 'Couleuvre', icon: '🐍', group: 'membres', explain: "Elle n'a plus de pattes, mais ses ancêtres avaient quatre membres. Elle appartient donc aux <b>tétrapodes</b>, comme le lézard." },
   { label: 'Truite', icon: '🐟', group: 'nag', explain: "Squelette interne et des <b>nageoires rayonnées</b> (soutenues par de fins rayons osseux)." },
   { label: 'Hippocampe', group: 'nag', explain: "Malgré sa tête de cheval, il a un squelette interne et des <b>nageoires rayonnées</b>." },
   { label: 'Sardine', icon: '🐠', group: 'nag', explain: "Squelette interne et <b>nageoires rayonnées</b>." },
@@ -156,7 +156,7 @@ const NEST_ARTICULES_ITEMS = [
   { label: 'Abeille', icon: '🐝', group: 'six', explain: "Pattes articulées : <b>6 pattes</b>." },
   { label: 'Araignée', icon: '🕷️', group: 'huit', explain: "Pattes articulées : <b>8 pattes</b>. Ce n'est pas un insecte !" },
   { label: 'Scorpion', icon: '🦂', group: 'huit', explain: "Ses pinces ne sont pas des pattes : il a <b>8 pattes</b> articulées." },
-  { label: 'Tique', group: 'huit', explain: "Petite mais avec <b>8 pattes</b> articulées, comme l'araignée." },
+  { label: 'Tique adulte', group: 'huit', explain: "La tique adulte a <b>8 pattes</b> articulées, comme l'araignée." },
   { label: 'Crabe', icon: '🦀', group: 'pattes', explain: "Il a des <b>pattes articulées</b>, mais 10 (pinces comprises) : ni 6, ni 8." },
   { label: 'Mille-pattes', group: 'pattes', explain: "Beaucoup de <b>pattes articulées</b> : bien plus que 6 ou 8." },
   { label: 'Escargot', icon: '🐌', group: 'coq', explain: "Pas de pattes : il a une <b>coquille</b>." },
@@ -167,13 +167,19 @@ const NEST_ARTICULES_ITEMS = [
   { label: 'Fougère', icon: '🌿', group: 'cell2', explain: "Une plante est faite de <b>cellules</b> ; elle n'a aucun autre attribut de cet arbre." },
 ];
 
+const KINSHIP_TREE = `<svg class="fig" viewBox="0 0 300 130" role="img" aria-label="Arbre de parenté : le chat et la chauve-souris partagent un nœud plus récent que celui qui les relie au pigeon">
+  <path d="M22 65 H75 V102 H215 M75 65 V39 H145 V17 H215 M145 39 V60 H215" fill="none" stroke="#636e72" stroke-width="3"/>
+  <circle cx="75" cy="65" r="5" fill="#6c5ce7"/><circle cx="145" cy="39" r="5" fill="#6c5ce7"/>
+  <g fill="#2d3436" font-size="12"><text x="220" y="21">Chat</text><text x="220" y="64">Chauve-souris</text><text x="220" y="106">Pigeon</text></g>
+</svg>`;
+
 const CLASS_QUIZ = [
   Q('Pour classer les êtres vivants, les scientifiques utilisent…', ['les attributs qu\'ils partagent', 'ce qu\'ils mangent', 'l\'endroit où ils vivent', 'leur taille'],
     "On classe d'après les <b>attributs</b> partagés (squelette, poils, plumes…), pas d'après le régime alimentaire ou le milieu de vie."),
   Q('Le dauphin et le requin vivent tous deux dans la mer. Lequel est plus proche du chien ?', ['Le dauphin (il a des poils et allaite)', 'Le requin', 'Aucun des deux', 'Les deux autant'],
     "Le dauphin partage avec le chien les <b>poils</b> et les mamelles. Vivre au même endroit n'est pas un critère de classification."),
-  Q('Classer le chat et le lion ensemble parce qu\'ils mangent de la viande, c\'est…', ['un mauvais critère : le régime ne sert pas à classer', 'la bonne méthode', 'obligatoire', 'un critère d\'attribut'],
-    "Ce qu'un animal mange n'est pas un <b>attribut</b>. On les classe ensemble car ils ont des poils, 4 membres, un squelette interne…"),
+  Q('Mettre tous les animaux mangeurs de viande dans le même groupe suffit-il à montrer leur parenté ?', ['Non : ce classement renseigne sur le régime, pas sur leur parenté', 'Oui : les carnivores sont tous des cousins proches', 'Oui : tous les carnivores sont des mammifères', 'Non : aucun animal ne mange de viande'],
+    "Un classement par régime alimentaire répond à une autre question. Pour chercher des <b>liens de parenté</b>, on compare par exemple les poils, les plumes et le squelette."),
   Q('Qu\'est-ce qu\'un attribut ?', ['Un caractère que l\'on peut observer chez l\'être vivant (poils, plumes…)', 'Ce que l\'animal mange', 'Le pays où il vit', 'Son nom'],
     "Un <b>attribut</b> est un caractère observable : « a des plumes », « a 6 pattes », « a une coquille »…"),
   Q('Dans les groupes emboîtés, le groupe « Plumes » est placé dans…', ['le groupe « 4 membres »', 'le groupe « Nageoires rayonnées »', 'le groupe « 6 pattes »', 'le groupe « Coquille »'],
@@ -190,6 +196,7 @@ const CLASS_QUIZ = [
     "Tous trois ont un squelette interne et <b>4 membres</b>."),
   Q('Quel attribut partagent TOUS les êtres vivants ?', ['Ils sont faits de cellules', 'Ils ont un squelette', 'Ils ont des feuilles', 'Ils ont des pattes'],
     "La <b>cellule</b> est l'attribut commun à tout le vivant : c'est la plus grande boîte."),
+  { ...Q('D\'après cet arbre, lequel partage avec le chat l\'ancêtre commun le plus récent ?', ['La chauve-souris', 'Le pigeon', 'Les deux au même nœud'], "Les branches du chat et de la chauve-souris se rejoignent au même <b>nœud</b>, avant de rejoindre celle du pigeon quand on remonte l'arbre."), visual: KINSHIP_TREE },
 ];
 
 // ---------- 4. Biodiversité ----------
@@ -197,13 +204,13 @@ const CLASS_QUIZ = [
 const BIODIV_QUIZ = [
   Q('Que désigne la biodiversité ?', ['La diversité des êtres vivants et des milieux', 'Le nombre d\'humains sur Terre', 'La diversité des roches', 'Les produits « bio »'],
     "La <b>biodiversité</b>, c'est toute la variété du vivant : les espèces, les individus d'une même espèce et les milieux."),
-  Q('Qu\'est-ce qu\'une espèce ?', ['Des êtres vivants qui se ressemblent et peuvent se reproduire entre eux', 'Tous les animaux d\'une forêt', 'Les animaux qui mangent la même chose', 'Les animaux de la même couleur'],
-    "Une <b>espèce</b> regroupe des individus qui se ressemblent et peuvent avoir ensemble des petits capables eux aussi de se reproduire."),
+  Q('Pour deux populations d\'animaux, quel indice peut aider à reconnaître qu\'elles appartiennent à la même espèce ?', ['Leurs individus peuvent avoir ensemble des petits fertiles', 'Elles habitent toujours au même endroit', 'Elles mangent toujours la même chose', 'Leurs individus ont tous exactement la même couleur'],
+    "Chez de nombreux animaux, la possibilité d'avoir des descendants capables de se reproduire est un indice utile. La ressemblance seule ne suffit pas et ce critère ne convient pas à tous les êtres vivants."),
   Q('Un caniche et un labrador appartiennent…', ['à la même espèce (le chien)', 'à deux espèces différentes', 'à la même espèce que le chat', 'à aucune espèce'],
     "Ce sont deux races de <b>la même espèce</b> : ils peuvent avoir des chiots ensemble. Les individus d'une espèce sont variés."),
   Q('Environ combien d\'espèces les scientifiques ont-ils déjà décrites ?', ['Environ 2 millions', 'Environ 2 000', 'Environ 200', 'Environ 20'],
     "Environ <b>2 millions</b> d'espèces sont décrites… et il en reste beaucoup à découvrir !"),
-  Q('Quelle est la principale menace pour la biodiversité ?', ['La destruction des milieux de vie', 'La pluie', 'La nuit', 'Le vent'],
+  Q('Quel changement est une menace pour la biodiversité locale ?', ['La destruction des milieux de vie', 'Le retour du printemps', 'L’alternance du jour et de la nuit', 'Les marées ordinaires'],
     "Quand on rase une forêt ou qu'on assèche une zone humide, les espèces perdent leur <b>milieu de vie</b>."),
   Q('Une espèce introduite par l\'humain dans un milieu où elle n\'existait pas, qui s\'y répand et menace les espèces locales, est dite…', ['envahissante', 'endémique', 'disparue', 'protégée'],
     "Une espèce <b>envahissante</b> (comme le frelon asiatique en France) peut prendre la place des espèces locales."),
@@ -219,6 +226,8 @@ const BIODIV_QUIZ = [
     "La <b>haie</b> est un refuge : nids, abris, baies, fleurs pour les pollinisateurs."),
   Q('Le réchauffement climatique menace la biodiversité car…', ['certaines espèces ne supportent pas le changement de température', 'il fait pousser trop de fleurs', 'il fait disparaître la nuit', 'il n\'a aucun effet'],
     "Le <b>changement climatique</b> modifie les milieux plus vite que certaines espèces ne peuvent s'adapter (ex. coraux)."),
+  Q('Dans un champ, des roches contiennent des coquilles d’animaux marins fossilisées. Quel ancien milieu ces fossiles suggèrent-ils ?', ['Une mer', 'Une forêt', 'Un désert de sable', 'Un glacier'], "Les coquilles sont des traces d'<b>êtres vivants marins</b> : elles indiquent qu'une mer occupait probablement ce lieu avant le champ actuel."),
+  Q('On ne retrouve plus d’ammonites dans les couches de roche postérieures à la crise d’il y a environ 66 millions d’années. Quel changement cela illustre-t-il ?', ['La disparition d’un groupe d’animaux marins', 'L’apparition des premières plantes', 'Le retour des ammonites après la crise', 'La formation des premières mers'], "Les fossiles montrent que certains groupes, comme les <b>ammonites</b>, disparaissent lors d'une crise biologique."),
 ];
 
 const BIODIV_CATCH = [
@@ -247,16 +256,16 @@ export default {
   short: 'Ch. 1',
   lessons: [
     {
-      id: 'svt1-vivant', title: 'Vivant ou pas ?', icon: '🐞', engine: 'mix', topic: 'Caractéristiques du vivant',
+      id: 'svt1-vivant', title: 'Vivant ou pas ?', icon: 'leaf', engine: 'mix', topic: 'Caractéristiques du vivant',
       params: {
         parts: [
-          { engine: 'sort', params: { bins: VIVANT_BINS, items: VIVANT_ITEMS, perRound: 6, prompt: 'Être vivant, d\'origine vivante ou non vivant ? Range chaque carte !' } },
+          { engine: 'sort', params: { bins: VIVANT_BINS, items: VIVANT_ITEMS, perRound: 6, prompt: 'Être vivant, non vivant d\'origine vivante ou non vivant sans origine vivante ?' } },
           { engine: 'quiz', params: { questions: VIVANT_QUIZ, count: 4 } },
         ],
       },
     },
     {
-      id: 'svt1-cellule', title: 'La cellule', icon: '🔬', engine: 'mix', topic: 'La cellule',
+      id: 'svt1-cellule', title: 'La cellule', icon: 'flask', engine: 'mix', topic: 'La cellule',
       params: {
         parts: [
           { engine: 'diagram', params: {
@@ -278,7 +287,7 @@ export default {
       },
     },
     {
-      id: 'svt1-classer', title: 'Les groupes emboîtés', icon: '🪆', engine: 'mix', topic: 'Classer les êtres vivants',
+      id: 'svt1-classer', title: 'Les groupes emboîtés', icon: 'shapes', engine: 'mix', topic: 'Classer les êtres vivants',
       params: {
         parts: [
           { engine: 'nest', params: { root: NEST_VERTEBRES, items: NEST_VERTEBRES_ITEMS, perRound: 6 } },
@@ -288,16 +297,16 @@ export default {
       },
     },
     {
-      id: 'svt1-biodiv', title: 'La biodiversité', icon: '🌍', engine: 'mix', topic: 'Biodiversité',
+      id: 'svt1-biodiv', title: 'La biodiversité', icon: 'globe', engine: 'mix', topic: 'Biodiversité',
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Attrape uniquement ce qui <b>menace la biodiversité</b> !', basket: '🧺', items: BIODIV_CATCH, count: 10, yes: 'Une menace pour la biodiversité', no: 'Une action qui protège la biodiversité' } },
+          { engine: 'catch', params: { goal: 'Attrape uniquement ce qui <b>menace la biodiversité</b> !', basket: 'basket', items: BIODIV_CATCH, count: 10, yes: 'Une menace pour la biodiversité', no: 'Une action qui protège la biodiversité' } },
           { engine: 'quiz', params: { questions: BIODIV_QUIZ, count: 5 } },
         ],
       },
     },
     {
-      id: 'svt1-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Le vivant et sa diversité (révision)', boss: true,
+      id: 'svt1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Le vivant et sa diversité (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: VIVANT_BINS, items: VIVANT_ITEMS, perRound: 4 } },

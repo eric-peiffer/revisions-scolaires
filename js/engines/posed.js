@@ -1,6 +1,7 @@
 // Engines "posed-mult" and "posed-div": column multiplication and long division, step by step.
 // posed-mult params: { rounds: [() => ({a, b})], topic? }
 // posed-div  params: { rounds: [() => ({a, d, mode: 'euclid'|'dec'})], topic? }
+import { icon } from '../icons.js';
 import { el, fmt, clean, parseNum, sfx, pick } from '../core.js';
 
 /** Digit string (no comma) and number of decimals of a positive decimal. */
@@ -67,9 +68,9 @@ async function playMult(stage, api, a, b) {
   bDigits.forEach((d, i) => { html += inputRow('p' + i, i); });
   if (bDigits.length > 1) html += `<div class="rule"></div>${inputRow('sum', 0)}`;
   html += '</div>';
-  if (nd) html += `<div class="step-box">🔎 Combien de chiffres après la virgule dans le résultat ? Écris le résultat final :
+  if (nd) html += `<div class="step-box">${icon('eye')} Combien de chiffres après la virgule dans le résultat ? Écris le résultat final :
      <div class="row center" style="margin-top:.4rem"><b>${fmt(a)} × ${fmt(b)} =</b> <input class="num final" inputmode="decimal" autocomplete="off"></div></div>`;
-  html += `<div class="row center" style="margin-top:.8rem"><button class="btn big check">Vérifier ✔</button></div></div>`;
+  html += `<div class="row center" style="margin-top:.8rem"><button class="btn big check">Vérifier</button></div></div>`;
   stage.innerHTML = '';
   const box = el(html);
   stage.appendChild(box);
@@ -162,7 +163,7 @@ export function longDivision(dividend, d, mode) {
 
 export function divExplain(a, d, mode) {
   const ld = longDivision(a, d, mode);
-  const lines = ld.steps.map((s) => `Dans <b>${s.partial}</b>, combien de fois ${d} ? <b>${s.q}</b> fois (${d} × ${s.q} = ${s.prod}${s.q < 9 ? ` ; ${d} × ${s.q + 1} = ${d * (s.q + 1)} serait trop grand` : ''}). Reste : ${s.partial} − ${s.prod} = <b>${s.rem}</b>.${s.commaAfter ? ' 👉 On passe aux dixièmes : on place la <b>virgule</b> au quotient.' : ''}`);
+  const lines = ld.steps.map((s) => `Dans <b>${s.partial}</b>, combien de fois ${d} ? <b>${s.q}</b> fois (${d} × ${s.q} = ${s.prod}${s.q < 9 ? ` ; ${d} × ${s.q + 1} = ${d * (s.q + 1)} serait trop grand` : ''}). Reste : ${s.partial} − ${s.prod} = <b>${s.rem}</b>.${s.commaAfter ? ' On passe aux dixièmes : on place la <b>virgule</b> au quotient.' : ''}`);
   const concl = mode === 'euclid'
     ? `Donc <b>${a} = ${d} × ${Math.floor(a / d)} + ${a % d}</b> : quotient ${Math.floor(a / d)}, reste ${a % d} (le reste est toujours plus petit que le diviseur ${d}).`
     : `Donc <b>${fmt(a)} ÷ ${d} = ${fmt(a / d)}</b>. Vérification : ${d} × ${fmt(a / d)} = ${fmt(a)}.`;
@@ -263,14 +264,14 @@ async function playDiv(stage, api, a, d, mode) {
         const hint = sb.querySelector('.hint');
         if (okQ && okR) {
           sfx.pop();
-          hint.innerHTML = `✅ ${d} × ${st.q} = ${st.prod} et ${st.partial} − ${st.prod} = ${st.rem}.
-            <div class="row center" style="margin-top:.4rem"><button class="btn ok">Étape suivante ➜</button></div>`;
+          hint.innerHTML = `${icon('check')} ${d} × ${st.q} = ${st.prod} et ${st.partial} − ${st.prod} = ${st.rem}.
+            <div class="row center" style="margin-top:.4rem"><button class="btn ok">Étape suivante ${icon('arrow')}</button></div>`;
           hint.querySelector('button').onclick = resolve;
           hint.querySelector('button').focus({ preventScroll: true });
         } else {
           errors++;
           sfx.bad();
-          hint.innerHTML = `💡 Il fallait <b>${st.q}</b>, car ${d} × ${st.q} = ${st.prod} ≤ ${st.partial}${st.q < 9 ? ` et ${d} × ${st.q + 1} = ${d * (st.q + 1)} > ${st.partial}` : ''}. Reste : ${st.partial} − ${st.prod} = <b>${st.rem}</b> (toujours plus petit que ${d}).
+          hint.innerHTML = `${icon('bulb')} Il fallait <b>${st.q}</b>, car ${d} × ${st.q} = ${st.prod} ≤ ${st.partial}${st.q < 9 ? ` et ${d} × ${st.q + 1} = ${d * (st.q + 1)} > ${st.partial}` : ''}. Reste : ${st.partial} − ${st.prod} = <b>${st.rem}</b> (toujours plus petit que ${d}).
             <div class="row center" style="margin-top:.4rem"><button class="btn">Compris, on continue</button></div>`;
           hint.querySelector('button').onclick = resolve;
         }
@@ -280,15 +281,15 @@ async function playDiv(stage, api, a, d, mode) {
     });
     if (st.commaAfter) {
       render(s + 1, false);
-      zone.innerHTML = `<div class="step-box">👉 La partie entière est finie. On abaisse le chiffre des <b>dixièmes</b>${ld.dec === 0 ? ' (un 0 ajouté après la virgule)' : ''} : on écrit la <b>virgule</b> au quotient !</div>`;
-      zone.querySelector('.step-box').insertAdjacentHTML('beforeend', '<div class="row center" style="margin-top:.4rem"><button class="btn ok">J\'ai compris ➜</button></div>');
+      zone.innerHTML = `<div class="step-box">La partie entière est finie. On abaisse le chiffre des <b>dixièmes</b>${ld.dec === 0 ? ' (un 0 ajouté après la virgule)' : ''} : on écrit la <b>virgule</b> au quotient !</div>`;
+      zone.querySelector('.step-box').insertAdjacentHTML('beforeend', '<div class="row center" style="margin-top:.4rem"><button class="btn ok">J\'ai compris</button></div>');
       await new Promise((r) => (zone.querySelector('.step-box button').onclick = r));
     }
   }
   render(steps.length, false);
   const quotient = mode === 'euclid' ? Math.floor(a / d) : clean(a / d);
   const sumUp = mode === 'euclid' ? `${a} = ${d} × ${quotient} + ${a % d}` : `${fmt(a)} ÷ ${d} = ${fmt(quotient)}`;
-  zone.innerHTML = `<div class="step-box" style="font-size:1.2rem">🎯 <b>${sumUp}</b></div>`;
+  zone.innerHTML = `<div class="step-box" style="font-size:1.2rem">${icon('target')} <b>${sumUp}</b></div>`;
   const ok = errors === 0;
   await api.answer(ok, ok ? `Division parfaite : <b>${sumUp}</b>` : `Tu as fait ${errors} erreur${errors > 1 ? 's' : ''} d'étape. Récapitulatif : ${divExplain(a, d, mode)}`,
     divQ(a, d, mode, api.lesson.topic), { keep: true });

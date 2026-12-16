@@ -1,5 +1,6 @@
 // Engine "priorities": the child taps the operation to do first, types its result, and so on until one number is left.
 // params: { generate: () => string (e.g. "3 + 4 × (5 − 2)"), count?: number, topic? }
+import { icon } from '../icons.js';
 import { el, sfx, fmt, parseNum, clean, pick } from '../core.js';
 
 export function tokenize(expr) {
@@ -101,7 +102,7 @@ export default {
         <div class="history"></div>
         <div class="expr"></div>
         <div class="step-zone"></div>
-        <details class="rules"><summary>📜 Rappel des règles</summary><div style="margin-top:.4rem">${RULES}</div></details>
+        <details class="rules"><summary>${icon('file')} Rappel des règles</summary><div style="margin-top:.4rem">${RULES}</div></details>
       </div>`);
       stage.appendChild(box);
       const exprEl = box.querySelector('.expr');
@@ -125,7 +126,7 @@ export default {
           sfx.bad();
           ops[chosen].classList.add('bad-pick');
           const good = valid[0];
-          zone.innerHTML = `<div class="step-box">❌ ${whyWrong(toks, chosen)} Ici, on commence par <b>${fmt(toks[good - 1].v)} ${toks[good].v} ${fmt(toks[good + 1].v)}</b>.
+          zone.innerHTML = `<div class="step-box">${icon('close')} ${whyWrong(toks, chosen)} Ici, on commence par <b>${fmt(toks[good - 1].v)} ${toks[good].v} ${fmt(toks[good + 1].v)}</b>.
             <div class="row center" style="margin-top:.4rem"><button class="btn">D'accord</button></div></div>`;
           await new Promise((r) => (zone.querySelector('button').onclick = r));
           zone.innerHTML = '';
@@ -149,7 +150,7 @@ export default {
               errors++;
               sfx.bad();
               inp.classList.add('wrong');
-              zone.insertAdjacentHTML('beforeend', `<div class="step-box">💡 ${fmt(a)} ${op} ${fmt(b)} = <b>${fmt(expected)}</b> <button class="btn">OK</button></div>`);
+              zone.insertAdjacentHTML('beforeend', `<div class="step-box">${icon('bulb')} ${fmt(a)} ${op} ${fmt(b)} = <b>${fmt(expected)}</b> <button class="btn">OK</button></div>`);
               zone.querySelector('.step-box:last-child button').onclick = resolve;
             }
           };

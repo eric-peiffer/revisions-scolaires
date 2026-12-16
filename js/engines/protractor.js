@@ -12,7 +12,7 @@ const pt = (deg, r) => [OX + r * Math.cos(rad(deg)), OY - r * Math.sin(rad(deg))
 export function protractorSVG(theta, base = 'right', { good = null, protractor = true } = {}) {
   let s = `<svg class="protractor" viewBox="0 0 360 214" xmlns="http://www.w3.org/2000/svg">`;
   if (protractor) {
-    s += `<path d="M${OX - R} ${OY} A${R} ${R} 0 0 1 ${OX + R} ${OY} Z" fill="#dff9fb" fill-opacity=".75" stroke="#00a8ff" stroke-width="2"/>`;
+    s += `<path d="M${OX - R} ${OY} A${R} ${R} 0 0 1 ${OX + R} ${OY} Z" fill="#dff9fb" fill-opacity=".75" stroke="#165f92" stroke-width="2"/>`;
     for (let d = 0; d <= 180; d++) {
       const len = d % 10 === 0 ? 14 : d % 5 === 0 ? 9 : 4;
       if (len === 4 && d % 1) continue;
@@ -24,7 +24,7 @@ export function protractorSVG(theta, base = 'right', { good = null, protractor =
       s += `<text x="${x1.toFixed(1)}" y="${(y1 + 4).toFixed(1)}" font-size="10.5" text-anchor="middle" fill="#0a3d62" font-weight="bold">${d}</text>`;
       s += `<text x="${x2.toFixed(1)}" y="${(y2 + 4).toFixed(1)}" font-size="9" text-anchor="middle" fill="#c0392b">${180 - d}</text>`;
     }
-    s += `<line x1="${OX - R}" y1="${OY}" x2="${OX + R}" y2="${OY}" stroke="#00a8ff" stroke-width="1.5"/><circle cx="${OX}" cy="${OY}" r="3" fill="none" stroke="#0a3d62"/>`;
+    s += `<line x1="${OX - R}" y1="${OY}" x2="${OX + R}" y2="${OY}" stroke="#165f92" stroke-width="1.5"/><circle cx="${OX}" cy="${OY}" r="3" fill="none" stroke="#0a3d62"/>`;
   }
   const [ax, ay] = pt(dirOf(0, base), RAY);
   s += `<line x1="${OX}" y1="${OY}" x2="${ax}" y2="${ay}" stroke="#2d3436" stroke-width="3"/>
@@ -32,14 +32,14 @@ export function protractorSVG(theta, base = 'right', { good = null, protractor =
     <text x="${OX - 5}" y="${OY + 22}" font-size="15" font-weight="bold">O</text>`;
   if (good !== null) {
     const [gx, gy] = pt(dirOf(good, base), RAY);
-    s += `<line x1="${OX}" y1="${OY}" x2="${gx}" y2="${gy}" stroke="#00b894" stroke-width="4" stroke-dasharray="8 5"/>`;
+    s += `<line x1="${OX}" y1="${OY}" x2="${gx}" y2="${gy}" stroke="#08684e" stroke-width="4" stroke-dasharray="8 5"/>`;
   }
   if (theta !== null) {
     const [bx, by] = pt(dirOf(theta, base), RAY);
     const [lx, ly] = pt(dirOf(theta, base), RAY + 10);
-    s += `<line class="pr-ray" x1="${OX}" y1="${OY}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#e17055" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9" fill="#e17055" fill-opacity=".35"/>
-      <text x="${(lx - 5).toFixed(1)}" y="${(ly + 5).toFixed(1)}" font-size="15" font-weight="bold" fill="#e17055">B</text>`;
+    s += `<line class="pr-ray" x1="${OX}" y1="${OY}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#a53d33" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9" fill="#a53d33" fill-opacity=".35"/>
+      <text x="${(lx - 5).toFixed(1)}" y="${(ly + 5).toFixed(1)}" font-size="15" font-weight="bold" fill="#a53d33">B</text>`;
   }
   return s + '</svg>';
 }
@@ -63,7 +63,7 @@ export default {
           <button class="btn secondary pr-btn" data-d="10">⟲ 10°</button><button class="btn secondary pr-btn" data-d="1">⟲ 1°</button>
           <button class="btn secondary pr-btn" data-d="-1">⟳ 1°</button><button class="btn secondary pr-btn" data-d="-10">⟳ 10°</button>
         </div>
-        <div class="row center" style="margin-top:.6rem"><button class="btn big pr-check">Vérifier ✔</button></div></div>`);
+        <div class="row center" style="margin-top:.6rem"><button class="btn big pr-check">Vérifier</button></div></div>`);
       stage.appendChild(box);
       const wrap = box.querySelector('.pr-wrap');
       const set = (t) => { theta = Math.max(0, Math.min(180, Math.round(t))); wrap.innerHTML = protractorSVG(theta, base); };

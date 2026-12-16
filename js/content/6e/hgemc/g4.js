@@ -129,24 +129,22 @@ const FRANCE_MAP = {
 const DENSITY_DOCS = [
   {
     title: 'Quelques densités de population',
-    source: 'Valeurs arrondies, d\'après l\'ONU et l\'INSEE (années 2020).',
+    source: 'Banque mondiale, indicateur EN.POP.DNST, 2023 : population par km² de terres, chiffres arrondis.',
     text: `<table style="width:100%;border-collapse:collapse">
       <tr><th style="text-align:left">Pays</th><th style="text-align:right">Densité (hab./km²)</th></tr>
-      <tr><td>🇧🇩 Bangladesh</td><td style="text-align:right">plus de 1 100</td></tr>
-      <tr><td>🇮🇳 Inde</td><td style="text-align:right">environ 430</td></tr>
-      <tr><td>🇯🇵 Japon</td><td style="text-align:right">environ 330</td></tr>
-      <tr><td>🇫🇷 France métropolitaine</td><td style="text-align:right">environ 120</td></tr>
-      <tr><td>🌍 Moyenne mondiale</td><td style="text-align:right">environ 60</td></tr>
-      <tr><td>🇨🇦 Canada</td><td style="text-align:right">environ 4</td></tr>
+      <tr><td>🇧🇩 Bangladesh</td><td style="text-align:right">environ 1 320</td></tr>
+      <tr><td>🇮🇳 Inde</td><td style="text-align:right">environ 480</td></tr>
+      <tr><td>🇯🇵 Japon</td><td style="text-align:right">environ 340</td></tr>
+      <tr><td>🇨🇦 Canada</td><td style="text-align:right">environ 5</td></tr>
       <tr><td>🇦🇺 Australie</td><td style="text-align:right">environ 3</td></tr>
     </table>`,
     questions: [
-      Q('D\'après le tableau, quel pays est le plus densément peuplé ?', ['Le Bangladesh', 'Le Canada', 'La France', 'L\'Australie'],
-        "Avec plus de 1 100 hab./km², le <b>Bangladesh</b>, en Asie du Sud, est l'un des pays les plus denses du monde."),
-      Q('D\'après le tableau, la densité de la France est…', ['supérieure à la moyenne mondiale', 'la plus forte du monde', 'inférieure à celle du Canada', 'égale à celle de l\'Inde'],
-        "120 hab./km² en France contre environ 60 pour le monde : la France est <b>deux fois plus dense</b> que la moyenne."),
-      Q('D\'après le tableau, pourquoi le Canada et l\'Australie ont-ils une si faible densité ?', ['Immenses territoires froids ou désertiques', 'Ils n\'ont aucune ville', 'Ils sont tout petits', 'Ils sont sous la mer'],
-        "Leurs habitants se concentrent dans quelques régions : le reste (Grand Nord, déserts) est presque <b>vide</b>."),
+      Q('Parmi les pays du tableau, lequel est le plus densément peuplé ?', ['Le Bangladesh', 'Le Canada', 'L\'Inde', 'L\'Australie'],
+        "Avec environ 1 320 hab./km², le <b>Bangladesh</b> a la densité la plus élevée du tableau."),
+      Q('D\'après le tableau, la densité du Japon est…', ['supérieure à celle du Canada', 'égale à celle du Bangladesh', 'inférieure à celle de l\'Australie', 'égale à celle de l\'Inde'],
+        "Environ <b>340 hab./km²</b> au Japon contre environ <b>5 hab./km²</b> au Canada."),
+      Q('D\'après le tableau, que sait-on du Canada et de l\'Australie ?', ['Leur densité moyenne est faible', 'Ils n\'ont aucune ville', 'Leur densité est la même partout', 'Leur climat est le même'],
+        "Le tableau donne la densité <b>moyenne</b> de chaque pays. Il ne dit pas comment les habitants se répartissent à l'intérieur du pays."),
     ],
   },
   {
@@ -197,13 +195,13 @@ const GROWTH_DOCS = [
   },
   {
     title: 'Un monde de citadins',
-    source: 'D\'après l\'ONU (valeurs arrondies).',
-    text: "En 1950, environ 3 humains sur 10 vivaient en ville. Vers 2007, pour la première fois, la moitié de l'humanité était citadine. Aujourd'hui, c'est presque 6 humains sur 10, et ce sera près de 7 sur 10 en 2050. Beaucoup des plus grandes villes du monde sont aussi des ports : Tokyo, Shanghai, New York, Mumbai, Lagos…",
+    source: 'D’après l’ONU, World Urbanization Prospects 2025, selon la méthode harmonisée du degré d’urbanisation.',
+    text: "En 1950, 20 % des humains vivaient dans des villes. En 2025, 45 % y vivent, sans compter les 36 % qui vivent dans des bourgs. Les autres habitent des espaces ruraux. L'ONU utilise des seuils de population et de densité pour distinguer ces trois catégories. Beaucoup de grandes villes se trouvent près d'une côte : Tokyo, Shanghai, New York, Mumbai, Lagos…",
     questions: [
       Q('Comment appelle-t-on l\'augmentation de la part des habitants qui vivent en ville ?', ['L\'urbanisation', 'La déforestation', 'L\'exode urbain', 'La littoralisation'],
         "Quand la part des citadins augmente, on parle d'<b>urbanisation</b>."),
-      Q('D\'après le document, depuis quand environ plus de la moitié des humains vivent-ils en ville ?', ['Depuis 2007 environ', 'Depuis 1950', 'Depuis 1800', 'Cela n\'est jamais arrivé'],
-        "Vers <b>2007</b>, les citadins sont devenus plus nombreux que les ruraux dans le monde."),
+      Q('D\'après le document, comment évolue la part de la population vivant dans les villes entre 1950 et 2025 ?', ['Elle a plus que doublé', 'Elle a diminué de moitié', 'Elle est restée à 20 %', 'Elle a atteint 100 %'],
+        "Elle passe de <b>20 %</b> à <b>45 %</b> ; on ne compte pas les bourgs dans cette comparaison."),
       Q('Tokyo, Shanghai, New York, Mumbai, Lagos sont des métropoles…', ['littorales', 'de montagne', 'du désert', 'polaires'],
         "Ces métropoles sont au bord de la mer : c'est la <b>littoralisation</b>, la concentration des hommes près des côtes."),
     ],
@@ -212,11 +210,11 @@ const GROWTH_DOCS = [
 
 const GROWTH_QUIZ = [
   Q('Qu\'est-ce que la <b>littoralisation</b> ?', ['La concentration des hommes près des côtes', 'L\'érosion des plages', 'La construction de bateaux', 'Le départ vers la montagne'],
-    "Environ 4 humains sur 10 vivent à moins de 100 km de la mer : c'est la <b>littoralisation</b>."),
+    "La <b>littoralisation</b> désigne la concentration des habitants et des activités près des côtes."),
   Q('Pourquoi beaucoup d\'humains vivent-ils près des côtes ?', ['Pour le commerce, la pêche et le climat doux', 'Parce qu\'il y fait très froid', 'Parce que la mer est interdite', 'Pour être loin des ports'],
     "Les littoraux offrent des ports pour le <b>commerce</b>, la pêche, le tourisme et souvent un climat plus doux."),
-  Q('Où vivent aujourd\'hui la majorité des humains ?', ['En ville', 'À la campagne', 'En montagne', 'Dans le désert'],
-    "Depuis 2007 environ, plus de la moitié de l'humanité vit <b>en ville</b>."),
+  Q('En 2025, selon la classification harmonisée de l\'ONU, quel type d\'espace rassemble le plus d\'habitants ?', ['Les villes', 'Les bourgs', 'Les espaces ruraux'],
+    "Les <b>villes</b> rassemblent 45 % de la population mondiale, devant les bourgs (36 %) et les espaces ruraux (19 %)."),
   Q('Pourquoi les villes d\'Afrique et d\'Asie grandissent-elles très vite ?', ['Exode rural et nombreuses naissances', 'Les habitants partent à la campagne', 'Il n\'y a plus de naissances', 'Les villes rétrécissent'],
     "L'<b>exode rural</b> amène des ruraux en ville, et les naissances y sont nombreuses."),
   Q('Comment appelle-t-on un habitant de la ville ?', ['Un citadin', 'Un rural', 'Un nomade', 'Un insulaire'],
@@ -247,14 +245,14 @@ export default {
   id: 'hgemc-g4', subject: 'hgemc', title: 'Géographie 4 – Le monde habité', short: 'Géo. 4',
   lessons: [
     {
-      id: '6e-g4-carte', title: 'Continents et océans', icon: '🌍', engine: 'mix', topic: 'Continents et océans',
+      id: '6e-g4-carte', title: 'Continents et océans', icon: 'globe', engine: 'mix', topic: 'Continents et océans',
       params: { parts: [
         { engine: 'map', params: CONTINENTS_MAP },
         { engine: 'quiz', params: { questions: WORLD_QUIZ, count: 4 } },
       ] },
     },
     {
-      id: '6e-g4-foyers', title: 'Foyers et vides', icon: '👥', engine: 'mix', topic: 'La répartition de la population mondiale',
+      id: '6e-g4-foyers', title: 'Foyers et vides', icon: 'group', engine: 'mix', topic: 'La répartition de la population mondiale',
       params: { parts: [
         { engine: 'map', params: FOYERS_MAP },
         { engine: 'sort', params: { bins: FOYERS_BINS, items: FOYERS_ITEMS, perRound: 6, prompt: 'Foyer de peuplement ou vide humain ?' } },
@@ -262,7 +260,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g4-densite', title: 'La densité de population', icon: '📊', engine: 'mix', topic: 'La densité de population',
+      id: '6e-g4-densite', title: 'La densité de population', icon: 'chart', engine: 'mix', topic: 'La densité de population',
       params: { parts: [
         { engine: 'map', params: FRANCE_MAP },
         { engine: 'doc', params: { docs: DENSITY_DOCS, count: 1 } },
@@ -270,7 +268,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g4-urbain', title: 'Un monde peuplé et urbain', icon: '🏙️', engine: 'mix', topic: 'Croissance démographique, urbanisation, littoralisation',
+      id: '6e-g4-urbain', title: 'Un monde peuplé et urbain', icon: 'chart', engine: 'mix', topic: 'Croissance démographique, urbanisation, littoralisation',
       params: { parts: [
         { engine: 'doc', params: { docs: GROWTH_DOCS, count: 1 } },
         { engine: 'order', params: { sequences: GROWTH_ORDER, count: 1 } },
@@ -278,7 +276,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g4-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Le monde habité (révision)',
+      id: '6e-g4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Le monde habité (révision)',
       params: { parts: [
         { engine: 'map', params: { ...CONTINENTS_MAP, count: 4 } },
         { engine: 'sort', params: { bins: FOYERS_BINS, items: FOYERS_ITEMS, perRound: 4, prompt: 'Foyer de peuplement ou vide humain ?' } },

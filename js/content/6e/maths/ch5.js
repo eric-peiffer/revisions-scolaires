@@ -1,6 +1,6 @@
 // Mathématiques – Chapitre 5 : triangles et quadrilatères particuliers, symétrie axiale
 // (quadrillage, axes de symétrie, propriétés).
-import { rnd, pick, shuffle, fmt } from './outils.js';
+import { rnd, pick, fmt } from './outils.js';
 
 const T_TRI = 'Triangles particuliers';
 const T_QUA = 'Quadrilatères particuliers';
@@ -15,7 +15,7 @@ const BINS = [
   { id: 'quel', label: 'Quelconque', icon: '〰️', desc: 'rien de particulier' },
 ];
 function triItem() {
-  const kind = pick(['equiS', 'equiA', 'isoS', 'isoA', 'rectA', 'rectA2', 'quelS', 'quelA']);
+  const kind = pick(['equiS', 'equiA', 'isoS', 'isoA', 'rectA', 'rectA2', 'quelA']);
   const L = () => fmt(rnd(25, 90) / 10);
   if (kind === 'equiS') { const a = L(); return { label: `AB = AC = BC = ${a} cm`, bin: 'equi', explain: 'Les trois côtés ont la même longueur : le triangle est <b>équilatéral</b>.' }; }
   if (kind === 'equiA') return { label: 'Â = 60° et B̂ = 60°', bin: 'equi', explain: 'Ĉ = 180 − 60 − 60 = 60° : trois angles de 60°, le triangle est <b>équilatéral</b>.' };
@@ -23,7 +23,6 @@ function triItem() {
   if (kind === 'isoA') { let x; do { x = rnd(20, 80); } while (x === 60 || x === 45); return { label: `B̂ = ${x}° et Ĉ = ${x}°`, bin: 'iso', explain: `Deux angles égaux (Â = ${180 - 2 * x}°) : le triangle est <b>isocèle en A</b>.` }; }
   if (kind === 'rectA') { let x; do { x = rnd(20, 70); } while (x === 45); return { label: `Â = 90° et B̂ = ${x}°`, bin: 'rect', explain: `Il a un angle droit en A (et Ĉ = ${90 - x}°, différent de B̂) : triangle <b>rectangle en A</b>.` }; }
   if (kind === 'rectA2') { let x; do { x = rnd(20, 70); } while (x === 45); return { label: `B̂ = ${x}° et Ĉ = ${90 - x}°`, bin: 'rect', explain: `Â = 180 − ${x} − ${90 - x} = 90° : le triangle est <b>rectangle en A</b>.` }; }
-  if (kind === 'quelS') { const s = shuffle([3, 4.5, 5, 6, 7, 5.5, 6.5]).slice(0, 3); return { label: `AB = ${fmt(s[0])} cm, AC = ${fmt(s[1])} cm, BC = ${fmt(s[2])} cm`, bin: 'quel', explain: 'Trois longueurs différentes et rien n\'indique un angle droit : triangle <b>quelconque</b>.' }; }
   let x, y; do { x = rnd(25, 80); y = rnd(25, 80); } while (x === y || x + y === 90 || x + y >= 150 || 180 - x - y === x || 180 - x - y === y || x === 60 || y === 60);
   return { label: `Â = ${x}° et B̂ = ${y}°`, bin: 'quel', explain: `Ĉ = 180 − ${x} − ${y} = ${180 - x - y}° : trois angles différents, aucun droit. Triangle <b>quelconque</b>.` };
 }
@@ -80,9 +79,9 @@ const AXES = [
   ['Combien d\'axes de symétrie a un triangle équilatéral ?', '3', ['1', '2', '0'], 'Le triangle équilatéral a <b>3 axes</b> : les médiatrices de ses côtés (chacune passe par un sommet).'],
   ['Combien d\'axes de symétrie a un triangle isocèle (non équilatéral) ?', '1', ['2', '3', '0'], 'Un seul axe : la <b>médiatrice de la base</b>, qui passe par le sommet principal.'],
   ['Combien d\'axes de symétrie a un cercle ?', 'Une infinité', ['1', '2', '4'], 'Toute droite qui passe par le centre est un axe : il y en a une <b>infinité</b>.'],
-  ['Combien d\'axes de symétrie a la lettre <b>H</b> ?', '2', ['1', '0', '4'], 'H a un axe vertical et un axe horizontal : <b>2 axes</b>.'],
-  ['Combien d\'axes de symétrie a la lettre <b>A</b> (en capitale d\'imprimerie) ?', '1', ['2', '0', '3'], 'A a un seul axe, <b>vertical</b>.'],
-  ['Combien d\'axes de symétrie a la lettre <b>N</b> ?', '0', ['1', '2', '4'], 'N n\'a <b>aucun</b> axe : en pliant, les deux moitiés ne se superposent jamais (elle a seulement un centre de symétrie, vu plus tard).'],
+  ['Combien d\'axes de symétrie a un segment seul ?', '2', ['1', '0', '4'], 'La droite qui porte le segment et sa médiatrice sont ses <b>deux axes</b>.'],
+  ['Combien d\'axes de symétrie a un demi-disque ?', '1', ['2', '0', '3'], 'Le seul axe est la droite qui coupe le diamètre perpendiculairement en son milieu.'],
+  ['Combien d\'axes de symétrie a une demi-droite seule ?', '1', ['0', '2', '4'], 'La droite qui porte la demi-droite est son seul axe. Un pli perpendiculaire échangerait les deux sens.'],
   ['Combien d\'axes de symétrie a un triangle quelconque ?', '0', ['1', '2', '3'], 'Un triangle quelconque n\'a <b>aucun</b> axe de symétrie.'],
   ['Le symétrique d\'un segment de 5 cm par une symétrie axiale mesure…', '5 cm', ['10 cm', '2,5 cm', 'cela dépend de l\'axe'], 'La symétrie axiale <b>conserve les longueurs</b> : l\'image mesure aussi 5 cm.'],
   ['Le symétrique d\'un angle de 40° mesure…', '40°', ['140°', '80°', '20°'], 'La symétrie axiale <b>conserve les angles</b>.'],
@@ -98,11 +97,11 @@ export default {
   title: 'Chapitre 5 – Triangles, quadrilatères et symétrie axiale',
   short: 'Ch. 5',
   lessons: [
-    { id: 'm5-triangles', title: 'Le tri des triangles', icon: '🔺', engine: 'sort', topic: T_TRI, params: { bins: BINS, items: TRI_ITEMS, perRound: 6, prompt: 'Quel type de triangle ABC ? Range chaque carte !' } },
-    { id: 'm5-quadri', title: 'Quadrilatères particuliers', icon: '🟦', engine: 'quiz', topic: T_QUA, params: { questions: QUA, count: 7 } },
-    { id: 'm5-sym', title: 'Symétrie sur quadrillage', icon: '🦋', engine: 'grid', topic: T_SYM, params: { generate: genSym, count: 4 } },
-    { id: 'm5-axes', title: 'Axes de symétrie', icon: '🪞', engine: 'quiz', topic: T_AXE, params: { questions: AXES, count: 7 } },
-    { id: 'm5-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Triangles, quadrilatères et symétrie (révision du chapitre 5)', boss: true,
+    { id: 'm5-triangles', title: 'Le tri des triangles', icon: 'shapes', engine: 'sort', topic: T_TRI, params: { bins: BINS, items: TRI_ITEMS, perRound: 6, prompt: 'Quel type de triangle ABC ? Range chaque carte !' } },
+    { id: 'm5-quadri', title: 'Quadrilatères particuliers', icon: 'shapes', engine: 'quiz', topic: T_QUA, params: { questions: QUA, count: 7 } },
+    { id: 'm5-sym', title: 'Symétrie sur quadrillage', icon: 'shapes', engine: 'grid', topic: T_SYM, params: { generate: genSym, count: 4 } },
+    { id: 'm5-axes', title: 'Axes de symétrie', icon: 'shapes', engine: 'quiz', topic: T_AXE, params: { questions: AXES, count: 7 } },
+    { id: 'm5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Triangles, quadrilatères et symétrie (révision du chapitre 5)', boss: true,
       params: { parts: [
         { engine: 'sort', params: { bins: BINS, items: TRI_ITEMS, perRound: 4, topic: T_TRI } },
         { engine: 'grid', params: { generate: genSym, count: 2, topic: T_SYM } },

@@ -77,8 +77,8 @@ const SAFETY_QUIZ = [
     explain: 'On les range <b>hors de portée des enfants</b> (en hauteur ou dans un placard fermé à clé), bien bouchés, dans leur emballage d\'origine, loin des aliments.' },
   { kind: 'mcq', prompt: 'Que faut-il faire <b>avant</b> d\'utiliser un produit ménager ?', choices: ['Lire l\'étiquette : pictogrammes et conseils de prudence', 'Le sentir pour savoir ce que c\'est', 'Le goûter un tout petit peu', 'Le mélanger avec un autre produit'], answer: 0,
     explain: 'L\'étiquette indique les <b>dangers</b> (pictogrammes, mention « Danger » ou « Attention ») et les <b>précautions</b> à prendre.' },
-  { kind: 'mcq', prompt: 'Un enfant a avalé un produit ménager. Que faut-il faire ?', choices: ['Appeler le centre antipoison ou le 15 (ou le 112), sans le faire vomir', 'Le faire vomir tout de suite', 'Lui faire boire du lait', 'Attendre de voir s\'il a mal'], answer: 0,
-    explain: 'On appelle immédiatement le <b>centre antipoison</b> ou le <b>15</b> / <b>112</b>, en gardant l\'emballage du produit. On ne fait <b>pas</b> vomir et on ne donne rien à boire (le produit pourrait brûler une deuxième fois en remontant).' },
+  { kind: 'mcq', prompt: 'Un enfant a avalé un produit ménager. Il est conscient et respire normalement. Que faut-il faire ?', choices: ['Prévenir un adulte et appeler le centre antipoison sans attendre', 'Le faire vomir tout de suite', 'Lui faire boire du lait', 'Attendre de voir s\'il a mal'], answer: 0,
+    explain: 'On prévient un adulte et on appelle le <b>centre antipoison</b> sans attendre, avec l\'emballage du produit. Ne rien faire boire et ne pas faire vomir. En cas de détresse (inconscience ou difficulté à respirer par exemple), appeler le <b>15</b> ou le <b>112</b>.' },
   { kind: 'mcq', prompt: 'Du produit ménager a éclaboussé un œil. Que faire ?', choices: ['Rincer tout de suite à l\'eau pendant au moins 15 minutes et prévenir un adulte qui appelle les secours', 'Frotter l\'œil très fort', 'Mettre un pansement sans rincer', 'Ne rien faire'], answer: 0,
     explain: 'On <b>rince immédiatement</b> l\'œil à l\'eau tiède, doucement, paupières ouvertes, pendant <b>au moins 15 minutes</b>. On prévient tout de suite un adulte, qui appelle le <b>centre antipoison</b> pendant le rinçage (en cas de détresse : <b>15</b> ou <b>112</b>).' },
   { kind: 'mcq', prompt: 'Pourquoi aérer la pièce quand on utilise des produits ménagers ?', choices: ['Pour ne pas respirer les vapeurs du produit', 'Pour que le produit sèche moins vite', 'Pour faire entrer la poussière', 'Ça ne sert à rien'], answer: 0,
@@ -144,13 +144,13 @@ const DENSITY_QUIZ = [
   { kind: 'mcq', prompt: 'L\'eau et le sirop de menthe sont…', choices: ['miscibles', 'non miscibles', 'insolubles', 'deux corps purs'], answer: 0,
     explain: 'Le sirop se mélange complètement à l\'eau : ils sont <b>miscibles</b> (mélange homogène).' },
   { kind: 'mcq', prompt: 'Dans un verre, l\'huile flotte au-dessus de l\'eau. Pourquoi ?', choices: ['Pour un même volume, l\'huile a une masse plus petite que l\'eau', 'L\'huile a été versée en dernier', 'L\'huile est plus chaude', 'L\'huile est un corps pur'], answer: 0,
-    explain: 'À volume égal, l\'huile est plus légère que l\'eau (1 L d\'huile ≈ 920 g, 1 L d\'eau = 1 000 g) : sa <b>masse volumique</b> est plus petite, elle se place au-dessus.' },
+    explain: 'À volume égal, l\'huile a une masse plus petite que l\'eau : environ <b>920 g</b> pour un litre de cette huile, contre environ <b>1 000 g</b> pour un litre d\'eau.' },
   { kind: 'mcq', prompt: 'On verse d\'abord l\'huile puis l\'eau dans un tube. Après quelques secondes…', choices: ['l\'huile remonte au-dessus de l\'eau', 'l\'eau reste au-dessus', 'les deux se mélangent', 'l\'huile disparaît'], answer: 0,
     explain: 'L\'ordre dans lequel on verse ne compte pas : le liquide de plus petite masse volumique finit toujours <b>au-dessus</b>.' },
   { kind: 'mcq', prompt: 'Dans une vinaigrette au repos, où se trouve l\'huile ?', choices: ['Au-dessus du vinaigre', 'Au fond', 'Mélangée partout', 'Elle s\'est évaporée'], answer: 0,
     explain: 'L\'huile est moins dense que le vinaigre (qui contient surtout de l\'eau) : elle forme la couche du <b>dessus</b>.' },
   { kind: 'mcq', prompt: 'Pourquoi un glaçon flotte-t-il sur l\'eau liquide ?', choices: ['Pour un même volume, la glace est plus légère que l\'eau liquide', 'Parce qu\'il est froid', 'Parce qu\'il contient de l\'air comprimé', 'Parce qu\'il est solide'], answer: 0,
-    explain: '1 L de glace a une masse d\'environ 920 g, moins que 1 L d\'eau liquide (1 000 g) : la glace flotte.' },
+    explain: 'Un litre de glace a une masse d\'environ 920 g, contre environ 1 000 g pour un litre d\'eau liquide : la glace flotte.' },
   { kind: 'mcq', prompt: '1 L de liquide A pèse 800 g et 1 L de liquide B pèse 1 200 g. A et B sont non miscibles. Lequel sera au fond ?', choices: ['Le liquide B', 'Le liquide A', 'Ça dépend de l\'ordre où on les verse', 'Aucun, ils se mélangent'], answer: 0,
     explain: 'Pour un même volume, B est plus lourd : il a la plus grande masse volumique et se place <b>au fond</b>.' },
   { kind: 'mcq', prompt: 'Un mélange d\'eau et d\'huile est…', choices: ['un mélange hétérogène', 'un mélange homogène', 'un corps pur', 'une solution'], answer: 0,
@@ -164,41 +164,41 @@ export default {
   short: 'Ch. 3',
   lessons: [
     {
-      id: 'pc3-memo', title: 'Mémo des pictogrammes', icon: '🃏', engine: 'memory', topic: 'Pictogrammes de danger',
+      id: 'pc3-memo', title: 'Mémo des pictogrammes', icon: 'book', engine: 'memory', topic: 'Pictogrammes de danger',
       params: { pairs: MEMORY_PAIRS, perGame: 6, prompt: 'Associe chaque pictogramme à son nom !' },
     },
     {
-      id: 'pc3-picto', title: 'Que dit ce pictogramme ?', icon: '⚠️', engine: 'shooter', topic: 'Pictogrammes de danger',
+      id: 'pc3-picto', title: 'Que dit ce pictogramme ?', icon: 'shield', engine: 'shooter', topic: 'Pictogrammes de danger',
       params: { generate: pictoQuestion, count: 8, seconds: 15 },
     },
     {
-      id: 'pc3-hunt', title: 'L\'inspecteur sécurité', icon: '🕵️', engine: 'hunt', topic: 'Dangers des produits ménagers',
+      id: 'pc3-hunt', title: 'L\'inspecteur sécurité', icon: 'eye', engine: 'hunt', topic: 'Dangers des produits ménagers',
       params: { scenes: SCENES, count: 2 },
     },
     {
-      id: 'pc3-safety', title: 'Ne jamais mélanger !', icon: '🚫', engine: 'quiz', topic: 'Dangers des produits ménagers',
+      id: 'pc3-safety', title: 'Ne jamais mélanger !', icon: 'shield', engine: 'quiz', topic: 'Dangers des produits ménagers',
       params: { questions: SAFETY_QUIZ, count: 8 },
     },
     {
-      id: 'pc3-safe-order', title: 'Le bon réflexe', icon: '🧤', engine: 'order', topic: 'Dangers des produits ménagers',
+      id: 'pc3-safe-order', title: 'Le bon réflexe', icon: 'shield', engine: 'order', topic: 'Dangers des produits ménagers',
       params: {
         count: 2,
         sequences: [
           { title: 'Utiliser un produit ménager en sécurité', steps: ['Lire l\'étiquette et les pictogrammes', 'Mettre des gants (et des lunettes si nécessaire)', 'Utiliser le produit seul, sans le mélanger, en aérant', 'Bien refermer et ranger hors de portée des enfants'], explain: 'Lire, se protéger, utiliser seul, ranger.' },
-          { title: 'Quelqu\'un a avalé un produit ménager', steps: ['Garder son calme et ne pas le faire vomir', 'Appeler le centre antipoison ou le 15 (112)', 'Donner le nom du produit (garder l\'emballage)', 'Suivre les conseils des secours'], explain: 'Ne pas faire vomir, ne rien faire boire, appeler les secours avec l\'emballage du produit.' },
+          { title: 'Quelqu\'un a avalé un produit ménager ; il est conscient et respire normalement', steps: ['Prévenir un adulte', 'Appeler le centre antipoison sans attendre', 'Donner le nom du produit (garder l\'emballage)', 'Suivre les consignes données au téléphone'], explain: 'Ne pas faire vomir et ne rien faire boire. En cas de détresse, appeler le <b>15</b> ou le <b>112</b>.' },
         ],
       },
     },
     {
-      id: 'pc3-tube', title: 'Le tube mystère', icon: '🧪', engine: 'tube', topic: 'Liquides non miscibles',
+      id: 'pc3-tube', title: 'Le tube mystère', icon: 'flask', engine: 'tube', topic: 'Liquides non miscibles',
       params: { liquids: LIQUIDS, sets: SETS, count: 4 },
     },
     {
-      id: 'pc3-dens', title: 'Qui flotte ?', icon: '🛟', engine: 'quiz', topic: 'Liquides non miscibles',
+      id: 'pc3-dens', title: 'Qui flotte ?', icon: 'shield', engine: 'quiz', topic: 'Liquides non miscibles',
       params: { questions: DENSITY_QUIZ, count: 6 },
     },
     {
-      id: 'pc3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Sécurité et liquides (révision)', boss: true,
+      id: 'pc3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Sécurité et liquides (révision)', boss: true,
       params: {
         parts: [
           { engine: 'quiz', params: { generate: pictoQuestion, count: 3 } },

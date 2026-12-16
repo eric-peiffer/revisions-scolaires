@@ -54,7 +54,7 @@ const COD_TAGS = [
 
 const COD_BINS = [
   { id: 'cod', label: 'COD', icon: '🎯', desc: 'verbe + qui ? quoi ? (sans préposition)' },
-  { id: 'coi', label: 'COI', icon: '🪝', desc: 'verbe + à qui ? de quoi ?… (avec préposition)' },
+  { id: 'coi', label: 'COI', icon: '🪝', desc: 'un complément construit avec à, de… ou repris par un pronom' },
 ];
 
 const COD_ITEMS = [
@@ -73,8 +73,8 @@ const COD_ITEMS = [
 const COD_QUIZ = [
   Q('Le COD répond à la question…', ['verbe + qui ? / quoi ? sans préposition', 'verbe + à qui ? / de quoi ?', 'où ? quand ? comment ?', "c'est… qui ?"],
     "Le <b>COD</b> se rattache <b>directement</b> au verbe, sans préposition : « Il mange (quoi ?) une pomme »."),
-  Q('Le COI se reconnaît car…', ['il est introduit par une préposition (à, de…)', "il est toujours en début de phrase", 'on peut le supprimer facilement', "il s'accorde avec le verbe"],
-    "Le <b>COI</b> est relié au verbe <b>indirectement</b>, par une préposition : « Il parle <b>à</b> sa sœur »."),
+  Q('Comment remplacer le COI dans « Il parle à sa sœur » ?', ['Il lui parle.', 'Il la parle.', 'Il parle elle.', 'Il parle sa sœur.'],
+    "On dit « parler <b>à</b> quelqu'un » : « à sa sœur » est COI. On peut le remplacer par le pronom <b>lui</b>, sans préposition visible."),
 ];
 
 // ---------- 3. L'attribut du sujet ----------
@@ -93,7 +93,7 @@ const ATTR_TAGS = [
 
 const ATTR_BINS = [
   { id: 'attribut', label: 'Attribut du sujet', icon: '🪞', desc: "après être, sembler, devenir, rester…" },
-  { id: 'cod', label: 'COD', icon: '🎯', desc: 'après un verbe d\'action' },
+  { id: 'cod', label: 'COD', icon: '🎯', desc: 'complément relié directement au verbe' },
 ];
 
 const ATTR_ITEMS = [
@@ -114,8 +114,8 @@ const ATTR_QUIZ = [
     "Les verbes d'état : <b>être, paraître, sembler, devenir, demeurer, rester, avoir l'air</b>. Ils relient le sujet à son attribut."),
   Q("L'attribut du sujet donne…", ['une caractéristique du sujet', "le lieu de l'action", "le moment de l'action", 'ce que le sujet mange'],
     "L'<b>attribut</b> dit comment est (ou ce qu'est) le sujet : « Le ciel est <b>gris</b> »."),
-  Q('Dans « Les fées sont gentilles », pourquoi « gentilles » prend-il -les ?', ['Il s\'accorde avec le sujet « fées »', 'Il s\'accorde avec le verbe', 'Il est toujours au pluriel', 'Il s\'accorde avec un COD'],
-    "L'attribut s'accorde avec le <b>sujet</b> : les fées (féminin pluriel) → gentill<b>es</b>."),
+  Q('Pourquoi écrit-on « gentilles » dans « Les fées sont gentilles » ?', ['Il s\'accorde avec le sujet « les fées »', 'Il s\'accorde avec le verbe', 'Il est toujours au pluriel', 'Il s\'accorde avec un COD'],
+    "L'attribut s'accorde avec le <b>sujet</b> : les fées (féminin pluriel) → gentill<b>e</b> (féminin), gentille<b>s</b> (pluriel)."),
   Q('Dans « Il est devenu <b>pilote</b> », « pilote » est…', ['attribut du sujet', 'COD', 'COI', 'complément circonstanciel'],
     "« Devenir » est un verbe d'état : il = pilote. C'est un <b>attribut du sujet</b>."),
 ];
@@ -160,14 +160,14 @@ const CC_QUIZ = [
     "« Zoé range sa chambre <b>le soir</b> » : le CC de temps se déplace. « Sa chambre » est le COD, il reste après le verbe."),
   Q('« Avec prudence » est un CC de…', ['manière', 'lieu', 'temps'],
     "Il répond à la question <b>comment ?</b> : CC de manière."),
-  Q('Quelle question pose-t-on pour trouver un CC de lieu ?', ['Où ?', 'Quand ?', 'Comment ?', 'Qui ?'],
-    "Le CC de <b>lieu</b> répond à « où ? » : « <b>dans la forêt</b> »."),
+  Q('Dans « Les enfants jouent dans la forêt », que précise le CC « dans la forêt » ?', ['Le lieu', 'Le moment', 'La manière', 'Le sujet'],
+    "« <b>Dans la forêt</b> » situe la scène : c'est un CC de lieu. Ici, on peut aussi le déplacer en début de phrase."),
 ];
 
 // ---------- 5. Groupe nominal et phrase complexe ----------
 
 const GN_TAGS = [
-  T('Un [énorme] dragon garde le trésor.', "Touche l'adjectif épithète.", "<b>Énorme</b> est collé au nom « dragon », sans verbe entre eux : adjectif <b>épithète</b>."),
+  T('Un [énorme] dragon garde le trésor.', "Touche l'adjectif épithète.", "<b>Énorme</b> qualifie « dragon » à l'intérieur du groupe nominal « un énorme dragon » : c'est une <b>épithète</b>."),
   T('Elle porte une robe [de bal].', 'Touche le complément du nom (tout le groupe).', "Une robe de quoi ? <b>de bal</b> : le complément du nom est introduit par une préposition."),
   T('Le château [du roi] domine la ville.', 'Touche le complément du nom (tout le groupe).', "Le château de qui ? <b>du roi</b> (= de + le roi) : complément du nom « château »."),
   T('Une fée [bienveillante] apparaît.', "Touche l'adjectif épithète.", "<b>Bienveillante</b> suit directement le nom « fée » : épithète."),
@@ -196,8 +196,8 @@ const PHRASE_ITEMS = [
 
 const GN_QUIZ = [
   Q('Combien de propositions dans « Il court, il saute, il rit » ?', ['3', '1', '2', '4'],
-    "Une proposition par <b>verbe conjugué</b> : court, saute, rit → 3 propositions juxtaposées."),
-  Q('Des propositions séparées par une virgule ou un point-virgule sont…', ['juxtaposées', 'coordonnées', 'subordonnées'],
+    "Dans cet exemple, chaque <b>verbe conjugué</b> a son sujet : « il court », « il saute », « il rit » → 3 propositions juxtaposées."),
+  Q('Deux propositions indépendantes séparées seulement par une virgule ou un point-virgule sont…', ['juxtaposées', 'coordonnées', 'subordonnées'],
     "Sans mot de liaison, seulement une ponctuation : propositions <b>juxtaposées</b>."),
   Q('Dans « Il pleut mais je sors », les propositions sont…', ['coordonnées', 'juxtaposées', 'subordonnées'],
     "Elles sont reliées par la conjonction de coordination « mais » : <b>coordonnées</b>."),
@@ -205,22 +205,22 @@ const GN_QUIZ = [
     "Elle commence par « que » et dépend du verbe « sais » : proposition <b>subordonnée</b>."),
   Q('Dans « un chapeau <b>de paille</b> », « de paille » est…', ['complément du nom', 'adjectif épithète', 'COD', 'CC de lieu'],
     "Il complète le nom « chapeau » grâce à la préposition « de » : <b>complément du nom</b>."),
-  Q("L'adjectif épithète est placé…", ['juste à côté du nom', "après un verbe d'état", 'toujours en début de phrase', 'après une préposition'],
-    "L'<b>épithète</b> est collée au nom (avant ou après). Après un verbe d'état, l'adjectif est attribut."),
+  Q("Dans quel groupe « gentil » est-il épithète ?", ['un chien très gentil', 'le chien est gentil', 'le chien semble gentil', 'le chien reste gentil'],
+    "Dans « un chien très gentil », <b>gentil</b> qualifie le nom dans le groupe nominal. Avec « est », « semble » et « reste », il est attribut du sujet."),
 ];
 
 export default {
   id: 'fr-ch2', subject: 'francais', title: 'Chapitre 2 – Les fonctions dans la phrase', short: 'Ch. 2',
   lessons: [
     {
-      id: '6e-fr2-sujet', title: 'Le sujet et le verbe', icon: '👑', engine: 'mix', topic: 'Sujet et verbe',
+      id: '6e-fr2-sujet', title: 'Le sujet et le verbe', icon: 'trophy', engine: 'mix', topic: 'Sujet et verbe',
       params: { parts: [
         { engine: 'tagger', params: { items: SUJET_TAGS, count: 7 } },
         { engine: 'quiz', params: { questions: SUJET_QUIZ, count: 3 } },
       ] },
     },
     {
-      id: '6e-fr2-cod-coi', title: 'COD ou COI ?', icon: '🎯', engine: 'mix', topic: 'COD et COI',
+      id: '6e-fr2-cod-coi', title: 'COD ou COI ?', icon: 'target', engine: 'mix', topic: 'COD et COI',
       params: { parts: [
         { engine: 'quiz', params: { questions: COD_QUIZ, count: 2 } },
         { engine: 'tagger', params: { items: COD_TAGS, count: 6 } },
@@ -228,7 +228,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr2-attribut', title: "L'attribut du sujet", icon: '🪞', engine: 'mix', topic: 'Attribut du sujet',
+      id: '6e-fr2-attribut', title: "L'attribut du sujet", icon: 'shapes', engine: 'mix', topic: 'Attribut du sujet',
       params: { parts: [
         { engine: 'tagger', params: { items: ATTR_TAGS, count: 5 } },
         { engine: 'sort', params: { prompt: 'Attribut du sujet ou COD ?', bins: ATTR_BINS, items: ATTR_ITEMS, perRound: 6 } },
@@ -236,7 +236,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr2-cc', title: 'Où ? Quand ? Comment ?', icon: '📍', engine: 'mix', topic: 'Compléments circonstanciels',
+      id: '6e-fr2-cc', title: 'Où ? Quand ? Comment ?', icon: 'pin', engine: 'mix', topic: 'Compléments circonstanciels',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'Quel complément circonstanciel est souligné ?', bins: CC_BINS, items: CC_ITEMS, perRound: 6 } },
         { engine: 'tagger', params: { items: CC_TAGS, count: 4 } },
@@ -244,7 +244,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr2-gn-phrase', title: 'Groupe nominal et phrase complexe', icon: '🧩', engine: 'mix', topic: 'Expansions du nom, phrase simple et complexe',
+      id: '6e-fr2-gn-phrase', title: 'Groupe nominal et phrase complexe', icon: 'grid', engine: 'mix', topic: 'Expansions du nom, phrase simple et complexe',
       params: { parts: [
         { engine: 'tagger', params: { items: GN_TAGS, count: 4 } },
         { engine: 'sort', params: { prompt: 'Phrase simple ou complexe ?', bins: PHRASE_BINS, items: PHRASE_ITEMS, perRound: 6 } },
@@ -252,7 +252,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Fonctions dans la phrase (révision)',
+      id: '6e-fr2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Fonctions dans la phrase (révision)',
       params: { parts: [
         { engine: 'tagger', params: { items: [...SUJET_TAGS, ...COD_TAGS, ...ATTR_TAGS, ...GN_TAGS], count: 5 } },
         { engine: 'sort', params: { prompt: 'Quel complément circonstanciel est souligné ?', bins: CC_BINS, items: CC_ITEMS, perRound: 4 } },

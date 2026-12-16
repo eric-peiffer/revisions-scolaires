@@ -7,10 +7,11 @@ import { evaluate } from '../js/engines/priorities.js';
 import { genPriorities, genShift, genOrdre, genProblem } from '../js/content/6e/maths/ch6.js';
 import { enLettres } from '../js/content/6e/maths/outils.js';
 import { genLine } from '../js/content/6e/maths/ch1.js';
-import { genFracLine, genCompareFrac } from '../js/content/6e/maths/ch2.js';
+import { genCalcFrac, genFracLine, genCompareFrac } from '../js/content/6e/maths/ch2.js';
 import { genCalc, genBuild } from '../js/content/6e/maths/ch4.js';
 import { genSym } from '../js/content/6e/maths/ch5.js';
-import { genConv } from '../js/content/6e/maths/ch7.js';
+import { genConv, genPerim, genVol } from '../js/content/6e/maths/ch7.js';
+import { genTableau } from '../js/content/6e/maths/ch8.js';
 import { imageOf } from '../js/engines/grid.js';
 import { tokenize } from '../js/engines/tagger.js';
 import { conjugate, genTable, genConjQuestion, VERBS, TENSES } from '../js/content/6e/francais/conjugaison.js';
@@ -30,7 +31,7 @@ for (const l of allLessons()) {
     const q = eng.sample({ topic: l.topic, ...l.params });
     if (!q || !q.prompt || !q.explain) { fail(`${l.id}: question without prompt/explain`); break; }
     if (q.kind === 'mcq') {
-      if (!(q.answer >= 0 && q.answer < q.choices.length)) fail(`${l.id}: bad answer index`);
+      if (!Number.isInteger(q.answer) || !(q.answer >= 0 && q.answer < q.choices.length)) fail(`${l.id}: bad answer index`);
       const texts = q.choices.map((c) => strip(c) || c);
       if (new Set(texts).size !== texts.length) { fail(`${l.id}: duplicate choices in "${strip(q.prompt)}": ${texts.join(' | ')}`); break; }
       if (q.choices.length < 2) { fail(`${l.id}: fewer than 2 choices in "${strip(q.prompt)}"`); break; }
@@ -85,6 +86,7 @@ for (let i = 0; i < 2000; i++) {
   const { x, op, p } = genShift();
   const r = op === '×' ? x * p : x / p;
   if (!(r > 0)) fail(`shift ${x} ${op} ${p}`);
+  if (op === '÷' && p < 1) fail(`shift divides by a non-integer: ${x} ${op} ${p}`);
 }
 
 // 5. order of magnitude: the expected choice is the closest (log scale) to the exact value
@@ -114,7 +116,7 @@ for (let i = 0; i < 2000; i++) {
 });
 
 // 8. hand-written banks: every item explained, MCQ valid without duplicates; ≥ 15 items per lesson
-//    in the new physique-chimie / SVT chapters (the boss "Défi" mixes are exempt).
+//    in chapters with hand-written banks; new challenges reuse those banks.
 const LEGACY = new Set(['pc-ch2', 'pc-ch3']);
 const SORTLIKE = new Set(['sort', 'catch', 'nest', 'shooter', 'quiz', undefined]);
 function checkBank(id, p, engine) {
@@ -126,7 +128,7 @@ function checkBank(id, p, engine) {
     if (!q.prompt || !q.explain) fail(`${id}: question without prompt/explain`);
     if (q.kind === 'mcq') {
       const texts = q.choices.map((c) => strip(c) || c);
-      if (!(q.answer >= 0 && q.answer < q.choices.length)) fail(`${id}: bad answer index in "${strip(q.prompt)}"`);
+      if (!Number.isInteger(q.answer) || !(q.answer >= 0 && q.answer < q.choices.length)) fail(`${id}: bad answer index in "${strip(q.prompt)}"`);
       if (new Set(texts).size !== texts.length) fail(`${id}: duplicate choices in "${strip(q.prompt)}"`);
       if (q.choices.length < 2) fail(`${id}: fewer than 2 choices in "${strip(q.prompt)}"`);
     } else if (q.kind === 'num') {
@@ -201,24 +203,47 @@ function checkTextItems(id, p, engine) {
     } else if (engine === 'builder') {
       if (!it.prompt || !it.answer || it.answer.split(/\s+/).length < 2) fail(`${id}: builder item incomplete: ${it.answer}`);
       if ((it.extra || []).some((w) => it.answer.split(/\s+/).includes(w))) fail(`${id}: builder decoy already in the answer: ${it.answer}`);
+      const tiles = [...it.answer.split(/\s+/), ...(it.extra || [])].map((w) => w.replace(/’/g, "'"));
+      for (const alt of it.alts || []) {
+        const remaining = tiles.slice();
+        const reachable = alt.trim().replace(/’/g, "'").split(/\s+/).every((word) => {
+          const index = remaining.indexOf(word);
+          if (index === -1) return false;
+          remaining.splice(index, 1);
+          return true;
+        });
+        if (!reachable) fail(`${id}: builder alternative cannot be assembled: ${alt}`);
+      }
     } else if (engine === 'listen') {
-      if (!it.say || !Array.isArray(it.choices) || !(it.answer >= 0 && it.answer < it.choices.length)) fail(`${id}: listen item incomplete: ${it.say}`);
+      if (!it.say || !Array.isArray(it.choices) || !Number.isInteger(it.answer) || !(it.answer >= 0 && it.answer < it.choices.length)) fail(`${id}: listen item incomplete: ${it.say}`);
       else if (new Set(it.choices.map(strip)).size !== it.choices.length) fail(`${id}: listen duplicate choices: ${it.say}`);
     }
   }
   return n;
 }
-const NEW_SUBJECTS = ['pc', 'svt', 'hgemc', 'francais', 'anglais'];
+const ADDED_SUBJECTS = ['technologie', 'education-musicale', 'arts-plastiques'];
+const HAND_WRITTEN_SUBJECTS = ['pc', 'svt', 'hgemc', 'francais', 'anglais', ...ADDED_SUBJECTS];
+const subjectIds = new Set(allChapters('6e').map((c) => c.subjectInfo.id));
+for (const id of ADDED_SUBJECTS) {
+  if (!subjectIds.has(id)) fail(`6e: missing subject ${id}`);
+}
 for (const l of allLessons()) {
   const n = checkBank(l.id, l.params || {}, l.engine);
-  const newSci = NEW_SUBJECTS.includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id) && !l.params?.generate;
-  if (newSci && !l.boss && n < 15) fail(`${l.id}: only ${n} hand-written items (≥ 15 expected)`);
+  const handWritten = HAND_WRITTEN_SUBJECTS.includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id) && !l.params?.generate;
+  const checkMinimum = handWritten && (!l.boss || ADDED_SUBJECTS.includes(l.chapter.subjectInfo.id));
+  if (checkMinimum && n < 15) fail(`${l.id}: only ${n} hand-written items (≥ 15 expected)`);
   if (!l.topic) fail(`${l.id}: lesson without topic`);
 }
 // every chapter ends with a boss "Défi du chapitre"
 for (const c of allChapters()) {
   const last = c.lessons.at(-1);
   if (!last?.boss) fail(`${c.id}: last lesson is not a « Défi du chapitre »`);
+  if (ADDED_SUBJECTS.includes(c.subjectInfo.id)) {
+    const regular = c.lessons.filter((l) => !l.boss).length;
+    if (regular < 3 || regular > 6 || regular !== c.lessons.length - 1) {
+      fail(`${c.id}: expected 3–6 regular lessons and one challenge`);
+    }
+  }
 }
 
 // 9. new maths generators: answers recomputed independently from the prompt
@@ -227,6 +252,29 @@ for (const c of allChapters()) {
   const known = { 80: 'quatre-vingts', 81: 'quatre-vingt-un', 71: 'soixante-et-onze', 200: 'deux-cents', 201: 'deux-cent-un', 1000: 'mille', 2000000: 'deux-millions', 3040200: 'trois-millions-quarante-mille-deux-cents' };
   for (const [n, w] of Object.entries(known)) if (enLettres(Number(n)) !== w) fail(`enLettres(${n}) = ${enLettres(Number(n))}`);
   const UL = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+  const random = Math.random;
+  try {
+    // First draw a flat 2.1 / 5.2 / 7.3 triangle, then a valid one.
+    const draws = [0.5, 0, ...[21, 52, 73, 21, 52, 72].map((x) => (x - 14.5) / 66)];
+    Math.random = () => draws.shift();
+    const q = genPerim();
+    if (q.answer !== 14.5) fail(`genPerim accepted flat triangle: ${q.prompt}`);
+
+    Math.random = () => 0.99;
+    const stack = genVol();
+    const [, width, height] = stack.visual.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
+    for (const [, points] of stack.visual.matchAll(/points="([^"]+)"/g)) {
+      if (points.split(' ').some((point) => {
+        const [x, y] = point.split(',').map(Number);
+        return x <= 0 || y <= 0 || x >= width || y >= height;
+      })) {
+        fail('genVol clips the largest stack');
+        break;
+      }
+    }
+  } finally {
+    Math.random = random;
+  }
   for (let i = 0; i < 500; i++) {
     const q = genConv();
     const m = strip(q.prompt).match(/Convertis : ([\d\s,]+) (\w+) = … (\w+)/);
@@ -234,11 +282,38 @@ for (const c of allChapters()) {
     if (Math.abs(exp - q.answer) > 1e-6 * Math.max(1, exp)) fail(`genConv ${strip(q.prompt)} → ${q.answer}`);
   }
   for (let i = 0; i < 500; i++) {
+    const q = genTableau();
+    let expected;
+    if (q.visual) {
+      const [xs, ys] = [...q.visual.matchAll(/<tr>(.*?)<\/tr>/g)]
+        .map((row) => [...row[1].matchAll(/<td>(.*?)<\/td>/g)].map((cell) => parse(cell[1])));
+      expected = ys[0] * xs.at(-1) / xs[0];
+    } else {
+      const [, n, total, m] = q.prompt.match(/^(\d+) cahiers identiques coûtent ([\d,]+) €. Combien coûtent (\d+)/);
+      expected = parse(total) * Number(m) / Number(n);
+    }
+    if (Math.abs(q.answer - expected) > 1e-9) fail(`genTableau ${q.answer}, expected ${expected}: ${q.visual || q.prompt}`);
+  }
+  for (let i = 0; i < 500; i++) {
     const q = genCompareFrac();
     const nums = [...q.prompt.matchAll(/<span class="frac"><span>(\d+)<\/span><i>\/<\/i><span>(\d+)<\/span><\/span>/g)].map((x) => Number(x[1]) / Number(x[2]));
     const v2 = nums.length === 2 ? nums[1] : 1;
     const sgn = Math.abs(nums[0] - v2) < 1e-12 ? '=' : nums[0] > v2 ? '>' : '<';
     if (q.choices[q.answer] !== sgn) fail(`genCompareFrac ${strip(q.prompt)} → ${q.choices[q.answer]}`);
+  }
+  for (let i = 0; i < 500; i++) {
+    const q = genCalcFrac();
+    const expression = strip(q.prompt).replace('Calcule : ', '');
+    const [left, op, right] = expression.split(' ');
+    const fraction = (s) => {
+      const [numerator, denominator = 1] = s.split('/').map(Number);
+      return numerator / denominator;
+    };
+    const a = fraction(left), b = fraction(right);
+    const expected = op === '+' ? a + b : op === '−' ? a - b : a * b;
+    const choices = q.choices.map((choice) => fraction(strip(choice)));
+    const correct = (value) => Math.abs(value - expected) < 1e-12;
+    if (!correct(choices[q.answer]) || choices.filter(correct).length !== 1) fail(`genCalcFrac ${expression}: ${choices}`);
   }
   for (let i = 0; i < 500; i++) {
     for (const g of [genLine, genFracLine]) {

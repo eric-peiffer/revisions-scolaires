@@ -3,6 +3,7 @@
 import { state, save, sfx, confetti, mascotSVG, el, parseNum, fmt, floatXP, shuffle, MASCOT_NAME, TEST_MODE } from './core.js';
 import { addXP, addToReview, grantBadge, checkBadges, refreshTopbar, touchStreak, liveStreak } from './progress.js';
 import { ENGINES } from './engines/index.js';
+import { icon, starsHTML } from './icons.js';
 
 export const HEARTS = 5;
 
@@ -80,7 +81,7 @@ export function renderQ(area, q, { reveal = true } = {}) {
  */
 function revealVisual(fb) {
   requestAnimationFrame(() => {
-    const figs = document.querySelectorAll('.stage svg');
+    const figs = document.querySelectorAll('.stage svg:not(.icon)');
     const v = document.querySelector('.stage .reveal') || figs[figs.length - 1]; // .reveal: the card just placed
     if (!v || !fb.isConnected) return;
     const r = v.getBoundingClientRect();
@@ -93,14 +94,17 @@ function revealVisual(fb) {
   });
 }
 
+let closeFeedback;
+export function dismissFeedback() { closeFeedback?.(); }
+
 export function showFeedback(container, ok, explain, { auto = false, title } = {}) {
   return new Promise((resolve) => {
     const t = title || (ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : OOPS[Math.floor(Math.random() * OOPS.length)]);
-    document.querySelectorAll('.feedback').forEach((x) => x.remove());
+    dismissFeedback();
     const fb = el(`<div class="feedback ${ok ? 'ok' : 'bad'}" role="dialog" aria-live="polite">
-      <div class="fb-head">${mascotSVG(ok ? 'happy' : 'sad')}<div class="title">${ok ? '✅' : '💡'} ${t}</div></div>
+      <div class="fb-head">${mascotSVG(ok ? 'happy' : 'sad')}<div class="title">${icon(ok ? 'check' : 'bulb')} ${t}</div></div>
       ${explain ? `<div class="explain">${!ok ? `<b>${MASCOT_NAME} t'explique :</b> ` : ''}${explain}</div>` : ''}
-      <button class="btn big fb-continue ${ok ? 'ok' : 'danger'}">Continuer ➜</button>
+      <button class="btn big fb-continue ${ok ? 'ok' : 'danger'}">Continuer ${icon('arrow')}</button>
     </div>`);
     document.body.appendChild(fb);
     document.body.classList.add('fb-open');
@@ -109,21 +113,25 @@ export function showFeedback(container, ok, explain, { auto = false, title } = {
     const finish = () => {
       if (done) return;
       done = true;
+      clearTimeout(keyTimer);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('hashchange', finish);
       fb.remove();
       document.body.classList.remove('fb-open');
+      closeFeedback = null;
       resolve();
     };
     const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); finish(); } };
-    setTimeout(() => window.addEventListener('keydown', onKey), 250);
+    const keyTimer = setTimeout(() => window.addEventListener('keydown', onKey), 250);
+    closeFeedback = finish;
     window.addEventListener('hashchange', finish); // leaving the screen closes the sheet
     fb.querySelector('.fb-continue').onclick = () => { sfx.click(); finish(); };
     if (auto && ok && !explain) setTimeout(finish, 1100);
   });
 }
 
-const heartsHTML = (n) => Array.from({ length: HEARTS }, (_, i) => `<span class="heart ${i < n ? '' : 'lost'}">❤️</span>`).join('');
+const heartsHTML = (n) => `<span class="sr-only">${Math.min(n, HEARTS)} cœurs sur ${HEARTS}</span>` +
+  Array.from({ length: HEARTS }, (_, i) => `<span class="heart ${i < n ? '' : 'lost'}">${icon('heart')}</span>`).join('');
 
 /**
  * Run a lesson. lesson = { id, title, icon, engine, params, topic, total?, boss? } (see docs/AJOUTER-UN-CHAPITRE.md).
@@ -138,11 +146,11 @@ export async function runLesson(app, lesson, onExit) {
   window.scrollTo(0, 0);
   const screen = el(`<div class="lesson">
     <div class="game-head">
-      <button class="icon-btn quit" title="Quitter" aria-label="Quitter">✖</button>
+      <button class="icon-btn quit" title="Retour au chapitre" aria-label="Quitter la leçon">${icon('back')}</button>
       <div class="progress"><div></div></div>
       ${lesson.boss ? `<span class="hearts" title="Vies">${heartsHTML(HEARTS)}</span>` : '<span class="retry-pill" title="Questions ratées, à revoir en fin de leçon" hidden></span>'}
     </div>
-    <div class="lesson-title"><span>${lesson.icon} ${lesson.title}</span><span class="combo">🔥 x0</span></div>
+    <div class="lesson-title"><h1 class="game-title">${icon(lesson.icon)} ${lesson.title}</h1><span class="combo"></span></div>
     <div class="stage"></div>
     <div class="fb-zone"></div>
   </div>`);
@@ -170,11 +178,11 @@ export async function runLesson(app, lesson, onExit) {
   window.addEventListener('hashchange', onLeave);
 
   const updateHud = () => {
-    comboEl.textContent = `🔥 x${combo}`;
+    comboEl.innerHTML = `${icon('flame')} <span class="sr-only">Combo : </span>×${combo}`;
     comboEl.classList.toggle('hot', combo >= 3);
     bar.style.width = Math.min(100, (total / expected) * 100) + '%';
     if (heartsEl) heartsEl.innerHTML = heartsHTML(hearts);
-    if (retryEl) { retryEl.hidden = !retry.length; retryEl.textContent = `🔁 ${retry.length}`; }
+    if (retryEl) { retryEl.hidden = !retry.length; retryEl.innerHTML = `${icon('review')} ${retry.length}`; }
   };
 
   const api = {
@@ -237,7 +245,7 @@ export async function runLesson(app, lesson, onExit) {
       api.check();
       const q = retry.shift();
       stage.innerHTML = '';
-      const banner = el(`<div class="mastery-banner">🔁 On revoit ce qui a été raté : réponds juste pour terminer la leçon ! <b>(${retry.length + 1} à revoir)</b></div>`);
+      const banner = el(`<div class="mastery-banner">${icon('review')} On revoit ce qui a été raté : réponds juste pour terminer la leçon ! <b>(${retry.length + 1} à revoir)</b></div>`);
       const area = el('<div class="mastery"></div>');
       if (TEST_MODE) area.dataset.testAnswer = q.kind === 'num' ? fmt(q.answer) : String(q.answer); // DOM test only
       stage.append(banner, area);
@@ -287,19 +295,19 @@ function showLessonEnd(app, r, onExit) {
   app.innerHTML = '';
   const res = el(`<div class="lesson-end">
     <div class="end-mascot">${mascotSVG(outOfHearts ? 'sleep' : stars >= 1 ? 'howl' : 'think')}</div>
-    <h1 class="end-title">${outOfHearts ? '💔 Défi perdu' : lesson.boss ? 'Défi réussi !' : 'Leçon terminée !'}</h1>
-    <div class="result-stars">${[1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : 'off'}" style="animation-delay:${i * 0.25}s">⭐</span>`).join('')}</div>
+    <h1 class="end-title">${outOfHearts ? 'Défi perdu' : lesson.boss ? 'Défi réussi !' : 'Leçon terminée !'}</h1>
+    <div class="result-stars">${starsHTML(stars)}</div>
     <div class="stat-cards">
-      <div class="stat-card xp"><div class="lbl">XP gagnés</div><div class="val">⚡ ${r.xpGained + bonus}</div></div>
-      <div class="stat-card acc"><div class="lbl">Précision</div><div class="val">🎯 ${Math.round(ratio * 100)} %</div></div>
-      <div class="stat-card time"><div class="lbl">Temps</div><div class="val">⏱️ ${mm}:${ss}</div></div>
-      <div class="stat-card combo-c"><div class="lbl">Meilleur combo</div><div class="val">🔥 ${r.bestCombo}</div></div>
+      <div class="stat-card xp"><div class="lbl">XP gagnés</div><div class="val">${icon('bolt')} ${r.xpGained + bonus}</div></div>
+      <div class="stat-card acc"><div class="lbl">Précision</div><div class="val">${icon('target')} ${Math.round(ratio * 100)} %</div></div>
+      <div class="stat-card time"><div class="lbl">Temps</div><div class="val">${icon('clock')} ${mm}:${ss}</div></div>
+      <div class="stat-card combo-c"><div class="lbl">Meilleur combo</div><div class="val">${icon('flame')} ${r.bestCombo}</div></div>
     </div>
-    ${streakUp ? `<div class="streak-up">🔥 Série : <b>${liveStreak()} jour${liveStreak() > 1 ? 's' : ''}</b> d'affilée !</div>` : ''}
-    <div class="bubble" style="margin:1rem auto;max-width:520px">${msg}${total - correct > 0 ? '<br><small>Les questions ratées t\'attendent dans <b>Révisions 🔁</b>.</small>' : ''}</div>
+    ${streakUp ? `<div class="streak-up">${icon('flame')} Série : <b>${liveStreak()} jour${liveStreak() > 1 ? 's' : ''}</b> d'affilée !</div>` : ''}
+    <div class="bubble" style="margin:1rem auto;max-width:520px">${msg}${total - correct > 0 ? '<br><small>Les questions ratées t’attendent dans <a href="#/review">Révisions</a>.</small>' : ''}</div>
     <div class="row center">
-      <button class="btn big again">🔄 ${outOfHearts ? 'Retenter le défi' : 'Rejouer'}</button>
-      <button class="btn big secondary home">🗺️ Parcours</button>
+      <button class="btn big again">${icon('review')} ${outOfHearts ? 'Retenter le défi' : 'Rejouer'}</button>
+      <button class="btn big secondary home">${icon('back')} Retour au chapitre</button>
     </div></div>`);
   app.appendChild(res);
   res.querySelector('.again').onclick = () => runLesson(app, lesson, onExit);

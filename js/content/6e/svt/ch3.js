@@ -7,36 +7,36 @@ const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer:
 // ---------- 1. Besoins des plantes vertes ----------
 
 const PLANT_LAB = [
-  { title: 'une plante à l\'obscurité', add: '🌱', into: 'On place un pot de jeunes plants de haricot dans un placard noir, et un autre pot identique près de la fenêtre. Même arrosage.', liquid: '#b8e994', anim: 'none', action: 'Attendre 2 semaines ▶️',
-    observe: 'Dans le placard, les plants sont jaunes, fragiles, puis meurent. Près de la fenêtre, ils sont verts et ont grandi.',
+  { title: 'une plante à l\'obscurité', add: '🌱', into: 'On compare deux pots identiques de jeunes haricots, à la même température et avec le même arrosage. Seul un des pots est éclairé.', liquid: '#b8e994', anim: 'none', action: 'Attendre 2 semaines',
+    observe: 'Sans lumière, les plants jaunissent et s\'affaiblissent. Avec la lumière, ils sont verts et ont grandi.',
     question: 'Que montre cette expérience ?',
     choices: ['La plante verte a besoin de lumière pour produire sa matière', 'La plante a besoin d\'obscurité', 'La plante n\'a pas besoin d\'eau', 'La couleur ne dépend de rien'], answer: 0,
     explain: "Seule la <b>lumière</b> change entre les deux pots : sans lumière, la plante verte ne peut pas fabriquer sa propre matière." },
-  { title: 'une plante sans eau', add: '🪴', into: 'Deux pots de géranium à la lumière : l\'un est arrosé, l\'autre jamais.', liquid: '#f6e58d', anim: 'none', action: 'Attendre 2 semaines ▶️',
+  { title: 'une plante sans eau', add: '🪴', into: 'Deux pots de géranium à la lumière : l\'un est arrosé, l\'autre jamais.', liquid: '#f6e58d', anim: 'none', action: 'Attendre 2 semaines',
     observe: 'Le géranium non arrosé a les feuilles flétries et sèches.',
     question: 'Que montre cette expérience ?',
     choices: ['La plante a besoin d\'eau', 'La plante a besoin d\'obscurité', 'La plante a besoin de sucre', 'Le pot était trop petit'], answer: 0,
     explain: "Seule l'<b>eau</b> change : la plante prélève l'eau du sol par ses racines." },
-  { title: 'eau pure ou eau avec sels minéraux', add: '🧂', into: 'Deux jeunes plants de maïs poussent les racines dans l\'eau, à la lumière : l\'un dans de l\'eau distillée, l\'autre dans de l\'eau avec des sels minéraux.', liquid: '#74b9ff', anim: 'dissolve', action: 'Attendre 3 semaines ▶️',
+  { title: 'eau pure ou eau avec sels minéraux', add: '🧂', into: 'Deux jeunes plants de maïs poussent les racines dans l\'eau, à la lumière : l\'un dans de l\'eau distillée, l\'autre dans de l\'eau avec des sels minéraux.', liquid: '#74b9ff', anim: 'dissolve', action: 'Attendre 3 semaines',
     observe: 'Le plant dans l\'eau distillée reste petit et pâle ; l\'autre est grand et vert.',
     question: 'Que montre cette expérience ?',
     choices: ['La plante a besoin de sels minéraux', 'La plante a besoin de sucre', 'L\'eau distillée est toxique', 'Les racines ne servent à rien'], answer: 0,
     explain: "Les <b>sels minéraux</b> dissous dans l'eau du sol sont indispensables à la plante (c'est ce qu'apportent les engrais)." },
-  { title: 'une plante privée de dioxyde de carbone', add: '🫙', into: 'Deux plantes à la lumière sous deux cloches : sous l\'une, un produit absorbe tout le dioxyde de carbone de l\'air.', liquid: '#dff9fb', anim: 'none', action: 'Attendre 2 semaines ▶️',
+  { title: 'une plante privée de dioxyde de carbone', add: '🫙', into: 'Deux plantes à la lumière sous deux cloches : sous l\'une, un produit absorbe tout le dioxyde de carbone de l\'air.', liquid: '#dff9fb', anim: 'none', action: 'Attendre 2 semaines',
     observe: 'La plante privée de dioxyde de carbone ne grossit pas ; l\'autre a grandi.',
     question: 'Que montre cette expérience ?',
     choices: ['La plante a besoin du dioxyde de carbone de l\'air', 'La plante a besoin d\'une cloche', 'Le dioxyde de carbone est un poison pour les plantes', 'La plante se nourrit de terre'], answer: 0,
     explain: "La plante prélève le <b>dioxyde de carbone</b> de l'air par ses feuilles pour fabriquer sa matière." },
-  { title: 'l\'élodée à la lumière', add: '🌿', into: 'On place une plante aquatique (l\'élodée) dans l\'eau, sous une lampe.', liquid: '#81ecec', anim: 'bubbles', action: 'Allumer la lampe ▶️',
+  { title: 'l\'élodée à la lumière', add: '🌿', into: 'On place une plante aquatique (l\'élodée) dans l\'eau, sous une lampe.', liquid: '#81ecec', anim: 'bubbles', action: 'Allumer la lampe',
     observe: 'Des petites bulles de gaz se dégagent des feuilles.',
-    question: 'Quel gaz l\'élodée rejette-t-elle à la lumière ?',
-    choices: ['Du dioxygène', 'Du dioxyde de carbone', 'De la vapeur de sel', 'De l\'air chaud de la lampe'], answer: 0,
-    explain: "À la lumière, la plante verte fabrique sa matière et rejette du <b>dioxygène</b>. Lampe éteinte, les bulles s'arrêtent." },
-  { title: 'l\'élodée dans le noir', add: '🌑', into: 'La même élodée est placée dans le noir complet.', liquid: '#2d3436', anim: 'none', action: 'Éteindre la lumière ▶️',
+    question: 'Que montrent les bulles à elles seules ?',
+    choices: ['Un gaz est libéré, mais les bulles ne suffisent pas à l\'identifier', 'Le gaz est forcément du dioxygène', 'Le gaz est forcément du dioxyde de carbone', 'L\'eau est en train de bouillir'], answer: 0,
+    explain: "Les bulles montrent qu'un gaz est libéré. À la lumière, la photosynthèse produit du <b>dioxygène</b> ; pour identifier le gaz ici, il faudrait un autre test." },
+  { title: 'l\'élodée dans le noir', add: '🌑', into: 'La même élodée est placée dans le noir complet.', liquid: '#2d3436', anim: 'none', action: 'Éteindre la lumière',
     observe: 'Plus aucune bulle ne se dégage.',
-    question: 'Que peut-on en conclure ?',
-    choices: ['Sans lumière, la plante ne produit plus de dioxygène : elle ne fabrique plus sa matière par photosynthèse', 'L\'élodée est morte instantanément', 'L\'eau est devenue solide', 'L\'élodée produit plus la nuit'], answer: 0,
-    explain: "La production de matière et de <b>dioxygène</b> par la plante verte a besoin de <b>lumière</b>." },
+    question: 'Comment interpréter cette observation ?',
+    choices: ['Elle est compatible avec l\'arrêt de la photosynthèse dans le noir', 'L\'élodée est morte instantanément', 'L\'eau est devenue solide', 'L\'élodée libère plus de bulles dans le noir'], answer: 0,
+    explain: "La photosynthèse a besoin de <b>lumière</b>. Ne plus voir de bulles est compatible avec son arrêt, mais cela ne mesure pas tous les échanges de gaz de la plante." },
 ];
 
 const PLANT_QUIZ = [
@@ -95,7 +95,7 @@ const ROLE_ITEMS = [
 
 const CHAINS = [
   { title: '🌿 Une chaîne de la prairie', steps: ['🌱 Herbe', '🦗 Criquet', '🦎 Lézard', '🦅 Faucon crécerelle'], explain: "L'herbe est mangée par le criquet, mangé par le lézard, mangé par le faucon." },
-  { title: '🌳 Une chaîne de la forêt', steps: ['🍃 Feuille de chêne', '🐛 Chenille', '🐦 Mésange', '🦅 Épervier'], explain: "Toute chaîne commence par un <b>producteur primaire</b> : la feuille de chêne." },
+  { title: '🌳 Une chaîne de la forêt', steps: ['🍃 Feuille de chêne', '🐛 Chenille', '🐦 Mésange', '🦅 Épervier'], explain: "Dans cette chaîne, la chenille mange une feuille du chêne, le <b>producteur primaire</b>." },
   { title: '🌊 Une chaîne de l\'étang', steps: ['🟢 Algues microscopiques', '🦐 Petits crustacés', '🐟 Gardon', 'Brochet'], explain: "Dans l'eau aussi, les <b>algues</b> sont les producteurs." },
   { title: '🌾 Une chaîne du champ', steps: ['🌾 Blé', '🐭 Mulot', '🐍 Couleuvre', '🦅 Circaète (aigle)'], explain: "Le blé est mangé par le mulot, mangé par la couleuvre, mangée par le circaète." },
   { title: '🥬 Une chaîne du jardin', steps: ['🥬 Salade', '🐌 Escargot', '🦔 Hérisson', '🦉 Grand-duc'], explain: "Le hérisson se régale d'escargots… et peut être mangé par le hibou grand-duc." },
@@ -148,18 +148,18 @@ const NET_SVG = `<svg viewBox="0 0 360 245" width="100%" style="max-width:360px;
 const NET_QUIZ = [
   { ...Q('Dans ce réseau, qui mange la mésange ?', ['Le renard et l\'épervier', 'Le criquet', 'L\'herbe', 'Le lapin'],
     "Deux flèches partent de la mésange : vers le <b>renard</b> et vers l'<b>épervier</b>."), visual: NET_SVG },
-  { ...Q('Combien de chaînes alimentaires différentes contient ce réseau ?', ['3', '2', '4', '6'],
+  { ...Q('Combien de chaînes complètes vont de l\'herbe jusqu\'au renard ou à l\'épervier dans ce réseau ?', ['3', '2', '4', '6'],
     "Herbe → Lapin → Renard ; Herbe → Criquet → Mésange → Renard ; Herbe → Criquet → Mésange → Épervier : <b>3 chaînes</b>."), visual: NET_SVG },
   { ...Q('Dans ce réseau, quel est le producteur primaire ?', ['L\'herbe', 'Le lapin', 'Le criquet', 'Le renard'],
     "Toutes les chaînes partent de l'<b>herbe</b>, plante verte."), visual: NET_SVG },
-  { ...Q('Si tous les criquets disparaissent, qui est le plus directement touché ?', ['La mésange', 'Le lapin', 'L\'herbe', 'Personne'],
+  { ...Q('Quel animal se nourrit de criquets sans autre proie représentée pour lui ?', ['La mésange', 'Le lapin', 'Le renard', 'L\'épervier'],
     "La mésange ne mange ici que des criquets : elle perd sa <b>seule nourriture</b> du réseau, et l'épervier en subira les conséquences."), visual: NET_SVG },
   Q('Qu\'est-ce qu\'un réseau trophique ?', ['Plusieurs chaînes alimentaires reliées entre elles', 'Une seule chaîne très longue', 'Un filet de pêche', 'La liste des plantes d\'un milieu'],
     "Dans la nature, un animal mange souvent plusieurs espèces : les chaînes s'entrecroisent en un <b>réseau trophique</b>."),
   Q('Que deviennent les feuilles mortes, les cadavres et les excréments ?', ['Ils sont décomposés par les décomposeurs', 'Ils restent intacts pour toujours', 'Ils deviennent des cailloux', 'Ils s\'envolent'],
     "Champignons, bactéries, vers de terre, cloportes… les <b>décomposeurs</b> les transforment peu à peu."),
-  Q('En quoi les décomposeurs transforment-ils la matière morte ?', ['En sels minéraux', 'En sucre', 'En plastique', 'En pétrole'],
-    "La matière morte est transformée en <b>sels minéraux</b>, qui retournent dans le sol."),
+  Q('Quelle substance utile aux plantes la décomposition peut-elle libérer dans le sol ?', ['Des sels minéraux', 'Du plastique', 'De l\'essence', 'Du verre'],
+    "La décomposition libère notamment des <b>sels minéraux</b> que les racines peuvent prélever."),
   Q('Qui réutilise les sels minéraux libérés par les décomposeurs ?', ['Les plantes vertes', 'Les renards', 'Les cailloux', 'Personne'],
     "Les <b>plantes vertes</b> puisent ces sels minéraux par leurs racines : la matière est recyclée."),
   Q('Pourquoi dit-on que la matière circule dans un écosystème ?', ['Elle passe des producteurs aux consommateurs, puis aux décomposeurs, et revient aux producteurs', 'Elle disparaît à chaque repas', 'Elle vient uniquement du Soleil', 'Elle ne bouge jamais'],
@@ -170,8 +170,8 @@ const NET_QUIZ = [
     "Le <b>compost</b> est le travail des décomposeurs : on obtient un terreau riche en sels minéraux."),
   Q('Les vers de terre, les cloportes et les collemboles vivent…', ['dans la litière et le sol', 'dans les nuages', 'au sommet des arbres seulement', 'dans l\'océan'],
     "Ces petits <b>décomposeurs</b> vivent dans la litière (couche de feuilles mortes) et le sol."),
-  Q('Le lapin mange de l\'herbe. Que devient la matière de l\'herbe ?', ['Une partie devient la matière du lapin, le reste est rejeté', 'Elle disparaît', 'Elle devient de la lumière', 'Elle retourne aussitôt dans l\'herbe'],
-    "En mangeant, le lapin construit son corps avec une <b>partie</b> de la matière ; le reste est rejeté (crottes) et décomposé."),
+  Q('Le lapin mange de l\'herbe. Que devient une partie de la matière qu’il assimile ?', ['Elle sert à construire et à renouveler son corps', 'Elle disparaît', 'Elle devient de la lumière', 'Elle retourne aussitôt dans l\'herbe'],
+    "Une partie de la matière assimilée sert à construire le corps du lapin. Il rejette aussi de la matière : par exemple du dioxyde de carbone en respirant."),
   Q('Un animal qui mange à la fois des végétaux et des animaux, comme le renard, permet de relier…', ['plusieurs chaînes dans un réseau', 'rien du tout', 'les décomposeurs à la lumière', 'les roches au soleil'],
     "Le renard mange des fruits, des lapins, des oiseaux : il relie plusieurs chaînes du <b>réseau</b>."),
   Q('Quel être vivant « ferme la boucle » de la matière ?', ['Le décomposeur', 'Le grand carnivore', 'L\'herbivore', 'Le producteur seulement'],
@@ -185,7 +185,7 @@ export default {
   short: 'Ch. 3',
   lessons: [
     {
-      id: 'svt3-besoins', title: 'Les besoins des plantes vertes', icon: '🌱', engine: 'mix', topic: 'Besoins des plantes vertes',
+      id: 'svt3-besoins', title: 'Les besoins des plantes vertes', icon: 'leaf', engine: 'mix', topic: 'Besoins des plantes vertes',
       params: {
         parts: [
           { engine: 'lab', params: { experiments: PLANT_LAB, count: 3 } },
@@ -194,11 +194,11 @@ export default {
       },
     },
     {
-      id: 'svt3-roles', title: 'Producteurs, consommateurs, décomposeurs', icon: '🍄', engine: 'sort', topic: 'Producteurs, consommateurs et décomposeurs',
+      id: 'svt3-roles', title: 'Producteurs, consommateurs, décomposeurs', icon: 'leaf', engine: 'sort', topic: 'Producteurs, consommateurs et décomposeurs',
       params: { bins: ROLE_BINS, items: ROLE_ITEMS, perRound: 8, prompt: 'Producteur primaire, consommateur ou décomposeur ? Range chaque carte !' },
     },
     {
-      id: 'svt3-chaines', title: 'Les chaînes alimentaires', icon: '🔗', engine: 'mix', topic: 'Chaînes alimentaires',
+      id: 'svt3-chaines', title: 'Les chaînes alimentaires', icon: 'review', engine: 'mix', topic: 'Chaînes alimentaires',
       params: {
         parts: [
           { engine: 'order', params: { sequences: CHAINS.map((c) => ({ ...c, title: `${c.title} : remets les maillons dans l'ordre (→ = « est mangé par »)` })), count: 3 } },
@@ -207,11 +207,11 @@ export default {
       },
     },
     {
-      id: 'svt3-reseaux', title: 'Réseaux et recyclage de la matière', icon: '♻️', engine: 'quiz', topic: 'Réseaux trophiques et circulation de la matière',
+      id: 'svt3-reseaux', title: 'Réseaux et recyclage de la matière', icon: 'review', engine: 'quiz', topic: 'Réseaux trophiques et circulation de la matière',
       params: { questions: NET_QUIZ, count: 8 },
     },
     {
-      id: 'svt3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Nutrition des végétaux et chaînes alimentaires (révision)', boss: true,
+      id: 'svt3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Nutrition des végétaux et chaînes alimentaires (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: ROLE_BINS, items: ROLE_ITEMS, perRound: 4 } },

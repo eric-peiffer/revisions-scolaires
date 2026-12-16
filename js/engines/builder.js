@@ -34,7 +34,7 @@ export default {
         <p class="muted" style="margin-top:-.4rem">Touche les mots dans l'ordre (touche un mot de ta phrase pour le retirer).</p>
         <div class="bd-line" aria-label="Ta phrase"></div>
         <div class="bd-pool">${tiles.map((t, i) => `<button type="button" class="bd-tok" data-i="${i}">${t}</button>`).join('')}</div>
-        <div class="row center" style="margin-top:.8rem"><button class="btn big bd-check" disabled>Vérifier ✔</button></div>
+        <div class="row center" style="margin-top:.8rem"><button class="btn big bd-check" disabled>Vérifier</button></div>
       </div>`);
       stage.appendChild(box);
       const line = box.querySelector('.bd-line');

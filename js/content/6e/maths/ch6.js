@@ -98,7 +98,7 @@ export function genShift() {
   for (;;) {
     const x = clean(rnd(1, 9999) / 10 ** rnd(0, 3));
     const p = pick([10, 100, 1000, 0.1, 0.01, 0.001]);
-    const op = pick(['×', '÷']);
+    const op = p < 1 ? '×' : pick(['×', '÷']);
     const res = clean(op === '×' ? x * p : x / p);
     const fits = (v) => v < 1e5 && v >= 1e-4 && Math.abs(Math.round(v * 1e4) - v * 1e4) < 1e-6;
     if (fits(x) && fits(res) && res !== x) return { x, op, p };
@@ -187,7 +187,7 @@ const PROBLEMS = [
   },
   () => {
     const n = pick([8, 5, 4]), unit = pick([0.85, 0.95, 1.2, 1.5]), total = clean(n * unit), m = pick([3, 6, 7]);
-    return { kind: 'mcq', prompt: `${n} croissants coûtent ${fmt(total)} €. On veut le prix de ${m} croissants. Quelle opération faut-il faire <b>en premier</b> ?`,
+    return { kind: 'mcq', prompt: `${n} croissants coûtent ${fmt(total)} €. Pour calculer le prix de ${m} croissants, tu cherches d'abord le <b>prix d'un seul croissant</b>. Quelle opération donne ce prix ?`,
       choices: [`${fmt(total)} ÷ ${n}`, `${fmt(total)} × ${n}`, `${fmt(total)} × ${m}`, `${fmt(total)} − ${n}`], answer: 0,
       explain: `On cherche d'abord le prix d'<b>un</b> croissant : on partage, donc ${fmt(total)} ÷ ${n} = ${fmt(clean(total / n))} €. Ensuite seulement on multiplie par ${m}.` };
   },
@@ -196,6 +196,16 @@ const PROBLEMS = [
     return { kind: 'mcq', prompt: `Un fleuriste a ${a} roses. Il fait des bouquets de ${b} roses. Pour savoir combien de bouquets il peut faire, quelle opération utilise-t-il ?`,
       choices: ['Une division euclidienne', 'Une multiplication', 'Une addition', 'Une soustraction'], answer: 0,
       explain: `On cherche « combien de fois ${b} dans ${a} » : c'est une <b>division euclidienne</b>. ${a} = ${b} × ${Math.floor(a / b)} + ${a % b} → ${Math.floor(a / b)} bouquets (et ${a % b} roses restantes).` };
+  },
+  () => {
+    const mass = rnd(2, 9), extra = rnd(1, 4);
+    return { kind: 'num', unit: 'kg', prompt: `Une balance est en équilibre. À gauche, trois sacs identiques et une masse de ${extra} kg ; à droite, ${3 * mass + extra} kg. Quelle est la masse d'un sac ?`, answer: mass,
+      explain: `Si on enlève ${extra} kg de chaque côté, la balance reste équilibrée. Les trois sacs font donc ${3 * mass} kg en tout : un sac fait ${3 * mass} ÷ 3 = <b>${mass} kg</b>.` };
+  },
+  () => {
+    const start = rnd(2, 6), step = rnd(2, 4);
+    return { kind: 'num', prompt: `Une frise a ${start} carreaux à l'étape 1, ${start + step} à l'étape 2 et ${start + 2 * step} à l'étape 3. À chaque étape on ajoute toujours le même nombre de carreaux. Combien y en aura-t-il à l'étape 8 ?`, answer: start + 7 * step,
+      explain: `On ajoute <b>${step} carreaux</b> à chaque étape. De l'étape 1 à l'étape 8, il y a 7 ajouts : ${start} + 7 × ${step} = <b>${start + 7 * step}</b>.` };
   },
 ];
 export const genProblem = () => ({ topic: 'Résolution de problèmes', ...pick(PROBLEMS)() });
@@ -208,31 +218,31 @@ export default {
   short: 'Ch. 6',
   lessons: [
     {
-      id: 'm6-mult', title: 'Multiplications posées', icon: '🔢', engine: 'posed-mult', topic: 'Multiplication posée',
+      id: 'm6-mult', title: 'Multiplications posées', icon: 'calculator', engine: 'posed-mult', topic: 'Multiplication posée',
       params: { rounds: [mult.int1, mult.int2, mult.decInt, mult.decInt, mult.decDec] },
     },
     {
-      id: 'm6-div', title: 'Divisions posées', icon: '➗', engine: 'posed-div', topic: 'Division posée',
+      id: 'm6-div', title: 'Divisions posées', icon: 'calculator', engine: 'posed-div', topic: 'Division posée',
       params: { rounds: [divEuclid1, divEuclid1, divEuclid2, divDecimal, divDecimal] },
     },
     {
-      id: 'm6-prio', title: 'Priorités opératoires', icon: '🎯', engine: 'priorities', topic: 'Priorités opératoires',
+      id: 'm6-prio', title: 'Priorités opératoires', icon: 'target', engine: 'priorities', topic: 'Priorités opératoires',
       params: { generate: genPriorities, count: 5 },
     },
     {
-      id: 'm6-ordre', title: 'Ordre de grandeur', icon: '🎈', engine: 'shooter', topic: 'Ordre de grandeur',
+      id: 'm6-ordre', title: 'Ordre de grandeur', icon: 'target', engine: 'shooter', topic: 'Ordre de grandeur',
       params: { generate: genOrdre, count: 10, seconds: 12 },
     },
     {
-      id: 'm6-shift', title: 'Le glisse-nombre', icon: '🛝', engine: 'shifter', topic: '× et ÷ par 10, 100, 1000 ; 0,1 ; 0,01 ; 0,001',
+      id: 'm6-shift', title: 'Le glisse-nombre', icon: 'chapters', engine: 'shifter', topic: 'Glisse-nombre : 10, 100, 1 000 et fractions décimales',
       params: { generate: genShift, count: 9, typedEvery: 3 },
     },
     {
-      id: 'm6-prob', title: 'Problèmes', icon: '🧩', engine: 'quiz', topic: 'Résolution de problèmes',
+      id: 'm6-prob', title: 'Problèmes', icon: 'grid', engine: 'quiz', topic: 'Résolution de problèmes',
       params: { generate: genProblem, count: 6 },
     },
     {
-      id: 'm6-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Calculs (révision du chapitre 6)', boss: true,
+      id: 'm6-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Calculs (révision du chapitre 6)', boss: true,
       params: {
         parts: [
           { engine: 'shooter', params: { generate: genOrdre, count: 3, seconds: 9 } },
@@ -248,8 +258,8 @@ export default {
 function genShiftQ() {
   const { x, op, p } = genShift();
   const s = Math.round(Math.log10(op === '×' ? p : 1 / p));
-  return { kind: 'num', topic: '× et ÷ par 10, 100, 1000 ; 0,1 ; 0,01 ; 0,001', prompt: `Calcule de tête : <b>${fmt(x)} ${op} ${fmt(p)}</b>`, answer: clean(x * 10 ** s),
-    explain: `${op} ${fmt(p)} fait glisser chaque chiffre de ${Math.abs(s)} rang${Math.abs(s) > 1 ? 's' : ''} vers la ${s > 0 ? 'gauche' : 'droite'}${p < 1 ? ` (${op} ${fmt(p)} revient à ${op === '×' ? '÷' : '×'} ${fmt(Math.round(1 / p))})` : ''} : <b>${fmt(clean(x * 10 ** s))}</b>.` };
+  return { kind: 'num', topic: 'Glisse-nombre : 10, 100, 1 000 et fractions décimales', prompt: `Calcule de tête : <b>${fmt(x)} ${op} ${fmt(p)}</b>`, answer: clean(x * 10 ** s),
+    explain: `${op} ${fmt(p)} fait glisser chaque chiffre de ${Math.abs(s)} rang${Math.abs(s) > 1 ? 's' : ''} vers la ${s > 0 ? 'gauche' : 'droite'}${p < 1 ? ` (multiplier par ${fmt(p)} revient à diviser par ${fmt(Math.round(1 / p))})` : ''} : <b>${fmt(clean(x * 10 ** s))}</b>.` };
 }
 function genPrioQ() {
   const expr = genPriorities();

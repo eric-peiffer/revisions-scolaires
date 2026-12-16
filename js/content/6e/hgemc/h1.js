@@ -89,7 +89,7 @@ const NEO_QUIZ = [
     'La <b>domestication</b> transforme peu à peu des espèces animales élevées par les humains (chèvre, mouton, bœuf…).'),
   Q('Quelles céréales cultive-t-on d\'abord au Proche-Orient ?', ['Le blé et l\'orge', 'Le maïs', 'Le riz', 'La pomme de terre'],
     'Le <b>blé</b> et l\'<b>orge</b> poussaient à l\'état sauvage dans le Croissant fertile : on les a cultivés en premier.'),
-  Q('L\'agriculture arrive en Gaule (la future France) vers…', ['-6 000', '-30 000', '-500', '1 000'],
+  Q('Les débuts de l\'agriculture sur le territoire de la France actuelle datent d\'environ…', ['-6 000', '-30 000', '-500', '1 000'],
     'Venue du Proche-Orient par migrations et échanges, l\'agriculture atteint notre territoire vers <b>-6 000</b>.'),
   Q('Jéricho est l\'un des plus anciens…', ['villages d\'agriculteurs', 'temples grecs', 'ports romains', 'châteaux forts'],
     '<b>Jéricho</b>, au Proche-Orient, est l\'un des plus vieux villages d\'agriculteurs (vers -9 000), entouré d\'un mur.'),
@@ -133,14 +133,14 @@ const ECRITURE_DOCS = [
   {
     title: 'L\'Égypte, un don du Nil',
     source: 'D\'après Hérodote, historien grec qui a visité l\'Égypte, Histoires, livre II, Ve siècle av. J.-C.',
-    text: '« L\'Égypte est un <b>don du Nil</b>. Chaque été, le fleuve sort de son lit et inonde les champs. Quand l\'eau se retire, elle laisse une terre noire et grasse. Les paysans n\'ont plus qu\'à semer, puis ils attendent la moisson. »',
+    text: 'Hérodote présente les terres autour du Nil comme un <b>don du fleuve</b>. Dans l\'Égypte antique, chaque été, le Nil sort de son lit et inonde les champs. Quand l\'eau se retire, elle laisse un dépôt fertile appelé limon. Les paysans peuvent alors semer.',
     questions: [
       Q('Comment appelle-t-on la montée du Nil chaque été ?', ['La crue', 'La marée', 'La sécheresse', 'La tempête'],
         'Chaque été, le Nil déborde : c\'est la <b>crue</b>. Elle apporte l\'eau et le limon fertile.'),
-      Q('Pourquoi Hérodote dit-il « un don du Nil » ?', ['Sans le Nil, l\'Égypte serait un désert', 'Le Nil offre de l\'or', 'Le Nil est un dieu grec', 'Le Nil sépare deux pays'],
+      Q('Pourquoi parle-t-on d\'un don du Nil ?', ['Le Nil permet de cultiver ses rives malgré le désert environnant', 'Le Nil offre de l\'or', 'Le Nil est un dieu grec', 'Le Nil sépare deux pays'],
         'Autour, c\'est le désert : seule la vallée arrosée par le <b>Nil</b> permet de cultiver et de nourrir l\'Égypte.'),
-      Q('Qui est l\'auteur de ce texte ?', ['Un historien grec, Hérodote', 'Un pharaon', 'Un scribe de Babylone', 'Un archéologue moderne'],
-        '<b>Hérodote</b>, historien grec du Ve siècle av. J.-C., a voyagé en Égypte et décrit ce qu\'il a vu.'),
+      Q('De quel historien grec le document reprend-il une idée ?', ['Hérodote', 'Homère', 'Périclès', 'Hannibal'],
+        'Le document est une reformulation inspirée des <b>Histoires</b> d\'Hérodote, un historien grec du Ve siècle av. J.-C.'),
     ],
   },
   {
@@ -189,7 +189,7 @@ const H1_EVENTS = [
   { label: 'Peintures de la grotte de Lascaux', year: -18000, date: 'vers 18 000 av. J.-C.', explain: 'Les chasseurs du Paléolithique ont peint <b>Lascaux</b> il y a environ 20 000 ans.' },
   { label: 'Débuts de l\'agriculture au Proche-Orient', year: -10000, date: 'vers 10 000 av. J.-C.', explain: 'C\'est le début du <b>Néolithique</b>, dans le Croissant fertile.' },
   { label: 'Village de Jéricho', year: -9000, date: 'vers 9 000 av. J.-C.', explain: '<b>Jéricho</b> est l\'un des tout premiers villages d\'agriculteurs sédentaires.' },
-  { label: 'Arrivée de l\'agriculture en Gaule', year: -6000, date: 'vers 6 000 av. J.-C.', explain: 'L\'agriculture se diffuse lentement depuis le Proche-Orient et atteint la Gaule vers <b>-6 000</b>.' },
+  { label: 'Débuts de l\'agriculture sur le territoire de la France actuelle', year: -6000, date: 'vers 6 000 av. J.-C.', explain: 'L\'agriculture se diffuse depuis le Proche-Orient et atteint le territoire de la France actuelle vers <b>6 000 av. J.-C.</b>.' },
   { label: 'Alignements de menhirs de Carnac', year: -4500, date: 'vers 4 500 av. J.-C.', explain: 'Les mégalithes de <b>Carnac</b> (Bretagne) sont dressés par des agriculteurs du Néolithique.' },
   { label: 'Premières écritures en Mésopotamie', year: -3500, date: 'vers 3 500 av. J.-C.', explain: 'Les tablettes d\'Uruk marquent le <b>début de l\'Histoire</b>.' },
   { label: 'Pyramide de Khéops', year: -2500, date: 'vers 2 500 av. J.-C.', explain: 'La grande <b>pyramide</b> de Gizeh est le tombeau du pharaon Khéops.' },
@@ -222,7 +222,7 @@ export default {
   id: 'hgemc-h1', subject: 'hgemc', title: "Histoire 1 – La longue histoire de l'humanité et des migrations", short: 'Hist. 1',
   lessons: [
     {
-      id: '6e-h1-premiers-hommes', title: 'Les premiers humains', icon: '🦴', engine: 'mix', topic: 'Les débuts de l\'humanité',
+      id: '6e-h1-premiers-hommes', title: 'Les premiers humains', icon: 'leaf', engine: 'mix', topic: 'Les débuts de l\'humanité',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: PREHISTOIRE_PAIRS, perGame: 5, prompt: 'Retrouve les paires : mot ↔ définition' } },
@@ -231,7 +231,7 @@ export default {
       },
     },
     {
-      id: '6e-h1-neolithique', title: 'La révolution néolithique', icon: '🌾', engine: 'mix', topic: 'La révolution néolithique',
+      id: '6e-h1-neolithique', title: 'La révolution néolithique', icon: 'leaf', engine: 'mix', topic: 'La révolution néolithique',
       params: {
         parts: [
           { engine: 'sort', params: { bins: NEO_BINS, items: NEO_ITEMS, perRound: 6, prompt: 'Paléolithique ou Néolithique ? Range chaque activité !' } },
@@ -240,7 +240,7 @@ export default {
       },
     },
     {
-      id: '6e-h1-ecriture', title: 'Premiers États, premières écritures', icon: '📜', engine: 'mix', topic: 'Premiers États, premières écritures',
+      id: '6e-h1-ecriture', title: 'Premiers États, premières écritures', icon: 'file', engine: 'mix', topic: 'Premiers États, premières écritures',
       params: {
         parts: [
           { engine: 'map', params: { title: 'Le Croissant fertile et l\'Égypte', svg: PROCHE_ORIENT_SVG, viewBox: MAP_VIEWBOX, places: ORIENT_PLACES, count: 4, r: 11 } },
@@ -250,7 +250,7 @@ export default {
       },
     },
     {
-      id: '6e-h1-reperes', title: 'Frise de la Préhistoire à l\'écriture', icon: '🕰️', engine: 'mix', topic: 'Repères : de la Préhistoire à l\'écriture',
+      id: '6e-h1-reperes', title: 'Frise de la Préhistoire à l\'écriture', icon: 'clock', engine: 'mix', topic: 'Repères : de la Préhistoire à l\'écriture',
       params: {
         parts: [
           { engine: 'order', params: { sequences: H1_SEQUENCES, count: 2 } },
@@ -260,7 +260,7 @@ export default {
       },
     },
     {
-      id: '6e-h1-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'La longue histoire de l\'humanité (révision)',
+      id: '6e-h1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'La longue histoire de l\'humanité (révision)',
       params: {
         parts: [
           { engine: 'sort', params: { bins: NEO_BINS, items: NEO_ITEMS, perRound: 4 } },

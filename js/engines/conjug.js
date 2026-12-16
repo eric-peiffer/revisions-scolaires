@@ -2,6 +2,7 @@
 // params: { generate: () => Table, count?: number of tables, topic? }
 //   Table = { title: 'chanter — présent', rows: [{ label: 'je', answer: 'chante', alts?: [], wrong: [forms] }], explain }
 //   wrong: plausible wrong forms (other persons, other tenses) used for the replay question (MCQ).
+import { icon } from '../icons.js';
 import { el, sfx } from '../core.js';
 import { mcq } from './util.js';
 import { accentBar, sameAnswer, txtInput } from '../textinput.js';
@@ -20,9 +21,9 @@ export default {
       const table = params.generate();
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
-        <div class="question">✍️ Conjugue : ${table.title}</div>
+        <div class="question">${icon('pen')} Conjugue : ${table.title}</div>
         <div class="conj-table">${table.rows.map((r, i) => `<label class="conj-row"><span class="conj-label">${r.label}</span>${txtInput(`data-i="${i}"`)}<span class="conj-fix"></span></label>`).join('')}</div>
-        <div class="row center" style="margin-top:.8rem"><button class="btn big txt-check">Vérifier ✔</button></div>
+        <div class="row center" style="margin-top:.8rem"><button class="btn big txt-check">Vérifier</button></div>
       </div>`);
       stage.appendChild(box);
       box.querySelector('.conj-table').after(accentBar(box));

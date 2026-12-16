@@ -1,6 +1,7 @@
 // Engine "tube": predict how non-miscible liquids settle in a test tube (the least dense floats on top).
 // params: { liquids: { key: {name, color, mass, unit?} }, sets: [[key, key, ...]], count?, intro?, topic? }
 //   name with its article ("l'huile"); mass = mass of the same volume (e.g. 1 L) used to compare densities.
+import { icon } from '../icons.js';
 import { el, sfx, shuffle, sample, makeDraggable, fmt, sleep } from '../core.js';
 import { mcq } from './util.js';
 
@@ -33,9 +34,9 @@ export default {
         <p class="muted" style="margin-top:-.4rem">Glisse chaque flacon dans une couche du tube (ou touche le flacon puis la couche).</p>
         <div class="lab">
           <div class="cards liquids" style="flex-direction:column;align-items:stretch;max-width:300px"></div>
-          <div class="tube-zone"><div class="tube">${set.map((_, i) => `<div class="layer empty" data-drop="${i}">${i === 0 ? '⬆️ haut' : i === set.length - 1 ? '⬇️ bas' : '…'}</div>`).join('')}</div></div>
+          <div class="tube-zone"><div class="tube">${set.map((_, i) => `<div class="layer empty" data-drop="${i}">${i === 0 ? `${icon('up')} haut` : i === set.length - 1 ? `${icon('down')} bas` : '…'}</div>`).join('')}</div></div>
         </div>
-        <div class="row center" style="margin-top:.8rem"><button class="btn big check" disabled>Verser et observer 🧪</button></div>
+        <div class="row center" style="margin-top:.8rem"><button class="btn big check" disabled>Verser et observer ${icon('flask')}</button></div>
       </div>`);
       stage.appendChild(box);
       const pool = box.querySelector('.liquids');
@@ -48,7 +49,7 @@ export default {
           const k = assign[i];
           ly.classList.toggle('empty', !k);
           ly.style.background = k ? L[k].color : '';
-          ly.innerHTML = k ? `<span class="lname">${cap(L[k].name)}</span>` : (i === 0 ? '⬆️ haut' : i === set.length - 1 ? '⬇️ bas' : '…');
+          ly.innerHTML = k ? `<span class="lname">${cap(L[k].name)}</span>` : (i === 0 ? `${icon('up')} haut` : i === set.length - 1 ? `${icon('down')} bas` : '…');
         });
         pool.querySelectorAll('.dcard').forEach((c) => { c.style.display = assign.includes(c.dataset.k) ? 'none' : ''; });
         btn.disabled = assign.includes(null);

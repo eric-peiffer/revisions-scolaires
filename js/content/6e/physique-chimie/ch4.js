@@ -24,7 +24,7 @@ const CURVE = chrono(Array.from({ length: 9 }, (_, i) => { const x = 20 + i * 32
 const TRAJ_BINS = [
   { id: 'rect', label: 'Rectiligne', icon: '📏', desc: 'une ligne droite' },
   { id: 'circ', label: 'Circulaire', icon: '⭕', desc: 'un cercle (ou un morceau de cercle)' },
-  { id: 'curv', label: 'Curviligne', icon: '〰️', desc: 'une ligne courbe qui n\'est pas un cercle' },
+  { id: 'curv', label: 'Courbe non circulaire', icon: '〰️', desc: 'une courbe qui ne suit pas un cercle' },
 ];
 
 const TRAJ_ITEMS = [
@@ -50,7 +50,7 @@ const TRAJ_ITEMS = [
 /* ---------- 2. Vitesse constante ou variable ---------- */
 const SPEED_QUIZ = [
   { kind: 'mcq', visual: UNIFORM, prompt: 'Les positions sont photographiées à intervalles de temps égaux. Comment varie la vitesse de la balle ?', choices: ['Elle est constante', 'Elle augmente', 'Elle diminue'], answer: 0,
-    explain: 'Les points sont <b>régulièrement espacés</b> : la balle parcourt la même distance pendant chaque intervalle. Sa vitesse est <b>constante</b>.' },
+    explain: 'Les points sont <b>régulièrement espacés</b> : la balle parcourt la même distance pendant chaque intervalle. Cela correspond à une vitesse constante dans ce modèle.' },
   { kind: 'mcq', visual: SPEEDUP, prompt: 'Les positions sont photographiées à intervalles de temps égaux. Comment varie la vitesse de la balle ?', choices: ['Elle augmente : la balle accélère', 'Elle diminue : la balle ralentit', 'Elle est constante'], answer: 0,
     explain: 'Les points sont de plus en plus <b>écartés</b> : à chaque intervalle, la balle va plus loin. Elle <b>accélère</b>.' },
   { kind: 'mcq', visual: SLOWDOWN, prompt: 'Les positions sont photographiées à intervalles de temps égaux. Comment varie la vitesse de la balle ?', choices: ['Elle diminue : la balle ralentit', 'Elle augmente : la balle accélère', 'Elle est constante'], answer: 0,
@@ -67,15 +67,15 @@ const SPEED_QUIZ = [
     explain: 'Au démarrage, la vitesse augmente : le mouvement est <b>accéléré</b>.' },
   { kind: 'mcq', prompt: 'Un vélo freine avant un stop. Son mouvement est…', choices: ['ralenti', 'accéléré', 'à vitesse constante'], answer: 0,
     explain: 'En freinant, la vitesse diminue : mouvement <b>ralenti</b>.' },
-  { kind: 'mcq', prompt: 'Une bille lâchée du haut d\'un immeuble tombe. Sa vitesse…', choices: ['augmente pendant la chute', 'diminue pendant la chute', 'reste la même'], answer: 0,
-    explain: 'Un objet qui tombe va de plus en plus vite : son mouvement est <b>accéléré</b>.' },
+  { kind: 'mcq', prompt: 'Une bille est lâchée sans vitesse initiale. Que fait sa vitesse au début de la chute ?', choices: ['Elle augmente', 'Elle diminue', 'Elle reste la même'], answer: 0,
+    explain: 'La bille part au repos et prend de la vitesse : son mouvement est <b>accéléré</b> au début de la chute.' },
   { kind: 'mcq', prompt: 'Une valise avance sur un tapis roulant d\'aéroport qui tourne toujours au même rythme. Sa vitesse est…', choices: ['constante', 'de plus en plus grande', 'de plus en plus petite'], answer: 0,
     explain: 'Le tapis avance toujours au même rythme : la valise parcourt la même distance chaque seconde, vitesse <b>constante</b>.' },
   { kind: 'mcq', prompt: 'Une balle roule sur l\'herbe puis s\'arrête toute seule. Son mouvement est…', choices: ['ralenti', 'accéléré', 'à vitesse constante'], answer: 0,
     explain: 'Elle va de moins en moins vite jusqu\'à s\'arrêter : mouvement <b>ralenti</b>.' },
   { kind: 'mcq', prompt: 'Sur une chronophotographie (photos prises à intervalles de temps égaux, mouvement de gauche à droite), que signifient des points de plus en plus rapprochés ?', choices: ['L\'objet ralentit', 'L\'objet accélère', 'L\'objet tourne en rond', 'L\'objet est immobile'], answer: 0,
     explain: 'Pendant le même temps, il parcourt moins de distance : il <b>ralentit</b>.' },
-  { kind: 'mcq', prompt: 'Pour savoir si une vitesse change sur une chronophotographie, il faut que les photos soient prises…', choices: ['à intervalles de temps égaux', 'n\'importe quand', 'seulement au début', 'par plusieurs appareils différents'], answer: 0,
+  { kind: 'mcq', prompt: 'Pour comparer les vitesses en regardant seulement les écarts entre positions, on prend les photos…', choices: ['à intervalles de temps égaux', 'n\'importe quand', 'seulement au début', 'par plusieurs appareils différents'], answer: 0,
     explain: 'Avec des <b>intervalles de temps égaux</b>, on peut comparer les distances parcourues entre deux images.' },
   { kind: 'mcq', prompt: 'Léo est assis dans un train qui roule. Par rapport à son siège, Léo est…', choices: ['immobile', 'en mouvement rectiligne', 'en mouvement accéléré'], answer: 0,
     explain: 'Léo ne bouge pas par rapport à son siège : il est <b>immobile</b> par rapport au train… mais en mouvement par rapport au quai ! Le mouvement dépend de l\'<b>observateur</b>.' },
@@ -85,59 +85,53 @@ const SPEED_QUIZ = [
 
 /* ---------- 3. Calculer une vitesse ---------- */
 const CALC_QUIZ = [
-  { kind: 'mcq', prompt: 'Quelle formule permet de calculer une vitesse ?', choices: ['v = d ÷ t', 'v = d × t', 'v = t ÷ d', 'v = d + t'], answer: 0,
-    explain: 'La vitesse, c\'est la <b>distance divisée par la durée</b> : v = d ÷ t.' },
+  { kind: 'mcq', prompt: 'Un objet se déplace à vitesse constante. Quelle formule donne sa vitesse ?', choices: ['v = d ÷ t', 'v = d × t', 'v = t ÷ d', 'v = d + t'], answer: 0,
+    explain: 'À vitesse constante, on divise la <b>distance parcourue</b> par la <b>durée</b> du trajet : v = d ÷ t.' },
   { kind: 'mcq', prompt: '« 50 km/h » se lit…', choices: ['50 kilomètres par heure', '50 kilomètres', '50 heures par kilomètre', '50 kilos par heure'], answer: 0,
     explain: 'km/h = <b>kilomètres par heure</b> : en 1 heure, on parcourt 50 km.' },
   { kind: 'mcq', prompt: 'Une voiture roule à 90 km/h. Cela veut dire que…', choices: ['en 1 heure, elle parcourt 90 km', 'en 90 heures, elle parcourt 1 km', 'elle a parcouru 90 km depuis son départ', 'elle pèse 90 kg'], answer: 0,
     explain: 'Une vitesse de 90 km/h, c\'est <b>90 km parcourus en 1 h</b> (si la vitesse reste constante).' },
-  { kind: 'num', prompt: 'Un cycliste parcourt 40 km en 2 h. Quelle est sa vitesse moyenne ?', answer: 20, unit: 'km/h',
+  { kind: 'num', prompt: 'À vitesse constante, un cycliste parcourt 40 km en 2 h. Quelle est sa vitesse ?', answer: 20, unit: 'km/h',
     explain: 'v = d ÷ t = 40 ÷ 2 = <b>20 km/h</b>.' },
-  { kind: 'num', prompt: 'Un train parcourt 600 km en 2 h. Quelle est sa vitesse moyenne ?', answer: 300, unit: 'km/h',
+  { kind: 'num', prompt: 'À vitesse constante, un train parcourt 600 km en 2 h. Quelle est sa vitesse ?', answer: 300, unit: 'km/h',
     explain: 'v = 600 ÷ 2 = <b>300 km/h</b> : c\'est la vitesse d\'un TGV !' },
-  { kind: 'num', prompt: 'Un coureur parcourt 100 m en 10 s. Quelle est sa vitesse moyenne ?', answer: 10, unit: 'm/s',
-    explain: 'v = 100 ÷ 10 = <b>10 m/s</b> : il parcourt <b>en moyenne</b> 10 m par seconde.' },
-  { kind: 'num', prompt: 'Un piéton marche 15 km en 3 h. Quelle est sa vitesse moyenne ?', answer: 5, unit: 'km/h',
+  { kind: 'num', prompt: 'Un robot parcourt 100 cm en 10 s à vitesse constante. Quelle est sa vitesse ?', answer: 10, unit: 'cm/s',
+    explain: 'v = 100 ÷ 10 = <b>10 cm/s</b> : le robot parcourt 10 cm par seconde.' },
+  { kind: 'num', prompt: 'Un piéton marche 15 km en 3 h à vitesse constante. Quelle est sa vitesse ?', answer: 5, unit: 'km/h',
     explain: 'v = 15 ÷ 3 = <b>5 km/h</b> : une vitesse de marche normale.' },
-  { kind: 'num', prompt: 'Une voiture roule à 80 km/h pendant 2 h. Quelle distance parcourt-elle ?', answer: 160, unit: 'km',
-    explain: 'En 1 h : 80 km. En 2 h : 2 × 80 = <b>160 km</b> (d = v × t).' },
-  { kind: 'num', prompt: 'Une voiture roule à 60 km/h pendant 30 min. Quelle distance parcourt-elle ?', answer: 30, unit: 'km',
-    explain: '30 min, c\'est une demi-heure : 60 ÷ 2 = <b>30 km</b>.' },
-  { kind: 'num', prompt: 'Combien de temps faut-il pour parcourir 150 km à 50 km/h ?', answer: 3, unit: 'h',
-    explain: 'Chaque heure, 50 km : 150 ÷ 50 = <b>3 h</b>.' },
-  { kind: 'num', prompt: 'Un nageur parcourt 50 m en 25 s. Quelle est sa vitesse moyenne ?', answer: 2, unit: 'm/s',
+  { kind: 'num', prompt: 'Une voiture parcourt 160 km en 2 h à vitesse constante. Quelle est sa vitesse ?', answer: 80, unit: 'km/h',
+    explain: '160 ÷ 2 = <b>80 km/h</b>.' },
+  { kind: 'num', prompt: 'Un chariot roule 20 m en 10 s à vitesse constante. Quelle est sa vitesse ?', answer: 2, unit: 'm/s',
+    explain: '20 ÷ 10 = <b>2 m/s</b>.' },
+  { kind: 'num', prompt: 'Un bus parcourt 150 km en 3 h à vitesse constante. Quelle est sa vitesse ?', answer: 50, unit: 'km/h',
+    explain: '150 ÷ 3 = <b>50 km/h</b>.' },
+  { kind: 'num', prompt: 'Un nageur maintient la même vitesse sur 50 m parcourus en 25 s. Quelle est sa vitesse ?', answer: 2, unit: 'm/s',
     explain: 'v = 50 ÷ 25 = <b>2 m/s</b>.' },
-  { kind: 'mcq', prompt: 'Le panneau indique « Paris 120 km ». Une voiture roule à 60 km/h. Combien de temps lui faut-il ?', choices: ['2 h', '1 h', '60 h', '30 min'], answer: 0,
-    explain: '60 km en 1 h, donc 120 km en <b>2 h</b>.' },
-  { kind: 'mcq', prompt: 'Qui est le plus rapide ? Alice : 30 km en 1 h. Ben : 50 km en 2 h.', choices: ['Alice (30 km/h)', 'Ben (25 km/h)', 'Ils vont à la même vitesse'], answer: 0,
+  { kind: 'mcq', prompt: 'Deux chariots avancent à vitesse constante et parcourent la même distance. Lequel est le plus rapide ?', choices: ['Celui qui met le moins de temps', 'Celui qui met le plus de temps', 'Ils ont toujours la même vitesse'], answer: 0,
+    explain: 'À distance égale, <b>plus la durée est courte, plus la vitesse est grande</b>.' },
+  { kind: 'mcq', prompt: 'Alice et Ben roulent chacun à vitesse constante. Alice : 30 km en 1 h. Ben : 50 km en 2 h. Qui est le plus rapide ?', choices: ['Alice (30 km/h)', 'Ben (25 km/h)', 'Ils vont à la même vitesse'], answer: 0,
     explain: 'Alice : 30 km/h. Ben : 50 ÷ 2 = 25 km/h. <b>Alice</b> est la plus rapide.' },
   { kind: 'mcq', prompt: '« m/s » se lit…', choices: ['mètres par seconde', 'minutes par seconde', 'mètres par semaine', 'mètres sur sol'], answer: 0,
     explain: 'm/s = <b>mètres par seconde</b> : la distance parcourue en 1 seconde.' },
-  { kind: 'num', prompt: 'Un escargot parcourt 6 m en 1 h. Quelle distance parcourt-il en 3 h, à la même vitesse ?', answer: 18, unit: 'm',
-    explain: '6 m chaque heure, donc 3 × 6 = <b>18 m</b> en 3 h. Pas très rapide !' },
+  { kind: 'num', prompt: 'Un escargot parcourt 18 m en 3 h à vitesse constante. Quelle est sa vitesse ?', answer: 6, unit: 'm/h',
+    explain: '18 ÷ 3 = <b>6 m/h</b>. Pas très rapide !' },
 ];
 
 function speedQuestion() {
-  const kind = pick(['kmh', 'kmh', 'ms', 'dist']);
+  const kind = pick(['kmh', 'kmh', 'ms']);
   if (kind === 'kmh') {
     const t = pick([2, 3, 4, 5]);
     const v = pick([4, 5, 15, 20, 25, 30, 50, 60, 70, 80, 90, 100, 120]);
     const d = v * t;
     const who = v <= 5 ? 'Un randonneur' : v <= 30 ? 'Un cycliste' : 'Une voiture';
-    return { kind: 'num', unit: 'km/h', topic: 'Calculer une vitesse', prompt: `${who} parcourt ${fmt(d)} km en ${t} h. Quelle est sa vitesse moyenne ?`,
+    return { kind: 'num', unit: 'km/h', topic: 'Calculer une vitesse', prompt: `${who} parcourt ${fmt(d)} km en ${t} h à vitesse constante. Quelle est sa vitesse ?`,
       answer: v, explain: `v = d ÷ t = ${fmt(d)} ÷ ${t} = <b>${v} km/h</b>.` };
   }
-  if (kind === 'ms') {
-    const t = pick([2, 4, 5, 10, 20]);
-    const v = pick([2, 3, 4, 5, 8, 10]);
-    const d = v * t;
-    return { kind: 'num', unit: 'm/s', topic: 'Calculer une vitesse', prompt: `Un chien court ${d} m en ${t} s. Quelle est sa vitesse moyenne ?`,
-      answer: v, explain: `v = d ÷ t = ${d} ÷ ${t} = <b>${v} m/s</b>.` };
-  }
-  const v = pick([5, 20, 30, 50, 60, 90, 110, 130]);
-  const t = pick([2, 3, 4]);
-  return { kind: 'num', unit: 'km', topic: 'Calculer une vitesse', prompt: `On roule à vitesse constante, ${v} km/h, pendant ${t} h. Quelle distance parcourt-on ?`,
-    answer: v * t, explain: `En 1 h : ${v} km. En ${t} h : ${t} × ${v} = <b>${fmt(v * t)} km</b> (d = v × t).` };
+  const t = pick([2, 4, 5, 10, 20]);
+  const v = pick([2, 3, 4, 5, 8, 10]);
+  const d = v * t;
+  return { kind: 'num', unit: 'm/s', topic: 'Calculer une vitesse', prompt: `Un chien court ${d} m en ${t} s à vitesse constante. Quelle est sa vitesse ?`,
+    answer: v, explain: `v = d ÷ t = ${d} ÷ ${t} = <b>${v} m/s</b>.` };
 }
 
 /* ---------- 4. Ordres de grandeur ---------- */
@@ -148,12 +142,12 @@ const MAGNITUDE_QUIZ = [
     explain: 'Un TGV roule à environ <b>300 km/h</b> sur les lignes à grande vitesse.' },
   { kind: 'mcq', prompt: 'Dans l\'air, le son se déplace à environ…', choices: ['340 m/s', '3 m/s', '300 000 km/s', '34 km/h'], answer: 0,
     explain: 'Le son va à environ <b>340 m/s</b> dans l\'air : environ 1 km en 3 secondes.' },
-  { kind: 'mcq', prompt: 'La lumière se déplace à environ…', choices: ['300 000 km/s', '340 m/s', '300 km/h', '1 000 km/h'], answer: 0,
-    explain: 'La lumière est ce qu\'il y a de plus rapide : environ <b>300 000 km par seconde</b> !' },
+  { kind: 'mcq', prompt: 'Dans le vide, la lumière se déplace à environ…', choices: ['300 000 km/s', '340 m/s', '300 km/h', '1 000 km/h'], answer: 0,
+    explain: 'Dans le vide, sa vitesse vaut environ <b>300 000 km par seconde</b> !' },
   { kind: 'mcq', prompt: 'Pendant un orage, on voit l\'éclair avant d\'entendre le tonnerre. Pourquoi ?', choices: ['La lumière va beaucoup plus vite que le son', 'Le son va plus vite que la lumière', 'Le tonnerre se produit après l\'éclair', 'Les yeux sont plus près du ciel que les oreilles'], answer: 0,
     explain: 'L\'éclair et le tonnerre se produisent en même temps, mais la <b>lumière</b> (300 000 km/s) arrive presque tout de suite, alors que le <b>son</b> (340 m/s) met plus de temps.' },
-  { kind: 'mcq', prompt: 'Quelle est la vitesse maximale autorisée sur autoroute en France (par temps sec) ?', choices: ['130 km/h', '13 km/h', '1 300 km/h', '50 km/h'], answer: 0,
-    explain: 'Sur autoroute, la vitesse est limitée à <b>130 km/h</b> (110 km/h par temps de pluie).' },
+  { kind: 'mcq', prompt: 'Quelle est la limite générale de vitesse sur autoroute en France par temps sec ?', choices: ['130 km/h', '13 km/h', '1 300 km/h', '50 km/h'], answer: 0,
+    explain: 'La limite générale est <b>130 km/h</b> ; la signalisation peut imposer moins. Sur les sections normalement limitées à 130, la limite est de 110 km/h par temps de pluie.' },
   { kind: 'mcq', prompt: 'Un avion de ligne vole à environ…', choices: ['900 km/h', '90 km/h', '9 km/h', '90 000 km/h'], answer: 0,
     explain: 'Un avion de ligne vole à environ <b>900 km/h</b>, trois fois plus vite qu\'un TGV.' },
   { kind: 'mcq', prompt: 'Un cycliste sur une route plate roule à environ…', choices: ['20 km/h', '2 km/h', '200 km/h', '2 000 km/h'], answer: 0,
@@ -192,19 +186,19 @@ export default {
   short: 'Ch. 4',
   lessons: [
     {
-      id: 'pc4-traj', title: 'Quelle trajectoire ?', icon: '〰️', engine: 'sort', topic: 'Trajectoires',
+      id: 'pc4-traj', title: 'Quelle trajectoire ?', icon: 'chart', engine: 'sort', topic: 'Trajectoires',
       params: { bins: TRAJ_BINS, items: TRAJ_ITEMS, perRound: 8, prompt: 'Rectiligne, circulaire ou curviligne ? Range chaque mouvement !' },
     },
     {
-      id: 'pc4-vitesse', title: 'Accélère ou ralentit ?', icon: '📸', engine: 'quiz', topic: 'Vitesse constante ou variable',
+      id: 'pc4-vitesse', title: 'Accélère ou ralentit ?', icon: 'file', engine: 'quiz', topic: 'Vitesse constante ou variable',
       params: { questions: SPEED_QUIZ, count: 8 },
     },
     {
-      id: 'pc4-calcul', title: 'Calculer une vitesse', icon: '⏱️', engine: 'quiz', topic: 'Calculer une vitesse',
+      id: 'pc4-calcul', title: 'Calculer une vitesse', icon: 'clock', engine: 'quiz', topic: 'Calculer une vitesse',
       params: { questions: CALC_QUIZ, generate: speedQuestion, generateRatio: 0.4, count: 8 },
     },
     {
-      id: 'pc4-ordres', title: 'Du plus lent au plus rapide', icon: '🚀', engine: 'mix', topic: 'Ordres de grandeur de vitesses',
+      id: 'pc4-ordres', title: 'Du plus lent au plus rapide', icon: 'bolt', engine: 'mix', topic: 'Ordres de grandeur de vitesses',
       params: {
         parts: [
           { engine: 'order', params: { sequences: MAGNITUDE_ORDER, count: 2 } },
@@ -213,7 +207,7 @@ export default {
       },
     },
     {
-      id: 'pc4-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Les mouvements (révision)', boss: true,
+      id: 'pc4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Les mouvements (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: TRAJ_BINS, items: TRAJ_ITEMS, perRound: 4 } },

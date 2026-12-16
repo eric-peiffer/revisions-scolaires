@@ -71,18 +71,21 @@ export function genProba() {
       `Toutes les boules ont la même chance d'être tirées. Il y a ${tot} boules en tout, dont ${ns[i]} ${cols[i][0]} : la probabilité est <b>${ns[i]}/${tot}</b>${g > 1 ? ` (= ${ns[i] / g}/${tot / g})` : ''}. Nombre de cas favorables sur nombre de cas possibles.`);
   }
   if (kind === 'de') {
-    const [desc, n] = pick([['un nombre pair', 3], ['un 6', 1], ['un nombre plus grand que 4', 2], ['un nombre inférieur ou égal à 4', 4], ['un multiple de 3', 2], ['un 7', 0], ['un nombre entre 1 et 6', 6]]);
+    const [desc, n] = pick([['un nombre pair', 3], ['un 6', 1], ['un nombre plus grand que 4', 2], ['un nombre inférieur ou égal à 4', 4], ['un multiple de 3', 2], ['un 7', 0], ['un nombre de 1 à 6 inclus', 6]]);
     return mcqOf(T_PRO, `On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir <b>${desc}</b> ?`, n === 0 ? '0' : n === 6 ? '1' : frt(n, 6),
       [[1, 6], [n + 1, 6], [6 - n, 6], [1, 1], [0, 1], [n, 3]].filter(([a, d], k, all) => a * 6 !== d * n && a <= d && all.findIndex(([a2, d2]) => a2 * d === a * d2) === k).map(([a, d]) => (d === 1 ? String(a) : frt(a, d))),
       `Les 6 faces ont la même chance. ${n === 0 ? 'Aucune face ne convient : l\'événement est <b>impossible</b>, sa probabilité est 0.' : n === 6 ? 'Toutes les faces conviennent : l\'événement est <b>certain</b>, sa probabilité est 1.' : `${n} face${n > 1 ? 's' : ''} sur 6 convien${n > 1 ? 'nent' : 't'} : la probabilité est <b>${n}/6</b>.`}`);
   }
   if (kind === 'echelle') {
     const [ev, ans] = pick([
-      ['Il neigera à Marseille un 15 août.', 'Très peu probable'], ['Le soleil se lèvera demain.', 'Certain'], ['Obtenir « pile » en lançant une pièce.', 'Une chance sur deux'],
-      ['Obtenir 8 avec un dé à 6 faces.', 'Impossible'], ['Tirer une boule rouge dans un sac qui ne contient que des boules rouges.', 'Certain'],
-      ['Ne pas obtenir 6 en lançant un dé.', 'Très probable'], ['Tirer un cœur dans un jeu de 32 cartes (8 cœurs).', 'Peu probable'], ['Obtenir un nombre pair avec un dé.', 'Une chance sur deux'],
+      ['Obtenir « pile » en lançant une pièce équilibrée.', 'Une chance sur deux'],
+      ['Obtenir 8 avec un dé numéroté de 1 à 6.', 'Impossible'],
+      ['Tirer une boule rouge dans un sac qui ne contient que des boules rouges.', 'Certain'],
+      ['Ne pas obtenir 6 en lançant un dé équilibré numéroté de 1 à 6.', 'Plus d’une chance sur deux sans être certain'],
+      ['Tirer au hasard un cœur dans un jeu de 32 cartes (8 cœurs).', 'Moins d’une chance sur deux sans être impossible'],
+      ['Obtenir un nombre pair avec un dé équilibré numéroté de 1 à 6.', 'Une chance sur deux'],
     ]);
-    return mcqOf(T_PRO, `Où placer cet événement sur l'échelle des probabilités ? <i>${ev}</i>`, ans, shuffle(['Impossible', 'Très peu probable', 'Peu probable', 'Une chance sur deux', 'Très probable', 'Certain'].filter((x) => x !== ans)),
+    return mcqOf(T_PRO, `Où placer cet événement sur l'échelle des probabilités ? <i>${ev}</i>`, ans, shuffle(['Impossible', 'Moins d’une chance sur deux sans être impossible', 'Une chance sur deux', 'Plus d’une chance sur deux sans être certain', 'Certain'].filter((x) => x !== ans)),
       `Une probabilité est un nombre <b>entre 0 (impossible) et 1 (certain)</b>. 1/2 : une chance sur deux. Ici : <b>${ans.toLowerCase()}</b>.`);
   }
   return pick([
@@ -90,6 +93,7 @@ export function genProba() {
     { kind: 'mcq', topic: T_PRO, prompt: 'Un événement impossible a pour probabilité…', choices: ['0', '1', '1/2', '100'], answer: 0, explain: 'Impossible = probabilité <b>0</b>.' },
     { kind: 'mcq', topic: T_PRO, prompt: 'On lance une pièce équilibrée 5 fois : elle tombe 5 fois sur « pile ». Au 6<sup>e</sup> lancer, la probabilité d\'obtenir « face » est…', choices: ['1/2', 'plus grande que 1/2', 'plus petite que 1/2', '1'], answer: 0, explain: 'La pièce n\'a <b>pas de mémoire</b> : à chaque lancer, pile et face ont toujours la même chance, 1/2.' },
     { kind: 'mcq', topic: T_PRO, prompt: 'Que veut dire « équiprobable » ?', choices: ['toutes les issues ont la même chance', 'une issue est certaine', 'aucune issue n\'est possible', 'les issues sont rangées dans l\'ordre'], answer: 0, explain: '« Équi » = égal : chaque issue a <b>la même probabilité</b>, comme les faces d\'un dé équilibré.' },
+    { kind: 'mcq', topic: T_PRO, prompt: 'Une pièce équilibrée a donné 508 fois « pile » en 1 000 lancers. Que montre ce résultat ?', choices: ['La fréquence observée est proche de 1/2', 'La probabilité de « pile » devient 508/1 000', 'La pièce donnera toujours 508 « pile » sur 1 000 lancers', 'La fréquence observée est exactement 1/2'], answer: 0, explain: '508/1 000 = 0,508, proche de 0,5. Sur beaucoup de lancers, la fréquence est souvent proche de la probabilité, <b>sans être forcément égale</b>.' },
   ]);
 }
 
@@ -161,7 +165,7 @@ const genRobotMix = () => (Math.random() < 0.7 ? genRobot() : pick(ALGO_BANK));
 /* ---------- programmes à remettre dans l'ordre (order engine) ---------- */
 const ORDER_PROGS = [
   { title: 'Remets les blocs dans l\'ordre pour que le chat dessine un <b>carré de côté 50</b> (à chaque tour, il avance d\'abord, puis il tourne).', steps: ['quand le drapeau est cliqué', 'stylo en position d\'écriture', 'répéter 4 fois', 'avancer de 50 pas', 'tourner de 90 degrés'], explain: 'On commence par l\'événement de départ, on pose le stylo, puis on répète 4 fois « avancer, tourner de 90° » : 4 côtés égaux et 4 angles droits.' },
-  { title: 'Remets dans l\'ordre le programme qui fait <b>dire bonjour</b> puis avancer le lutin.', steps: ['quand le drapeau est cliqué', 'aller à x : 0 y : 0', 'dire « Bonjour ! » pendant 2 secondes', 'avancer de 100 pas'], explain: 'Un programme commence par un <b>événement</b> (drapeau), puis on place le lutin à son point de départ, et les actions s\'enchaînent dans l\'ordre voulu.' },
+  { title: 'Remets dans l\'ordre le programme : le lutin <b>se place à l’origine</b>, dit bonjour, puis avance.', steps: ['quand le drapeau est cliqué', 'aller à x : 0 y : 0', 'dire « Bonjour ! » pendant 2 secondes', 'avancer de 100 pas'], explain: 'Un programme commence par un <b>événement</b> (drapeau), puis on place le lutin à son point de départ, et les actions s\'enchaînent dans l\'ordre voulu.' },
   { title: 'Remets dans l\'ordre le programme qui dessine un <b>triangle équilatéral</b> (à chaque tour, il avance d\'abord, puis il tourne).', steps: ['quand le drapeau est cliqué', 'stylo en position d\'écriture', 'répéter 3 fois', 'avancer de 80 pas', 'tourner de 120 degrés'], explain: 'Pour un triangle équilatéral, on répète 3 fois « avancer, tourner de 120° » (le lutin tourne de l\'angle <b>extérieur</b> : 180 − 60 = 120°).' },
 ];
 
@@ -171,11 +175,11 @@ export default {
   title: 'Chapitre 9 – Données, probabilités et programmation',
   short: 'Ch. 9',
   lessons: [
-    { id: 'm9-donnees', title: 'Tableaux et graphiques', icon: '📊', engine: 'quiz', topic: T_DON, params: { generate: genDonnees, count: 8 } },
-    { id: 'm9-proba', title: 'Probabilités', icon: '🎲', engine: 'shooter', topic: T_PRO, params: { generate: genProba, count: 8, seconds: 18 } },
-    { id: 'm9-robot', title: 'Programmer le robot', icon: '🤖', engine: 'quiz', topic: T_ALG, params: { generate: genRobotMix, count: 7 } },
-    { id: 'm9-blocs', title: 'Blocs dans l\'ordre', icon: '🧩', engine: 'order', topic: T_ALG, params: { sequences: ORDER_PROGS, count: 3 } },
-    { id: 'm9-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Données, probabilités et programmation (révision du chapitre 9)', boss: true,
+    { id: 'm9-donnees', title: 'Tableaux et graphiques', icon: 'chart', engine: 'quiz', topic: T_DON, params: { generate: genDonnees, count: 8 } },
+    { id: 'm9-proba', title: 'Probabilités', icon: 'shapes', engine: 'shooter', topic: T_PRO, params: { generate: genProba, count: 8, seconds: 18 } },
+    { id: 'm9-robot', title: 'Programmer le robot', icon: 'bolt', engine: 'quiz', topic: T_ALG, params: { generate: genRobotMix, count: 7 } },
+    { id: 'm9-blocs', title: 'Blocs dans l\'ordre', icon: 'grid', engine: 'order', topic: T_ALG, params: { sequences: ORDER_PROGS, count: 3 } },
+    { id: 'm9-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Données, probabilités et programmation (révision du chapitre 9)', boss: true,
       params: { parts: [
         { engine: 'shooter', params: { generate: genProba, count: 3, seconds: 14 } },
         { engine: 'order', params: { sequences: ORDER_PROGS, count: 1 } },

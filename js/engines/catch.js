@@ -1,5 +1,6 @@
 // Engine "catch": cards fall from the sky; catch the right ones with the basket, let the others fall.
-// params: { goal: string, basket?: emoji, items: [{label, good: bool, explain}], duration?: seconds, yes: string, no: string, topic? }
+// params: { goal: string, basket?: icon name, items: [{label, good: bool, explain}], duration?: seconds, yes: string, no: string, topic? }
+import { icon } from '../icons.js';
 import { el, sfx, shuffle } from '../core.js';
 import { mcq } from './util.js';
 
@@ -15,9 +16,9 @@ export default {
     stage.innerHTML = '';
     const box = el(`<div class="panel pop-in">
       <div class="question">${params.goal}</div>
-      <p class="muted" style="margin-top:-.4rem">Déplace le panier avec le doigt, la souris ou les flèches ⬅️ ➡️. Laisse tomber les autres cartes !</p>
-      <div class="catch-hud"><span class="c-score">✔ 0</span><span class="c-left">Cartes : ${total}</span></div>
-      <div class="catch-area"><div class="basket">${params.basket || '🧺'}</div></div>
+      <p class="muted" style="margin-top:-.4rem">Déplace le panier avec le doigt, la souris ou les touches fléchées. Laisse tomber les autres cartes !</p>
+      <div class="catch-hud"><span class="c-score">Réussies : 0</span><span class="c-left">Cartes : ${total}</span></div>
+      <div class="catch-area"><div class="basket">${icon(params.basket || 'basket')}</div></div>
       <div class="c-log muted" style="margin-top:.5rem;min-height:2.6em"></div>
     </div>`);
     stage.appendChild(box);
@@ -79,10 +80,10 @@ export default {
             else {
               mistakes.push(f.it);
               if (caught) sfx.bad();
-              log.innerHTML = `❌ <b>${f.it.label}</b> ${f.it.good ? `fallait l'attraper (${params.yes})` : `n'est pas « ${params.yes} »`}.`;
+              log.innerHTML = `${icon('close')} <b>${f.it.label}</b> ${f.it.good ? `fallait l'attraper (${params.yes})` : `n'est pas « ${params.yes} »`}.`;
             }
-            if (ok && caught) log.innerHTML = `✅ <b>${f.it.label}</b> : ${params.yes} !`;
-            box.querySelector('.c-score').textContent = `✔ ${score}`;
+            if (ok && caught) log.innerHTML = `${icon('check')} <b>${f.it.label}</b> : ${params.yes} !`;
+            box.querySelector('.c-score').textContent = `Réussies : ${score}`;
             box.querySelector('.c-left').textContent = `Cartes : ${total - done}`;
           }
         }

@@ -20,7 +20,7 @@ const CHARACTER_PAIRS = [
   M('🧌', 'giant', "<b>giant</b> = un géant (comme dans Jack and the Beanstalk)."),
   M('🧚', 'fairy', "<b>fairy</b> = une fée. Un conte de fées = a fairy tale."),
   M('🏹', 'bow and arrow', "<b>bow and arrow</b> = un arc et une flèche, l'arme de Robin Hood."),
-  M('🗡️', 'sword', "<b>sword</b> = une épée (Excalibur). Le « w » est muet : « sord »."),
+  M('🗡️', 'sword', "<b>sword</b> = une épée (Excalibur). Le « w » est muet : /sɔːd/ en anglais britannique de référence."),
   M('🏰', 'castle', "<b>castle</b> = un château fort. Le « t » est muet."),
   M('🐺', 'wolf', "<b>wolf</b> = un loup (le grand méchant loup = the Big Bad Wolf)."),
 ];
@@ -38,8 +38,8 @@ const LEGEND_QUIZ = [
     "<b>Merlin</b> est un <b>wizard</b> (magicien) qui conseille Arthur."),
   Q("Les chevaliers d'Arthur se réunissent autour de…", ["the Round Table", "the Square Table", "the Big Bed", "the Golden Chair"],
     "La <b>Round Table</b> (Table ronde) : ronde pour que tous les chevaliers soient égaux."),
-  Q("Le château du roi Arthur s'appelle…", ["Camelot", "Buckingham", "Edinburgh", "Sherwood"],
-    "Selon la légende, Arthur règne à <b>Camelot</b>."),
+  Q("Dans de nombreuses versions de la légende, où se trouve la cour du roi Arthur ?", ["Camelot", "Buckingham", "Edinburgh", "Sherwood"],
+    "Dans ces versions, Arthur règne à <b>Camelot</b>."),
   Q("Le monstre du Loch Ness, surnommé « Nessie », vivrait…", ["in a lake in Scotland", "in a forest in England", "in a castle in Wales", "in the river Thames"],
     "Selon la légende, <b>Nessie</b> vit dans le <b>Loch Ness</b>, un lac d'Écosse. Personne n'a jamais prouvé qu'il existe !"),
   Q("Comment le jeune Arthur devient-il roi, selon la légende ?", ["He pulls a sword from a stone.", "He kills a giant.", "He finds a golden egg.", "He marries a witch."],
@@ -61,8 +61,8 @@ const TALE_LISTEN = [
     "<b>just right</b> = juste comme il faut, parfait."),
   L("Jack climbs the beanstalk.", ['🌱 Jack grimpe le long du haricot géant.', '🐄 Jack vend sa vache.', '🪓 Jack coupe le haricot.', '🌱 Jack plante des haricots.'],
     "Dans <b>Jack and the Beanstalk</b>, Jack grimpe (climbs) jusqu'au château du géant."),
-  L("Fee-fi-fo-fum! I smell an Englishman!", ['🧌 Le géant sent l\'odeur d\'un humain.', '🧙 Le sorcier lance un sort.', '🐺 Le loup a très faim.', '👸 La reine appelle ses gardes.'],
-    "C'est la célèbre phrase du <b>giant</b> dans Jack and the Beanstalk : il « sent » (smell) un humain !"),
+  L("Fee-fi-fo-fum! I smell an Englishman!", ['🧌 Le géant sent l\'odeur d\'un Anglais.', '🧙 Le sorcier lance un sort.', '🐺 Le loup a très faim.', '👸 La reine appelle ses gardes.'],
+    "Dans Jack and the Beanstalk, <b>I smell</b> signifie « je sens » et <b>an Englishman</b> signifie « un Anglais »."),
   L("The goose lays golden eggs.", ['🥚 L\'oie pond des œufs d\'or.', '🐔 La poule pond des œufs blancs.', '🥚 Le géant mange des œufs.', '🪙 Jack trouve des pièces d\'or.'],
     "<b>goose</b> = oie (pluriel irrégulier : geese), <b>golden eggs</b> = des œufs d'or."),
   L("And they lived happily ever after.", ['💖 Et ils vécurent heureux pour toujours.', '💔 Et ils se séparèrent.', '😴 Et ils dormirent cent ans.', '🏃 Et ils partirent très loin.'],
@@ -90,7 +90,7 @@ const TALE_BUILDER = [
 
 const PAST_DICTEE = [
   D("Robin Hood [was] a brave archer.", "être, au passé", ["were", "is", "be"],
-    "Sujet singulier au passé : <b>was</b>."),
+    "<b>Was</b> s'emploie ici avec he. Avec you, même pour une seule personne, on dit <b>were</b>."),
   D("The knights [were] very strong.", "être, au passé", ["was", "are", "be"],
     "<b>The knights</b> est pluriel : <b>were</b>."),
   D("Once upon a time, there [were] three little pigs.", "il y avait (plusieurs)", ["was", "are", "is"],
@@ -158,7 +158,7 @@ const FEST_ITEMS = [
   { label: 'Christmas crackers', icon: '🎁', bin: 'xmas', explain: "Les <b>crackers</b> sont des papillotes qu'on tire à deux : elles claquent et contiennent une couronne en papier et une blague." },
   { label: 'Christmas pudding', icon: '🍮', bin: 'xmas', explain: "Le <b>Christmas pudding</b> est un gâteau aux fruits secs servi à Noël." },
   { label: 'Stockings by the fireplace', icon: '🧦', bin: 'xmas', explain: "Les enfants accrochent des chaussettes (<b>stockings</b>) près de la cheminée pour que Father Christmas les remplisse." },
-  { label: 'Boxing Day', icon: '📦', bin: 'xmas', explain: "<b>Boxing Day</b> est le 26 décembre, le lendemain de Noël : un jour férié au Royaume-Uni." },
+  { label: 'Boxing Day', icon: '📦', bin: 'xmas', explain: "<b>Boxing Day</b> tombe le 26 décembre ; au Royaume-Uni, le jour férié peut être reporté si la date tombe un week-end." },
 ];
 
 const FEST_QUIZ = [
@@ -169,7 +169,7 @@ const FEST_QUIZ = [
   Q("Qu'a voulu faire Guy Fawkes en 1605 ?", ["Faire sauter le Parlement", "Construire Big Ben", "Devenir roi d'Écosse", "Découvrir l'Amérique"],
     "Avec d'autres comploteurs, il a voulu <b>faire exploser le Parlement</b> et le roi Jacques Ier (Gunpowder Plot). Il a été arrêté avant."),
   Q("Le lendemain de Noël, au Royaume-Uni, c'est…", ["Boxing Day", "Bonfire Night", "Halloween", "Easter"],
-    "<b>Boxing Day</b> = le 26 décembre, jour férié."),
+    "<b>Boxing Day</b> = le 26 décembre. Le jour férié peut être reporté si la date tombe un week-end."),
   Q("« Merry Christmas! » veut dire…", ["Joyeux Noël !", "Bonne année !", "Joyeux anniversaire !", "Bonnes vacances !"],
     "<b>Merry Christmas</b> = joyeux Noël. Bonne année = Happy New Year."),
   Q("Que disent les enfants à Halloween en sonnant aux portes ?", ["Trick or treat!", "Merry Christmas!", "Happy birthday!", "Good night!"],
@@ -185,7 +185,7 @@ export default {
   short: 'Unit 4',
   lessons: [
     {
-      id: '6e-en4-legends', title: 'British legends', icon: '🏹', engine: 'mix', topic: 'Légendes britanniques',
+      id: '6e-en4-legends', title: 'British legends', icon: 'flag', engine: 'mix', topic: 'Légendes britanniques',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: CHARACTER_PAIRS, perGame: 6, prompt: 'Personnages et objets des légendes : retrouve les paires !' } },
@@ -194,7 +194,7 @@ export default {
       },
     },
     {
-      id: '6e-en4-tales', title: 'Fairy tales', icon: '📖', engine: 'mix', topic: 'Contes de fées',
+      id: '6e-en4-tales', title: 'Fairy tales', icon: 'book', engine: 'mix', topic: 'Contes de fées',
       params: {
         parts: [
           { engine: 'listen', params: { items: TALE_LISTEN, count: 5, lang: 'en-GB' } },
@@ -203,7 +203,7 @@ export default {
       },
     },
     {
-      id: '6e-en4-past', title: 'Once upon a time: was & were', icon: '⏳', engine: 'mix', topic: 'Was / were et verbes au passé',
+      id: '6e-en4-past', title: 'Once upon a time: was & were', icon: 'clock', engine: 'mix', topic: 'Was / were et verbes au passé',
       params: {
         parts: [
           { engine: 'listen', params: { items: PAST_LISTEN, count: 4, lang: 'en-GB', prompt: 'Écoute ce qui s\'est passé et choisis la bonne traduction.' } },
@@ -213,7 +213,7 @@ export default {
       },
     },
     {
-      id: '6e-en4-festivals', title: 'Halloween, Bonfire Night & Christmas', icon: '🎃', engine: 'mix', topic: 'Fêtes et traditions',
+      id: '6e-en4-festivals', title: 'Halloween, Bonfire Night & Christmas', icon: 'leaf', engine: 'mix', topic: 'Fêtes et traditions',
       params: {
         parts: [
           { engine: 'sort', params: { bins: FEST_BINS, items: FEST_ITEMS, perRound: 6, prompt: 'À quelle fête ça correspond ? Range chaque carte !' } },
@@ -222,7 +222,7 @@ export default {
       },
     },
     {
-      id: '6e-en4-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Tales and legends (révision)', boss: true,
+      id: '6e-en4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Tales and legends (révision)', boss: true,
       params: {
         parts: [
           { engine: 'listen', params: { items: TALE_LISTEN, count: 3, lang: 'en-GB' } },

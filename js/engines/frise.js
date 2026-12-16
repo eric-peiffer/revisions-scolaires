@@ -4,6 +4,7 @@
 //           prompt?, topic? }
 //   year < 0 = avant J.-C. (there is no year 0: the frise shows the birth of Jesus-Christ as the origin).
 //   date: text shown for the event (default: computed from year, e.g. « 753 av. J.-C. »).
+import { icon } from '../icons.js';
 import { el, sfx, sample, shuffle } from '../core.js';
 import { mcq } from './util.js';
 
@@ -20,8 +21,8 @@ function frise(p, marks, reveal = -1) {
   const every = ticks.length > 9 ? 2 : 1;
   const tickSvg = ticks.map((t, i) => `<line x1="${x(t)}" y1="${Y - 8}" x2="${x(t)}" y2="${Y + 8}" stroke="#2d3436" stroke-width="2"/>`
     + (i % every === 0 ? `<text x="${x(t)}" y="${Y + 30}" font-size="15" text-anchor="middle" fill="#2d3436">${t === 0 ? '1' : t < 0 ? `−${-t}` : t}</text>` : '')).join('');
-  const zero = p.from < 0 && p.to > 0 ? `<line x1="${x(0)}" y1="${Y - 22}" x2="${x(0)}" y2="${Y + 14}" stroke="#e17055" stroke-width="3"/>
-    <text x="${x(0)}" y="${Y + 52}" font-size="13" text-anchor="middle" fill="#e17055">naissance de J.-C.</text>` : '';
+  const zero = p.from < 0 && p.to > 0 ? `<line x1="${x(0)}" y1="${Y - 22}" x2="${x(0)}" y2="${Y + 14}" stroke="#a53d33" stroke-width="3"/>
+    <text x="${x(0)}" y="${Y + 52}" font-size="13" text-anchor="middle" fill="#a53d33">naissance de J.-C.</text>` : '';
   const m = marks.map((yr, i) => {
     const cx = x(yr);
     const cls = reveal === i ? 'fr-mark right' : 'fr-mark';
@@ -53,7 +54,7 @@ function markersFor(p, ev) {
 
 function question(p, ev, topic) {
   const others = shuffle(p.events.filter((o) => dateOf(o) !== dateOf(ev))).map(dateOf);
-  return mcq(topic, `📅 À quelle date place-t-on : <b>${ev.label}</b> ?`, dateOf(ev), [...new Set(others)].slice(0, 3), `${ev.label} : <b>${dateOf(ev)}</b>. ${ev.explain}`);
+  return mcq(topic, `À quelle date place-t-on : <b>${ev.label}</b> ?`, dateOf(ev), [...new Set(others)].slice(0, 3), `${ev.label} : <b>${dateOf(ev)}</b>. ${ev.explain}`);
 }
 
 export default {
@@ -67,7 +68,7 @@ export default {
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${params.prompt || 'Place l\'événement sur la frise !'}</div>
-        <div class="fr-event">📌 ${ev.label}</div>
+        <div class="fr-event">${icon('pin')} ${ev.label}</div>
         <p class="muted" style="margin:.2rem 0 .4rem">Touche le bon repère (A, B, C…) sur la frise.</p>
         <div class="center visual">${frise(params, marks)}</div>
       </div>`);
@@ -76,7 +77,7 @@ export default {
       sfx.click();
       const ok = picked === good;
       box.querySelector('.visual').innerHTML = frise(params, marks, good);
-      const svg = box.querySelector('svg');
+      const svg = box.querySelector('svg.frise');
       if (!ok) svg.querySelector(`.fr-mark[data-i="${picked}"]`)?.classList.add('wrong');
       svg.classList.add('reveal');
       box.querySelector('.fr-event').innerHTML += ` → <b>${dateOf(ev)}</b> (repère ${LETTERS[good]})`;

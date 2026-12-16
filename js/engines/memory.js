@@ -1,5 +1,6 @@
 // Engine "memory": flip cards to find matching pairs (a ↔ b).
 // params: { pairs: [{a: html, b: html, aText?: string, bText?: string, explain}], perGame?: number, prompt?, topic? }
+import { icon } from '../icons.js';
 import { el, sfx, shuffle, sample, sleep, confetti } from '../core.js';
 import { mcq } from './util.js';
 
@@ -11,7 +12,7 @@ export default {
     stage.innerHTML = '';
     const box = el(`<div class="panel pop-in">
       <div class="question">${params.prompt || 'Retrouve les paires !'}</div>
-      <div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}"><div class="inner"><div class="face back">❓</div><div class="face front">${c.html}</div></div></button>`).join('')}</div>
+      <div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}"><div class="inner"><div class="face back">${icon('question')}</div><div class="face front">${c.html}</div></div></button>`).join('')}</div>
       <div class="mem-info muted center" style="margin-top:.6rem;min-height:2.5em"></div>
     </div>`);
     stage.appendChild(box);
@@ -35,7 +36,7 @@ export default {
           await sleep(350);
           a.classList.add('done'); b.classList.add('done');
           const p = pairs[cards[i].k];
-          info.innerHTML = `✅ ${p.explain || ''}`;
+          info.innerHTML = `${icon('check')} ${p.explain || ''}`;
           api.record(true, null);
           found++;
           lock = false;
@@ -50,7 +51,7 @@ export default {
             const p = pairs[cards[i].k];
             api.record(false, mcq(params.topic || api.lesson.topic, `Quelle carte va avec : ${p.aText || p.a} ?`, p.bText || p.b,
               pairs.filter((x) => x !== p).slice(0, 3).map((x) => x.bText || x.b), p.explain), { noHeart: true });
-            info.innerHTML = '🤔 Tu avais déjà vu une de ces cartes… concentre-toi !';
+            info.textContent = 'Tu avais déjà vu une de ces cartes… concentre-toi !';
           }
           lock = false;
         }

@@ -105,15 +105,15 @@ const MILIEUX_DOCS = [
 
 const AMAZON_DOCS = [
   {
-    title: 'L\'Amazonie en quelques chiffres',
+    title: 'L\'Amazonie, une forêt riche en espèces',
     source: 'D\'après le WWF et des organismes scientifiques.',
-    text: "La forêt amazonienne s'étend sur 9 pays et territoires d'Amérique du Sud, surtout au Brésil ; la Guyane française en fait partie. Elle est environ dix fois plus grande que la France. On y trouve une espèce animale ou végétale connue sur dix dans le monde. Pourtant, chaque année, de grandes surfaces sont coupées ou brûlées pour l'élevage, le soja ou les mines d'or.",
+    text: "La forêt amazonienne s'étend sur plusieurs pays et territoires d'Amérique du Sud, surtout au Brésil ; la Guyane française en fait partie. Elle abrite une grande variété d'animaux et de plantes. Pourtant, de grandes surfaces sont défrichées pour l'élevage, les cultures ou les mines d'or.",
     questions: [
       Q('Quelle est la grande richesse de l\'Amazonie ?', ['Sa biodiversité', 'Ses gratte-ciel', 'Ses autoroutes', 'Ses déserts'],
-        "Une espèce connue sur dix vit en Amazonie : sa <b>biodiversité</b> (la variété des êtres vivants) est exceptionnelle."),
+        "La forêt abrite une grande variété d'êtres vivants : sa <b>biodiversité</b> est exceptionnelle."),
       Q('Quelle partie de la France se trouve en Amazonie ?', ['La Guyane', 'La Bretagne', 'La Corse', 'L\'Alsace'],
         "La <b>Guyane</b>, en Amérique du Sud, est couverte de forêt amazonienne ; c'est un territoire français."),
-      Q('D\'après le texte, pourquoi coupe-t-on la forêt amazonienne ?', ['Pour l\'élevage, le soja et l\'or', 'Pour faire des pistes de ski', 'Pour la protéger', 'Pour planter des sapins'],
+      Q('D\'après le texte, pourquoi coupe-t-on la forêt amazonienne ?', ['Pour l\'élevage, les cultures et les mines', 'Pour faire des pistes de ski', 'Pour la protéger', 'Pour planter des sapins'],
         "La forêt est défrichée pour l'<b>élevage</b> de bovins, les champs de <b>soja</b> et les mines d'<b>or</b> : c'est la déforestation."),
     ],
   },
@@ -155,7 +155,7 @@ const AMAZON_QUIZ = [
   Q('Qu\'est-ce que la <b>déforestation</b> ?', ['La destruction des forêts', 'La plantation d\'arbres', 'La pêche en rivière', 'La construction de ports'],
     "La <b>déforestation</b> consiste à couper ou brûler la forêt pour utiliser le terrain autrement."),
   Q('Quel est le pays qui possède la plus grande partie de l\'Amazonie ?', ['Le Brésil', 'La France', 'Le Mexique', 'Le Canada'],
-    "Environ 60 % de la forêt amazonienne se trouve au <b>Brésil</b>."),
+    "La plus grande partie de la forêt amazonienne se trouve au <b>Brésil</b>."),
   Q('Pourquoi l\'Amazonie est-elle un espace de faible densité ?', ['La forêt dense rend l\'installation difficile', 'Il y fait trop froid', 'Il n\'y pleut jamais', 'Elle est sous la mer'],
     "La forêt très dense, la chaleur humide et le manque de routes limitent l'installation : il y a <b>peu d'habitants au km²</b>."),
   Q('Comment se déplace-t-on souvent au cœur de l\'Amazonie ?', ['En bateau sur les fleuves', 'En métro', 'En traîneau', 'En téléphérique'],
@@ -233,29 +233,29 @@ export default {
   id: 'hgemc-g2', subject: 'hgemc', title: 'Géographie 2 – Habiter un espace de faible densité', short: 'Géo. 2',
   lessons: [
     {
-      id: '6e-g2-carte', title: 'Montagnes, déserts et forêts', icon: '🗺️', engine: 'mix', topic: 'Les grands milieux du monde',
+      id: '6e-g2-carte', title: 'Montagnes, déserts et forêts', icon: 'map', engine: 'mix', topic: 'Les grands milieux du monde',
       params: { parts: [
         { engine: 'map', params: MILIEUX_MAP },
         { engine: 'quiz', params: { questions: ZONES_QUIZ, count: 4 } },
       ] },
     },
     {
-      id: '6e-g2-milieux', title: 'Des milieux à fortes contraintes', icon: '🏔️', engine: 'mix', topic: 'Habiter un milieu à fortes contraintes',
+      id: '6e-g2-milieux', title: 'Des milieux à fortes contraintes', icon: 'mountain', engine: 'mix', topic: 'Habiter un milieu à fortes contraintes',
       params: { parts: [
         { engine: 'sort', params: { bins: MILIEUX_BINS, items: MILIEUX_ITEMS, perRound: 8, prompt: 'Dans quel milieu trouve-t-on cela ?' } },
         { engine: 'doc', params: { docs: MILIEUX_DOCS, count: 1 } },
       ] },
     },
     {
-      id: '6e-g2-amazonie', title: 'L\'Amazonie menacée', icon: '🦜', engine: 'mix', topic: 'L\'Amazonie, un espace de grande biodiversité',
+      id: '6e-g2-amazonie', title: 'L\'Amazonie menacée', icon: 'leaf', engine: 'mix', topic: 'L\'Amazonie, un espace de grande biodiversité',
       params: { parts: [
         { engine: 'doc', params: { docs: AMAZON_DOCS, count: 1 } },
-        { engine: 'catch', params: { goal: 'Attrape ce qui protège la forêt amazonienne 🌳', basket: '🧺', items: AMAZON_ITEMS, count: 10, yes: 'Protège la forêt', no: 'Menace la forêt' } },
+        { engine: 'catch', params: { goal: 'Attrape ce qui protège la forêt amazonienne 🌳', basket: 'basket', items: AMAZON_ITEMS, count: 10, yes: 'Protège la forêt', no: 'Menace la forêt' } },
         { engine: 'quiz', params: { questions: AMAZON_QUIZ, count: 3 } },
       ] },
     },
     {
-      id: '6e-g2-campagne', title: 'Habiter la campagne', icon: '🚜', engine: 'mix', topic: 'Un espace agricole de faible densité',
+      id: '6e-g2-campagne', title: 'Habiter la campagne', icon: 'mountain', engine: 'mix', topic: 'Un espace agricole de faible densité',
       params: { parts: [
         { engine: 'sort', params: { bins: RURAL_BINS, items: RURAL_ITEMS, perRound: 6, prompt: 'Vivre à la campagne : atout ou difficulté ?' } },
         { engine: 'doc', params: { docs: RURAL_DOCS, count: 1 } },
@@ -263,7 +263,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Habiter un espace de faible densité (révision)',
+      id: '6e-g2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Habiter un espace de faible densité (révision)',
       params: { parts: [
         { engine: 'map', params: { ...MILIEUX_MAP, count: 4 } },
         { engine: 'sort', params: { bins: MILIEUX_BINS, items: MILIEUX_ITEMS, perRound: 4, prompt: 'Dans quel milieu trouve-t-on cela ?' } },

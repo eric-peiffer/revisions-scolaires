@@ -20,7 +20,7 @@ export default {
       <p class="muted" style="margin-top:-.4rem">Choisis le bon nom pour chaque numéro.</p>
       <div class="diagram-wrap">${drawing(params)}
         <div class="label-list">${params.spots.map((s, i) => `<div class="label-row"><span class="num">${i + 1}</span><select data-i="${i}"><option value="">— choisir —</option>${labels.map((l) => `<option>${l}</option>`).join('')}</select></div>`).join('')}
-        <button class="btn big check" disabled>Vérifier ✔</button></div>
+        <button class="btn big check" disabled>Vérifier</button></div>
       </div></div>`);
     stage.appendChild(box);
     const sels = [...box.querySelectorAll('select')];

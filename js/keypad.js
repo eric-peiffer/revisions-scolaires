@@ -2,6 +2,7 @@
 // Any <input class="num"> or <input class="d"> gets inputmode="none" (no OS keyboard on touch devices);
 // a physical keyboard still works on desktop.
 import { el, sfx } from './core.js';
+import { icon } from './icons.js';
 
 let target = null;
 let pad = null;
@@ -12,8 +13,8 @@ function build() {
   pad = el(`<div id="keypad" class="keypad" aria-label="Pavé numérique">
     <div class="kp-grid">
       ${['7', '8', '9'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}
-      <button type="button" data-k="back" class="kp-back" aria-label="effacer">⌫</button>
-      <button type="button" data-k="ok" class="kp-ok">Valider ✔</button>
+      <button type="button" data-k="back" class="kp-back" aria-label="Effacer">${icon('backspace')}</button>
+      <button type="button" data-k="ok" class="kp-ok">Valider</button>
       ${['4', '5', '6'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}
       <button type="button" data-k="," class="kp-comma" aria-label="virgule">,</button>
       ${['1', '2', '3', '0'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}

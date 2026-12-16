@@ -10,10 +10,10 @@ const SOLAR_SEQUENCES = [
     explain: "Moyen mnémotechnique : « <b>M</b>e <b>V</b>oici <b>T</b>oute <b>M</b>ouillée, <b>J</b>e <b>S</b>uis <b>U</b>n <b>N</b>uage »." },
   { title: '🪨 Les planètes rocheuses, de la plus proche du Soleil à la plus éloignée', steps: ['Mercure', 'Vénus', 'Terre', 'Mars'],
     explain: "Les 4 planètes les plus proches du Soleil sont <b>rocheuses</b> (telluriques)." },
-  { title: '🌀 Les planètes géantes gazeuses, de la plus proche du Soleil à la plus éloignée', steps: ['Jupiter', 'Saturne', 'Uranus', 'Neptune'],
-    explain: "Les 4 planètes éloignées sont des <b>géantes</b> faites surtout de gaz (et de glaces)." },
+  { title: '🌀 Les planètes géantes, de la plus proche du Soleil à la plus éloignée', steps: ['Jupiter', 'Saturne', 'Uranus', 'Neptune'],
+    explain: "Jupiter et Saturne sont des <b>géantes gazeuses</b> ; Uranus et Neptune, des <b>géantes de glace</b>." },
   { title: '📏 Du plus petit au plus grand', steps: ['🌙 Lune', '🌍 Terre', '🪐 Jupiter', '☀️ Soleil'],
-    explain: "La Lune est 4 fois plus petite que la Terre ; le <b>Soleil</b>, une étoile, est environ 109 fois plus large que la Terre." },
+    explain: "Le diamètre de la Lune vaut un peu plus du quart de celui de la Terre. Le <b>Soleil</b>, une étoile, est environ 109 fois plus large que la Terre." },
   { title: '⏱️ De la durée la plus courte à la plus longue', steps: ['Rotation de la Terre sur elle-même (24 h)', 'Une semaine (7 jours)', 'Révolution de la Lune autour de la Terre (environ 27 jours)', 'Révolution de la Terre autour du Soleil (environ 365 jours)'],
     explain: "24 h → jour et nuit ; environ un mois → la Lune ; environ <b>365,25 jours</b> → une année." },
 ];
@@ -31,8 +31,8 @@ const SOLAR_QUIZ = [
     "En tournant sur elle-même, la Terre présente tour à tour chaque face au Soleil : <b>jour</b> du côté éclairé, <b>nuit</b> de l'autre."),
   Q('Combien de temps met la Terre pour faire le tour du Soleil ?', ['Environ 365 jours et 6 heures', 'Environ 24 heures', 'Environ 30 jours', 'Environ 10 ans'],
     "La <b>révolution</b> de la Terre dure environ <b>365,25 jours</b> : c'est une année."),
-  Q('Pourquoi ajoute-t-on un 29 février tous les 4 ans ?', ['Pour rattraper les quarts de jour qui s\'accumulent', 'Pour avoir plus de vacances', 'Parce que la Lune va plus vite', 'Pour fêter les anniversaires'],
-    "4 × 0,25 jour = 1 jour : on l'ajoute dans les années <b>bissextiles</b>."),
+  Q('Pourquoi ajoute-t-on un 29 février certaines années ?', ['Pour maintenir le calendrier au rythme des saisons', 'Pour avoir plus de vacances', 'Parce que la Lune va plus vite', 'Pour fêter les anniversaires'],
+    "Une année astronomique dure un peu moins de 365 jours et 6 heures : on ajoute un jour <b>presque tous les quatre ans</b> pour garder le calendrier au rythme des saisons."),
   Q('Quelle est la place de la Terre dans le système solaire ?', ['3e planète à partir du Soleil', '1re planète', '5e planète', 'Dernière planète'],
     "Mercure, Vénus, puis la <b>Terre</b> : 3e planète."),
   Q('Combien de planètes compte le système solaire ?', ['8', '9', '7', '12'],
@@ -47,6 +47,10 @@ const SOLAR_QUIZ = [
     "Seule la moitié de la Terre tournée vers le Soleil est éclairée : de l'autre côté, c'est la <b>nuit</b>."),
   Q('Autour de quoi tournent les planètes du système solaire ?', ['Autour du Soleil', 'Autour de la Terre', 'Autour de la Lune', 'Autour de Jupiter'],
     "Toutes les planètes tournent autour du <b>Soleil</b>, au centre du système solaire."),
+  Q('En France métropolitaine, qu’observe-t-on en été par rapport à l’hiver ?', ['Le Soleil monte plus haut et les journées sont plus longues', 'Le Soleil reste plus bas et les journées sont plus courtes', 'Les journées durent toujours exactement 12 h', 'Le Soleil se lève toujours à la même heure'],
+    "À cause de l'<b>inclinaison de l'axe de la Terre</b>, l'été dans l'hémisphère Nord correspond à un Soleil plus haut et à une durée du jour plus longue."),
+  Q("Quand c'est l'été en France, quelle saison fait-il en Australie ?", ["L'hiver", "L'été", 'Le printemps', "L'automne"],
+    "L'inclinaison de l'axe terrestre fait que les deux hémisphères ont des <b>saisons opposées</b>."),
   Q('Lequel de ces astres est le plus proche de la Terre ?', ['La Lune', 'Le Soleil', 'Mars', 'Jupiter'],
     "La <b>Lune</b> est à environ 384 000 km, alors que le Soleil est à environ 150 millions de km."),
 ];
@@ -59,7 +63,7 @@ const METEO_PAIRS = [
   { a: '🌀 Anémomètre', b: 'Vitesse du vent', explain: "Les coupelles de l'<b>anémomètre</b> tournent d'autant plus vite que le vent est fort (km/h)." },
   { a: '🧭 Girouette', b: 'Direction du vent', explain: "La <b>girouette</b> indique d'où vient le vent (nord, sud, est, ouest)." },
   { a: '⏲️ Baromètre', b: 'Pression de l\'air', explain: "Le <b>baromètre</b> mesure la pression atmosphérique (en hectopascals) : quand elle baisse, le mauvais temps arrive souvent." },
-  { a: '💧 Hygromètre', b: 'Humidité de l\'air', explain: "L'<b>hygromètre</b> mesure la quantité de vapeur d'eau dans l'air." },
+  { a: '💧 Hygromètre', b: 'Humidité de l\'air', explain: "Un <b>hygromètre</b> indique généralement l'humidité relative de l'air, en pourcentage." },
 ];
 
 const MC_BINS = [
@@ -121,11 +125,11 @@ const SV_ITEMS = [
   { label: 'Cheminée', bin: 'volcan', explain: "Le conduit par lequel monte le magma : la <b>cheminée</b> du volcan." },
   { label: 'Épicentre', bin: 'seisme', explain: "Point de la surface situé juste au-dessus du foyer : <b>séisme</b>." },
   { label: 'Foyer (en profondeur)', bin: 'seisme', explain: "Lieu, sous terre, où les roches cassent : le <b>foyer</b> du séisme." },
-  { label: 'Secousses et vibrations du sol', bin: 'seisme', explain: "Un <b>séisme</b> fait vibrer le sol." },
-  { label: 'Sismomètre', bin: 'seisme', explain: "Appareil qui enregistre les vibrations du sol : <b>séisme</b>." },
+  { label: 'Secousse provoquée par un glissement soudain sur une faille', bin: 'seisme', explain: "Ce glissement fait vibrer le sol : c'est un <b>séisme</b>." },
+  { label: 'Réplique après un tremblement de terre', bin: 'seisme', explain: "Une <b>réplique</b> est un autre séisme après la secousse principale." },
   { label: 'Magnitude', bin: 'seisme', explain: "La <b>magnitude</b> mesure l'énergie libérée par un séisme." },
   { label: 'Faille', bin: 'seisme', explain: "Cassure des roches le long de laquelle elles glissent : <b>séisme</b>." },
-  { label: 'Bâtiments parasismiques', bin: 'seisme', explain: "Construits pour résister aux secousses : prévention des <b>séismes</b>." },
+  { label: 'Bâtiments parasismiques', bin: 'seisme', explain: "Ces bâtiments sont conçus pour mieux résister aux secousses et <b>réduire les dégâts</b>. Ils n'empêchent pas les séismes." },
   { label: 'Fumerolles (gaz chauds)', bin: 'volcan', explain: "Des gaz chauds s'échappent du sol volcanique : <b>volcan</b>." },
 ];
 
@@ -143,11 +147,11 @@ const SV_QUIZ = [
   Q('Après un séisme, il faut…', ['sortir calmement et s\'éloigner des bâtiments', 'rentrer chercher ses affaires', 'prendre l\'ascenseur', 'rester sous un balcon'],
     "Des <b>répliques</b> peuvent avoir lieu : on s'éloigne des bâtiments et des fils électriques."),
   Q('Comment surveille-t-on un volcan ?', ['Avec des capteurs : sismomètres, mesures de gaz et de déformation du sol', 'On ne peut pas', 'En écoutant les oiseaux', 'Avec un thermomètre de cuisine'],
-    "Des <b>observatoires volcanologiques</b> mesurent en continu ; ils peuvent prévoir une éruption et faire évacuer."),
+    "Les <b>observatoires volcanologiques</b> repèrent des signes d'agitation, sans pouvoir toujours prévoir l'éruption. Ils informent les autorités, qui décident si une évacuation est nécessaire."),
   Q('Peut-on prévoir le jour exact d\'un séisme ?', ['Non, mais on sait quelles régions sont à risque', 'Oui, toujours', 'Oui, grâce à la météo', 'Oui, grâce à la Lune'],
     "On ne sait pas prévoir la date. La <b>prévention</b> consiste à connaître les zones à risque et à construire parasismique."),
-  Q('Qu\'est-ce qu\'un risque naturel ?', ['Un phénomène naturel qui peut toucher des personnes ou des biens', 'Un phénomène sans aucun danger', 'Un accident de voiture', 'Une maladie'],
-    "Un volcan dans un désert vide est peu risqué ; près d'une ville, le <b>risque</b> est grand."),
+  Q('Quand existe-t-il un risque naturel ?', ['Quand un phénomène naturel peut atteindre des personnes ou des biens exposés', 'Dès qu’un phénomène naturel est possible, même sans aucun enjeu exposé', 'Seulement après une catastrophe', 'Seulement si le phénomène est prévisible'],
+    "Un phénomène naturel possible est un <b>aléa</b>. Le <b>risque</b> dépend aussi des personnes et des biens exposés et de leur vulnérabilité."),
   Q('Un séisme sous la mer peut provoquer…', ['un tsunami (une très grande vague)', 'une tempête de neige', 'une éruption sur la Lune', 'un orage'],
     "Le fond de la mer bouge et soulève l'eau : un <b>tsunami</b> peut frapper les côtes."),
   Q('Où se forme le magma ?', ['En profondeur, à l\'intérieur de la Terre', 'Dans les nuages', 'Au fond des rivières', 'Dans le cratère seulement'],
@@ -212,7 +216,7 @@ export default {
   short: 'Ch. 5',
   lessons: [
     {
-      id: 'svt5-systeme', title: 'La Terre dans le système solaire', icon: '🪐', engine: 'mix', topic: 'La Terre dans le système solaire',
+      id: 'svt5-systeme', title: 'La Terre dans le système solaire', icon: 'globe', engine: 'mix', topic: 'La Terre dans le système solaire',
       params: {
         parts: [
           { engine: 'order', params: { sequences: SOLAR_SEQUENCES, count: 2 } },
@@ -221,7 +225,7 @@ export default {
       },
     },
     {
-      id: 'svt5-meteo', title: 'Météo et climat', icon: '⛅', engine: 'mix', topic: 'Météorologie et climat',
+      id: 'svt5-meteo', title: 'Météo et climat', icon: 'globe', engine: 'mix', topic: 'Météorologie et climat',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: METEO_PAIRS.map((p) => ({ ...p, aText: p.a, bText: p.b })), perGame: 5, prompt: 'Associe chaque instrument à ce qu\'il mesure !' } },
@@ -231,7 +235,7 @@ export default {
       },
     },
     {
-      id: 'svt5-seismes', title: 'Séismes et volcans', icon: '🌋', engine: 'mix', topic: 'Séismes, volcans et risques',
+      id: 'svt5-seismes', title: 'Séismes et volcans', icon: 'flame', engine: 'mix', topic: 'Séismes, volcans et risques',
       params: {
         parts: [
           { engine: 'sort', params: { bins: SV_BINS, items: SV_ITEMS, perRound: 6, prompt: 'Ce mot concerne un séisme ou un volcan ?' } },
@@ -240,7 +244,7 @@ export default {
       },
     },
     {
-      id: 'svt5-milieux', title: 'Les milieux et les activités humaines', icon: '🌳', engine: 'mix', topic: 'Peuplement des milieux et impact humain',
+      id: 'svt5-milieux', title: 'Les milieux et les activités humaines', icon: 'leaf', engine: 'mix', topic: 'Peuplement des milieux et impact humain',
       params: {
         parts: [
           { engine: 'quiz', params: { questions: SEASON_QUIZ, count: 5 } },
@@ -249,7 +253,7 @@ export default {
       },
     },
     {
-      id: 'svt5-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'La planète Terre et l\'environnement (révision)', boss: true,
+      id: 'svt5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'La planète Terre et l\'environnement (révision)', boss: true,
       params: {
         parts: [
           { engine: 'order', params: { sequences: SOLAR_SEQUENCES.slice(1), count: 1 } },

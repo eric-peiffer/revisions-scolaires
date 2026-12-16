@@ -15,7 +15,7 @@ const HELLO_LISTEN = [
   L('Good morning!', ['🌅 Bonjour ! (le matin)', '🌙 Bonne nuit !', '👋 Au revoir !', '🌆 Bonsoir !'],
     "<b>Good morning</b> s'utilise le matin, jusqu'à midi. L'après-midi, on dit <b>Good afternoon</b>."),
   L('Good night!', ['🌙 Bonne nuit !', '🌅 Bonjour !', '🌆 Bonsoir !', '🙏 Merci !'],
-    "<b>Good night</b> = bonne nuit : on le dit juste avant d'aller se coucher. Pour « bonsoir » en arrivant, c'est <b>Good evening</b>."),
+    "<b>Good night</b> = bonne nuit : on le dit en prenant congé le soir ou avant d'aller se coucher. Pour « bonsoir » en arrivant, c'est <b>Good evening</b>."),
   L('Goodbye! See you tomorrow!', ['👋 Au revoir ! À demain !', '👋 Salut ! Ça va ?', '🌅 Bonjour ! Bienvenue !', '🙏 Merci beaucoup !'],
     "<b>Goodbye</b> = au revoir, et <b>See you tomorrow</b> = à demain (tomorrow = demain)."),
   L("What's your name?", ['🏷️ Comment t\'appelles-tu ?', '🎂 Quel âge as-tu ?', '🏠 Où habites-tu ?', '🙂 Comment vas-tu ?'],
@@ -80,7 +80,7 @@ const COLOUR_PAIRS = [
   M('🟠', 'orange', "<b>orange</b> = orange (la couleur et le fruit)."),
   M('🟣', 'purple', "<b>purple</b> = violet."),
   M('⚫', 'black', "<b>black</b> = noir."),
-  M('⚪', 'white', "<b>white</b> = blanc (le « h » ne se prononce presque pas)."),
+  M('⚪', 'white', "<b>white</b> = blanc. En anglais britannique de référence, on prononce /waɪt/."),
   M('🟤', 'brown', "<b>brown</b> = marron."),
   M('🩷', 'pink', "<b>pink</b> = rose."),
 ];
@@ -102,23 +102,23 @@ const ALPHA_QUIZ = [
     "<b>spell</b> = épeler. <b>How do you spell your name?</b> = comment s'écrit ton nom ?"),
   Q("De quelle couleur est le ciel par beau temps ? " + E('☀️'), ["blue", "brown", "purple", "grey"],
     "Par beau temps, le ciel est <b>blue</b> (bleu)."),
-  Q("Mélange <b>red</b> + <b>white</b>. Tu obtiens…", ["pink", "purple", "orange", "green"],
+  Q("Tu mélanges de la peinture <b>red</b> et de la peinture <b>white</b>. Tu obtiens…", ["pink", "purple", "orange", "green"],
     "Rouge + blanc = rose = <b>pink</b>."),
-  Q("Mélange <b>blue</b> + <b>yellow</b>. Tu obtiens…", ["green", "orange", "pink", "brown"],
+  Q("Tu mélanges de la peinture <b>blue</b> et de la peinture <b>yellow</b>. Tu obtiens…", ["green", "orange", "pink", "brown"],
     "Bleu + jaune = vert = <b>green</b>."),
 ];
 
 // ---------- 3. My family: possessives and 's ----------
 
 const FAMILY_PAIRS = [
-  M('👩', 'mother', "<b>mother</b> (ou <b>mum</b>) = la mère, la maman."),
-  M('👨', 'father', "<b>father</b> (ou <b>dad</b>) = le père, le papa."),
-  M('👦', 'brother', "<b>brother</b> = le frère."),
-  M('👧', 'sister', "<b>sister</b> = la sœur."),
-  M('👵', 'grandmother', "<b>grandmother</b> (ou <b>grandma</b>, <b>granny</b>) = la grand-mère."),
-  M('👴', 'grandfather', "<b>grandfather</b> (ou <b>grandpa</b>) = le grand-père."),
+  M('👩 la mère', 'mother', "<b>mother</b> (ou <b>mum</b>) = la mère, la maman."),
+  M('👨 le père', 'father', "<b>father</b> (ou <b>dad</b>) = le père, le papa."),
+  M('👦 le frère', 'brother', "<b>brother</b> = le frère."),
+  M('👧 la sœur', 'sister', "<b>sister</b> = la sœur."),
+  M('👵 la grand-mère', 'grandmother', "<b>grandmother</b> (ou <b>grandma</b>, <b>granny</b>) = la grand-mère."),
+  M('👴 le grand-père', 'grandfather', "<b>grandfather</b> (ou <b>grandpa</b>) = le grand-père."),
   M('👶', 'baby', "<b>baby</b> = le bébé."),
-  M('🧑‍🤝‍🧑', 'cousins', "<b>cousins</b> = les cousins / cousines (même mot pour les deux)."),
+  M('🧑‍🤝‍🧑 les cousins', 'cousins', "<b>cousins</b> = les cousins / cousines (même mot pour les deux)."),
   M('👨‍👩‍👧‍👦', 'family', "<b>family</b> = la famille."),
   M('🐶', 'pet', "<b>pet</b> = un animal de compagnie. <b>I've got a pet</b> = j'ai un animal."),
 ];
@@ -196,12 +196,12 @@ const DESCRIBE_BUILDER = [
     "<b>has got</b> avec he, et la couleur se place <b>avant</b> le nom : green eyes."),
   B("Traduis : Mon meilleur ami est très drôle.", "My best friend is very funny.", ['has', 'friendly'],
     "Un trait de caractère se dit avec <b>be</b> : is funny. <b>very</b> = très."),
-  B("Traduis : Je suis grand et mince.", "I am tall and thin.", ['have', 'big'],
-    "<b>tall</b> = grand de taille (big = gros, grand en volume), <b>thin</b> = mince.", ["I am thin and tall."]),
+  B("Traduis : Je suis grand et mince.", "I am tall and thin", ['have', 'big'],
+    "<b>tall</b> = grand de taille (big = gros, grand en volume), <b>thin</b> = mince.", ["I am thin and tall"]),
   B("Remets dans l'ordre : Ma sœur porte des lunettes.", "My sister has got glasses.", ['have', 'her'],
     "Avec my sister (= she) : <b>has got</b>. Ne pas confondre avec « her »."),
-  B("Traduis : Ils sont gentils et sympathiques.", "They are kind and friendly.", ['is', 'kinds'],
-    "Les adjectifs anglais ne prennent <b>jamais de « s »</b> au pluriel : kind, pas « kinds ».", ["They are friendly and kind."]),
+  B("Traduis : Ils sont gentils et sympathiques.", "They are kind and friendly", ['is', 'kinds'],
+    "Les adjectifs anglais ne prennent <b>jamais de « s »</b> au pluriel : kind, pas « kinds ».", ["They are friendly and kind"]),
   B("Traduis : A-t-il les cheveux bruns ?", "Has he got brown hair?", ['Does', 'hairs'],
     "Question avec have got : on inverse → <b>Has he got…?</b>"),
   B("Traduis : Ma grand-mère a une petite voiture rouge.", "My grandmother has got a small red car.", ['have', 'reds'],
@@ -234,7 +234,7 @@ export default {
   short: 'Unit 1',
   lessons: [
     {
-      id: '6e-en1-hello', title: 'Hello! Se présenter', icon: '👋', engine: 'mix', topic: 'Saluer et se présenter',
+      id: '6e-en1-hello', title: 'Hello! Se présenter', icon: 'chat', engine: 'mix', topic: 'Saluer et se présenter',
       params: {
         parts: [
           { engine: 'listen', params: { items: HELLO_LISTEN, count: 6, lang: 'en-GB' } },
@@ -243,7 +243,7 @@ export default {
       },
     },
     {
-      id: '6e-en1-numbers', title: 'Numbers, letters & colours', icon: '🔢', engine: 'mix', topic: 'Nombres, alphabet et couleurs',
+      id: '6e-en1-numbers', title: 'Numbers, letters & colours', icon: 'calculator', engine: 'mix', topic: 'Nombres, alphabet et couleurs',
       params: {
         parts: [
           { engine: 'listen', params: { items: NUM_LISTEN, count: 5, lang: 'en-GB', prompt: 'Écoute le nombre et choisis-le.' } },
@@ -253,7 +253,7 @@ export default {
       },
     },
     {
-      id: '6e-en1-family', title: 'My family', icon: '👨‍👩‍👧‍👦', engine: 'mix', topic: 'La famille, have got, possessifs',
+      id: '6e-en1-family', title: 'My family', icon: 'group', engine: 'mix', topic: 'La famille, have got, possessifs',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: FAMILY_PAIRS, perGame: 6, prompt: 'Retrouve les membres de la famille !' } },
@@ -263,7 +263,7 @@ export default {
       },
     },
     {
-      id: '6e-en1-describe', title: 'Describing people', icon: '🧑‍🦰', engine: 'mix', topic: 'Décrire une personne',
+      id: '6e-en1-describe', title: 'Describing people', icon: 'user', engine: 'mix', topic: 'Décrire une personne',
       params: {
         parts: [
           { engine: 'sort', params: { bins: DESCRIBE_BINS, items: DESCRIBE_ITEMS, perRound: 6, prompt: 'Physique ou caractère ? Range chaque mot !' } },
@@ -273,7 +273,7 @@ export default {
       },
     },
     {
-      id: '6e-en1-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Me, my family and my friends (révision)', boss: true,
+      id: '6e-en1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Me, my family and my friends (révision)', boss: true,
       params: {
         parts: [
           { engine: 'listen', params: { items: [...HELLO_LISTEN, ...NUM_LISTEN], count: 4, lang: 'en-GB' } },

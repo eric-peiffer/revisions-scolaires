@@ -42,13 +42,13 @@ const COUNTRY_QUIZ = [
   Q("Quelle est la capitale des États-Unis ?", ["Washington, D.C.", "New York", "Los Angeles", "Chicago"],
     "Piège ! C'est <b>Washington, D.C.</b>, où se trouve la Maison-Blanche. New York est la plus grande ville."),
   Q("Le drapeau du Royaume-Uni s'appelle…", ["the Union Jack", "the Stars and Stripes", "the Maple Leaf", "the Tricolour"],
-    "<b>The Union Jack</b> (ou Union Flag) mélange les croix d'Angleterre, d'Écosse et d'Irlande. Stars and Stripes = USA."),
+    "<b>The Union Jack</b> réunit les croix de saint Georges (Angleterre), de saint André (Écosse) et de saint Patrick (Irlande). Le pays de Galles n'y est pas représenté séparément."),
   Q("Quel pays a une feuille d'érable sur son drapeau ? " + E('🍁'), ["Canada", "Australia", "Ireland", "Scotland"],
     "Le drapeau du <b>Canada</b> porte une feuille d'érable rouge (maple leaf). On y parle anglais et français."),
   Q("Dans quel pays vivent les kangourous ? " + E('🦘'), ["Australia", "Canada", "the USA", "Wales"],
     "Le kangourou vit à l'état sauvage en <b>Australia</b>, où l'on parle anglais."),
   Q("Où se trouve la Statue de la Liberté ? " + E('🗽'), ["In New York", "In London", "In Washington", "In Sydney"],
-    "La <b>Statue of Liberty</b>, offerte par la France en 1886, est à <b>New York</b>."),
+    "La <b>Statue of Liberty</b> est un cadeau de la France, inauguré à <b>New York</b> en 1886."),
   Q("Le fleuve qui traverse Londres s'appelle…", ["the Thames", "the Seine", "Loch Ness", "the Mississippi"],
     "<b>The Thames</b> (la Tamise) traverse Londres ; Tower Bridge l'enjambe."),
   Q("« Je viens d'Écosse. Je suis écossais. »", ["I'm from Scotland. I'm Scottish.", "I'm from Scottish. I'm Scotland.", "I'm of Scotland. I'm Scotch.", "I come Scotland. I'm Scottish."],
@@ -104,7 +104,7 @@ const WEATHER_QUIZ = [
     "<b>storm</b> = orage, tempête → <b>It's stormy</b>."),
   Q("Le contraire de <b>hot</b> est…", ["cold", "warm", "sunny", "wet"],
     "<b>hot</b> (chaud) ≠ <b>cold</b> (froid). warm = doux, tiède."),
-  Q("Une grande étendue d'eau douce entourée de terre est…", ["a lake", "a river", "a beach", "an island"],
+  Q("Une étendue d'eau entourée de terre, comme le Loch Ness, est…", ["a lake", "a river", "a beach", "an island"],
     "<b>a lake</b> = un lac. Une rivière qui coule = a river."),
   Q("Une terre entourée d'eau est…", ["an island", "a mountain", "a lake", "a desert"],
     "<b>an island</b> = une île. La Grande-Bretagne (Great Britain) est une île !"),
@@ -155,7 +155,7 @@ const THERE_DICTEE = [
 // ---------- 4. In town: prepositions and directions ----------
 
 const TOWN_BUILDER = [
-  B("Traduis : Tourne à gauche.", "Turn left.", ['right', 'Go'],
+  B("Traduis : Tourne à gauche.", "Turn left.", ['right', 'Walk'],
     "<b>Turn left</b> = tourne à gauche, <b>turn right</b> = à droite. Impératif : verbe seul."),
   B("Traduis : Va tout droit.", "Go straight on.", ['left', 'Turn'],
     "<b>Go straight on</b> = va tout droit."),
@@ -167,7 +167,7 @@ const TOWN_BUILDER = [
     "<b>under</b> = sous ; <b>on</b> = sur ; <b>in</b> = dans."),
   B("Traduis : Le parc est en face de l'école.", "The park is opposite the school.", ['behind', 'of'],
     "<b>opposite</b> = en face de (sans « of » !)."),
-  B("Traduis : Il y a une boulangerie dans ma rue.", "There is a bakery in my street.", ['are', 'under'],
+  B("Traduis : Il y a une boulangerie dans ma rue.", "There is a bakery in my street.", ['are', "There's"],
     "<b>There is</b> + singulier. <b>a bakery</b> = une boulangerie.", ["There's a bakery in my street."]),
   B("Traduis : La poste est entre la banque et le café.", "The post office is between the bank and the café.", ['next', 'behind'],
     "<b>between</b> … <b>and</b> … = entre … et …"),
@@ -199,7 +199,7 @@ export default {
   short: 'Unit 3',
   lessons: [
     {
-      id: '6e-en3-uk', title: 'The UK & English-speaking countries', icon: '🇬🇧', engine: 'mix', topic: 'Royaume-Uni et pays anglophones',
+      id: '6e-en3-uk', title: 'The UK & English-speaking countries', icon: 'chat', engine: 'mix', topic: 'Royaume-Uni et pays anglophones',
       params: {
         parts: [
           { engine: 'sort', params: { bins: UK_BINS, items: UK_ITEMS, perRound: 6, prompt: 'Dans quelle nation du Royaume-Uni ? Range chaque carte !' } },
@@ -208,7 +208,7 @@ export default {
       },
     },
     {
-      id: '6e-en3-weather', title: 'Weather & landscapes', icon: '🌦️', engine: 'mix', topic: 'Météo et paysages',
+      id: '6e-en3-weather', title: 'Weather & landscapes', icon: 'globe', engine: 'mix', topic: 'Météo et paysages',
       params: {
         parts: [
           { engine: 'listen', params: { items: WEATHER_LISTEN, count: 5, lang: 'en-GB' } },
@@ -218,7 +218,7 @@ export default {
       },
     },
     {
-      id: '6e-en3-animals', title: 'Animals & there is / there are', icon: '🦊', engine: 'mix', topic: 'Animaux, pluriels, there is / there are',
+      id: '6e-en3-animals', title: 'Animals & there is / there are', icon: 'leaf', engine: 'mix', topic: 'Animaux, pluriels, there is / there are',
       params: {
         parts: [
           { engine: 'quiz', params: { questions: ANIMAL_QUIZ, count: 5 } },
@@ -227,7 +227,7 @@ export default {
       },
     },
     {
-      id: '6e-en3-town', title: 'In town', icon: '🗺️', engine: 'mix', topic: 'Prépositions de lieu et itinéraire',
+      id: '6e-en3-town', title: 'In town', icon: 'map', engine: 'mix', topic: 'Prépositions de lieu et itinéraire',
       params: {
         parts: [
           { engine: 'builder', params: { items: TOWN_BUILDER, count: 5, lang: 'en-GB' } },
@@ -236,7 +236,7 @@ export default {
       },
     },
     {
-      id: '6e-en3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Countries and landscapes (révision)', boss: true,
+      id: '6e-en3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Countries and landscapes (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: UK_BINS, items: UK_ITEMS, perRound: 4 } },

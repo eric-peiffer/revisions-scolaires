@@ -40,7 +40,7 @@ const ROUTINE_BUILDER = [
   B("Traduis : Ma sœur se lève à 8 heures.", "My sister gets up at eight.", ['get', 'in'],
     "My sister = she : au présent simple, le verbe prend un <b>-s</b> → gets up."),
   B("Traduis : Il regarde la télé le soir.", "He watches TV in the evening.", ['watch', 'at'],
-    "Après ch, sh, s, x, o, on ajoute <b>-es</b> : watch → <b>watches</b>. « Le soir » = in the evening."),
+    "À la 3e personne du singulier, <b>watch</b> prend -es : <b>watches</b>. « Le soir » = in the evening."),
   B("Traduis : Je ne prends pas de petit-déjeuner.", "I don't have breakfast.", ['doesn\'t', 'not'],
     "Négation au présent simple : <b>don't</b> + verbe (avec I, you, we, they)."),
   B("Traduis : Elle ne va pas à l'école le mercredi.", "She doesn't go to school on Wednesdays.", ['goes', 'don\'t'],
@@ -140,7 +140,7 @@ const SCHOOL_DICTEE = [
 // ---------- 3. Food, drinks and likes ----------
 
 const FOOD_PAIRS = [
-  M('🍎', 'apple', "<b>apple</b> = une pomme. On dit <b>an</b> apple car le mot commence par une voyelle."),
+  M('🍎', 'apple', "<b>apple</b> = une pomme. On met <b>an</b> devant un <b>son</b> voyelle, comme dans « an apple »."),
   M('🍌', 'banana', "<b>banana</b> = une banane."),
   M('🍞', 'bread', "<b>bread</b> = du pain."),
   M('🧀', 'cheese', "<b>cheese</b> = du fromage."),
@@ -149,7 +149,7 @@ const FOOD_PAIRS = [
   M('🍟', 'chips', "<b>chips</b> = des frites en anglais britannique (US : French fries). Les chips en sachet = crisps."),
   M('🥛', 'milk', "<b>milk</b> = du lait."),
   M('🍊', 'orange juice', "<b>orange juice</b> = du jus d'orange : le mot qui précise vient avant."),
-  M('🍵', 'tea', "<b>tea</b> = du thé, la boisson préférée des Britanniques."),
+  M('🍵', 'tea', "<b>tea</b> = du thé. « A cup of tea » = une tasse de thé."),
   M('🥕', 'carrot', "<b>carrot</b> = une carotte."),
   M('🍗', 'chicken', "<b>chicken</b> = du poulet."),
 ];
@@ -161,7 +161,7 @@ const FOOD_BINS = [
 
 const FOOD_ITEMS = [
   { label: 'I love pizza!', icon: '🍕', bin: 'like', explain: "<b>I love</b> = j'adore : c'est encore plus fort que I like." },
-  { label: 'I like apples.', icon: '🍎', bin: 'like', explain: "<b>I like</b> = j'aime. On met le nom au pluriel pour parler en général : apples." },
+  { label: 'I like apples.', icon: '🍎', bin: 'like', explain: "<b>I like</b> = j'aime. Pour parler de pommes en général, on dit <b>apples</b> au pluriel. Avec un nom qu'on ne compte pas comme « rice », on dit « I like rice »." },
   { label: "I'm crazy about chocolate!", icon: '🍫', bin: 'like', explain: "<b>I'm crazy about</b> = je suis fou / folle de : j'adore !" },
   { label: 'Yummy!', icon: '😋', bin: 'like', explain: "<b>Yummy!</b> = miam, c'est bon !" },
   { label: 'I really like fish.', icon: '🐟', bin: 'like', explain: "<b>I really like</b> = j'aime vraiment." },
@@ -181,8 +181,8 @@ const FOOD_QUIZ = [
     "<b>banana</b> commence par une consonne : <b>a</b> banana."),
   Q("Au restaurant, pour commander poliment, tu dis…", ["I'd like a sandwich, please.", "I want sandwich.", "Give me a sandwich!", "I'm a sandwich, please."],
     "<b>I'd like</b> (= I would like) = je voudrais : c'est la forme polie."),
-  Q("Le repas de midi se dit…", ["lunch", "breakfast", "dinner", "snack"],
-    "<b>breakfast</b> = petit-déjeuner, <b>lunch</b> = déjeuner, <b>dinner</b> = dîner."),
+  Q("Quel mot désigne le déjeuner dans « We have lunch at noon » ?", ["lunch", "have", "at", "noon"],
+    "<b>Lunch</b> désigne le déjeuner. <b>Noon</b> signifie midi."),
   Q("Complète : « I like … football. » (jouer)", ["playing", "play", "plays", "to playing"],
     "Après <b>like / love / hate</b>, on utilise souvent le verbe en <b>-ing</b> : I like playing."),
   Q("Complète : « She … chocolate. »", ["loves", "love", "loving", "is love"],
@@ -223,8 +223,8 @@ const HOBBY_QUIZ = [
     "<b>badminton</b> se joue avec une raquette et un volant."),
   Q("« Je fais du vélo. »", ["I ride my bike.", "I make bike.", "I do my bike.", "I play bike."],
     "Pour un vélo ou un cheval : <b>ride</b>. On dit aussi <b>I go cycling</b>."),
-  Q("Complète : « I play … piano. »", ["the", "a", "∅ (rien)", "an"],
-    "Instrument de musique : <b>play the piano</b>. Mais sport sans article : play football."),
+  Q("Dans « I play the piano, and I play football », quels mots désignent l'instrument ?", ["the piano", "football", "and", "I play"],
+    "On dit couramment <b>play the piano</b> pour « jouer du piano » et <b>play football</b> pour « jouer au foot »."),
   Q("Complète : « I play … football. »", ["∅ (rien)", "the", "a", "an"],
     "Sport : <b>pas d'article</b> → I play football."),
   Q("Quel mot veut dire « parfois » ?", ["sometimes", "always", "never", "usually"],
@@ -257,7 +257,7 @@ export default {
   short: 'Unit 2',
   lessons: [
     {
-      id: '6e-en2-routine', title: 'My day & the time', icon: '⏰', engine: 'mix', topic: 'Routine, heure, présent simple',
+      id: '6e-en2-routine', title: 'My day & the time', icon: 'clock', engine: 'mix', topic: 'Routine, heure, présent simple',
       params: {
         parts: [
           { engine: 'listen', params: { items: TIME_LISTEN, count: 5, lang: 'en-GB' } },
@@ -267,7 +267,7 @@ export default {
       },
     },
     {
-      id: '6e-en2-school', title: 'At school', icon: '🏫', engine: 'mix', topic: 'École, jours, mois, consignes',
+      id: '6e-en2-school', title: 'At school', icon: 'school', engine: 'mix', topic: 'École, jours, mois, consignes',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: SCHOOL_PAIRS, perGame: 6, prompt: 'Matériel et matières : retrouve les paires !' } },
@@ -277,7 +277,7 @@ export default {
       },
     },
     {
-      id: '6e-en2-food', title: 'Food & likes', icon: '🍕', engine: 'mix', topic: 'Nourriture, goûts, a / an',
+      id: '6e-en2-food', title: 'Food & likes', icon: 'calculator', engine: 'mix', topic: 'Nourriture, goûts, a / an',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: FOOD_PAIRS, perGame: 6, prompt: 'Miam ! Associe chaque aliment à son nom.' } },
@@ -287,7 +287,7 @@ export default {
       },
     },
     {
-      id: '6e-en2-hobbies', title: 'Hobbies & can', icon: '⚽', engine: 'mix', topic: 'Loisirs, sports, can / can\'t',
+      id: '6e-en2-hobbies', title: 'Hobbies & can', icon: 'target', engine: 'mix', topic: 'Loisirs, sports, can / can\'t',
       params: {
         parts: [
           { engine: 'listen', params: { items: HOBBY_LISTEN, count: 4, lang: 'en-GB' } },
@@ -297,7 +297,7 @@ export default {
       },
     },
     {
-      id: '6e-en2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'My daily life (révision)', boss: true,
+      id: '6e-en2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'My daily life (révision)', boss: true,
       params: {
         parts: [
           { engine: 'listen', params: { items: [...TIME_LISTEN, ...HOBBY_LISTEN], count: 4, lang: 'en-GB' } },

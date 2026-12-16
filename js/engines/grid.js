@@ -21,10 +21,10 @@ export function gridSVG(spec, cells = {}, clickable = false) {
   let s = `<svg class="sgrid" viewBox="-4 -4 ${W + 8} ${H + 8}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff"/>`;
   for (const [k, col] of Object.entries(cells)) {
     const [c, r] = k.split(',').map(Number);
-    s += `<rect x="${c * S + 1}" y="${r * S + 1}" width="${S - 2}" height="${S - 2}" rx="3" fill="${col}"/>`;
+    s += `<rect x="${c * S + 1}" y="${r * S + 1}" width="${S - 2}" height="${S - 2}" rx="3" fill="${col}" stroke="#262238"/>`;
   }
-  for (let c = 0; c <= spec.cols; c++) s += `<line x1="${c * S}" y1="0" x2="${c * S}" y2="${H}" stroke="#b2bec3" stroke-width="1"/>`;
-  for (let r = 0; r <= spec.rows; r++) s += `<line x1="0" y1="${r * S}" x2="${W}" y2="${r * S}" stroke="#b2bec3" stroke-width="1"/>`;
+  for (let c = 0; c <= spec.cols; c++) s += `<line x1="${c * S}" y1="0" x2="${c * S}" y2="${H}" stroke="#7d748c" stroke-width="1"/>`;
+  for (let r = 0; r <= spec.rows; r++) s += `<line x1="0" y1="${r * S}" x2="${W}" y2="${r * S}" stroke="#7d748c" stroke-width="1"/>`;
   const a = spec.axis;
   if (a.type === 'v') s += `<line x1="${a.at * S}" y1="-4" x2="${a.at * S}" y2="${H + 4}" stroke="#d63031" stroke-width="3.5"/>`;
   else if (a.type === 'h') s += `<line x1="-4" y1="${a.at * S}" x2="${W + 4}" y2="${a.at * S}" stroke="#d63031" stroke-width="3.5"/>`;
@@ -53,7 +53,7 @@ export default {
         <div class="question">Colorie le symétrique de la figure bleue par rapport à la droite rouge.</div>
         <p class="muted" style="margin-top:-.4rem">Touche un carreau pour le colorier (touche-le encore pour l'effacer).</p>
         <div class="grid-wrap"></div>
-        <div class="row center" style="margin-top:.6rem"><button class="btn big grid-check">Vérifier ✔</button></div></div>`);
+        <div class="row center" style="margin-top:.6rem"><button class="btn big grid-check">Vérifier</button></div></div>`);
       stage.appendChild(box);
       const wrap = box.querySelector('.grid-wrap');
       const draw = (cells, clickable) => {

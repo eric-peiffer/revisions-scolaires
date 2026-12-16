@@ -1,96 +1,26 @@
 // App shell: lesson path (home), lesson launch, mock test, review queue, badges.
-import { state, save, sfx, el, mascotSVG, confetti, shuffle, resetProgress, dayKey, MASCOT_NAME, TEST_MODE } from './core.js';
-import { refreshTopbar, registerChapters, BADGES, checkBadges, addXP, removeFromReview, addToReview, liveStreak, levelInfo } from './progress.js';
-import { runLesson, renderQ, showFeedback } from './runner.js';
+import { state, save, sfx, el, mascotSVG, confetti, shuffle, MASCOT_NAME, TEST_MODE } from './core.js';
+import { refreshTopbar, registerChapters, checkBadges, addXP, removeFromReview, addToReview } from './progress.js';
+import { dismissFeedback, runLesson, renderQ, showFeedback } from './runner.js';
 import { ENGINES } from './engines/index.js';
 import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
 import { initKeypad } from './keypad.js';
 import { haptic, initHapticButtons } from './haptics.js';
 import { registerPwa } from './pwa.js';
+import { icon, iconSprite } from './icons.js';
+import { applyTheme, badges, breadcrumbs, chapterPage, chapterURL, home, pageTitle, profile, settings, subjectPage, updateTabs } from './navigation.js';
 
 const app = document.getElementById('app');
 
-const ENGINE_LABEL = {
-  quiz: 'Quiz expliqué', shooter: 'Défi chrono 🎈', sort: 'Tri à glisser', order: 'Remettre dans l\'ordre', memory: 'Memory',
-  'posed-mult': 'Opération posée', 'posed-div': 'Division posée', priorities: 'Calcul pas à pas', shifter: 'Glisse-nombre',
-  catch: 'Attrape-cartes', tube: 'Labo des liquides', diagram: 'Schéma à légender', hunt: 'Chasse aux dangers', lab: 'Labo virtuel', mix: 'Défi mélangé',
-};
-
 const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
-
-/* ======================= home: the lesson path ======================= */
-function starsHTML(n) {
-  return [1, 2, 3].map((i) => `<span class="${i <= n ? '' : 'off'}">⭐</span>`).join('');
-}
-
-function home() {
-  document.body.classList.remove('has-cta');
-  app.innerHTML = '';
-  const streak = liveStreak();
-  const playedToday = state.streak.last === dayKey();
-  const greet = playedToday ? `Bravo, tu as déjà révisé aujourd'hui ! Série : ${streak} jour${streak > 1 ? 's' : ''} 🔥`
-    : streak ? `Ta série est de ${streak} jour${streak > 1 ? 's' : ''} : termine une leçon aujourd'hui pour la garder !` : `Salut ! Je suis ${MASCOT_NAME}. Choisis une leçon sur le chemin, et c'est parti !`;
-  const level = levelById(state.level);
-  const chip = el(`<button class="level-chip" aria-label="Changer de classe (actuellement ${level.long})"><span class="lc-ico">🎒</span><span class="lc-name">${level.name}</span><span class="lc-change">Changer de classe</span></button>`);
-  chip.onclick = () => { sfx.click(); go('#/niveau'); };
-  app.appendChild(chip);
-  app.appendChild(el(`<div class="hero">${mascotSVG(playedToday ? 'happy' : 'neutral')}<div class="bubble">${greet}</div></div>`));
-  const actions = el(`<div class="quick-actions">
-    <button class="qa review"><span class="qa-ico">🔁</span><span>Révisions</span><span class="qa-badge">${state.review.length}</span></button>
-    <button class="qa exam"><span class="qa-ico">📝</span><span>Contrôle blanc</span></button>
-    <button class="qa badges"><span class="qa-ico">🏅</span><span>Badges</span><span class="qa-badge">${state.badges.length}/${BADGES.length}</span></button>
-  </div>`);
-  actions.querySelector('.review').onclick = () => go('#/review');
-  actions.querySelector('.exam').onclick = () => go('#/exam');
-  actions.querySelector('.badges').onclick = () => go('#/badges');
-  app.appendChild(actions);
-
-  // subject tabs
-  const SUBJECTS = subjectsOf(level.id);
-  const current = SUBJECTS.some((s) => s.id === sessionStorage.getItem('subject')) ? sessionStorage.getItem('subject') : SUBJECTS[0].id;
-  const tabs = el(`<div class="subject-tabs">${SUBJECTS.map((s) => `<button data-s="${s.id}" class="${s.id === current ? 'on' : ''}" style="--c:${s.color};--cd:${s.colorDark}">${s.icon} ${s.name}</button>`).join('')}</div>`);
-  app.appendChild(tabs);
-  tabs.querySelectorAll('button').forEach((b) => (b.onclick = () => { sfx.click(); sessionStorage.setItem('subject', b.dataset.s); home(); }));
-
-  const subject = SUBJECTS.find((s) => s.id === current) || SUBJECTS[0];
-  for (const ch of subject.chapters) {
-    const unit = el(`<section class="unit" style="--c:${subject.color};--cd:${subject.colorDark}">
-      <div class="unit-banner"><div><div class="unit-kicker">${subject.icon} ${subject.name} · ${ch.short || ''}</div><h2>${ch.title}</h2></div>
-        <div class="unit-progress">${ch.lessons.filter((l) => state.stars[l.id] > 0).length}/${ch.lessons.length}</div></div>
-      <div class="path"></div></section>`);
-    const path = unit.querySelector('.path');
-    const firstTodo = ch.lessons.find((l) => !(state.stars[l.id] > 0));
-    ch.lessons.forEach((l, i) => {
-      const s = state.stars[l.id] || 0;
-      const offset = Math.round(Math.sin(i * 1.1) * 32); // zigzag
-      const node = el(`<div class="node-wrap" style="--x:${offset}%">
-        ${l === firstTodo ? '<div class="start-tip">C\'est parti !</div>' : ''}
-        <button class="node ${s ? 'done' : ''} ${s === 3 ? 'perfect' : ''} ${l === firstTodo ? 'current' : ''} ${l.boss ? 'boss' : ''}" aria-label="${l.title}">
-          <span class="node-ico">${l.icon}</span></button>
-        <div class="node-stars stars">${starsHTML(s)}</div>
-        <div class="node-name">${l.title}</div></div>`);
-      node.querySelector('.node').onclick = () => openLessonCard(node, l, subject);
-      path.appendChild(node);
-    });
-    app.appendChild(unit);
-  }
-  // thumb-reach shortcut to the next lesson of the selected subject
-  const next = subject.chapters.flatMap((c) => c.lessons).find((l) => !(state.stars[l.id] > 0));
-  if (next) {
-    const cta = el(`<div class="home-cta"><button class="btn big ok"><span class="cta-ico">${next.icon}</span><span><small>Leçon suivante</small><br>${next.title}</span><span aria-hidden="true">▶</span></button></div>`);
-    cta.querySelector('button').onclick = () => { sfx.click(); go(`#/lesson/${next.id}`); };
-    app.appendChild(cta);
-    document.body.classList.add('has-cta');
-  }
-  app.appendChild(el(`<div class="center" style="margin-top:2rem"><button class="btn secondary small reset">♻️ Remettre à zéro ma progression</button></div>`));
-  app.querySelector('.reset').onclick = () => { if (confirm('Effacer toute la progression (XP, étoiles, badges, révisions) ?')) resetProgress(); };
-}
 
 /* ======================= level picker ======================= */
 function levelPicker() {
   app.innerHTML = '';
   const first = !state.level;
   const box = el(`<div class="level-picker">
+    ${first ? '' : breadcrumbs([['Profil', '#/profil'], ['Réglages', '#/reglages']], 'Classe')}
+    ${pageTitle('Mon espace', first ? 'Choisis ta classe' : 'Changer de classe')}
     <div class="hero">${mascotSVG(first ? 'happy' : 'neutral')}<div class="bubble">${first
     ? `Bienvenue ! Je suis ${MASCOT_NAME}. <b>En quelle classe es-tu ?</b>`
     : '<b>Change de classe</b> quand tu veux : tes étoiles et ton XP sont gardés.'}</div></div>
@@ -103,7 +33,6 @@ function levelPicker() {
     }).join('')}</div></section>`).join('')}
   </div>`);
   box.querySelectorAll('.level-tile:not([disabled])').forEach((b) => (b.onclick = () => {
-    if (state.level !== b.dataset.level) sessionStorage.removeItem('subject');
     state.level = b.dataset.level;
     save();
     sfx.good(1);
@@ -112,76 +41,44 @@ function levelPicker() {
   app.appendChild(box);
 }
 
-function openLessonCard(nodeWrap, lesson, subject) {
-  sfx.click();
-  closeLessonCard();
-  const s = state.stars[lesson.id] || 0;
-  const card = el(`<div class="lesson-card" style="--c:${subject.color};--cd:${subject.colorDark}">
-    <div class="lc-title">${lesson.icon} ${lesson.title}</div>
-    <div class="lc-sub">${ENGINE_LABEL[lesson.engine] || ''} · ${lesson.topic}</div>
-    <div class="stars">${starsHTML(s)}</div>
-    <button class="btn big start">${s ? 'Rejouer' : 'Commencer'} ▶</button></div>`);
-  // phones: bottom sheet in thumb reach (outside the transformed path, which would trap position:fixed);
-  // larger screens: popover under the node, its wrapper raised above the following nodes
-  const sheet = window.matchMedia('(max-width: 600px)').matches;
-  if (sheet) {
-    card.classList.add('as-sheet');
-    document.body.append(el('<div class="lesson-backdrop"></div>'), card);
-  } else {
-    nodeWrap.classList.add('open');
-    nodeWrap.appendChild(card);
-  }
-  card.querySelector('.start').onclick = () => go(`#/lesson/${lesson.id}`);
-  setTimeout(() => {
-    // close on click (capture), not pointerdown: closing changes the page height, which would
-    // otherwise move a tapped node away before its click and swallow it
-    // The click forwarded by an iOS haptic label goes through a shared switch outside the card.
-    onOutside = (e) => { if (!card.contains(e.target) && !e.target.closest?.('.haptic-switch')) closeLessonCard(); };
-    document.addEventListener('click', onOutside, true);
-  }, 0);
-  if (!sheet) {
-    // keep the whole card above the fixed "Leçon suivante" bar (extra room for the last nodes)
-    document.body.classList.add('card-open');
-    const cta = document.querySelector('.home-cta');
-    const limit = (cta ? cta.getBoundingClientRect().top : window.innerHeight) - 12;
-    // offsetTop/offsetHeight ignore the pop-in scale animation, unlike getBoundingClientRect
-    const bottom = nodeWrap.getBoundingClientRect().top + card.offsetTop + card.offsetHeight + 8;
-    if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: 'smooth' });
-  }
-}
-
-let onOutside = null;
-function closeLessonCard() {
-  document.querySelectorAll('.lesson-card, .lesson-backdrop').forEach((c) => c.remove());
-  document.querySelectorAll('.node-wrap.open').forEach((n) => n.classList.remove('open'));
-  document.body.classList.remove('card-open');
-  if (onOutside) document.removeEventListener('click', onOutside, true);
-  onOutside = null;
-}
-
 /* ======================= review queue ======================= */
+function reviewSetup() {
+  updateTabs('/review');
+  const count = state.review.length;
+  app.innerHTML = `${pageTitle('Entraînement', 'Révisions', 'Retrouve les questions que tu avais ratées.')}
+    <div class="panel activity-panel">
+      <div class="activity-intro">${mascotSVG(count ? 'think' : 'happy')}<div>
+        <h2>${count ? `${count} question${count > 1 ? 's' : ''} à revoir` : 'Tu es à jour !'}</h2>
+        <p>${count ? 'Joue une série de huit questions au maximum. Chaque question réussie quitte ta liste.'
+    : 'Les questions que tu rates en leçon ou en contrôle blanc apparaissent ici.'}</p>
+      </div></div>
+      ${count ? `<button class="btn review-start">${icon('play')} Commencer la révision</button>`
+    : '<a class="btn secondary" href="#/">Voir les matières</a>'}
+    </div>`;
+  const start = app.querySelector('.review-start');
+  if (start) start.onclick = review;
+}
+
 async function review() {
+  if (!state.review.length) return reviewSetup();
+  updateTabs();
   app.innerHTML = '';
-  if (!state.review.length) {
-    app.appendChild(el(`<div class="panel center"><h1>🔁 Révisions</h1><div class="hero" style="justify-content:center">${mascotSVG('happy')}<div class="bubble">Aucune question à revoir pour l'instant ! Les questions que tu rates dans les leçons arrivent ici.</div></div>
-      <button class="btn big">🗺️ Retour au parcours</button></div>`));
-    app.querySelector('button').onclick = () => go('#/');
-    return;
-  }
   const batch = state.review.slice(0, 8);
-  const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter">✖</button><div class="progress"><div></div></div><span class="pill">🔁 ${batch.length}</span></div>`);
+  const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter la série">${icon('back')}</button><div class="progress"><div></div></div><span class="pill qn"></span></div>`);
   const stage = el('<div class="stage"></div>');
   const fb = el('<div></div>');
-  app.append(head, el(`<div class="lesson-title"><span>🔁 Révisions : les questions que tu avais ratées</span></div>`), stage, fb);
-  let quit = false;
-  head.querySelector('.quit').onclick = () => { quit = true; go('#/'); };
+  app.append(head, el(`<div class="lesson-title"><h1 class="game-title">${icon('review')} Révisions</h1></div>`), stage, fb);
+  window.scrollTo(0, 0);
+  app.focus({ preventScroll: true });
+  head.querySelector('.quit').onclick = () => go('#/review');
   let good = 0;
   for (let i = 0; i < batch.length; i++) {
-    if (quit) return;
+    if (!stage.isConnected) return;
+    head.querySelector('.qn').textContent = `${i + 1}/${batch.length}`;
     head.querySelector('.progress > div').style.width = (i / batch.length) * 100 + '%';
     const q = batch[i];
     const { ok } = await renderQ(stage, q);
-    if (quit) return;
+    if (!stage.isConnected) return;
     if (ok) {
       good++;
       removeFromReview(q);
@@ -192,30 +89,59 @@ async function review() {
     save();
     await showFeedback(fb, ok, ok ? `Question retirée de ta liste. ${q.explain || ''}` : q.explain, {});
   }
+  if (!stage.isConnected) return;
   checkBadges();
   if (good === batch.length) confetti(150);
   app.innerHTML = '';
   app.appendChild(el(`<div class="panel center"><h1>Révision terminée</h1><p style="font-size:1.3rem">${good} / ${batch.length} réussies</p>
-    <p>Il reste <b>${state.review.length}</b> question${state.review.length > 1 ? 's' : ''} dans ta liste.</p>
-    <div class="row center"><button class="btn big again">🔁 Continuer</button><button class="btn big secondary home">🗺️ Parcours</button></div></div>`));
-  app.querySelector('.again').onclick = () => review();
-  app.querySelector('.home').onclick = () => go('#/');
+    <p>${state.review.length ? `Questions en attente : <b>${state.review.length}</b>.` : 'Ta liste est vide !'}</p>
+    <div class="row center">${state.review.length ? `<button class="btn again">${icon('review')} Nouvelle série</button>` : ''}
+      <button class="btn secondary home">${icon('back')} Retour aux révisions</button></div></div>`));
+  updateTabs('/review');
+  const again = app.querySelector('.again');
+  if (again) again.onclick = review;
+  app.querySelector('.home').onclick = reviewSetup;
+  app.focus({ preventScroll: true });
 }
 
 /* ======================= mock test (contrôle blanc) ======================= */
 function examSetup() {
   app.innerHTML = '';
-  const chapters = allChapters(state.level);
-  const box = el(`<div class="panel">
-    <h1>📝 Contrôle blanc</h1>
-    <div class="hero">${mascotSVG('think')}<div class="bubble">20 questions mélangées, <b>sans aide pendant le contrôle</b>. À la fin : ta note sur 20, la correction expliquée et la liste des points à revoir.</div></div>
-    <h3 style="margin-top:1rem">Chapitres à réviser :</h3>
-    <div class="chapter-picks">${chapters.map((c) => `<label class="pick"><input type="checkbox" value="${c.id}" checked><span>${c.subjectInfo.icon} ${c.title}</span></label>`).join('')}</div>
-    <div class="row center" style="margin-top:1rem"><button class="btn big start">C'est parti ! ✏️</button><button class="btn big secondary back">Retour</button></div>
-  </div>`);
+  updateTabs('/exam');
+  const chapters = allChapters(state.level).filter((c) => c.lessons.some((l) => !l.boss && ENGINES[l.engine].sample));
+  const box = el(`<div>
+    ${pageTitle('Entraînement', 'Contrôle blanc', 'Jusqu’à 20 questions sans aide. Retrouve ta note sur 20 et la correction à la fin.')}
+    <section class="panel exam-panel">
+      <h2>Chapitres au programme</h2>
+      <p class="muted exam-count" aria-live="polite"></p>
+      <div class="row exam-actions"><button class="btn start">${icon('play')} Lancer le contrôle</button>
+        <button class="btn secondary toggle-picks" type="button">Tout désélectionner</button></div>
+      <div class="chapter-groups">${subjectsOf(state.level).map((subject) => {
+    const group = chapters.filter((c) => c.subjectInfo === subject);
+    if (!group.length) return '';
+    return `<details class="chapter-group"><summary>${icon(subject.icon)} ${subject.name} <span class="group-count"></span></summary>
+      ${group.map((c) => `<label class="pick"><input type="checkbox" value="${c.id}" checked><span>${c.title}</span></label>`).join('')}</details>`;
+  }).join('')}</div></section></div>`);
   app.appendChild(box);
-  box.querySelector('.back').onclick = () => go('#/');
-  box.querySelector('.start').onclick = () => {
+  const start = box.querySelector('.start');
+  const toggle = box.querySelector('.toggle-picks');
+  const updateSelection = () => {
+    const count = box.querySelectorAll('input:checked').length;
+    box.querySelector('.exam-count').textContent = count ? `${count} chapitre${count > 1 ? 's' : ''} sur ${chapters.length} sélectionné${count > 1 ? 's' : ''}.` : 'Sélectionne au moins un chapitre.';
+    start.disabled = !count;
+    toggle.textContent = count === chapters.length ? 'Tout désélectionner' : 'Tout sélectionner';
+    box.querySelectorAll('.chapter-group').forEach((group) => {
+      group.querySelector('.group-count').textContent = `${group.querySelectorAll('input:checked').length}/${group.querySelectorAll('input').length}`;
+    });
+  };
+  box.onchange = updateSelection;
+  toggle.onclick = () => {
+    const select = box.querySelectorAll('input:checked').length !== chapters.length;
+    box.querySelectorAll('input').forEach((input) => { input.checked = select; });
+    updateSelection();
+  };
+  updateSelection();
+  start.onclick = () => {
     const ids = [...box.querySelectorAll('input:checked')].map((i) => i.value);
     if (!ids.length) return;
     exam(chapters.filter((c) => ids.includes(c.id)));
@@ -224,6 +150,7 @@ function examSetup() {
 
 export function buildExam(chapters, n = 20) {
   const lessons = shuffle(chapters.flatMap((c) => c.lessons.filter((l) => !l.boss && ENGINES[l.engine].sample)));
+  if (!lessons.length) return [];
   const out = [];
   const seen = new Set();
   for (let guard = 0; out.length < n && guard < n * 20; guard++) {
@@ -238,21 +165,25 @@ export function buildExam(chapters, n = 20) {
 
 async function exam(chapters) {
   const qs = buildExam(chapters);
+  if (!qs.length) return;
+  updateTabs();
   app.innerHTML = '';
-  const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter">✖</button><div class="progress"><div></div></div><span class="pill qn">1/${qs.length}</span></div>`);
+  const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter le contrôle">${icon('back')}</button><div class="progress"><div></div></div><span class="pill qn">1/${qs.length}</span></div>`);
   const stage = el('<div class="stage"></div>');
-  app.append(head, el(`<div class="lesson-title"><span>📝 Contrôle blanc</span></div>`), stage);
-  let quit = false;
-  head.querySelector('.quit').onclick = () => { quit = true; go('#/'); };
+  app.append(head, el(`<div class="lesson-title"><h1 class="game-title">${icon('clipboard')} Contrôle blanc</h1></div>`), stage);
+  window.scrollTo(0, 0);
+  app.focus({ preventScroll: true });
+  head.querySelector('.quit').onclick = () => go('#/exam');
   const results = [];
   for (let i = 0; i < qs.length; i++) {
     head.querySelector('.qn').textContent = `${i + 1}/${qs.length}`;
     head.querySelector('.progress > div').style.width = (i / qs.length) * 100 + '%';
     const r = await renderQ(stage, qs[i], { reveal: false });
-    if (quit) return;
+    if (!stage.isConnected) return;
     results.push({ q: qs[i], ...r });
     sfx.click();
     await new Promise((res) => setTimeout(res, 350));
+    if (!stage.isConnected) return;
   }
   const score = results.filter((r) => r.ok).length * (20 / qs.length);
   state.stats.exams.push({ date: Date.now(), score });
@@ -261,71 +192,75 @@ async function exam(chapters) {
   save();
   checkBadges();
   refreshTopbar();
-  const mention = score >= 18 ? 'Excellent ! 🏆' : score >= 16 ? 'Très bien ! 🌟' : score >= 14 ? 'Bien ! 👍' : score >= 10 ? 'Assez bien, continue ! 💪' : 'Il faut encore réviser, courage ! 📚';
+  const mention = score >= 18 ? 'Excellent !' : score >= 16 ? 'Très bien !' : score >= 14 ? 'Bien !' : score >= 10 ? 'Assez bien, continue !' : 'Il faut encore réviser, courage !';
   if (score >= 14) { sfx.win(); confetti(220); }
   const byTopic = {};
   results.filter((r) => !r.ok).forEach((r) => { byTopic[r.q.topic] = (byTopic[r.q.topic] || 0) + 1; });
   const topics = Object.entries(byTopic).sort((a, b) => b[1] - a[1]);
-  const lessonFor = (topic) => allLessons().find((l) => l.topic === topic);
+  const lessonFor = (topic) => allLessons(state.level).find((l) => l.topic === topic);
   app.innerHTML = '';
   const res = el(`<div>
     <div class="panel center">
       <h1>Résultat du contrôle blanc</h1>
       <div class="score20">${Math.round(score * 2) / 2 === score ? String(score).replace('.', ',') : score.toFixed(1).replace('.', ',')} / 20</div>
       <div style="font-size:1.3rem;font-weight:bold">${mention}</div>
-      <div class="hero" style="justify-content:center;margin-top:.6rem">${mascotSVG(score >= 10 ? 'party' : 'sad')}<div class="bubble">${topics.length ? 'Les questions ratées ont été ajoutées à tes <b>Révisions 🔁</b>.' : 'Aucune erreur, chapeau !'}</div></div>
+      <div class="hero" style="justify-content:center;margin-top:.6rem">${mascotSVG(score >= 10 ? 'party' : 'sad')}<div class="bubble">${topics.length ? 'Les questions ratées ont été ajoutées à tes <a href="#/review">Révisions</a>.' : 'Aucune erreur, chapeau !'}</div></div>
     </div>
-    ${topics.length ? `<div class="panel"><h2>📌 Points à revoir</h2><ul class="revise-list">${topics.map(([t, n]) => {
+    ${topics.length ? `<div class="panel"><h2>${icon('pin')} Points à revoir</h2><ul class="revise-list">${topics.map(([t, n]) => {
       const l = lessonFor(t);
-      return `<li><span><b>${t}</b><br><small class="muted">${n} erreur${n > 1 ? 's' : ''}</small></span>${l ? `<button class="btn small" data-l="${l.id}">S'entraîner ▶</button>` : ''}</li>`;
+      return `<li><span><b>${t}</b><br><small class="muted">${n} erreur${n > 1 ? 's' : ''}</small></span>${l ? `<a class="btn small" href="#/lesson/${l.id}">S'entraîner ${icon('play')}</a>` : ''}</li>`;
     }).join('')}</ul></div>` : ''}
-    <div class="panel"><h2>🧾 Correction détaillée</h2>${results.map((r, i) => `<details class="corr ${r.ok ? 'ok' : 'bad'}"><summary>${r.ok ? '✅' : '❌'} Question ${i + 1} — ${r.q.topic}</summary>
+    <div class="panel"><h2>${icon('file')} Correction détaillée</h2>${results.map((r, i) => `<details class="corr ${r.ok ? 'ok' : 'bad'}"><summary>${icon(r.ok ? 'check' : 'close')} Question ${i + 1} — ${r.q.topic}<span class="sr-only">${r.ok ? ' (juste)' : ' (fausse)'}</span></summary>
       <div class="corr-body">${r.q.visual ? `<div class="center">${r.q.visual}</div>` : ''}<div>${r.q.prompt}</div>
       <div>Ta réponse : <b>${r.given}</b>${r.ok ? '' : ` · Bonne réponse : <b>${r.q.kind === 'mcq' ? r.q.choices[r.q.answer] : String(r.q.answer).replace('.', ',') + (r.q.unit ? ' ' + r.q.unit : '')}</b>`}</div>
       <div class="explain">${r.q.explain || ''}</div></div></details>`).join('')}</div>
-    <div class="row center"><button class="btn big again">🔄 Nouveau contrôle</button><button class="btn big secondary home">🗺️ Parcours</button></div>
+    <div class="row center"><button class="btn again">${icon('review')} Nouveau contrôle</button><a class="btn secondary" href="#/">Matières</a></div>
   </div>`);
   app.appendChild(res);
-  res.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => go(`#/lesson/${b.dataset.l}`)));
-  res.querySelector('.again').onclick = () => exam(chapters);
-  res.querySelector('.home').onclick = () => go('#/');
-}
-
-/* ======================= badges ======================= */
-function badges() {
-  app.innerHTML = '';
-  const { lvl } = levelInfo();
-  const s = state.stats;
-  app.appendChild(el(`<div class="panel"><h1>🏅 Mes badges</h1>
-    <div class="stat-cards">
-      <div class="stat-card xp"><div class="lbl">Niveau</div><div class="val">🦸 ${lvl}</div></div>
-      <div class="stat-card acc"><div class="lbl">Réponses justes</div><div class="val">✔ ${s.correct}/${s.answered}</div></div>
-      <div class="stat-card combo-c"><div class="lbl">Meilleur combo</div><div class="val">🔥 ${s.bestCombo}</div></div>
-      <div class="stat-card time"><div class="lbl">Série</div><div class="val">📅 ${liveStreak()} j</div></div>
-    </div>
-    <div class="badge-grid" style="margin-top:1rem">${BADGES.map((b) => `<div class="badge ${state.badges.includes(b.id) ? '' : 'locked'}"><div class="b-ico">${b.ico}</div><div class="b-name">${b.name}</div><div class="b-desc">${b.desc}</div></div>`).join('')}</div>
-    <div class="row center" style="margin-top:1rem"><button class="btn big">🗺️ Parcours</button></div></div>`));
-  app.querySelector('.btn').onclick = () => go('#/');
+  res.querySelector('.again').onclick = examSetup;
+  updateTabs('/exam');
+  app.focus({ preventScroll: true });
 }
 
 /* ======================= router ======================= */
 function route() {
-  document.body.classList.remove('has-cta');
-  closeLessonCard();
+  dismissFeedback();
   window.scrollTo(0, 0);
   const h = location.hash.replace(/^#\/?/, '');
   const [page, arg] = h.split('/');
-  if (page === 'lesson' && findLesson(arg)) {
-    const l = findLesson(arg);
-    sessionStorage.setItem('subject', l.chapter.subjectInfo.id);
-    runLesson(app, l, () => go('#/'));
-  } else if (page === 'haptique' && TEST_MODE) hapticTest();
-  else if (page === 'niveau' || !hasContent(levelById(state.level))) levelPicker();
-  else if (page === 'exam') examSetup();
-  else if (page === 'review') review();
-  else if (page === 'badges') badges();
-  else if (page === 'loupio' && TEST_MODE) loupioGallery();
-  else home();
+  const lesson = page === 'lesson' ? findLesson(arg) : null;
+  const subject = page === 'matiere' && subjectsOf(state.level).find((s) => s.id === arg);
+  const chapter = page === 'chapitre' && allChapters(state.level).find((c) => c.id === arg);
+  if (lesson) {
+    const level = lesson.chapter.levelInfo.id;
+    state.resume = { ...state.resume, [level]: lesson.id };
+    save();
+    updateTabs();
+    runLesson(app, lesson, () => go(chapterURL(lesson.chapter)));
+  } else if (page === 'haptique' && TEST_MODE) {
+    updateTabs();
+    hapticTest();
+  } else if (!hasContent(levelById(state.level))) {
+    updateTabs();
+    levelPicker();
+  } else {
+    switch (page) {
+      case 'niveau': updateTabs('/profil'); levelPicker(); break;
+      case 'profil': updateTabs('/profil'); profile(app); break;
+      case 'reglages': updateTabs('/profil'); settings(app); break;
+      case 'badges': updateTabs('/profil'); badges(app); break;
+      case 'exam': examSetup(); break;
+      case 'review': reviewSetup(); break;
+      case 'loupio':
+        if (TEST_MODE) { updateTabs(); loupioGallery(); break; }
+        // Fall through outside the test profile.
+      default:
+        updateTabs('/');
+        if (subject) subjectPage(app, subject);
+        else if (chapter) chapterPage(app, chapter);
+        else home(app);
+    }
+  }
 }
 
 /** Test mode only (?test=1#/haptique): compare the app buttons with a native switch. */
@@ -373,8 +308,11 @@ function loupioGallery() {
 const problems = validateContent(ENGINES);
 if (problems.length) console.error('Problèmes dans le contenu :', problems);
 registerChapters(allChapters().map((c) => c.lessons.map((l) => l.id)));
-document.getElementById('home-btn').onclick = () => { sfx.click(); go('#/'); };
-document.getElementById('mute-btn').onclick = () => { state.muted = !state.muted; save(); refreshTopbar(); sfx.click(); };
+document.body.insertAdjacentHTML('afterbegin', iconSprite());
+applyTheme();
+document.addEventListener('click', (event) => {
+  if (event.target.closest?.('a[href^="#/"]')) sfx.click();
+});
 initKeypad();
 if (TEST_MODE) {
   document.body.classList.add('test-mode');
@@ -383,7 +321,7 @@ if (TEST_MODE) {
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'Révisions test';
 }
 refreshTopbar();
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { route(); app.focus({ preventScroll: true }); });
 route();
 initHapticButtons();
 registerPwa();

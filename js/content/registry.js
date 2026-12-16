@@ -2,6 +2,7 @@
 // Each level with content has a folder js/content/<level>/ whose index.js exports its subjects.
 // To add a level or a subject, see docs/AJOUTER-UN-CHAPITRE.md. No engine code to change.
 import sixieme from './6e/index.js';
+import { hasIcon } from '../icons.js';
 
 /**
  * Every school year from CP to Terminale, in order. `subjects: []` = no content yet: the level
@@ -48,6 +49,7 @@ export function validateContent(engines) {
     for (const s of lv.subjects || []) {
       if (!s.id || !s.name || !Array.isArray(s.chapters)) problems.push(`Matière invalide dans ${lv.id} : ${s.id || '?'}`);
       if (subjectIds.has(s.id)) problems.push(`Matière en double dans ${lv.id} : ${s.id}`);
+      if (!hasIcon(s.icon)) problems.push(`Icône inconnue dans la matière ${s.id} : ${s.icon}`);
       subjectIds.add(s.id);
     }
   }
@@ -55,11 +57,13 @@ export function validateContent(engines) {
   for (const c of allChapters()) {
     if (!c.id || !c.title || !Array.isArray(c.lessons)) problems.push(`Chapitre invalide : ${c.id || '?'}`);
     if (ids.has(c.id)) problems.push(`Identifiant en double : ${c.id}`);
+    if (c.icon && !hasIcon(c.icon)) problems.push(`Icône inconnue dans le chapitre ${c.id} : ${c.icon}`);
     ids.add(c.id);
     for (const l of c.lessons || []) {
       if (ids.has(l.id)) problems.push(`Identifiant en double : ${l.id}`);
       ids.add(l.id);
       if (!engines[l.engine]) problems.push(`Moteur inconnu « ${l.engine} » dans la leçon ${l.id}`);
+      if (!hasIcon(l.icon)) problems.push(`Icône inconnue dans la leçon ${l.id} : ${l.icon}`);
       if (l.engine === 'mix') (l.params.parts || []).forEach((p) => { if (!engines[p.engine]) problems.push(`Moteur inconnu « ${p.engine} » dans ${l.id}`); });
     }
   }

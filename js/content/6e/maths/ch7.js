@@ -31,7 +31,7 @@ const genConvMix = () => (Math.random() < 0.75 ? genConv() : pick(CONV_BANK));
 
 /* ---------- figures ---------- */
 function rectSVG(L, l, txtL, txtl, color = '#74b9ff') {
-  const k = Math.min(240 / L, 120 / l);
+  const k = Math.min(205 / L, 120 / l);
   const w = L * k, h = l * k, x = (320 - w) / 2, y = (170 - h) / 2 + 5;
   return `<svg class="fig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS, sans-serif"><rect width="320" height="180" fill="#fff"/>
     <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" fill-opacity=".5" stroke="#2d3436" stroke-width="2.5"/>
@@ -65,9 +65,14 @@ export function genPerim() {
   }
   if (kind === 'poly') {
     const n = rnd(3, 5);
-    let s;
-    do { s = Array.from({ length: n }, () => clean(rnd(15, 80) / 10)); } while (2 * Math.max(...s) >= s.reduce((a, b) => a + b, 0)); // a real polygon
-    const tot = clean(s.reduce((a, b) => a + b, 0));
+    let lengths, sum;
+    do {
+      // Check the polygon inequality using integer tenths of a centimetre.
+      lengths = Array.from({ length: n }, () => rnd(15, 80));
+      sum = lengths.reduce((a, b) => a + b, 0);
+    } while (2 * Math.max(...lengths) >= sum);
+    const s = lengths.map((x) => x / 10);
+    const tot = sum / 10;
     return num(T_PER, `Une figure à ${n} côtés a des côtés de ${s.map((x) => `${fmt(x)} cm`).join(', ')}. Quel est son périmètre ?`, tot,
       `On additionne les longueurs de <b>tous</b> les côtés : ${s.map(fmt).join(' + ')} = <b>${fmt(tot)} cm</b>.`, { unit: 'cm' });
   }
@@ -121,7 +126,7 @@ function cubesSVG(L, l, h) {
   // isometric stack of unit cubes, L × l at the base, h high
   const s = 16, ox = 150, oy = 150;
   const P = (x, y, z) => [ox + (x - y) * s * 0.87, oy + (x + y) * s * 0.5 - z * s];
-  let out = `<svg class="fig" viewBox="0 0 320 190" style="max-width:300px" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" fill="#fff"/>`;
+  let out = `<svg class="fig" viewBox="0 0 320 212" style="max-width:300px" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="212" fill="#fff"/>`;
   const poly = (pts, f) => `<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="#2d3436" stroke-width="1"/>`;
   const cubes = [];
   for (let z = 0; z < h; z++) for (let x = 0; x < L; x++) for (let y = 0; y < l; y++) cubes.push([x, y, z]);
@@ -144,7 +149,16 @@ const SOLIDS = [
   ['Une pyramide à base carrée a combien de faces ?', '5', ['4', '6', '8'], 'La base carrée + 4 faces triangulaires = <b>5 faces</b>.'],
   ['Un cube d\'1 cm d\'arête a un volume de…', '1 cm³', ['1 cm²', '6 cm²', '1 cm'], 'Le <b>cm³</b> est le volume d\'un cube de 1 cm d\'arête : c\'est l\'unité de volume.'],
 ].map(([prompt, r, w, e]) => ({ kind: 'mcq', topic: T_VOL, prompt, choices: [r, ...w], answer: 0, explain: e }));
+const CUBE_NET = [
+  ['A', 1, 0], ['B', 0, 1], ['C', 1, 1], ['D', 2, 1], ['E', 1, 2], ['F', 1, 3],
+];
+const CUBE_NET_SVG = `<svg class="fig" viewBox="0 0 126 168" style="max-width:180px" role="img" aria-label="Patron : B, C et D forment une rangée. A est au-dessus de C, E et F en dessous de C.">
+  ${CUBE_NET.map(([label, col, row]) => `<rect x="${3 + col * 40}" y="${3 + row * 40}" width="40" height="40" fill="#ffeaa7" stroke="#636e72"/>
+    <text x="${23 + col * 40}" y="${28 + row * 40}" text-anchor="middle" fill="#2d3436">${label}</text>`).join('')}
+</svg>`;
 export function genVol() {
+  if (Math.random() < 0.12) return mcqOf(T_VOL, 'Une fois le cube replié, quelle face est opposée à C ?', 'F', ['A', 'B', 'E'],
+    'C est entourée de quatre faces (A, B, D et E) qui se replient autour d\'elle. La face <b>F</b> ferme le cube en face de C.', { visual: CUBE_NET_SVG });
   if (Math.random() < 0.4) return pick(SOLIDS);
   const L = rnd(2, 4), l = rnd(1, 3), h = rnd(1, 3);
   const n = L * l * h;
@@ -189,12 +203,12 @@ export default {
   title: 'Chapitre 7 – Longueurs, périmètres, aires, volumes, durées',
   short: 'Ch. 7',
   lessons: [
-    { id: 'm7-conversions', title: 'Convertir des longueurs', icon: '📏', engine: 'quiz', topic: T_CONV, params: { generate: genConvMix, count: 8 } },
-    { id: 'm7-perimetres', title: 'Périmètres', icon: '🚧', engine: 'quiz', topic: T_PER, params: { generate: genPerim, count: 8 } },
-    { id: 'm7-aires', title: 'Aires', icon: '🟨', engine: 'quiz', topic: T_AIR, params: { generate: genAire, count: 8 } },
-    { id: 'm7-volumes', title: 'Volumes et solides', icon: '🧊', engine: 'quiz', topic: T_VOL, params: { generate: genVol, count: 7 } },
-    { id: 'm7-durees', title: 'Durées', icon: '⏱️', engine: 'quiz', topic: T_DUR, params: { generate: genDuree, count: 8 } },
-    { id: 'm7-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Grandeurs et mesures (révision du chapitre 7)', boss: true,
+    { id: 'm7-conversions', title: 'Convertir des longueurs', icon: 'ruler', engine: 'quiz', topic: T_CONV, params: { generate: genConvMix, count: 8 } },
+    { id: 'm7-perimetres', title: 'Périmètres', icon: 'grid', engine: 'quiz', topic: T_PER, params: { generate: genPerim, count: 8 } },
+    { id: 'm7-aires', title: 'Aires', icon: 'shapes', engine: 'quiz', topic: T_AIR, params: { generate: genAire, count: 8 } },
+    { id: 'm7-volumes', title: 'Volumes et solides', icon: 'shapes', engine: 'quiz', topic: T_VOL, params: { generate: genVol, count: 7 } },
+    { id: 'm7-durees', title: 'Durées', icon: 'clock', engine: 'quiz', topic: T_DUR, params: { generate: genDuree, count: 8 } },
+    { id: 'm7-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Grandeurs et mesures (révision du chapitre 7)', boss: true,
       params: { parts: [
         { engine: 'shooter', params: { questions: CONV_BANK, count: 3, seconds: 12 } },
         { engine: 'quiz', params: { generate: () => pick([genPerim, genAire, genVol, genDuree])(), count: 6 } },

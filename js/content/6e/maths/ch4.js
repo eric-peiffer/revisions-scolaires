@@ -70,11 +70,11 @@ export default {
   title: 'Chapitre 4 – Les angles',
   short: 'Ch. 4',
   lessons: [
-    { id: 'm4-nature', title: 'Aigu, droit, obtus ou plat ?', icon: '📐', engine: 'shooter', topic: T_NAT, params: { generate: genNature, count: 8, seconds: 12 } },
-    { id: 'm4-lire', title: 'Lire le rapporteur', icon: '👀', engine: 'quiz', topic: T_MES, params: { generate: genRead, count: 6 } },
-    { id: 'm4-construire', title: 'Construire un angle', icon: '🛠️', engine: 'protractor', topic: T_CON, params: { generate: genBuild, count: 4 } },
-    { id: 'm4-calcul', title: 'Calculer des angles', icon: '🔺', engine: 'quiz', topic: T_CAL, params: { generate: genCalc, count: 8 } },
-    { id: 'm4-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Les angles (révision du chapitre 4)', boss: true,
+    { id: 'm4-nature', title: 'Aigu, droit, obtus ou plat ?', icon: 'ruler', engine: 'shooter', topic: T_NAT, params: { generate: genNature, count: 8, seconds: 12 } },
+    { id: 'm4-lire', title: 'Lire le rapporteur', icon: 'eye', engine: 'quiz', topic: T_MES, params: { generate: genRead, count: 6 } },
+    { id: 'm4-construire', title: 'Construire un angle', icon: 'settings', engine: 'protractor', topic: T_CON, params: { generate: genBuild, count: 4 } },
+    { id: 'm4-calcul', title: 'Calculer des angles', icon: 'shapes', engine: 'quiz', topic: T_CAL, params: { generate: genCalc, count: 8 } },
+    { id: 'm4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Les angles (révision du chapitre 4)', boss: true,
       params: { parts: [
         { engine: 'shooter', params: { generate: genNature, count: 3, seconds: 10 } },
         { engine: 'protractor', params: { generate: genBuild, count: 2 } },

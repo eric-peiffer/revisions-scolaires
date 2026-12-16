@@ -1,6 +1,6 @@
 // Français – Chapitre 5 : accords et orthographe grammaticale.
 // Programme du cycle 3 (BO n°16 du 17 avril 2025) : accords dans le groupe nominal (genre, nombre, pluriels en
-// -s / -x, -al / -aux), accord sujet-verbe, accord de l'attribut, terminaisons en [e] (é / er / ez / ait),
+// -s / -x, -al / -aux), accord sujet-verbe, accord de l'attribut, terminaisons proches à l'oral (é / er / ez / ait),
 // homophones grammaticaux (a/à, et/est, son/sont, on/ont, ou/où, ce/se, ces/ses, leur/leurs).
 
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
@@ -13,7 +13,7 @@ const GN_DICTEE = [
   D('Les [chevaux] galopent.', 'cheval, au pluriel', ['chevals', 'chevaus', 'chevaul'], "Les noms en <b>-al</b> font en général leur pluriel en <b>-aux</b> : un cheval, des chevaux."),
   D('Des [journaux] traînent sur la table.', 'journal, au pluriel', ['journals', 'journaus', 'journeaux'], "Nom en -al → pluriel en <b>-aux</b> : des journaux."),
   D('Les [bateaux] rentrent au port.', 'bateau, au pluriel', ['bateaus', 'batteaux', 'bateau'], "Les noms en <b>-eau</b> prennent un <b>-x</b> au pluriel."),
-  D('Les [jeux] sont finis.', 'jeu, au pluriel', ['jeus', 'jeuxs', 'jeu'], "Les noms en <b>-eu</b> prennent un <b>-x</b> au pluriel (sauf pneu, bleu)."),
+  D('Les [jeux] sont finis.', 'jeu, au pluriel', ['jeus', 'jeuxs', 'jeu'], "Les noms en <b>-eu</b> prennent généralement un <b>-x</b> au pluriel : des jeux. Il y a des exceptions, comme des pneus et des bleus."),
   D('Deux [hiboux] hululent.', 'hibou, au pluriel', ['hibous', 'hiboues', 'hibou'], "Hibou fait partie des 7 noms en -ou qui prennent un <b>-x</b> : bijou, caillou, chou, genou, hibou, joujou, pou."),
   D('Il y a des [trous] dans le mur.', 'trou, au pluriel', ['troux', 'troues', 'trou'], "Les noms en -ou prennent un <b>-s</b> au pluriel, sauf les 7 exceptions (bijou, caillou…)."),
   D("Il y a de nombreux [festivals] l'été.", 'festival, au pluriel', ['festivaux', 'festivales', 'festival'], "Exception ! Bal, carnaval, chacal, <b>festival</b>, récital font leur pluriel en <b>-als</b>."),
@@ -24,7 +24,7 @@ const GN_DICTEE = [
   D('Il lit des contes [merveilleux].', 'merveilleux', ['merveilleuxs', 'merveilleus', 'merveilleuse'], "Un adjectif en -x ne change pas au masculin pluriel : des contes <b>merveilleux</b>."),
   D('Mes amies sont [heureuses].', 'heureux', ['heureux', 'heureuse', 'heureuxes'], "L'attribut s'accorde avec le sujet « mes amies » (féminin pluriel) : -eux → <b>-euses</b>."),
   D('Ils viennent de pays [lointains].', 'lointain', ['lointain', 'lointaines', 'lointin'], "Pays = masculin pluriel : <b>lointains</b>."),
-  D('Les chevaliers sont [loyaux].', 'loyal', ['loyals', 'loyales', 'loyeaux'], "Adjectif en -al au masculin pluriel → <b>-aux</b>."),
+  D('Les chevaliers sont [loyaux].', 'loyal', ['loyals', 'loyales', 'loyeaux'], "Beaucoup d'adjectifs en -al font leur masculin pluriel en <b>-aux</b> : loyal → loyaux. D'autres prennent un -s : banal → banals."),
   D('La [gentille] fée sourit.', 'gentil', ['gentil', 'gentile', 'gentilles'], "Fée est féminin : gentil → gentil<b>le</b> (on double le l)."),
   D('Les sorcières sont [cruelles].', 'cruel', ['cruels', 'cruelle', 'crueles'], "Sujet féminin pluriel : cruel → cru<b>elles</b> (on double le l)."),
   D('Les [nouveaux] élèves arrivent.', 'nouveau', ['nouveaus', 'nouvels', 'nouvelles'], "Masculin pluriel : nouveau → <b>nouveaux</b> (-eau → -eaux)."),
@@ -52,7 +52,7 @@ const SV_DICTEE = [
   D('Ils les [regardent] partir.', 'regarder, présent', ['regarde', 'regardes', 'regardez'], "« les » n'est pas le sujet ! Le sujet est « ils » : ils <b>regardent</b>."),
   D('Toi et moi [sommes] amis.', 'être, présent', ['sont', 'êtes', 'est'], "Toi et moi = <b>nous</b> → nous sommes."),
   D('Léa et Tom [partent] demain.', 'partir, présent', ['part', 'pars', 'partez'], "Deux sujets = <b>ils</b> → ils partent."),
-  D('La foule des curieux [applaudit].', 'applaudir, présent', ['applaudissent', 'applaudis', 'applaudie'], "Le noyau du sujet est « la foule » (singulier) : elle <b>applaudit</b>."),
+  D('Le chef des musiciens [applaudit].', 'applaudir, présent', ['applaudissent', 'applaudis', 'applaudie'], "C'est « le chef » qui applaudit. Le noyau du sujet est singulier : il <b>applaudit</b>."),
   D('Je leur [donne] un livre.', 'donner, présent', ['donnent', 'donnes', 'donné'], "« leur » n'est pas le sujet : c'est « je » → je <b>donne</b>."),
   D('Sur la branche [chante] un merle.', 'chanter, présent', ['chantent', 'chantes', 'chanté'], "Sujet inversé : c'est <b>un merle</b> qui chante (singulier)."),
   D('Nous, les élèves, [aimons] lire.', 'aimer, présent', ['aiment', 'aime', 'aimez'], "Le sujet est « nous » : nous <b>aimons</b>."),
@@ -98,7 +98,7 @@ const E_ITEMS = [
   S('Quand il était petit, il dessin…', 'ait', "Habitude du passé avec « il » : imparfait → il dessinait."),
   S('Elle a commenc… à lire.', 'e', "Après l'auxiliaire « a » : participe passé → commencé."),
   S('Je dois termin…', 'er', "« Je dois <b>mordre</b> » : infinitif → terminer."),
-  S('Chaque soir, elle rêv…', 'ait', "« Chaque soir » au passé : imparfait → elle rêvait."),
+  S('À cette époque, chaque soir, elle rêv…', 'ait', "Une habitude passée avec « elle » : imparfait → elle rêvait."),
 ];
 
 const E_DICTEE = [
@@ -116,7 +116,7 @@ const E_DICTEE = [
   D('Avant, il [habitait] ici.', 'habiter, imparfait', ['habité', 'habiter', 'habitez'], "« Avant » : situation passée qui dure, imparfait en <b>-ait</b>."),
   D('Il est [tombé] du lit.', 'tomber', ['tomber', 'tombez', 'tombait'], "Après l'auxiliaire « est » : participe passé <b>tombé</b> (sujet masculin singulier)."),
   D('Je commence à [dessiner].', 'dessiner', ['dessiné', 'dessinez', 'dessinait'], "Après la préposition « à » : infinitif en <b>-er</b>."),
-  D('Les élèves ont [écouté] le conte.', 'écouter', ['écouter', 'écoutez', 'écoutait'], "« Ils ont <b>mordu</b> » : participe passé en <b>-é</b>, sans accord avec avoir."),
+  D('Les élèves ont [écouté] le conte.', 'écouter', ['écouter', 'écoutez', 'écoutait'], "« Ils ont <b>mordu</b> » : on attend un participe passé en <b>-é</b>. Avec avoir, il ne s'accorde pas avec le sujet."),
 ];
 
 const E_QUIZ = [
@@ -166,21 +166,21 @@ export default {
   id: 'fr-ch5', subject: 'francais', title: 'Chapitre 5 – Accords et orthographe', short: 'Ch. 5',
   lessons: [
     {
-      id: '6e-fr5-gn', title: 'Les accords dans le groupe nominal', icon: '👯', engine: 'mix', topic: 'Accords dans le groupe nominal',
+      id: '6e-fr5-gn', title: 'Les accords dans le groupe nominal', icon: 'group', engine: 'mix', topic: 'Accords dans le groupe nominal',
       params: { parts: [
         { engine: 'quiz', params: { questions: GN_QUIZ, count: 3 } },
         { engine: 'dictee', params: { prompt: 'Écris le mot bien accordé', items: GN_DICTEE, count: 7 } },
       ] },
     },
     {
-      id: '6e-fr5-sujet-verbe', title: "L'accord sujet-verbe", icon: '🤝', engine: 'mix', topic: 'Accord sujet-verbe',
+      id: '6e-fr5-sujet-verbe', title: "L'accord sujet-verbe", icon: 'group', engine: 'mix', topic: 'Accord sujet-verbe',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Conjugue en accordant avec le sujet', items: SV_DICTEE, count: 7 } },
         { engine: 'quiz', params: { questions: SV_QUIZ, count: 3 } },
       ] },
     },
     {
-      id: '6e-fr5-e', title: 'é, er, ez ou ait ?', icon: '🎵', engine: 'mix', topic: 'Terminaisons en [e] : é, er, ez, ait',
+      id: '6e-fr5-e', title: 'é, er, ez ou ait ?', icon: 'music', engine: 'mix', topic: 'Choisir la terminaison : é, er, ez ou ait',
       params: { parts: [
         { engine: 'quiz', params: { questions: E_QUIZ, count: 1 } },
         { engine: 'sort', params: { prompt: 'Quelle terminaison faut-il écrire ?', bins: E_BINS, items: E_ITEMS, perRound: 6 } },
@@ -188,14 +188,14 @@ export default {
       ] },
     },
     {
-      id: '6e-fr5-homophones', title: 'Les homophones', icon: '👂', engine: 'mix', topic: 'Homophones grammaticaux',
+      id: '6e-fr5-homophones', title: 'Les homophones', icon: 'sound', engine: 'mix', topic: 'Homophones grammaticaux',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Écris le bon homophone', items: HOMO_DICTEE, count: 8 } },
         { engine: 'catch', params: { goal: 'Attrape uniquement les phrases <b>bien écrites</b> !', items: HOMO_CATCH, count: 12, yes: 'Bien écrit', no: "Faute d'homophone" } },
       ] },
     },
     {
-      id: '6e-fr5-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Accords et orthographe (révision)',
+      id: '6e-fr5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Accords et orthographe (révision)',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Écris le mot qui manque', items: [...GN_DICTEE, ...HOMO_DICTEE], count: 5 } },
         { engine: 'sort', params: { prompt: 'Quelle terminaison faut-il écrire ?', bins: E_BINS, items: E_ITEMS, perRound: 4 } },

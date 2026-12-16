@@ -128,7 +128,7 @@ const VOTE_SEQ = [
 const VOTE_DOC = [
   {
     title: 'Article 3 de la Constitution (1958)',
-    text: '« La souveraineté nationale appartient au peuple qui l\'exerce par ses représentants et par la voie du référendum. […] Le suffrage […] est toujours <b>universel, égal et secret</b>. Sont électeurs […] tous les nationaux français majeurs des deux sexes, jouissant de leurs droits civils et politiques. »',
+    text: '« La souveraineté nationale appartient au peuple qui l\'exerce par ses représentants et par la voie du référendum. […] Le suffrage peut être direct ou indirect dans les conditions prévues par la Constitution. Il est toujours <b>universel, égal et secret</b>.<br>Sont électeurs, dans les conditions déterminées par la loi, tous les nationaux français majeurs des deux sexes, jouissant de leurs droits civils et politiques. »',
     source: 'Constitution de la Ve République, article 3 (extrait)',
     questions: [
       Q('D\'après l\'article 3 de la Constitution, à qui appartient la souveraineté nationale ?', ['Au peuple', 'Au président', 'Aux députés', 'Au maire'],
@@ -162,9 +162,9 @@ const VOTE_QUIZ = [
     "Le vote n'est pas obligatoire, mais c'est un <b>droit</b> conquis et un <b>devoir civique</b>."),
   Q('Que signifie « démocratie » ?', ['Le pouvoir du peuple', 'Le pouvoir d\'un roi', 'Le pouvoir des riches', 'Le pouvoir de l\'armée'],
     "Du grec <i>dêmos</i> (peuple) et <i>kratos</i> (pouvoir) : en <b>démocratie</b>, le peuple choisit ses représentants."),
-  S('🇪🇸 Pablo est espagnol et habite en France depuis 5 ans.', 'Peut-il voter aux élections municipales ?',
-    ['Oui, comme citoyen européen', 'Non, jamais', 'Oui, à toutes les élections'],
-    "Un <b>citoyen européen</b> vivant en France peut voter aux élections municipales et européennes (pas à la présidentielle)."),
+  S('🇪🇸 Pablo est espagnol, majeur, a le droit de vote et est inscrit sur la liste électorale complémentaire de sa commune pour les municipales.', 'Peut-il voter aux élections municipales ?',
+    ['Oui, dans cette commune comme citoyen européen', 'Non, il doit être français', 'Oui, à toutes les élections en France'],
+    "Un <b>citoyen d'un autre pays de l'Union européenne</b> peut voter aux municipales en France s'il remplit les conditions et est inscrit sur la liste complémentaire pour cette élection."),
   Q('Comment s\'appelle le comptage des bulletins après le vote ?', ['Le dépouillement', 'L\'isoloir', 'L\'émargement', 'La campagne'],
     "Au <b>dépouillement</b>, des citoyens comptent les bulletins en public : c'est une garantie d'honnêteté."),
 ];
@@ -228,7 +228,7 @@ export default {
   short: 'EMC 1',
   lessons: [
     {
-      id: '6e-emc1-delegue', title: 'Le délégué de classe', icon: '🙋', engine: 'mix', topic: 'Le délégué de classe',
+      id: '6e-emc1-delegue', title: 'Le délégué de classe', icon: 'user', engine: 'mix', topic: 'Le délégué de classe',
       params: {
         parts: [
           { engine: 'order', params: { sequences: DELEGUE_SEQ, count: 1 } },
@@ -237,7 +237,7 @@ export default {
       },
     },
     {
-      id: '6e-emc1-elus', title: 'Élus et institutions', icon: '🏛️', engine: 'mix', topic: 'Les élus et les institutions',
+      id: '6e-emc1-elus', title: 'Élus et institutions', icon: 'landmark', engine: 'mix', topic: 'Les élus et les institutions',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: ELUS_PAIRS, perGame: 6, prompt: 'Associe chaque élu à son institution !' } },
@@ -246,7 +246,7 @@ export default {
       },
     },
     {
-      id: '6e-emc1-vote', title: 'Voter : le suffrage universel', icon: '🗳️', engine: 'mix', topic: 'Le vote et le suffrage universel',
+      id: '6e-emc1-vote', title: 'Voter : le suffrage universel', icon: 'clipboard', engine: 'mix', topic: 'Le vote et le suffrage universel',
       params: {
         parts: [
           { engine: 'order', params: { sequences: VOTE_SEQ, count: 1 } },
@@ -256,7 +256,7 @@ export default {
       },
     },
     {
-      id: '6e-emc1-interet', title: "L'intérêt général", icon: '🌍', engine: 'mix', topic: 'Intérêt général et développement durable',
+      id: '6e-emc1-interet', title: "L'intérêt général", icon: 'globe', engine: 'mix', topic: 'Intérêt général et développement durable',
       params: {
         parts: [
           { engine: 'sort', params: { bins: INTERET_BINS, items: INTERET_ITEMS, perRound: 6, prompt: 'Intérêt général ou intérêt particulier ? Range chaque carte !' } },
@@ -265,7 +265,7 @@ export default {
       },
     },
     {
-      id: '6e-emc1-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Représenter les autres et servir l\'intérêt général (révision)',
+      id: '6e-emc1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Représenter les autres et servir l\'intérêt général (révision)',
       params: {
         parts: [
           { engine: 'sort', params: { bins: INTERET_BINS, items: INTERET_ITEMS, perRound: 4 } },

@@ -235,20 +235,59 @@ await sleep(50);
   const stillPicker = !!$('.level-picker') && w.__rev6.state.level === null;
   tap(d.querySelector('.level-tile[data-level="6e"]'));
   await sleep(50);
-  const ok2 = stillPicker && w.__rev6.state.level === '6e' && !!$('.node') && /6e/.test($('.level-chip')?.textContent || '');
-  results.push(`${ok2 ? '✅' : '❌'} classe « bientôt » inactive ; 6e choisie → parcours affiché, bouton « 🎒 6e Changer de classe »`);
+  const ok2 = stillPicker && w.__rev6.state.level === '6e' && $$('.subject-card').length === 9 && /6e/.test($('.level-chip')?.textContent || '');
+  results.push(`${ok2 ? '✅' : '❌'} classe « bientôt » inactive ; 6e choisie → neuf cartes de matière`);
   if (!ok2) failed++;
-  // changing later from the home chip
-  tap($('.level-chip'));
+  tap($('#tabbar a[href="#/profil"]'));
+  await sleep(50);
+  tap($('a[href="#/reglages"]'));
+  await sleep(50);
+  const theme = $('input[name="theme"][value="dark"]');
+  const wasAuto = $('input[name="theme"][value="auto"]').checked && !d.documentElement.dataset.theme;
+  tap(theme);
+  await go('#/badges');
+  const badgesPage = !!$('.badge-group') && $('#tabbar [aria-current="page"]').hash === '#/profil';
+  await go('#/reglages');
+  const darkSaved = $('input[name="theme"][value="dark"]').checked && d.documentElement.dataset.theme === 'dark'
+    && JSON.parse(w.localStorage.getItem('revisions-scolaires.test.v1')).theme === 'dark';
+  tap($('input[name="theme"][value="light"]'));
+  const lightApplied = d.documentElement.dataset.theme === 'light';
+  tap($('input[name="theme"][value="auto"]'));
+  const backToAuto = !d.documentElement.dataset.theme;
+  const settingsOk = wasAuto && badgesPage && darkSaved && lightApplied && backToAuto;
+  results.push(`${settingsOk ? '✅' : '❌'} profil → badges et réglages ; thème Auto/Clair/Sombre choisi et enregistré`);
+  if (!settingsOk) failed++;
+  tap($('a[href="#/niveau"]'));
   await sleep(50);
   const ok3 = !!$('.level-picker') && d.querySelector('.level-tile[data-level="6e"]').getAttribute('aria-pressed') === 'true';
   tap(d.querySelector('.level-tile[data-level="6e"]'));
   await sleep(50);
-  results.push(`${ok3 && $('.node') ? '✅' : '❌'} « Changer de classe » rouvre le choix (6e cochée) puis revient au parcours`);
-  if (!(ok3 && $('.node'))) failed++;
+  results.push(`${ok3 && $('.subject-card') ? '✅' : '❌'} « Changer de classe » rouvre le choix (6e cochée) puis revient aux matières`);
+  if (!(ok3 && $('.subject-card'))) failed++;
 }
-if (!$('.node')) { console.error('❌ la page d\'accueil ne s\'affiche pas'); process.exit(1); }
-results.push(`✅ accueil : ${$$('.node').length} nœuds sur le parcours, ${$$('.subject-tabs button').length} matières`);
+if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche pas'); process.exit(1); }
+{
+  tap($('.subject-card'));
+  await sleep(45);
+  tap($('.list-card'));
+  await sleep(45);
+  const chapter = w.location.hash;
+  const lesson = $$('.lesson-link')[1].hash;
+  const breadcrumb = !!$('.crumbs a[href="#/matiere/maths"]');
+  const progress = !!$('.chapter-progress progress');
+  tap($$('.lesson-link')[1]);
+  await sleep(50);
+  const playing = w.location.hash === lesson && !$('#tabbar') && !!$('.lesson .quit');
+  tap($('.lesson .quit'));
+  await sleep(45);
+  const returned = w.location.hash === chapter;
+  tap($('#tabbar a[href="#/"]'));
+  await sleep(45);
+  const resume = $('.resume-card')?.hash === lesson;
+  const ok = breadcrumb && progress && playing && returned && resume;
+  results.push(`${ok ? '✅' : '❌'} matière → chapitre → leçon → retour au chapitre ; reprise depuis l’accueil`);
+  if (!ok) failed++;
+}
 { // vibrations are always on: no on/off toggle in the top bar, no stored setting
   const ok = !d.getElementById('vib-btn') && !d.querySelector('[aria-label="Vibrations"]') && !('haptics' in w.__rev6.state)
     && !('haptics' in JSON.parse(w.localStorage.getItem('revisions-scolaires.test.v1') || '{}'));
@@ -262,6 +301,14 @@ for (const id of lessons) {
   const before = errors.length;
   w.__REV6_TEST_HEARTS = 999; // play every step to the end
   await go(`#/lesson/${id}`);
+  if (id === '6e-musique-ecoute') {
+    const sound = $('[data-sound-example]');
+    if (sound) tap(sound);
+    const fallback = sound?.nextElementSibling;
+    const ok = fallback?.open && !!fallback.querySelector('svg')?.getAttribute('aria-label') && !!$('.choice');
+    results.push(`${ok ? '✅' : '❌'} écoute sans WebAudio : le bouton ouvre le repère de lecture et laisse le QCM jouable`);
+    if (!ok) failed++;
+  }
   const steps = await until(() => $('.lesson-end'), 600);
   const ok = steps >= 0 && errors.length === before;
   if (!ok) { failed++; if (process.env.DEBUG) console.log(d.querySelector('.lesson')?.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, '').slice(0, 3000)); }
@@ -313,11 +360,16 @@ w.__REV6_TEST_HEARTS = 0; // normal (5) hearts
 await go('#/');
 await go('#/review');
 const reviewCount = w.__rev6.state.review.length;
+tap($('.review-start'));
 const rv = await until(() => $$('h1').some((h) => /Révision terminée/.test(h.textContent)), 300);
 results.push(`${rv >= 0 ? '✅' : '❌'} révisions (${reviewCount} questions en attente au départ)`);
 if (rv < 0) failed++;
 await go('#/');
 await go('#/exam');
+tap($('.toggle-picks'));
+const emptySelection = $('.start').disabled;
+tap($('.toggle-picks'));
+if (!emptySelection || $('.start').disabled) failed++;
 tap($('.start'));
 const ex = await until(() => $('.score20'), 400);
 results.push(`${ex >= 0 ? '✅' : '❌'} contrôle blanc → ${$('.score20')?.textContent} ; points à revoir : ${$$('.revise-list li').length}`);
@@ -349,8 +401,9 @@ else console.log('✅ mode test : progression réelle intacte');
   const now = JSON.parse(w2.localStorage.getItem('revisions-scolaires.v1') || '{}');
   const d2 = w2.document;
   const ok = now.xp === 361 && now.stars['m6-mult'] === 3 && now.stars['pc2-sep'] === 2 && now.level === '6e'
-    && w2.localStorage.getItem('revisions6e.v1') === OLD && !!d2.querySelector('.node') && !d2.querySelector('.level-picker')
-    && d2.getElementById('xp-text').textContent === '361 XP' && d2.querySelectorAll('.node.done').length === 1 /* m6-mult in the Maths tab */
+    && w2.localStorage.getItem('revisions6e.v1') === OLD && !!d2.querySelector('.subject-card') && !d2.querySelector('.level-picker')
+    && d2.getElementById('xp-text').textContent === '361 XP' && d2.querySelector('.subject-card progress').value === 1
+    && d2.querySelector('.resume-card').hash === '#/lesson/m6-div'
     && !d2.querySelector('[data-haptic-pattern]') && d2.querySelector('link[rel="manifest"]').getAttribute('href') === 'manifest.webmanifest'
     && !errs2.length;
   console.log(`${ok ? '✅' : '❌'} migration « Révisions 6e » → ${now.xp} XP, ${Object.keys(now.stars || {}).length} leçons étoilées, classe ${now.level}, accueil direct sans choix de classe, ancienne clé conservée`);

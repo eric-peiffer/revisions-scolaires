@@ -184,9 +184,9 @@ async function main() {
     const errors = [];
     const { ctx, page } = await newPage(browser, profile, errors);
     await page.goto(`${BASE}/?test=1`);
-    await page.waitForSelector('.node, .level-picker');
+    await page.waitForSelector('.subject-card, .level-picker');
     if (await page.locator('.level-picker').count()) await tap(page, profile, page.locator('.level-tile[data-level="6e"]')); // first launch
-    await page.waitForSelector('.node');
+    await page.waitForSelector('.subject-card');
     await page.screenshot({ path: `${SHOTS}/${profile.name}-home.png`, fullPage: profile.name === 'phone-portrait' });
     const lessons = await page.evaluate(() => window.__rev6.allLessons().map((l) => l.id));
     const results = [];
@@ -198,8 +198,13 @@ async function main() {
     }
     // review queue
     await page.goto(`${BASE}/?test=1#/review`);
-    for (let i = 0; i < 120 && !(await vis(page.locator('h1:has-text("Révision terminée"), h1:has-text("Révisions")'))); i++) { await act(page, profile).catch(() => {}); await page.clock.runFor(450); }
-    results.push(`${await vis(page.locator('h1')) ? '✅' : '❌'} révisions`);
+    const hasReview = await vis(page.locator('.review-start'));
+    if (hasReview) await tap(page, profile, page.locator('.review-start'));
+    const reviewEnd = page.locator(hasReview ? 'h1:has-text("Révision terminée")' : 'h2:has-text("Tu es à jour")');
+    for (let i = 0; i < 120 && !(await vis(reviewEnd)); i++) { await act(page, profile).catch(() => {}); await page.clock.runFor(450); }
+    const reviewOk = await vis(reviewEnd);
+    results.push(`${reviewOk ? '✅' : '❌'} révisions`);
+    if (!reviewOk) failed++;
     // mock test
     await page.goto(`${BASE}/?test=1#/exam`);
     await tap(page, profile, page.locator('.start'));

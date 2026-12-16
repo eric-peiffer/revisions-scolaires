@@ -16,8 +16,8 @@ const REGION = (size = 15, color = '#8d6e63') => `font-size="${size}" fill="${co
 export const PROCHE_ORIENT_SVG = `
   <rect width="640" height="400" fill="${LAND}"/>
   <path d="M250 178 Q256 108 300 82 Q360 48 430 74 Q492 110 548 196" fill="none" stroke="#2ecc71" stroke-width="42" stroke-linecap="round" opacity=".28"/>
-  <path d="M210 400 L203 320 L197 286 Q192 252 176 236 L165 200" fill="none" stroke="#2ecc71" stroke-width="16" stroke-linecap="round" opacity=".35"/>
-  <path d="M165 200 L142 172 L184 172 Z" fill="#2ecc71" opacity=".35"/>
+  <path d="M210 400 L203 320 L197 286 Q192 252 176 236 L165 200" fill="none" stroke="#74b9ff" stroke-width="16" stroke-linecap="round" opacity=".45"/>
+  <path d="M165 200 L142 172 L184 172 Z" fill="#74b9ff" opacity=".45"/>
   <path d="M0 0 L70 0 L72 30 L78 60 L98 64 L153 62 L201 80 L242 64 L279 68 L270 90 L263 122 L251 144 L238 170 L190 174 L178 170 L162 176 L146 170 L135 176 L23 170 L0 172 Z" ${SEA}/>
   <ellipse cx="218" cy="100" rx="24" ry="8" fill="${LAND}" stroke="#74b9ff" stroke-width="2"/>
   <ellipse cx="26" cy="96" rx="28" ry="5" fill="${LAND}" stroke="#74b9ff" stroke-width="2"/>
@@ -33,7 +33,9 @@ export const PROCHE_ORIENT_SVG = `
   <text x="430" y="290" ${LABEL()}>désert d'Arabie</text>
   <text x="300" y="30" ${LABEL()}>Anatolie</text>
   <rect x="12" y="356" width="26" height="14" fill="#2ecc71" opacity=".35"/>
-  <text x="44" y="368" font-size="13" fill="#2d3436">Croissant fertile</text>`;
+  <text x="44" y="368" font-size="13" fill="#2d3436">Croissant fertile</text>
+  <rect x="12" y="376" width="26" height="14" fill="#74b9ff" opacity=".45"/>
+  <text x="44" y="388" font-size="13" fill="#2d3436">Vallée du Nil</text>`;
 
 // ---------- 2. La Méditerranée antique ----------
 export const MEDITERRANEE_SVG = `

@@ -128,12 +128,12 @@ const ROMANISATION_DOCS = [
   {
     title: 'L\'édit de Caracalla',
     source: 'D\'après un papyrus retrouvé en Égypte : décision de l\'empereur Caracalla, 212 ap. J.-C. (adapté).',
-    text: '« Je donne à tous les hommes libres qui habitent l\'Empire le <b>droit de cité romaine</b>. Ainsi, tous partageront la grandeur du peuple romain. »',
+    text: 'L\'empereur Caracalla étend le <b>droit de cité romaine</b> aux habitants libres de l\'Empire, hommes et femmes. Les personnes réduites en esclavage ne sont pas concernées.',
     questions: [
-      Q('Que décide l\'empereur Caracalla en 212 ?', ['Tous les hommes libres deviennent citoyens', 'Les esclaves sont libérés', 'Les chrétiens sont persécutés', 'Rome est abandonnée'],
-        'En <b>212</b>, tous les <b>hommes libres</b> de l\'Empire reçoivent la citoyenneté romaine.'),
+      Q('Que décide l\'empereur Caracalla en 212 ?', ['Étendre la citoyenneté aux habitants libres de l\'Empire', 'Libérer les esclaves', 'Persécuter les chrétiens', 'Abandonner Rome'],
+        'En <b>212</b>, Caracalla étend la citoyenneté romaine aux <b>habitants libres</b> de l\'Empire.'),
       Q('Qui reste exclu de la citoyenneté ?', ['Les esclaves', 'Les Gaulois libres', 'Les Égyptiens libres', 'Les soldats'],
-        'La citoyenneté est donnée aux hommes <b>libres</b> : les <b>esclaves</b> ne sont pas concernés.'),
+        'L\'édit étend la citoyenneté à la population <b>libre</b> : les <b>esclaves</b> ne sont pas concernés.'),
       Q('Avant 212, qui était citoyen romain ?', ['Une partie seulement des habitants', 'Personne', 'Tout le monde, même les esclaves', 'Seulement l\'empereur'],
         'Avant 212, seule une <b>partie</b> des habitants (notables, anciens soldats…) avait reçu la citoyenneté.'),
     ],
@@ -151,7 +151,7 @@ const ROMANISATION_QUIZ = [
     '<b>Lugdunum</b>, aujourd\'hui Lyon, est la grande ville romaine des Gaules.'),
   Q('À quoi servait le pont du Gard ?', ['À apporter l\'eau à Nîmes', 'À faire passer des chars de course', 'À se défendre des Gaulois', 'À garder la soie'],
     'C\'est un pont de l\'<b>aqueduc</b> qui apportait l\'eau des sources jusqu\'à Nîmes.'),
-  Q('En quelle année tous les hommes libres de l\'Empire deviennent-ils citoyens ?', ['212', '52 av. J.-C.', '27 av. J.-C.', '392'],
+  Q('En quelle année l\'édit de Caracalla étend-il la citoyenneté romaine aux habitants libres de l\'Empire ?', ['212', '52 av. J.-C.', '27 av. J.-C.', '392'],
     'C\'est l\'<b>édit de Caracalla</b>, en <b>212</b>.'),
   Q('Quel droit a un citoyen romain ?', ['Être jugé selon le droit romain', 'Ne jamais payer d\'impôts', 'Avoir des esclaves gratuits', 'Devenir empereur à 18 ans'],
     'La citoyenneté donne des <b>droits</b> et des <b>protections juridiques</b>, qui évoluent au cours de l\'histoire romaine.'),
@@ -169,13 +169,13 @@ const CHRETIENS_DOCS = [
   {
     title: 'Un gouverneur romain face aux chrétiens',
     source: 'D\'après Pline le Jeune, gouverneur romain, lettre à l\'empereur Trajan, vers 112 ap. J.-C. (adapté).',
-    text: '« Les <b>chrétiens</b> se réunissent à jour fixe, avant le lever du soleil, et chantent un hymne au <b>Christ</b> comme à un dieu. À ceux qui étaient accusés, j\'ai demandé de prier nos dieux et de faire une offrande devant <b>ta statue</b>. Ceux qui refusaient, je les ai fait punir de mort. »',
+    text: 'Pline interroge des personnes accusées d\'être <b>chrétiennes</b>. Il fait exécuter celles qui continuent à se déclarer chrétiennes, sauf les citoyens romains qu\'il envoie à Rome. Pour vérifier la parole de ceux qui le nient, il leur demande notamment de prier les dieux romains et de faire une offrande à l\'image de l\'empereur. Des anciens chrétiens lui disent qu\'ils chantaient un hymne au <b>Christ</b> comme à un dieu.',
     questions: [
-      Q('Que reproche-t-on aux chrétiens ?', ['De refuser d\'honorer les dieux et l\'empereur', 'De ne pas payer la soie', 'De parler grec', 'D\'aller aux thermes'],
-        'Les chrétiens refusent de sacrifier aux dieux romains et à l\'<b>empereur</b> : pour Rome, c\'est une désobéissance.'),
-      Q('Que fait Pline à ceux qui refusent ?', ['Il les fait exécuter', 'Il les nomme consuls', 'Il les libère', 'Il les envoie à Olympie'],
-        'Les chrétiens qui refusent sont mis à mort : ce sont les <b>persécutions</b>.'),
-      Q('Les chrétiens prient le Christ « comme un dieu ». Qui est le Christ ?', ['Jésus', 'Jupiter', 'Auguste', 'Zeus'],
+      Q('Pourquoi Pline demande-t-il à certains accusés de faire une offrande ?', ['Pour vérifier ce que disent ceux qui nient être chrétiens', 'Pour choisir un nouveau consul', 'Pour les remercier', 'Pour leur apprendre à lire'],
+        'Pline demande un <b>geste religieux romain</b> à ceux qui disent ne pas être chrétiens.'),
+      Q('Que fait Pline à ceux qui continuent à se dire chrétiens et ne sont pas citoyens romains ?', ['Il les fait exécuter', 'Il les nomme consuls', 'Il les libère', 'Il les envoie à Olympie'],
+        'La peine est la mort : cette lettre montre un exemple de <b>persécution</b> des chrétiens.'),
+      Q('Selon le récit, les chrétiens chantent un hymne au Christ. Qui est le Christ ?', ['Jésus', 'Jupiter', 'Auguste', 'Zeus'],
         '<b>Christ</b> veut dire « celui qui a reçu l\'onction », l\'envoyé de Dieu : c\'est le nom que les chrétiens donnent à <b>Jésus</b>.'),
     ],
   },
@@ -268,9 +268,9 @@ const HAN_DOCS = [
     ],
   },
   {
-    title: 'Une ambassade venue de Rome',
+    title: 'Des envoyés se réclamant de Rome',
     source: 'D\'après le Livre des Han postérieurs, histoire officielle chinoise écrite au Ve siècle (adapté).',
-    text: '« Le pays de <b>Da Qin</b> (l\'Empire romain) est vaste, avec de nombreuses villes. Ses rois voulaient depuis longtemps envoyer des ambassadeurs en Chine, mais les <b>Parthes</b>, qui faisaient commerce de nos <b>soieries</b>, les en empêchaient. En 166, des envoyés arrivèrent enfin, apportant de l\'ivoire et des écailles de tortue. »',
+    text: 'Le récit chinois décrit le <b>Da Qin</b> (l\'Empire romain) comme un vaste pays de nombreuses villes. Selon lui, les <b>Parthes</b> voulaient garder le commerce de la <b>soie</b> et faisaient obstacle aux contacts directs. En 166, des voyageurs se réclamant de Rome arrivèrent avec des dons. On ne sait pas s\'ils avaient un mandat officiel.',
     questions: [
       Q('Comment les Chinois appellent-ils l\'Empire romain ?', ['Da Qin', 'Chang\'an', 'Les Sères', 'Mare nostrum'],
         'Pour les Chinois, l\'Empire romain est le pays de <b>Da Qin</b>, très lointain à l\'ouest.'),
@@ -323,8 +323,8 @@ const H3_EVENTS = [
   { label: 'Mort de Jésus à Jérusalem', year: 30, date: 'vers 30', explain: 'Jésus est <b>crucifié</b> sur ordre du gouverneur romain.' },
   { label: 'Néron persécute les chrétiens après l\'incendie de Rome', year: 64, explain: 'Première grande <b>persécution</b> des chrétiens, à Rome.' },
   { label: 'Perfectionnement de la fabrication du papier en Chine', year: 105, date: 'vers 105', explain: 'Sous les Han, la fabrication du <b>papier</b> est perfectionnée.' },
-  { label: 'Une ambassade romaine arrive en Chine', year: 166, explain: 'Les textes chinois racontent l\'arrivée d\'envoyés du <b>Da Qin</b> (l\'Empire romain).' },
-  { label: 'Édit de Caracalla : tous les hommes libres deviennent citoyens', year: 212, explain: 'La <b>citoyenneté romaine</b> est étendue à tous les hommes libres de l\'Empire.' },
+  { label: 'Le récit chinois signale des envoyés se réclamant de Rome', year: 166, explain: 'Le <b>Livre des Han postérieurs</b> raconte l\'arrivée de ces voyageurs ; leur statut officiel est incertain.' },
+  { label: 'Édit de Caracalla : la citoyenneté romaine est étendue', year: 212, explain: 'La <b>citoyenneté romaine</b> est étendue aux habitants libres de l\'Empire.' },
   { label: 'Édit de Milan : liberté de culte', year: 313, explain: 'L\'empereur <b>Constantin</b> autorise le christianisme et les autres religions.' },
   { label: 'Le christianisme devient religion officielle', year: 380, explain: 'Par l\'édit de Thessalonique, l\'empereur <b>Théodose</b> fait du christianisme la religion officielle (en 392, il interdit les cultes païens).' },
 ];
@@ -333,7 +333,7 @@ export default {
   id: 'hgemc-h3', subject: 'hgemc', title: "Histoire 3 – L'Empire romain dans le monde antique", short: 'Hist. 3',
   lessons: [
     {
-      id: '6e-h3-conquetes', title: 'Conquêtes et premier empereur', icon: '🦅', engine: 'mix', topic: 'Conquêtes, Auguste et paix romaine',
+      id: '6e-h3-conquetes', title: 'Conquêtes et premier empereur', icon: 'shield', engine: 'mix', topic: 'Conquêtes, Auguste et paix romaine',
       params: {
         parts: [
           { engine: 'map', params: { title: 'L\'Empire romain et la Chine des Han (IIe siècle)', svg: MONDE_ANTIQUE_SVG, viewBox: MAP_VIEWBOX, places: EMPIRE_PLACES, count: 4, r: 10 } },
@@ -343,7 +343,7 @@ export default {
       },
     },
     {
-      id: '6e-h3-romanisation', title: 'Vivre à la romaine', icon: '🛁', engine: 'mix', topic: 'La romanisation et la citoyenneté',
+      id: '6e-h3-romanisation', title: 'Vivre à la romaine', icon: 'flask', engine: 'mix', topic: 'La romanisation et la citoyenneté',
       params: {
         parts: [
           { engine: 'sort', params: { bins: ROMANISATION_BINS, items: ROMANISATION_ITEMS, perRound: 5, prompt: 'Signe de romanisation ou pas ? Range chaque carte !' } },
@@ -354,7 +354,7 @@ export default {
       },
     },
     {
-      id: '6e-h3-chretiens', title: 'Des chrétiens dans l\'Empire', icon: '✝️', engine: 'mix', topic: 'Des chrétiens dans l\'Empire',
+      id: '6e-h3-chretiens', title: 'Des chrétiens dans l\'Empire', icon: 'shield', engine: 'mix', topic: 'Des chrétiens dans l\'Empire',
       params: {
         parts: [
           { engine: 'order', params: { sequences: CHRETIENS_SEQUENCES, count: 2 } },
@@ -364,7 +364,7 @@ export default {
       },
     },
     {
-      id: '6e-h3-han', title: 'Rome et la Chine des Han', icon: '🐫', engine: 'mix', topic: 'Rome et la Chine des Han',
+      id: '6e-h3-han', title: 'Rome et la Chine des Han', icon: 'leaf', engine: 'mix', topic: 'Rome et la Chine des Han',
       params: {
         parts: [
           { engine: 'sort', params: { bins: ROME_HAN_BINS, items: ROME_HAN_ITEMS, perRound: 6, prompt: 'Empire romain ou Chine des Han ? Range chaque carte !' } },
@@ -374,7 +374,7 @@ export default {
       },
     },
     {
-      id: '6e-h3-reperes', title: 'Frise de l\'Empire romain', icon: '🕰️', engine: 'mix', topic: 'Repères : l\'Empire romain',
+      id: '6e-h3-reperes', title: 'Frise de l\'Empire romain', icon: 'clock', engine: 'mix', topic: 'Repères : l\'Empire romain',
       params: {
         parts: [
           { engine: 'frise', params: { from: -300, to: 500, step: 100, events: H3_EVENTS, count: 5 } },
@@ -383,7 +383,7 @@ export default {
       },
     },
     {
-      id: '6e-h3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'L\'Empire romain dans le monde antique (révision)',
+      id: '6e-h3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'L\'Empire romain dans le monde antique (révision)',
       params: {
         parts: [
           { engine: 'sort', params: { bins: ROME_HAN_BINS, items: ROME_HAN_ITEMS, perRound: 4 } },

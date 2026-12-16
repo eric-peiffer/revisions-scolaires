@@ -1,6 +1,8 @@
 # Programme officiel de 6e (année 2026-2027) et plan des chapitres
 
-Recherche faite le 15 décembre 2026 (sciences, mathématiques) et le 16 décembre 2026 (histoire-géographie, EMC, français, anglais : voir la seconde partie). Technologie hors périmètre.
+Recherche faite les 15 et 16 décembre 2026. Les ajouts en histoire-géographie, EMC, français, anglais, technologie et arts sont détaillés à la suite du premier plan.
+
+Voir le [rapport de vérification des 220 leçons](verification-contenu.md) pour les sources, les corrections et les limites de couverture.
 
 ## Quels textes s'appliquent en 6e en 2026-2027 ?
 
@@ -16,16 +18,15 @@ Recherche faite le 15 décembre 2026 (sciences, mathématiques) et le 16 décemb
 
 ### Sciences et technologie : programme de 2023
 
-- **Texte en vigueur en 6e :** programme de sciences et technologie du cycle 3, arrêté du 15 juin 2023, BO n° 25 du 22 juin 2023. Il modifie le programme de 2015 tel que révisé au BO n° 31 du 30 juillet 2020 : https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm
+- **Texte en vigueur en 6e :** programme de sciences et technologie du cycle 3, arrêté du 15 juin 2023, [BO n° 25 du 22 juin 2023](https://www.education.gouv.fr/bo/2023/Hebdo25/MENE2314101A). Il modifie le programme de 2015 tel que révisé au [BO n° 31 du 30 juillet 2020](https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm).
 - **Applicabilité confirmée par Eduscol :** « L'ancien programme du cycle 3, entré en vigueur à la rentrée 2023, reste en vigueur pour l'année scolaire 2026-2027 pour les classes de CM2 et 6e. » Source : https://eduscol.education.gouv.fr/6878/ressources-d-accompagnement-du-programme-de-sciences-et-technologie-au-cycle-3
 - **Nouveau programme (pas encore en 6e) :** arrêté du 5 juin 2026, BO n° 24 du 11 juin 2026.
   - BO : https://www.education.gouv.fr/bo/2026/Hebdo24/MENE2611650A
-  - D'après son article 3, rapporté par https://www.eliott.app/blog/programme-sciences-et-technologie-6eme-annee-scolaire-2026-2027, il s'applique à la rentrée 2026 en CP et en CM1, et à la rentrée 2027 en CM2 et en 6e.
-  - Le SNES (https://www.snes.edu/article/le-programme-de-sciences-et-technologie-de-cycle-3-est-publie/) se contredit sur ce point (2027 ou 2028). Dans les deux cas, ce programme ne concerne pas la 6e en 2026-2027.
+  - Son article 3 fixe l'application à la rentrée 2026 en CP et en CM1, puis à la rentrée 2027 en CM2 et en 6e.
 - **Les quatre thèmes du programme en vigueur :**
   - Matière, mouvement, énergie et information ;
   - Le vivant, sa diversité et les fonctions qui le caractérisent ;
-  - Les objets techniques au cœur de la société (hors périmètre ici) ;
+  - Les objets techniques au cœur de la société (voir le volet Technologie en fin de document) ;
   - La planète Terre, les êtres vivants dans leur environnement.
 - **Sources des thèmes :** annexe du programme, https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20de%20sciences%20et%20technologie%20du%20cycle%203-365166.pdf (extrait vu en résultat de recherche), et récapitulatif CM2/6e du SNALC, https://snalc.fr/wp-content/uploads/PROGRAMMES_SNALC_PHYSIQUE.pdf
 
@@ -41,7 +42,7 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
   - Grands nombres, jusqu'au milliard.
   - Nombres décimaux : jusqu'aux dix-millièmes ; fractions décimales ; comparer, ranger, encadrer ; arrondir à l'unité, au dixième ou au centième ; droite graduée.
   - Calcul : multiplication de deux décimaux ; × et ÷ par 10, 100, 1 000 et × 0,1, 0,01, 0,001 ; division décimale par un entier inférieur à 10 ; division euclidienne par un entier inférieur à 100 ; priorités.
-  - Fractions : partage ; fraction quotient (a/b = a ÷ b) ; égalités à trous ; comparer ; additionner et soustraire ; multiplier par un entier ; nombre mixte.
+  - Fractions : partage ; fraction quotient (a/b = a ÷ b) ; égalités à trous ; comparer et encadrer ; additionner et soustraire ; multiplier par un entier ; nombre mixte.
   - Pourcentages : sens et application.
   - Automatismes : 1/10 = 0,1 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 3/2 = 1,5.
 - **Grandeurs et mesures**
@@ -55,20 +56,21 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
   - Angles : aigu, obtus, droit, plat, adjacents, supplémentaires, opposés par le sommet ; mesurer et construire ; bissectrice.
   - Triangles particuliers ; somme des angles du triangle (180°).
   - Symétrie axiale ; solides usuels et assemblages de cubes.
-- **Données et probabilités :** tableaux et graphiques ; probabilité (nombre entre 0 et 1 ; équiprobabilité).
+- **Données et probabilités :** tableaux et graphiques ; fréquence observée et probabilité (nombre entre 0 et 1 ; équiprobabilité).
 - **Proportionnalité :** définition ; linéarité ; retour à l'unité ; tableau ; échelles. Pas de produit en croix.
+- **Initiation à la pensée algébrique :** raisonner sur des quantités inconnues (par exemple avec une balance) et prolonger une suite.
 - **Initiation à la pensée informatique :** instructions, séquences, répétitions, programmation par blocs.
 
 ### Physique-chimie : thème « Matière, mouvement, énergie, information »
 
 - **États et constitution de la matière**
   - États solide, liquide et gaz ; changements d'état.
-  - Masse et volume : mesures, unités (g, kg, L, mL, cm³, 1 L = 1 dm³) ; la masse se conserve lors d'un changement d'état.
+  - Masse et volume : mesures, dont celle du volume d'un gaz, et unités (g, kg, L, mL, cm³, 1 L = 1 dm³) ; la masse se conserve lors d'un changement d'état.
   - Mélanges, solubilité, séparation : déjà traités au chapitre 2, et la sécurité au chapitre 3.
 - **Mouvements**
   - Trajectoire rectiligne ou circulaire.
   - Vitesse constante ou variable (accélération, ralentissement).
-  - Vitesse : unités et ordres de grandeur.
+  - Vitesse : calcul dans le cas d'un mouvement uniforme ; unités et ordres de grandeur.
 - **Énergie**
   - Sources d'énergie, renouvelables ou non.
   - Formes d'énergie et conversions.
@@ -82,8 +84,8 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 
 - **Diversité du vivant**
   - Caractéristiques du vivant ; la cellule.
-  - Classer les organismes selon leurs attributs (groupes emboîtés).
-  - Biodiversité.
+  - Classer les organismes selon leurs attributs (groupes emboîtés) et lire un arbre de parenté simple.
+  - Biodiversité actuelle et passée : fossiles et crises biologiques.
 - **Nutrition et alimentation**
   - Besoins alimentaires et apports.
   - Origine des aliments, transformation et conservation (micro-organismes).
@@ -97,7 +99,7 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
   - Plantes à fleurs : pollinisation, fruit, graine, germination.
   - Puberté.
 - **La planète Terre**
-  - La Terre dans le système solaire ; rotation et révolution.
+  - La Terre dans le système solaire ; rotation et révolution ; saisons, hauteur du Soleil et durée du jour.
   - Météorologie et climat.
   - Séismes et volcans ; risques.
   - Peuplement des milieux et impact des activités humaines ; ressources.
@@ -115,7 +117,7 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 | 3 | Droites, cercles et médiatrice | vocabulaire et notations, parallèles et perpendiculaires, cercle, médiatrice et milieu, Défi |
 | 4 | Les angles | nature d'un angle, mesurer au rapporteur, construire un angle, angles particuliers et somme dans le triangle, Défi |
 | 5 | Triangles, quadrilatères et symétrie axiale | triangles et quadrilatères particuliers, symétrie sur quadrillage, axes de symétrie et propriétés, Défi |
-| 6 ✱ | Calculer avec les nombres décimaux | (inchangé) |
+| 6 ✱ | Calculer avec les nombres décimaux | calculs, glisse-nombre, problèmes (dont balance et suite), Défi |
 | 7 | Longueurs, périmètres, aires, volumes et durées | conversions, périmètres (dont cercle), aires, volumes en cm³ et solides, durées, Défi |
 | 8 | Proportionnalité et pourcentages | reconnaître, compléter un tableau, problèmes et échelles, pourcentages, Défi |
 | 9 | Données, probabilités et programmation | lire tableaux et graphiques, probabilités, le robot (programmes par blocs), Défi |
@@ -127,7 +129,7 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 | 1 | États de la matière, masse et volume | les trois états, changements d'état, mesurer masse et volume, unités et conversions, Défi |
 | 2 ✱ | Mélanges, séparations et transformations | (inchangé) |
 | 3 ✱ | Sécurité et liquides non miscibles | (inchangé) |
-| 4 | Les mouvements | trajectoires, vitesse constante ou variable, calculer une vitesse, ordres de grandeur, Défi |
+| 4 | Les mouvements | trajectoires, vitesse constante ou variable, calcul en mouvement uniforme, ordres de grandeur, Défi |
 | 5 | L'énergie | sources d'énergie, formes et conversions, chaînes d'énergie, économiser l'énergie, Défi |
 | 6 | Signaux, lumière et électricité | signaux et information, lumière et ombres, le circuit électrique, conducteurs et isolants, Défi |
 
@@ -200,9 +202,9 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
 
 ## Organisation choisie
 
-- **Histoire, géographie et EMC = une seule matière « Histoire-Géo-EMC »** (identifiant `hgemc`, un seul onglet),
+- **Histoire, géographie et EMC = une seule matière « Histoire-Géo-EMC »** (identifiant `hgemc`, une seule carte),
   car c'est une seule discipline au collège (un professeur, un bulletin). Les chapitres sont étiquetés « Hist. 1 »,
-  « Géo. 1 », « EMC 1 » : trois sous-parties lisibles sans multiplier les onglets sur téléphone (6 matières au total).
+  « Géo. 1 », « EMC 1 » : trois sous-parties lisibles sans multiplier les cartes de matières sur téléphone (6 matières au total).
 - **Nouveaux mini-jeux génériques** (aucun n'est propre à une matière) : `frise` (placer un événement sur une frise),
   `map` (retrouver un lieu sur une carte schématique), `doc` (analyser un court document), `tagger` (toucher les mots
   demandés dans une phrase : nature, fonction), `conjug` (tableau de conjugaison à taper, barre de lettres accentuées),
@@ -251,3 +253,81 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
 | 5 | Arts, likes and feelings | Arts et expression des sentiments |
 
 Chaque chapitre : 3 à 5 leçons (au moins 15 questions écrites à la main par leçon, sauf les tableaux de conjugaison générés) et un « Défi du chapitre ». Le détail des leçons est dans les fichiers de chapitre.
+
+---
+
+# Technologie, arts et périmètre des autres enseignements (décembre 2026)
+
+## Technologie : un volet des sciences en 6e
+
+- **Pas d'horaire distinct de technologie en 6e.** L'[arrêté du 7 avril 2023](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047434012)
+  remplace la ligne « SVT, technologie, physique-chimie » (4 h) par « SVT, physique-chimie » (3 h).
+  Cette grille est maintenue en 2025-2026 ([arrêté du 4 avril 2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051429865))
+  et en 2026-2027 ([annexe de l'arrêté du 10 mars 2026](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053652633) :
+  25 h communes en 6e, technologie distincte à partir de la 5e).
+- **Les acquis technologiques du cours moyen se réinvestissent en 6e**, dans les autres thèmes de sciences :
+  propriétés des matériaux, énergie et conversion, circuits et capteurs, conservation des aliments.
+  Voir les colonnes du thème « Les objets techniques au cœur de la société » dans
+  l'[annexe du programme de 2023](https://www.education.gouv.fr/sites/default/files/ensel101_annexe_okok.pdf)
+  et la [réponse du ministère au Sénat du 18 juin 2026](https://www.senat.fr/questions/base/2026/qSEQ260307929.html#answer).
+  L'onglet « Technologie » réunit les liens avec les sciences et le réinvestissement des acquis du cours moyen
+  (besoins, fonctions, conception, programmation). Les exemples sont des situations de révision, sans horaire
+  ni programme annuel autonome de technologie en 6e.
+
+## Arts : programme du cycle 3, une heure par discipline
+
+L'[annexe du BO n° 31 du 30 juillet 2020](https://www.education.gouv.fr/media/70282/download)
+reste applicable en 6e en 2026-2027 ([tableau Éduscol des programmes](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3)).
+Les projets du Conseil supérieur des programmes ne sont pas des textes en vigueur.
+La grille prévoit une heure hebdomadaire pour chacune des deux disciplines, aménageable sur un semestre.
+
+- **Éducation musicale** : chanter et interpréter ; écouter, comparer et commenter ; explorer, imaginer et créer ;
+  échanger, partager et argumenter. Le programme prévoit au moins quatre chants et six œuvres ou extraits
+  étudiés par année scolaire : le parcours de révision soutient le lexique et la comparaison. Les activités
+  en classe permettent de chanter, de créer ensemble et d'écouter les œuvres.
+- **Arts plastiques** : trois grandes questions abordées chaque année (représentation et présentation ;
+  fabrications, objet et espace ; matérialité de la production). Les scènes et schémas de l'application
+  aident à décrire des choix plastiques et leurs effets ; expérimentation, création et exposition se pratiquent en classe.
+- **Histoire des arts** : enseignement transversal (identifier, analyser, situer, se repérer).
+  Il est travaillé dans les deux parcours artistiques. Les œuvres sélectionnées servent d'exemples ;
+  l'annexe ne fixe pas de liste nationale d'œuvres à mémoriser.
+
+## Plan de révision
+
+| Matière | Chapitre | Leçons et compétences |
+|---|---|---|
+| Technologie | 1 – Objets techniques : des acquis à réinvestir | Besoins et fonctions, choix des matériaux, évolution des solutions et impacts |
+| Technologie | 2 – De l'idée au prototype | Définir les critères, concevoir, tester et présenter un objet |
+| Technologie | 3 – Le numérique et les objets programmés | Périphériques, capteurs, réseaux, lecture et correction de programmes |
+| Éducation musicale | 1 – Écouter, décrire et comparer | Hauteur, durée, intensité, timbre ; pulsation et rythme ; écoute de sons de synthèse hors ligne avec diagrammes accessibles ; lecture de six fiches d'œuvres avant l'écoute en classe |
+| Éducation musicale | 2 – Chanter, inventer et partager | Pratique vocale, création et organisation des sons, comparaison et avis argumenté |
+| Arts plastiques | 1 – Représenter et présenter | Images, écart au réel, narration, regard du spectateur et présentation |
+| Arts plastiques | 2 – Fabriquer : objets, volumes et espace | Fabrication, assemblage, détournement, volume et installation |
+| Arts plastiques | 3 – Matières, couleurs et gestes | Matières, gestes, outils, supports et effets de la couleur |
+
+Chaque chapitre propose trois à six leçons, des banques de quinze items écrits à la main au minimum
+pour chacune, et un « Défi du chapitre » qui reprend les notions. La correction est expliquée par Loupio.
+
+## EPS et autres enseignements
+
+- **EPS : pas d'onglet.** L'EPS a bien 4 h par semaine en 6e. Le [programme de 2020](https://www.education.gouv.fr/media/70282/download)
+  vise quatre champs de pratique : performance mesurable, déplacements en milieu varié, prestation artistique
+  ou acrobatique, affrontement. Les activités et une partie de leurs règles varient selon le collège ;
+  les connaissances de sécurité, comme celles de l'[attestation du savoir-nager](https://www.education.gouv.fr/bo/22/Hebdo9/MENE2129643N.htm),
+  se travaillent avec les gestes en situation encadrée. Un QCM général couvrirait trop peu des attendus.
+  Le [programme d'EPS publié en 2026](https://www.education.gouv.fr/bo/2026/Hebdo22/MENE2608631A) arrive
+  en 6e à la rentrée 2027 (article 3).
+- **Langues :** une langue vivante commune en 6e, pas de LVB obligatoire. La bilangue, les langues et cultures
+  régionales et le chant choral relèvent de l'offre facultative locale ([article 7 de l'arrêté collège](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049289406)).
+  L'anglais reste la langue vivante proposée dans l'application.
+- **Accompagnement :** Devoirs faits obligatoire en 6e ; accompagnement renforcé en français et mathématiques,
+  groupes de besoins possibles, soutien ciblé et possibilité d'une heure de soutien ou d'approfondissement
+  ([décret du 10 mars 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053652587) et
+  [arrêté du 10 mars 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053652601)).
+  Ce sont des modalités de travail dans les matières, sans nouvel onglet.
+- **Parcours transversaux :** [éducation aux médias et à l'information](https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information),
+  [attestation Pix de 6e](https://www.education.gouv.fr/bo/2026/Hebdo6/MENE2527173N),
+  [éducation à la vie affective et relationnelle, et à la sexualité](https://www.education.gouv.fr/bo/2025/Hebdo6/MENE2503064A),
+  [parcours d'éducation artistique et culturelle](https://www.education.gouv.fr/bo/2026/Hebdo47/MENE2633355C),
+  prévention du harcèlement et vie de classe : aucun nouvel onglet. Plusieurs notions sont déjà abordées
+  en EMC, en SVT ou dans les arts, sans prétendre couvrir les parcours et séances dédiés.

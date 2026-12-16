@@ -21,6 +21,8 @@ const DEFAULT_STATE = {
   plays: {},          // levelId -> number of rounds played
   badges: [],         // badge ids
   muted: false,
+  theme: 'auto',
+  resume: {},         // school year -> most recently opened lesson id
   review: [],         // generic review items (see runner.js renderQ)
   streak: { count: 0, last: null }, // daily streak
   stats: { answered: 0, correct: 0, bestCombo: 0, exams: [], reviewDone: 0 },
@@ -113,7 +115,7 @@ function ctx() {
   return actx;
 }
 
-function tone(freq, start, dur, type = 'sine', vol = 0.18) {
+export function tone(freq, start, dur, type = 'sine', vol = 0.18) {
   const c = ctx();
   if (!c) return;
   const o = c.createOscillator();
@@ -126,6 +128,7 @@ function tone(freq, start, dur, type = 'sine', vol = 0.18) {
   o.connect(g).connect(c.destination);
   o.start(c.currentTime + start);
   o.stop(c.currentTime + start + dur + 0.05);
+  return o;
 }
 
 // every sound that answers a child's action also gives its haptic: always on, even when the sound
@@ -165,6 +168,7 @@ export const sfx = {
 let confettiParts = [];
 let confettiRunning = false;
 export function confetti(amount = 120) {
+  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.getElementById('confetti');
   if (!cv) return;
   const c2 = cv.getContext('2d');

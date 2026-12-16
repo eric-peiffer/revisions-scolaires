@@ -32,11 +32,12 @@ export default {
   subject: 'maths',             // id of the subject in js/content/<level>/index.js (informative)
   title: 'Chapitre X – Titre du chapitre',
   short: 'Ch. X',
+  icon: 'chapters',             // optional chapter icon from js/icons.js
   lessons: [
-    // One node on the path per lesson. `engine` picks a mini-game, `params` its data.
-    { id: 'chX-quiz', title: 'Quiz', icon: '❓', engine: 'quiz', topic: 'Notion travaillée',
+    // One card on the path per lesson. `engine` picks a mini-game, `params` its data.
+    { id: 'chX-quiz', title: 'Quiz', icon: 'question', engine: 'quiz', topic: 'Notion travaillée',
       params: { questions: QUESTIONS, generate, generateRatio: 0.3, count: 6 } },
-    { id: 'chX-tri', title: 'Le grand tri', icon: '🗂️', engine: 'sort', topic: 'Notion travaillée',
+    { id: 'chX-tri', title: 'Le grand tri', icon: 'chapters', engine: 'sort', topic: 'Notion travaillée',
       params: {
         bins: [{ id: 'a', label: 'Catégorie A', icon: '🅰️' }, { id: 'b', label: 'Catégorie B', icon: '🅱️' }],
         items: [
@@ -45,7 +46,7 @@ export default {
         ],
         perRound: 2,
       } },
-    { id: 'chX-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Révision du chapitre', boss: true,
+    { id: 'chX-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Révision du chapitre', boss: true,
       params: { parts: [{ engine: 'quiz', params: { questions: QUESTIONS, count: 3 } }] } },
   ],
 };

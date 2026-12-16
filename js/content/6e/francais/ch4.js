@@ -16,13 +16,14 @@ const AUX_BINS = [
 ];
 
 const AUX_ITEMS = [
-  S('aller', 'etre', "Verbe de mouvement : je <b>suis</b> allé(e)."),
-  S('venir', 'etre', "Verbe de mouvement : elle <b>est</b> venue."),
+  S('aller', 'etre', "Aller se conjugue avec être : je <b>suis</b> allé(e)."),
+  S('venir', 'etre', "Venir se conjugue avec être : elle <b>est</b> venue."),
   S('arriver', 'etre', "Nous <b>sommes</b> arrivés : arriver se conjugue avec être."),
   S('partir', 'etre', "Ils <b>sont</b> partis : partir se conjugue avec être."),
   S('tomber', 'etre', "Je <b>suis</b> tombé : tomber se conjugue avec être."),
   S('rester', 'etre', "Elle <b>est</b> restée : rester se conjugue avec être."),
-  S('naître', 'etre', "Il <b>est</b> né : les verbes de changement d'état comme naître prennent être."),
+  S('naître', 'etre', "Naître se conjugue avec être : il <b>est</b> né."),
+  S('courir', 'avoir', "Courir se conjugue avec avoir : elle <b>a</b> couru. Le mouvement ne suffit pas à choisir l'auxiliaire."),
   S('mourir', 'etre', "Le roi <b>est</b> mort : mourir prend l'auxiliaire être."),
   S('devenir', 'etre', "Elle <b>est</b> devenue reine : devenir prend être."),
   S('manger', 'avoir', "J'<b>ai</b> mangé : la plupart des verbes prennent avoir."),
@@ -45,7 +46,7 @@ const PC_DICTEE = [
   D('Vous avez [fait] une erreur.', 'faire, passé composé', ['fais', 'fé', 'faites'], "Participe passé de faire : fai<b>t</b> (au féminin : faite)."),
   D('Ils ont [dit] bonjour.', 'dire, passé composé', ['dis', 'dits', 'dire'], "Participe passé de dire : di<b>t</b>, et avec avoir il ne s'accorde pas avec le sujet."),
   D('La reine est [restée] au château.', 'rester, passé composé', ['resté', 'restés', 'rester'], "Rester prend être → accord avec « la reine » : rest<b>ée</b>."),
-  D('Tu as [vu] le film ?', 'voir, passé composé', ['vue', 'vus', 'voir'], "Participe passé de voir : <b>vu</b>, sans accord avec l'auxiliaire avoir."),
+  D('Tu as [vu] le film ?', 'voir, passé composé', ['vue', 'vus', 'voir'], "Participe passé de voir : <b>vu</b>. Avec avoir, on ne l'accorde pas avec le sujet."),
   D('Nous [sommes] partis tôt.', 'auxiliaire du passé composé', ['avons', 'somme', 'sont'], "Partir se conjugue avec <b>être</b> : nous sommes partis."),
   D('Ils [ont] voulu jouer.', 'auxiliaire du passé composé', ['sont', 'on', 'onts'], "Vouloir se conjugue avec <b>avoir</b> : ils ont voulu."),
   D('Elles sont [nées] en mai.', 'naître, passé composé', ['né', 'nés', 'naître'], "Naître prend être → féminin pluriel : n<b>ées</b>."),
@@ -61,11 +62,11 @@ const PQP_DICTEE = [
   D('Elles étaient [arrivées] trop tard.', 'arriver, plus-que-parfait', ['arrivé', 'arrivés', 'arriver'], "Avec être, accord avec le sujet « elles » : arriv<b>ées</b>."),
   D('Tu avais [fini] ton dessert.', 'finir, plus-que-parfait', ['finit', 'finis', 'finir'], "Participe passé de finir : <b>fini</b>."),
   D("J'[avais] vu ce film.", 'auxiliaire, plus-que-parfait', ['avait', 'étais', 'ai'], "Avoir à l'imparfait avec « je » : j'<b>avais</b> vu."),
-  D('Vous aviez [fait] vos devoirs.', 'faire, plus-que-parfait', ['faits', 'fais', 'faire'], "Participe passé de faire : <b>fait</b>, sans accord avec avoir."),
+  D('Vous aviez [fait] vos devoirs.', 'faire, plus-que-parfait', ['faits', 'fais', 'faire'], "Participe passé de faire : <b>fait</b>. Avec avoir, on ne l'accorde pas avec le sujet."),
   D('Ils [avaient] pris la route.', 'auxiliaire, plus-que-parfait', ['avait', 'étaient', 'ont'], "Prendre se conjugue avec avoir, à l'imparfait : ils <b>avaient</b> pris."),
   D('La fée était [venue] la nuit.', 'venir, plus-que-parfait', ['venu', 'venus', 'venir'], "Venir prend être → accord avec « la fée » : ven<b>ue</b>."),
   D('On [avait] dit non.', 'auxiliaire, plus-que-parfait', ['avaient', 'était', 'a'], "« On » = 3e personne du singulier : on <b>avait</b> dit."),
-  D('Les enfants étaient [tombés] malades.', 'tomber, plus-que-parfait', ['tombé', 'tombées', 'tomber'], "Avec être, accord avec « les enfants » (masculin pluriel) : tomb<b>és</b>."),
+  D('Les deux frères étaient [tombés] malades.', 'tomber, plus-que-parfait', ['tombé', 'tombées', 'tomber'], "Avec être, accord avec « les deux frères » (masculin pluriel) : tomb<b>és</b>."),
   D('Le loup avait [voulu] entrer.', 'vouloir, plus-que-parfait', ['voulut', 'voulus', 'vouloir'], "Participe passé de vouloir : <b>voulu</b>."),
   D('Elle [était] restée seule.', 'auxiliaire, plus-que-parfait', ['avait', 'étais', 'est'], "Rester prend être : elle <b>était</b> restée."),
   D('Nous avions [chanté] toute la soirée.', 'chanter, plus-que-parfait', ['chantés', 'chanter', 'chantait'], "Avec avoir, pas d'accord avec le sujet : <b>chanté</b>."),
@@ -111,14 +112,14 @@ const IMPER_QUIZ = [
   Q("À l'impératif, combien y a-t-il de personnes ?", ['3 (tu, nous, vous)', '6', '1', '2'],
     "Seulement <b>3 personnes</b>, et on n'écrit pas le pronom sujet : chante, chantons, chantez."),
   Q('Quelle forme est correcte ?', ['Chante plus fort !', 'Chantes plus fort !', 'Chantent plus fort !'],
-    "Les verbes en -er n'ont <b>pas de -s</b> à la 2e personne du singulier de l'impératif."),
+    "On écrit « <b>chante</b> » à la 2e personne du singulier de l'impératif. On ajoute un -s devant certains pronoms pour la liaison : « manges-en », « vas-y »."),
 ];
 
 // ---------- 4. Le conditionnel présent ----------
 
 const COND_DICTEE = [
   D("Je [voudrais] un verre d'eau.", 'vouloir, conditionnel', ['voudrai', 'voulais', 'vouderais'], "Conditionnel = radical du futur (voudr-) + <b>-ais</b> : je voudrais (demande polie)."),
-  D("Si j'étais riche, j'[achèterais] un château.", 'acheter, conditionnel', ['achèterai', 'acheterais', 'achetrais'], "Radical du futur « achèter- » + <b>-ais</b>. Après « si + imparfait », on met le conditionnel."),
+  D("Si j'étais riche, j'[achèterais] un château.", 'acheter, conditionnel', ['achèterai', 'acheterais', 'achetrais'], "Radical du futur « achèter- » + <b>-ais</b>. Ici, « si j'étais riche » pose une condition imaginée et le conditionnel indique ce qui se passerait."),
   D("Tu [pourrais] m'aider ?", 'pouvoir, conditionnel', ['pourais', 'pourras', 'pouvais'], "Radical <b>pourr-</b> (deux r) + -ais."),
   D('Nous [aimerions] partir.', 'aimer, conditionnel', ['aimerons', 'aimions', 'aimerrions'], "Infinitif + terminaison de l'imparfait <b>-ions</b> : nous aimerions."),
   D('Il [serait] content.', 'être, conditionnel', ['sera', 'serai', 'serais'], "Radical du futur « ser- » + <b>-ait</b>."),
@@ -158,7 +159,7 @@ export default {
   id: 'fr-ch4', subject: 'francais', title: 'Chapitre 4 – Conjuguer : temps composés, impératif, conditionnel', short: 'Ch. 4',
   lessons: [
     {
-      id: '6e-fr4-pc', title: 'Le passé composé', icon: '🧱', engine: 'mix', topic: 'Passé composé',
+      id: '6e-fr4-pc', title: 'Le passé composé', icon: 'shapes', engine: 'mix', topic: 'Passé composé',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'Au passé composé, quel auxiliaire ?', bins: AUX_BINS, items: AUX_ITEMS, perRound: 6 } },
         { engine: 'dictee', params: { prompt: 'Complète au passé composé', items: PC_DICTEE, count: 6 } },
@@ -166,7 +167,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr4-pqp', title: 'Le plus-que-parfait', icon: '⏮️', engine: 'mix', topic: 'Plus-que-parfait',
+      id: '6e-fr4-pqp', title: 'Le plus-que-parfait', icon: 'clock', engine: 'mix', topic: 'Plus-que-parfait',
       params: { parts: [
         { engine: 'quiz', params: { questions: PQP_QUIZ, count: 2 } },
         { engine: 'dictee', params: { prompt: 'Complète au plus-que-parfait', items: PQP_DICTEE, count: 6 } },
@@ -174,7 +175,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr4-imperatif', title: "L'impératif présent", icon: '📢', engine: 'mix', topic: 'Impératif présent',
+      id: '6e-fr4-imperatif', title: "L'impératif présent", icon: 'sound', engine: 'mix', topic: 'Impératif présent',
       params: { parts: [
         { engine: 'quiz', params: { questions: IMPER_QUIZ, count: 2 } },
         { engine: 'dictee', params: { prompt: "Conjugue le verbe à l'impératif présent", items: IMPER_DICTEE, count: 6 } },
@@ -182,7 +183,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr4-conditionnel', title: 'Le conditionnel présent', icon: '💭', engine: 'mix', topic: 'Conditionnel présent',
+      id: '6e-fr4-conditionnel', title: 'Le conditionnel présent', icon: 'chat', engine: 'mix', topic: 'Conditionnel présent',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'Futur ou conditionnel ?', bins: COND_BINS, items: COND_ITEMS, perRound: 6 } },
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au conditionnel présent', items: COND_DICTEE, count: 6 } },
@@ -190,7 +191,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr4-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Temps composés, impératif, conditionnel (révision)',
+      id: '6e-fr4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Temps composés, impératif, conditionnel (révision)',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'Au passé composé, quel auxiliaire ?', bins: AUX_BINS, items: AUX_ITEMS, perRound: 4 } },
         { engine: 'dictee', params: { prompt: 'Complète avec la bonne forme du verbe', items: [...PC_DICTEE, ...IMPER_DICTEE, ...COND_DICTEE], count: 5 } },

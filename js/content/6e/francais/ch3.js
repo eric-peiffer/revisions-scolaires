@@ -11,7 +11,7 @@ const S = (label, bin, explain) => ({ label, bin, explain });
 
 const PRESENT_DICTEE = [
   D('Les élèves [finissent] leur travail.', 'finir, présent', ['finisent', 'finit', 'finissaient'], "2e groupe : au pluriel, on ajoute <b>-iss-</b> : ils finissent."),
-  D('Nous [mangeons] à midi.', 'manger, présent', ['mangons', 'mangeont', 'mangez'], "On garde le <b>e</b> devant -ons pour garder le son « je » : nous mang<b>e</b>ons."),
+  D('Nous [mangeons] à midi.', 'manger, présent', ['mangons', 'mangeont', 'mangez'], "Le <b>e</b> devant -ons garde le son [ʒ], comme au début de « jour » : nous mang<b>e</b>ons."),
   D('Tu [prends] le bus.', 'prendre, présent', ['prend', 'prens', 'prenais'], "Avec « tu », le verbe finit par <b>-s</b> : tu prends (le d du radical reste)."),
   D('Je [veux] un gâteau.', 'vouloir, présent', ['veut', 'veus', 'voulais'], "Vouloir : je veu<b>x</b>, tu veux, il veut. Le -x est à connaître par cœur."),
   D('Vous [faites] du vélo.', 'faire, présent', ['faisez', 'fêtes', 'faisiez'], "Forme irrégulière : vous <b>faites</b> (comme vous êtes, vous dites)."),
@@ -32,7 +32,7 @@ const PRESENT_DICTEE = [
 
 const IMP_FUT_DICTEE = [
   D('Autrefois, les enfants [jouaient] dehors.', 'jouer, imparfait', ['jouait', 'jouais', 'jouèrent'], "Imparfait, 3e personne du pluriel : <b>-aient</b>."),
-  D('Nous [mangions] souvent des crêpes.', 'manger, imparfait', ['mangeions', 'mangons', 'mangeons'], "Devant -ions, pas besoin du e : nous mang<b>ions</b> (le i garde le son « je »)."),
+  D('Nous [mangions] souvent des crêpes.', 'manger, imparfait', ['mangeions', 'mangons', 'mangeons'], "Devant le i de -ions, le g se prononce déjà [ʒ] : nous mang<b>ions</b>."),
   D('Tu [finissais] toujours le premier.', 'finir, imparfait', ['finisais', 'finissait', 'finirais'], "2e groupe à l'imparfait : fin<b>iss</b>ais, avec « tu » → -ais."),
   D('Il [était] une fois un roi.', 'être, imparfait', ['étais', 'étai', 'est'], "Être à l'imparfait : il <b>était</b> (3e personne : -ait)."),
   D('Vous [faisiez] du bruit.', 'faire, imparfait', ['fesiez', 'faisez', 'faisiiez'], "Faire à l'imparfait : radical « fais- » + <b>-iez</b>."),
@@ -41,7 +41,7 @@ const IMP_FUT_DICTEE = [
   D('Elle [voyait] la mer.', 'voir, imparfait', ['voyais', 'voiait', 'vit'], "Voir à l'imparfait : radical « voy- » + <b>-ait</b>."),
   D('Demain, nous [irons] à la plage.', 'aller, futur', ['allerons', 'irions', 'iront'], "Aller au futur a un radical spécial : <b>ir-</b> → nous irons."),
   D('Tu [seras] content.', 'être, futur', ['sera', 'serais', 'sras'], "Être au futur : radical <b>ser-</b> + -as."),
-  D("Ils [finiront] à l'heure.", 'finir, futur', ['finirons', 'finiraient', 'finissont'], "Futur = infinitif + <b>-ont</b> pour « ils »."),
+  D("Ils [finiront] à l'heure.", 'finir, futur', ['finirons', 'finiraient', 'finissont'], "Pour « finir », le radical du futur est finir- : avec « ils » on ajoute <b>-ont</b>."),
   D('Je [ferai] mes devoirs.', 'faire, futur', ['fairai', 'ferais', 'fera'], "Faire au futur : radical <b>fer-</b> + -ai."),
   D('Vous [verrez] le château.', 'voir, futur', ['voirez', 'verriez', 'verez'], "Voir au futur : radical <b>verr-</b> (deux r) + -ez."),
   D('Elle [viendra] ce soir.', 'venir, futur', ['venira', 'viendrait', 'viendras'], "Venir au futur : radical <b>viendr-</b> + -a."),
@@ -63,7 +63,7 @@ const PS_DICTEE = [
   D('Le roi [dit] : « Approchez ! »', 'dire, passé simple', ['disa', 'disait', 'disit'], "Dire au passé simple : il <b>dit</b> (même forme qu'au présent)."),
   D('Les enfants [finirent] leur repas.', 'finir, passé simple', ['finissèrent', 'finissaient', 'finirrent'], "2e groupe au passé simple : <b>-irent</b> au pluriel."),
   D('Il [vint] nous voir.', 'venir, passé simple', ['vena', 'venit', 'vient'], "Venir a un passé simple en « in » : il <b>vint</b>."),
-  D('Elles [allèrent] dans la forêt.', 'aller, passé simple', ['allairent', 'allaient', 'alèrent'], "Aller se conjugue comme un verbe en -er : elles all<b>èrent</b>."),
+  D('Elles [allèrent] dans la forêt.', 'aller, passé simple', ['allairent', 'allaient', 'alèrent'], "Au passé simple, « aller » prend les mêmes terminaisons que les verbes du 1er groupe : elles all<b>èrent</b>."),
   D('Le Cyclope [vit] les marins.', 'voir, passé simple', ['voya', 'voyait', 'vut'], "Voir au passé simple : il <b>vit</b>."),
   D('Les marins [marchèrent] longtemps.', 'marcher, passé simple', ['marchairent', 'marchaient', 'marcherent'], "Avec « ils », passé simple du 1er groupe en <b>-èrent</b>, avec un accent grave."),
   D('Il [voulut] partir.', 'vouloir, passé simple', ['voula', 'voulit', 'voulait'], "Vouloir fait son passé simple en -u : il voul<b>ut</b>."),
@@ -109,10 +109,10 @@ const VALEUR_ITEMS = [
   S('Décrire le décor', 'imp', "Le décor est l'<b>arrière-plan</b> du récit : on le décrit à l'imparfait."),
   S('Raconter une habitude', 'imp', "« Chaque soir, il lisait » : une habitude se dit à l'<b>imparfait</b>."),
   S('Faire le portrait d\'un personnage', 'imp', "Une description (« Elle avait les yeux verts ») est à l'<b>imparfait</b>."),
-  S('Une action soudaine', 'ps', "« Soudain, la porte s'ouvrit » : action brève de <b>premier plan</b>, au passé simple."),
-  S('Une suite d\'actions brèves', 'ps', "« Il entra, salua et s'assit » : actions qui s'enchaînent, au <b>passé simple</b>."),
+  S('Faire avancer le récit : « La porte s’ouvrit »', 'ps', "L'ouverture de la porte fait avancer le récit : action de <b>premier plan</b>, au passé simple."),
+  S('Raconter les étapes : « Il entra, salua et s’assit »', 'ps', "Les actions s'enchaînent et font avancer le récit : elles sont au <b>passé simple</b>."),
   S("Chaque matin, il (se lever) tôt.", 'imp', "« Chaque matin » annonce une habitude : il se levait (<b>imparfait</b>)."),
-  S('Soudain, un cri (retentir).', 'ps', "« Soudain » annonce une action brutale : un cri retentit (<b>passé simple</b>)."),
+  S('Tout était calme. Un cri retentit.', 'ps', "Le cri interrompt le calme et fait avancer le récit : « retentit » est ici au <b>passé simple</b>."),
   S('Le château (être) immense et sombre.', 'imp', "C'est une description : le château était (<b>imparfait</b>)."),
   S('Tout à coup, la porte (claquer).', 'ps', "« Tout à coup » : la porte claqua (<b>passé simple</b>)."),
   S('Il (pleuvoir) depuis des heures.', 'imp', "Une action qui dure, en arrière-plan : il pleuvait (<b>imparfait</b>)."),
@@ -125,8 +125,8 @@ const VALEUR_ITEMS = [
 const VALEUR_QUIZ = [
   Q("Dans un récit au passé, l'imparfait sert surtout à…", ['décrire le décor et les habitudes', 'raconter les actions soudaines', 'parler de demain', 'donner un ordre'],
     "L'<b>imparfait</b> peint l'arrière-plan : décor, portraits, habitudes, actions qui durent."),
-  Q('Quel mot annonce souvent un passé simple ?', ['Soudain', 'Chaque jour', 'Autrefois', "D'habitude"],
-    "<b>Soudain</b> annonce une action brève et unique, racontée au passé simple."),
+  Q('« Les marins traversèrent l’océan en trois mois. » Pourquoi peut-on employer le passé simple ?', ['La traversée est racontée comme un événement complet', 'La traversée est forcément brève', 'La traversée est une habitude', 'La traversée est en cours au moment où on parle'],
+    "Le passé simple présente la traversée comme un événement achevé du récit, même si elle <b>dure trois mois</b>."),
   Q('« Le soleil brillait. Soudain, un orage éclata. » Quel verbe est au premier plan ?', ['éclata', 'brillait'],
     "<b>Éclata</b> (passé simple) est l'action qui fait avancer l'histoire ; « brillait » décrit le décor."),
   Q('Les terminaisons -ai, -as, -a, -âmes, -âtes, -èrent sont celles du…', ['passé simple des verbes en -er', 'imparfait', 'futur', 'présent du 2e groupe'],
@@ -139,21 +139,21 @@ export default {
   id: 'fr-ch3', subject: 'francais', title: 'Chapitre 3 – Conjuguer : présent, imparfait, futur, passé simple', short: 'Ch. 3',
   lessons: [
     {
-      id: '6e-fr3-present', title: 'Le présent', icon: '⏺️', engine: 'mix', topic: 'Présent de l\'indicatif',
+      id: '6e-fr3-present', title: 'Le présent', icon: 'target', engine: 'mix', topic: 'Présent de l\'indicatif',
       params: { parts: [
         { engine: 'conjug', params: { generate: () => genTable({ tenses: ['present'] }), count: 2 } },
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au présent', items: PRESENT_DICTEE, count: 6 } },
       ] },
     },
     {
-      id: '6e-fr3-imp-futur', title: 'Imparfait et futur', icon: '🔮', engine: 'mix', topic: 'Imparfait et futur',
+      id: '6e-fr3-imp-futur', title: 'Imparfait et futur', icon: 'question', engine: 'mix', topic: 'Imparfait et futur',
       params: { parts: [
         { engine: 'conjug', params: { generate: () => genTable({ tenses: ['imparfait', 'futur'] }), count: 2 } },
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au temps demandé', items: IMP_FUT_DICTEE, count: 6 } },
       ] },
     },
     {
-      id: '6e-fr3-passe-simple', title: 'Le passé simple', icon: '⚡', engine: 'mix', topic: 'Passé simple',
+      id: '6e-fr3-passe-simple', title: 'Le passé simple', icon: 'bolt', engine: 'mix', topic: 'Passé simple',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au passé simple', items: PS_DICTEE, count: 6 } },
         { engine: 'conjug', params: { generate: () => genTable({ tenses: ['passe-simple'], persons: [2, 5], rows: 2 }), count: 2 } },
@@ -161,7 +161,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr3-valeurs', title: 'Quel temps ? Quel rôle ?', icon: '🎬', engine: 'mix', topic: 'Reconnaître les temps et leurs valeurs',
+      id: '6e-fr3-valeurs', title: 'Quel temps ? Quel rôle ?', icon: 'file', engine: 'mix', topic: 'Reconnaître les temps et leurs valeurs',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'À quel temps est ce verbe ?', bins: TENSE_BINS, items: TENSE_ITEMS, perRound: 8 } },
         { engine: 'sort', params: { prompt: 'Dans un récit au passé : imparfait ou passé simple ?', bins: VALEUR_BINS, items: VALEUR_ITEMS, perRound: 6 } },
@@ -169,7 +169,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Présent, imparfait, futur, passé simple (révision)',
+      id: '6e-fr3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Présent, imparfait, futur, passé simple (révision)',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au temps demandé', items: [...PRESENT_DICTEE, ...IMP_FUT_DICTEE, ...PS_DICTEE], count: 5 } },
         { engine: 'sort', params: { prompt: 'À quel temps est ce verbe ?', bins: TENSE_BINS, items: TENSE_ITEMS, perRound: 4 } },

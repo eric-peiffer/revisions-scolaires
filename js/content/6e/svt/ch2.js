@@ -20,10 +20,10 @@ const BESOINS_QUIZ = [
     "La transpiration fait perdre de l'eau : il faut <b>boire</b> plus pour compenser."),
   Q('Quelle est la seule boisson indispensable ?', ['L\'eau', 'Le soda', 'Le jus de fruit', 'Le sirop'],
     "L'<b>eau</b> est la seule boisson indispensable. Les sodas et sirops contiennent beaucoup de sucre."),
-  Q('Combien de repas un collégien prend-il en général dans une journée ?', ['4 : petit-déjeuner, déjeuner, goûter, dîner', '1 seul gros repas', '8 petits repas', 'Aucun, il grignote'],
-    "Les apports sont répartis en <b>4 repas</b>, sans grignoter entre eux."),
-  Q('Pourquoi ne faut-il pas sauter le petit-déjeuner ?', ['Le corps n\'a rien reçu depuis le dîner et a besoin d\'énergie pour la matinée', 'Parce qu\'il est obligatoire par la loi', 'Pour grossir', 'Pour avoir moins faim au dîner'],
-    "Après une nuit sans manger, le <b>petit-déjeuner</b> apporte l'énergie pour être en forme en classe."),
+  Q('À quoi servent les repas répartis dans la journée ?', ['À apporter de l’énergie et des nutriments à différents moments', 'À empêcher le corps d’utiliser de l’énergie', 'À fournir exclusivement du sucre', 'À remplacer l’eau nécessaire au corps'],
+    "Les repas apportent des <b>nutriments</b> et de l'énergie. On peut les répartir dans la journée selon ses besoins."),
+  Q('Après la nuit, que peut apporter un petit-déjeuner ?', ['De l’énergie et des nutriments pour la matinée', 'Seulement de l’air', 'Aucun nutriment', 'Une dispense de boire de l’eau'],
+    "Le <b>petit-déjeuner</b> est une occasion de boire et de manger après la nuit."),
   Q('Si on mange beaucoup plus que ses besoins, sans bouger…', ['le corps stocke l\'excès sous forme de graisse', 'le corps rejette tout', 'on grandit plus vite', 'on devient plus fort'],
     "L'<b>excès</b> est mis en réserve sous forme de graisse ; à la longue, cela peut nuire à la santé."),
   Q('Si on mange moins que ses besoins pendant longtemps…', ['on maigrit et on se fatigue', 'on devient plus fort', 'on grandit plus vite', 'rien ne change'],
@@ -36,6 +36,8 @@ const BESOINS_QUIZ = [
     "Sur les emballages, l'énergie est écrite en <b>kcal</b> et en <b>kJ</b>."),
   Q('Où trouve-t-on les informations sur ce que contient un aliment ?', ['Sur l\'étiquette (tableau nutritionnel)', 'Sur le ticket de caisse', 'Dans le code-barres seulement', 'Nulle part'],
     "L'<b>étiquette</b> indique l'énergie, les graisses, les sucres, le sel… pour 100 g."),
+  Q('Pour 100 g, une étiquette annonce 16 g de sucres pour le produit A et 9 g pour le produit B. Lequel contient le moins de sucres à masse égale ?', ['Le produit B', 'Le produit A', 'Les deux en contiennent autant', 'Le tableau ne le dit pas'],
+    "On compare pour la <b>même quantité</b> (100 g) : 9 g est inférieur à 16 g."),
 ];
 
 // ---------- 2. Groupes d'aliments ----------
@@ -76,8 +78,8 @@ const GROUP_ITEMS = [
 const REPAS_QUIZ = [
   Q('Un repas équilibré contient…', ['des aliments de plusieurs groupes', 'un seul groupe d\'aliments', 'uniquement des produits sucrés', 'uniquement de la viande'],
     "Chaque groupe apporte des choses différentes : un repas <b>équilibré</b> associe plusieurs groupes."),
-  Q('Quel groupe faut-il manger à chaque repas et en quantité ?', ['Les fruits et légumes', 'Les produits sucrés', 'Les matières grasses', 'Les sodas'],
-    "Il est conseillé de manger au moins <b>5 fruits et légumes</b> par jour."),
+  Q('Pour quel groupe conseille-t-on au moins cinq portions par jour ?', ['Les fruits et légumes', 'Les produits sucrés', 'Les matières grasses', 'Les sodas'],
+    "Le repère concerne <b>cinq portions de fruits et légumes</b> par jour, à répartir sur la journée."),
   Q('Quel groupe faut-il limiter ?', ['Les produits sucrés', 'Les fruits', 'Les légumes', 'L\'eau'],
     "Trop de sucre favorise les caries et le surpoids : <b>limiter</b> les produits sucrés."),
   Q('Quel menu est le plus équilibré ?', ['Carottes râpées, poisson et riz, yaourt, pomme', 'Frites, soda, bonbons', 'Pain, pâtes, riz', 'Gâteau, glace, chocolat'],
@@ -103,11 +105,11 @@ const ORIGINE_BINS = [
 const ORIGINE_ITEMS = [
   { label: 'Lait', icon: '🥛', bin: 'ani', explain: "Produit par la vache (ou la chèvre, la brebis) : <b>origine animale</b>." },
   { label: 'Œuf', icon: '🥚', bin: 'ani', explain: "Pondu par la poule : <b>origine animale</b>." },
-  { label: 'Miel', icon: '🍯', bin: 'ani', explain: "Fabriqué par les abeilles : <b>origine animale</b> (même s'il vient du nectar des fleurs)." },
+  { label: 'Lait de chèvre', icon: '🐐', bin: 'ani', explain: "Le lait est produit par un animal : <b>origine animale</b>." },
   { label: 'Beurre', icon: '🧈', bin: 'ani', explain: "Fait avec la crème du lait : <b>origine animale</b>." },
   { label: 'Steak', icon: '🥩', bin: 'ani', explain: "Viande de bœuf : <b>origine animale</b>." },
   { label: 'Yaourt', icon: '🥣', bin: 'ani', explain: "Fait avec du lait : <b>origine animale</b>." },
-  { label: 'Farine', icon: '🌾', bin: 'veg', explain: "Grains de blé moulus : <b>origine végétale</b>." },
+  { label: 'Farine de blé', icon: '🌾', bin: 'veg', explain: "Grains de blé moulus : <b>origine végétale</b>." },
   { label: 'Huile de tournesol', icon: '🌻', bin: 'veg', explain: "Extraite des graines de tournesol : <b>origine végétale</b>." },
   { label: 'Sucre', icon: '🍬', bin: 'veg', explain: "Extrait de la betterave ou de la canne à sucre : <b>origine végétale</b>." },
   { label: 'Riz', icon: '🍚', bin: 'veg', explain: "Graines d'une plante : <b>origine végétale</b>." },
@@ -122,7 +124,7 @@ const ORIGINE_ITEMS = [
 const TRANSFO_SEQUENCES = [
   { title: 'Du blé au pain', steps: ['Semer le blé', 'Récolter les grains (moisson)', 'Moudre les grains en farine', 'Pétrir la farine avec eau, sel et levure', 'Laisser lever la pâte', 'Cuire au four'],
     explain: "Agriculteur → meunier → boulanger. La <b>levure</b> (un champignon microscopique) fait gonfler la pâte." },
-  { title: 'Du lait au yaourt', steps: ['Traire la vache', 'Chauffer le lait pour tuer les microbes', 'Ajouter des bactéries lactiques (ferments)', 'Laisser au chaud quelques heures', 'Mettre au réfrigérateur'],
+  { title: 'Du lait au yaourt', steps: ['Traire la vache', 'Chauffer le lait pour réduire les micro-organismes présents', 'Ajouter des bactéries lactiques (ferments) après refroidissement', 'Laisser les ferments agir', 'Mettre au réfrigérateur'],
     explain: "Les <b>bactéries lactiques</b> transforment le sucre du lait : le lait épaissit et devient acide. C'est une <b>fermentation</b>." },
   { title: 'Du lait au fromage', steps: ['Traire la vache', 'Faire cailler le lait (ferments, présure)', 'Égoutter le caillé', 'Mouler et saler', 'Affiner en cave'],
     explain: "Les ferments font <b>cailler</b> le lait ; pendant l'affinage, des micro-organismes donnent le goût du fromage." },
@@ -138,8 +140,8 @@ const TRANSFO_SEQUENCES = [
 
 const CONSERV_BINS = [
   { id: 'froid', label: 'Le froid', icon: '❄️', desc: 'ralentit les micro-organismes' },
-  { id: 'chaud', label: 'La chaleur', icon: '🔥', desc: 'tue les micro-organismes' },
-  { id: 'eau', label: 'Retirer l\'eau', icon: '☀️', desc: 'séchage, sel, sucre' },
+  { id: 'chaud', label: 'La chaleur', icon: '🔥', desc: 'réduit ou élimine les micro-organismes' },
+  { id: 'eau', label: 'Moins d\'eau disponible', icon: '☀️', desc: 'séchage, sel, sucre' },
 ];
 
 const CONSERV_ITEMS = [
@@ -154,26 +156,26 @@ const CONSERV_ITEMS = [
   { label: 'Abricots secs', icon: '🍑', bin: 'eau', explain: "Le <b>séchage</b> enlève l'eau : sans eau, les micro-organismes ne se développent pas." },
   { label: 'Pâtes sèches', icon: '🍝', bin: 'eau', explain: "Les pâtes <b>sèches</b> se gardent des mois." },
   { label: 'Jambon sec', icon: '🥓', bin: 'eau', explain: "Le <b>sel</b> et le séchage retirent l'eau de la viande." },
-  { label: 'Morue salée', icon: '🧂', bin: 'eau', explain: "Le <b>sel</b> attire l'eau hors du poisson : les micro-organismes ne peuvent plus vivre." },
+  { label: 'Morue salée', icon: '🧂', bin: 'eau', explain: "Le <b>sel</b> réduit la quantité d'eau disponible. Beaucoup de micro-organismes se multiplient alors difficilement." },
   { label: 'Confiture (rôle du sucre)', icon: '🍓', bin: 'eau', explain: "Beaucoup de <b>sucre</b> retient l'eau : les micro-organismes ne peuvent pas l'utiliser. (La cuisson aide aussi, mais c'est le sucre qui la conserve longtemps.)" },
   { label: 'Lait en poudre', icon: '🥄', bin: 'eau', explain: "On a enlevé l'eau du lait : <b>déshydratation</b>." },
   { label: 'Glace à la vanille', icon: '🍨', bin: 'froid', explain: "Conservée au <b>congélateur</b>." },
 ];
 
 const MICRO_LAB = [
-  { title: 'du lait avec des ferments', add: '🦠', into: 'On ajoute un peu de yaourt (qui contient des bactéries lactiques) dans du lait, puis on laisse 8 h au chaud (40 °C).', liquid: '#ffffff', anim: 'settle', action: 'Attendre 8 h ▶️',
+  { title: 'du lait avec des ferments', add: '🦠', into: 'On ajoute un peu de yaourt (qui contient des bactéries lactiques) dans du lait, puis on laisse 8 h au chaud (40 °C).', liquid: '#ffffff', anim: 'settle', action: 'Attendre 8 h',
     observe: 'Le lait a épaissi et a un goût acide.',
     choices: ['Des bactéries lactiques ont transformé le lait en yaourt', 'Le lait a gelé', 'Le lait s\'est évaporé', 'Rien ne s\'est passé'], answer: 0,
     explain: "Les <b>bactéries lactiques</b> se multiplient et transforment le sucre du lait : c'est une <b>fermentation</b> utile." },
-  { title: 'de la levure dans de l\'eau sucrée', add: '🍞', into: 'On mélange de la levure de boulanger avec de l\'eau tiède sucrée.', liquid: '#ffeaa7', anim: 'bubbles', action: 'Mélanger ▶️',
+  { title: 'de la levure dans de l\'eau sucrée', add: '🍞', into: 'On mélange de la levure de boulanger avec de l\'eau tiède sucrée.', liquid: '#ffeaa7', anim: 'bubbles', action: 'Mélanger',
     observe: 'Des bulles de gaz apparaissent et une mousse se forme.',
     choices: ['Les levures, êtres vivants microscopiques, se nourrissent du sucre et rejettent un gaz', 'Le sucre bout', 'L\'eau s\'évapore', 'La levure fond'], answer: 0,
     explain: "La <b>levure</b> est un champignon microscopique : en se nourrissant du sucre, elle rejette du <b>dioxyde de carbone</b>. C'est ce gaz qui fait gonfler la pâte à pain." },
-  { title: 'du bouillon laissé ouvert', add: '🍲', into: 'On laisse un bol de bouillon ouvert à l\'air de la cuisine pendant 3 jours, et un autre bouilli puis bien fermé.', liquid: '#e1b12c', anim: 'color', action: 'Attendre 3 jours ▶️',
-    observe: 'Le bouillon ouvert est trouble et sent mauvais ; le bouillon bouilli et fermé est resté limpide.',
-    choices: ['Des micro-organismes venus de l\'air se sont multipliés dans le bouillon ouvert', 'Le bouillon fermé a pourri', 'Le bouillon ouvert a gelé', 'L\'air rend le bouillon plus propre'], answer: 0,
-    explain: "Les <b>micro-organismes</b> sont partout dans l'air. La chaleur tue la plupart d'entre eux, et la fermeture empêche d'autres d'entrer : c'est l'idée de l'expérience de <b>Pasteur</b>. Les conserves de l'usine sont chauffées encore plus fort (stérilisation) pour être sûres." },
-  { title: 'du pain humide dans un sac fermé', add: '🍞', into: 'On laisse une tranche de pain humide une semaine dans un sac fermé, à température ambiante.', liquid: '#b8e994', anim: 'color', action: 'Attendre une semaine ▶️',
+  { title: 'les ballons de Pasteur', add: '🍲', into: 'Dans l\'expérience de Pasteur, deux ballons contenant du bouillon chauffé sont en contact avec l\'air. Le col recourbé de l\'un retient les poussières ; celui de l\'autre les laisse atteindre le bouillon.', liquid: '#e1b12c', anim: 'color', action: 'Comparer les ballons',
+    observe: 'Le bouillon protégé des poussières reste limpide. L\'autre devient trouble.',
+    choices: ['Des poussières peuvent apporter des micro-organismes au bouillon', 'L\'air n\'entre dans aucun ballon', 'Le bouillon se trouble dès qu\'il refroidit', 'Le verre transforme le bouillon'], answer: 0,
+    explain: "Les deux bouillons sont en contact avec l'air. Le <b>col de cygne</b> retient les poussières qui peuvent transporter des micro-organismes : c'est le facteur testé." },
+  { title: 'du pain humide dans un sac fermé', add: '🍞', into: 'On laisse une tranche de pain humide une semaine dans un sac fermé, à température ambiante.', liquid: '#b8e994', anim: 'color', action: 'Attendre une semaine',
     observe: 'Des taches vertes et duveteuses apparaissent sur le pain.',
     choices: ['Des moisissures (champignons microscopiques) ont poussé', 'Le pain a pris un coup de soleil', 'Le pain est devenu une plante verte', 'La farine a changé de couleur seule'], answer: 0,
     explain: "Les <b>moisissures</b> sont des champignons : chaleur + humidité + nourriture = elles se développent. Ne mange pas un aliment moisi !" },
@@ -209,11 +211,11 @@ export default {
   short: 'Ch. 2',
   lessons: [
     {
-      id: 'svt2-besoins', title: 'Nos besoins alimentaires', icon: '🏃', engine: 'quiz', topic: 'Besoins alimentaires',
+      id: 'svt2-besoins', title: 'Nos besoins alimentaires', icon: 'flag', engine: 'quiz', topic: 'Besoins alimentaires',
       params: { questions: BESOINS_QUIZ, count: 8 },
     },
     {
-      id: 'svt2-groupes', title: 'Groupes d\'aliments et repas équilibré', icon: '🍽️', engine: 'mix', topic: 'Groupes d\'aliments et équilibre',
+      id: 'svt2-groupes', title: 'Groupes d\'aliments et repas équilibré', icon: 'basket', engine: 'mix', topic: 'Groupes d\'aliments et équilibre',
       params: {
         parts: [
           { engine: 'sort', params: { bins: GROUP_BINS, items: GROUP_ITEMS, perRound: 6, prompt: 'Range chaque aliment dans son groupe !' } },
@@ -222,7 +224,7 @@ export default {
       },
     },
     {
-      id: 'svt2-origine', title: 'D\'où viennent nos aliments ?', icon: '🌾', engine: 'mix', topic: 'Origine et transformation des aliments',
+      id: 'svt2-origine', title: 'D\'où viennent nos aliments ?', icon: 'leaf', engine: 'mix', topic: 'Origine et transformation des aliments',
       params: {
         parts: [
           { engine: 'sort', params: { bins: ORIGINE_BINS, items: ORIGINE_ITEMS, perRound: 6, prompt: 'Animale, végétale ou minérale : quelle est l\'origine de cet aliment ?' } },
@@ -231,7 +233,7 @@ export default {
       },
     },
     {
-      id: 'svt2-conserv', title: 'Conserver et micro-organismes', icon: '🦠', engine: 'mix', topic: 'Conservation des aliments et micro-organismes',
+      id: 'svt2-conserv', title: 'Conserver et micro-organismes', icon: 'leaf', engine: 'mix', topic: 'Conservation des aliments et micro-organismes',
       params: {
         parts: [
           { engine: 'sort', params: { bins: CONSERV_BINS, items: CONSERV_ITEMS, perRound: 5, prompt: 'Comment cet aliment est-il conservé ?' } },
@@ -241,7 +243,7 @@ export default {
       },
     },
     {
-      id: 'svt2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Se nourrir (révision)', boss: true,
+      id: 'svt2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Se nourrir (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: GROUP_BINS, items: GROUP_ITEMS, perRound: 4 } },

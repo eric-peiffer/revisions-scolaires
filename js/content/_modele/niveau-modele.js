@@ -4,7 +4,7 @@
 import mathsCh1 from './maths/ch1.js';
 
 export default [
-  // One tab on the home screen per subject. `id` unique within the level.
-  { id: 'maths', name: 'Mathématiques', icon: '🧮', color: '#0984e3', colorDark: '#0761a8', chapters: [mathsCh1] },
-  // { id: 'francais', name: 'Français', icon: '📖', color: '#e17055', colorDark: '#b3553f', chapters: [] },
+  // One card on the home screen per subject. `id` unique within the level.
+  { id: 'maths', name: 'Mathématiques', icon: 'calculator', color: '#0984e3', colorDark: '#0761a8', chapters: [mathsCh1] },
+  // { id: 'francais', name: 'Français', icon: 'book', color: '#e17055', colorDark: '#b3553f', chapters: [] },
 ];

@@ -40,8 +40,8 @@ const IRREG = {
 };
 
 // 1st group: regular, être-auxiliary ones, and stem changes (variations de radical).
-const G1 = ['chanter', 'parler', 'jouer', 'marcher', 'aimer', 'regarder', 'danser', 'travailler', 'écouter', 'arriver', 'tomber', 'entrer', 'rester', 'manger', 'nager', 'commencer', 'lancer', 'appeler', 'acheter'];
-const G1_ETRE = new Set(['arriver', 'tomber', 'entrer', 'rester']);
+const G1 = ['chanter', 'parler', 'jouer', 'marcher', 'aimer', 'regarder', 'danser', 'travailler', 'écouter', 'arriver', 'tomber', 'rester', 'manger', 'nager', 'commencer', 'lancer', 'appeler', 'acheter'];
+const G1_ETRE = new Set(['arriver', 'tomber', 'rester']);
 const G2 = ['finir', 'choisir', 'grandir', 'réussir', 'obéir', 'remplir', 'rougir'];
 
 export const VERBS = { irregular: Object.keys(IRREG), group1: G1, group2: G2, all: [...Object.keys(IRREG), ...G1, ...G2] };
@@ -163,9 +163,9 @@ export function wrongForms(v, tense, p) {
 
 const explainFor = (v, tense) => {
   const g = groupOf(v);
-  const grp = g === 1 ? 'verbe du 1er groupe' : g === 2 ? 'verbe du 2e groupe (-issons au pluriel du présent)' : g === 0 ? 'auxiliaire, à connaître par cœur' : 'verbe du 3e groupe, à connaître par cœur';
+  const grp = g === 1 ? 'verbe du 1er groupe' : g === 2 ? 'verbe du 2e groupe (-issons avec « nous » au présent)' : g === 0 ? 'auxiliaire, à connaître par cœur' : 'verbe du 3e groupe, à connaître par cœur';
   const rules = {
-    present: v === 'manger' || v === 'nager' ? 'on garde le <b>e</b> devant -ons pour garder le son [ʒ] : nous mangeons.' : v === 'commencer' || v === 'lancer' ? 'la cédille garde le son [s] devant -ons : nous commençons.' : v === 'appeler' ? 'deux <b>l</b> devant un e muet : j\'appelle, mais nous appelons.' : v === 'acheter' ? 'accent grave devant un e muet : j\'achète, mais nous achetons.' : g === 1 ? 'terminaisons -e, -es, -e, -ons, -ez, -ent.' : g === 2 ? 'terminaisons -is, -is, -it, -issons, -issez, -issent.' : '',
+    present: v === 'manger' || v === 'nager' ? `on garde le <b>e</b> devant -ons pour garder le son [ʒ] : nous ${conjugate(v, 'present', 3)}.` : v === 'commencer' || v === 'lancer' ? `la cédille garde le son [s] devant -ons : nous ${conjugate(v, 'present', 3)}.` : v === 'appeler' ? 'deux <b>l</b> devant un e muet : j\'appelle, mais nous appelons.' : v === 'acheter' ? 'accent grave devant un e muet : j\'achète, mais nous achetons.' : g === 1 ? 'terminaisons -e, -es, -e, -ons, -ez, -ent.' : g === 2 ? 'terminaisons -is, -is, -it, -issons, -issez, -issent.' : '',
     imparfait: 'à l\'imparfait, les terminaisons sont toujours -ais, -ais, -ait, -ions, -iez, -aient.',
     futur: 'au futur : radical du futur + -ai, -as, -a, -ons, -ez, -ont' + (IRREG[v] ? ` (radical irrégulier « ${IRREG[v].fut}- »).` : ' (on part de l\'infinitif).'),
     conditionnel: 'conditionnel présent = radical du futur + terminaisons de l\'imparfait (-ais, -ais, -ait, -ions, -iez, -aient)' + (IRREG[v] ? ` : « ${IRREG[v].fut}- ».` : '.'),

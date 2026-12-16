@@ -41,8 +41,8 @@ const FEELING_LISTEN = [
     "<b>excited about</b> = impatient, tout excité à l'idée de. <b>holidays</b> = vacances (US : vacation)."),
   L("How are you? – Not very well, I'm ill.", ['🤒 Comment vas-tu ? – Pas très bien, je suis malade.', '🙂 Comment vas-tu ? – Très bien, merci.', '🤒 Où es-tu ? – À l\'hôpital.', '😴 Comment vas-tu ? – Je suis fatigué.'],
     "<b>Not very well</b> = pas très bien ; <b>ill</b> = malade."),
-  L("Don't be sad! Cheer up!", ['😢➡️😀 Ne sois pas triste ! Courage, souris !', '😠 Ne sois pas en colère ! Calme-toi !', '😱 N\'aie pas peur ! Sois courageux !', '😴 Ne dors pas ! Réveille-toi !'],
-    "<b>Don't be sad</b> = ne sois pas triste. <b>Cheer up!</b> = haut les cœurs, souris !"),
+  L("Don't be sad! Cheer up!", ['😢➡️😀 Ne sois pas triste ! Allez, courage !', '😠 Ne sois pas en colère ! Calme-toi !', '😱 N\'aie pas peur ! Sois courageux !', '😴 Ne dors pas ! Réveille-toi !'],
+    "<b>Don't be sad</b> = ne sois pas triste. <b>Cheer up!</b> sert à remonter le moral : « Allez, courage ! »"),
 ];
 
 const FEELING_QUIZ = [
@@ -50,11 +50,11 @@ const FEELING_QUIZ = [
     "Les larmes montrent qu'il est <b>sad</b> (triste)."),
   Q(E('😠') + "How does she feel?", ["She's angry.", "She's scared.", "She's tired.", "She's bored."],
     "Sourcils froncés, visage rouge : elle est <b>angry</b> (en colère)."),
-  Q("Tu as un contrôle de maths dans 5 minutes. Tu dis…", ["I'm nervous.", "I'm hungry.", "I'm bored.", "I'm calm and sleepy."],
+  Q("Tu as un contrôle de maths et tu te sens stressé. Tu dis…", ["I'm nervous.", "I'm hungry.", "I'm bored.", "I'm calm and sleepy."],
     "Avant un contrôle, on se sent souvent <b>nervous</b> (stressé)."),
   Q("Le film est très long et pas intéressant. Tu es…", ["bored", "excited", "scared", "surprised"],
     "Quand on s'ennuie : <b>I'm bored</b>."),
-  Q("Demain, c'est ton anniversaire ! Tu es…", ["excited", "bored", "angry", "sad"],
+  Q("Tu as vraiment hâte de fêter ton anniversaire demain ! Tu es…", ["excited", "bored", "angry", "sad"],
     "Impatient et tout content : <b>excited</b>."),
   Q("Complète : « I … happy because it's Saturday! »", ["feel", "feels", "am feel", "have"],
     "Avec I : <b>I feel</b> (sans -s). Avec he / she : he feels."),
@@ -94,7 +94,7 @@ const ARTS_QUIZ = [
   Q("🐇 <b>Peter Rabbit</b> wears a blue jacket. Who created him?", ["Beatrix Potter", "J.K. Rowling", "Banksy", "Shakespeare"],
     "<b>Peter Rabbit</b>, le petit lapin à la veste bleue, a été inventé et dessiné par <b>Beatrix Potter</b>, une autrice anglaise."),
   Q("🏊 In <b>A Bigger Splash</b>, David Hockney painted a splash in…", ["a swimming pool", "the sea", "a bath", "a lake in Scotland"],
-    "Le peintre anglais <b>David Hockney</b> a peint un plongeon dans une <b>piscine</b> (swimming pool) en Californie : on ne voit que l'éclaboussure (splash) !"),
+    "Le peintre anglais <b>David Hockney</b> a peint une <b>piscine</b> (swimming pool) en Californie. On ne voit pas le plongeur, seulement l'éclaboussure qu'il a faite (splash)."),
   Q("🖌️ <b>Banksy</b> paints pictures on walls in the street. It's…", ["street art", "a horror film", "a pop song", "a fairy tale"],
     "<b>Banksy</b> fait du <b>street art</b> (art de rue) sur les murs, à Bristol et ailleurs. Personne ne connaît officiellement sa vraie identité !"),
 ];
@@ -124,7 +124,7 @@ const OPINION_ITEMS = [
 const DOING_BUILDER = [
   B("Traduis : Qu'est-ce que tu fais ?", "What are you doing?", ['do', 'is'],
     "Pour une action <b>en ce moment</b> : be + verbe en <b>-ing</b> → What are you doing?"),
-  B("Traduis : Je peins un tableau.", "I am painting a picture.", ['paint', 'is'],
+  B("Traduis : Je peins un tableau.", "I am painting a picture.", ['paint', "I'm"],
     "En ce moment : <b>I am</b> + verbe en <b>-ing</b> (painting).", ["I'm painting a picture."]),
   B("Traduis : Elle chante une chanson.", "She is singing a song.", ['sing', 'are'],
     "Avec she : <b>is</b> + singing. C'est en train de se passer."),
@@ -132,7 +132,7 @@ const DOING_BUILDER = [
     "Avec they : <b>are</b> + watching. (US : a movie)"),
   B("Traduis : Nous ne dansons pas.", "We are not dancing.", ['don\'t', 'dance'],
     "Négation : be + <b>not</b> + verbe en -ing."),
-  B("Traduis : Est-ce qu'il joue de la batterie ?", "Is he playing the drums?", ['Does', 'play'],
+  B("Traduis : Est-ce qu'il est en train de jouer de la batterie ?", "Is he playing the drums?", ['Does', 'play'],
     "Question au présent en -ing : on inverse → <b>Is he</b> playing…?"),
   B("Traduis : Je voudrais aller au cinéma.", "I would like to go to the cinema.", ['going', 'want'],
     "<b>I would like to</b> (I'd like to) + verbe = je voudrais. C'est poli."),
@@ -200,7 +200,7 @@ export default {
   short: 'Unit 5',
   lessons: [
     {
-      id: '6e-en5-feelings', title: 'How do you feel?', icon: '😀', engine: 'mix', topic: 'Les sentiments',
+      id: '6e-en5-feelings', title: 'How do you feel?', icon: 'user', engine: 'mix', topic: 'Les sentiments',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: FEELING_PAIRS, perGame: 6, prompt: 'Associe chaque émoji à son sentiment !' } },
@@ -210,7 +210,7 @@ export default {
       },
     },
     {
-      id: '6e-en5-arts', title: 'Music, art & films', icon: '🎸', engine: 'mix', topic: 'Arts et opinions',
+      id: '6e-en5-arts', title: 'Music, art & films', icon: 'music', engine: 'mix', topic: 'Arts et opinions',
       params: {
         parts: [
           { engine: 'quiz', params: { questions: ARTS_QUIZ, count: 6 } },
@@ -219,7 +219,7 @@ export default {
       },
     },
     {
-      id: '6e-en5-doing', title: 'What are you doing?', icon: '🎨', engine: 'mix', topic: 'Be + -ing, I want to / I\'d like to',
+      id: '6e-en5-doing', title: 'What are you doing?', icon: 'pen', engine: 'mix', topic: 'Be + -ing, I want to / I\'d like to',
       params: {
         parts: [
           { engine: 'builder', params: { items: DOING_BUILDER, count: 4, lang: 'en-GB' } },
@@ -228,16 +228,16 @@ export default {
       },
     },
     {
-      id: '6e-en5-rules', title: 'Rules & invitations', icon: '💌', engine: 'mix', topic: 'Must / mustn\'t et invitations',
+      id: '6e-en5-rules', title: 'Rules & invitations', icon: 'file', engine: 'mix', topic: 'Must / mustn\'t et invitations',
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Au musée : attrape seulement les <b>vraies règles</b> !', basket: '🧺', items: RULES_CATCH, count: 8, yes: 'Une vraie règle du musée', no: 'Une fausse règle' } },
+          { engine: 'catch', params: { goal: 'Ce musée demande de parler doucement, de marcher et de ne pas toucher les œuvres, manger ni utiliser le flash. Attrape les <b>phrases qui respectent ses règles</b> !', basket: 'basket', items: RULES_CATCH, count: 8, yes: 'Respecte le règlement', no: 'Ne respecte pas le règlement' } },
           { engine: 'quiz', params: { questions: INVITE_QUIZ, count: 5 } },
         ],
       },
     },
     {
-      id: '6e-en5-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Arts, likes and feelings (révision)', boss: true,
+      id: '6e-en5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Arts, likes and feelings (révision)', boss: true,
       params: {
         parts: [
           { engine: 'listen', params: { items: FEELING_LISTEN, count: 3, lang: 'en-GB' } },

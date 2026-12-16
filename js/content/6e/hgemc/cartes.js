@@ -75,9 +75,9 @@ const latLine = (lat, dash) => { const y = worldXY(0, lat).y; return `<line x1="
 
 /** World base map: ocean, continents, equator (solid) and tropics / polar circles (dashed). */
 export const WORLD_SVG = `<rect x="0" y="0" width="640" height="330" fill="${WATER}"/>
-  ${latLine(0, false)}${latLine(23.4, true)}${latLine(-23.4, true)}${latLine(66.6, true)}${latLine(-66.6, true)}
   ${W_LAND.map((p) => `<path d="${wPath(p)}" ${LAND}/>`).join('')}
-  ${W_LAKES.map((p) => `<path d="${wPath(p)}" fill="${WATER}" stroke="#a88f5a" stroke-width="1"/>`).join('')}`;
+  ${W_LAKES.map((p) => `<path d="${wPath(p)}" fill="${WATER}" stroke="#a88f5a" stroke-width="1"/>`).join('')}
+  ${latLine(0, false)}${latLine(23.4, true)}${latLine(-23.4, true)}${latLine(66.6, true)}${latLine(-66.6, true)}`;
 
 // ---------------------------------------------------------------- France (metropolitan)
 // longitude −5.5…10 → x 0…322 ; latitude 53…41 → y 0…360

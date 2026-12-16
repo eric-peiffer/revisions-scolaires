@@ -34,11 +34,11 @@ const ORIGINES_DOCS = [
       Q('Qui a fabriqué Pandore ?', ['Héphaïstos, le dieu forgeron', 'Prométhée', 'Ulysse', 'Athéna'],
         "Sur l'ordre de Zeus, <b>Héphaïstos</b> la façonne avec de la terre et de l'eau."),
       Q('Que reste-t-il au fond de la jarre ?', ["l'Espérance", 'la Maladie', 'le Feu', 'un trésor'],
-        "Tous les malheurs s'échappent, mais l'<b>Espérance</b> reste : les hommes gardent l'espoir."),
+        "Dans ce récit, tous les malheurs s'échappent, mais l'<b>Espérance</b> reste dans la jarre."),
       Q('Quel défaut pousse Pandore à ouvrir la jarre ?', ['la curiosité', 'la gourmandise', 'la paresse', 'la colère'],
         "Pandore désobéit par <b>curiosité</b> : elle veut savoir ce qu'il y a dedans."),
       Q('« Les maux » est le pluriel de…', ['le mal', 'le mot', 'la mort'],
-        "Les noms en -al font -aux : un mal, des <b>maux</b> (les malheurs). À ne pas confondre avec des mots !"),
+        "« Des <b>maux</b> » est le pluriel de « un mal » : ce sont des malheurs. À ne pas confondre avec « des mots » !"),
     ],
   },
   {
@@ -81,7 +81,7 @@ const ORIGINES_QUIZ = [
   Q('Un mythe est…', ['un récit très ancien sur les dieux et les héros', 'une histoire vraie récente', 'un poème comique', 'un article de journal'],
     "Le <b>mythe</b> est un récit ancien, transmis de génération en génération, qui explique souvent l'origine des choses."),
   Q('Un travail « titanesque » est un travail…', ['immense', 'minuscule', 'agréable', 'rapide'],
-    "Le mot vient des <b>Titans</b>, les géants de la mythologie : titanesque = gigantesque."),
+    "Le mot vient des <b>Titans</b>, des divinités grecques très puissantes : titanesque = gigantesque."),
 ];
 
 // ---------- 2. Chanter, enchanter le monde : la poésie ----------
@@ -89,11 +89,11 @@ const ORIGINES_QUIZ = [
 const POESIE_DOCS = [
   {
     title: 'La Cigale et la Fourmi (début)',
-    source: 'Jean de La Fontaine, Fables, livre I (1668)',
-    text: "La Cigale, ayant chanté<br>Tout l'été,<br>Se trouva fort dépourvue<br>Quand la bise fut venue.",
+    source: 'Jean de La Fontaine, Fables, livre I, éd. Bernardin-Béchet (1874)',
+    text: "La cigale, ayant chanté<br>Tout l'été,<br>Se trouva fort dépourvue<br>Quand la bise fut venue :",
     questions: [
       Q('Combien de vers compte cet extrait ?', ['4', '2', '1', '6'],
-        "Chaque ligne d'un poème est un <b>vers</b> : il y en a 4."),
+        "Il y a <b>4 vers</b> : ils se terminent par « chanté », « été », « dépourvue » et « venue » même si l'écran coupe un vers en deux."),
       Q('Comment sont disposées les rimes (chanté / été, dépourvue / venue) ?', ['rimes plates (AABB)', 'rimes croisées (ABAB)', 'rimes embrassées (ABBA)'],
         "Les rimes se suivent deux par deux : <b>rimes plates</b>, AABB."),
       Q('« La bise » désigne ici…', ["un vent froid d'hiver", 'un baiser', 'une amie', 'un insecte'],
@@ -119,9 +119,9 @@ const POESIE_DOCS = [
     text: "Les sanglots longs<br>Des violons<br>De l'automne<br>Blessent mon cœur<br>D'une langueur<br>Monotone.",
     questions: [
       Q('Quel mot rime avec « automne » ?', ['monotone', 'violons', 'cœur', 'longs'],
-        "autom<b>ne</b> / monoto<b>ne</b> : même son final [ɔn], c'est une rime."),
-      Q('Les violons qui « sanglotent » : quelle figure ?', ['une personnification', 'une comparaison avec « comme »', 'une didascalie'],
-        "Les violons pleurent comme des êtres humains : on leur prête une action humaine, c'est une <b>personnification</b>."),
+        "aut<b>omne</b> / monot<b>one</b> : même son final [ɔn], c'est une rime."),
+      Q('« Les sanglots longs des violons » : quelle figure prête aux violons une action humaine ?', ['une personnification', 'une comparaison avec « comme »', 'une didascalie'],
+        "Le mot « sanglots » évoque des pleurs humains pour décrire le son des violons : on peut y lire une <b>personnification</b>."),
     ],
   },
 ];
@@ -167,7 +167,7 @@ const POESIE_QUIZ = [
 const THEATRE_DOCS = [
   {
     title: 'Que diable allait-il faire dans cette galère ?',
-    source: 'Molière, Les Fourberies de Scapin (1671), acte II, scène 7, extrait. Scapin fait croire au vieux Géronte que des Turcs ont enlevé son fils sur une galère et réclament une rançon.',
+    source: 'Molière, Les Fourberies de Scapin (1671), acte II, scène 7, extrait en orthographe modernisée (éd. Louandre, 1910). Scapin fait croire à Géronte que son fils a été enlevé sur une galère et qu’on réclame une rançon.',
     text: "<b>GÉRONTE.</b> — Que diable allait-il faire dans cette galère ?<br><b>SCAPIN.</b> — Il ne songeait pas à ce qui est arrivé.<br><b>GÉRONTE.</b> — Va-t'en, Scapin, va-t'en vite dire à ce Turc que je vais envoyer la justice après lui.<br><b>SCAPIN.</b> — La justice en pleine mer ! Vous moquez-vous des gens ?<br><b>GÉRONTE.</b> — Que diable allait-il faire dans cette galère ?",
     questions: [
       Q("Comment appelle-t-on chaque prise de parole d'un personnage ?", ['une réplique', 'une didascalie', 'une strophe', 'un chapitre'],
@@ -177,12 +177,12 @@ const THEATRE_DOCS = [
       Q('Quel effet produit cette répétition ?', ['Elle fait rire : comique de répétition', 'Elle fait peur', 'Elle décrit le décor', "Elle annonce la fin de la pièce"],
         "La même phrase revient sans cesse : c'est le <b>comique de répétition</b>."),
       Q('Qui est Scapin ?', ['un valet rusé', 'un roi', 'un pirate turc', 'le fils de Géronte'],
-        "Scapin est un <b>valet</b> plein de ruses (de « fourberies ») qui trompe son maître pour aider les jeunes gens."),
+        "Scapin est le <b>valet de Léandre</b>. Il trompe ici Géronte, le père de Léandre, pour aider les jeunes gens."),
     ],
   },
   {
     title: 'Le Renard et le Corbeau, en scène',
-    source: "Petite scène écrite d'après la fable de La Fontaine",
+    source: "Petite scène écrite d'après « Le Corbeau et le Renard » de La Fontaine",
     text: "<i>Un corbeau est perché sur un arbre, un fromage dans le bec. Le Renard arrive.</i><br><b>LE RENARD</b>, <i>à part</i>. — Ce fromage a l'air délicieux…<br><b>LE RENARD</b>, <i>au Corbeau, en saluant bien bas</i>. — Bonjour, Monsieur du Corbeau ! Que vous êtes joli !<br><b>LE CORBEAU</b>, <i>flatté</i>. — Vraiment ?<br><b>LE RENARD</b>. — Si votre chant ressemble à vos plumes, vous êtes le roi de ce bois !<br><i>Le Corbeau ouvre le bec pour chanter : le fromage tombe.</i>",
     questions: [
       Q('« à part » signifie que le Renard parle…', ['pour lui seul : le public l\'entend, pas le Corbeau', 'très fort au Corbeau', 'en chantant', 'en dehors de la scène'],
@@ -196,8 +196,8 @@ const THEATRE_DOCS = [
 ];
 
 const THEATRE_QUIZ = [
-  Q('Une pièce de théâtre est divisée en…', ['actes, eux-mêmes divisés en scènes', 'chapitres et paragraphes', 'strophes et vers seulement', 'épisodes et saisons'],
-    "Une pièce se découpe en <b>actes</b>, et chaque acte en <b>scènes</b>."),
+  Q('Comment peut-on diviser une pièce de théâtre ?', ['En actes, eux-mêmes divisés en scènes', 'En chapitres et paragraphes', 'En strophes et vers seulement', 'En épisodes et saisons'],
+    "Une pièce peut se découper en <b>actes</b>, et chaque acte en <b>scènes</b>."),
   Q('Qui a écrit « Les Fourberies de Scapin » ?', ['Molière', 'Charles Perrault', 'Victor Hugo', 'Homère'],
     "<b>Molière</b> (1622-1673), auteur et comédien, a écrit cette comédie en 1671."),
   Q('Une farce est une courte pièce…', ['comique, pleine de ruses et de coups de bâton', 'triste où le héros meurt', 'en vers sur les dieux', 'sans aucun personnage'],
@@ -254,7 +254,7 @@ const AVENTURE_SEQS = [
     steps: [
       'Cendrillon vit, maltraitée, chez sa belle-mère.',
       'Le fils du roi donne un bal.',
-      'Grâce à sa marraine la fée, elle va au bal, puis s\'enfuit à minuit.',
+      'Grâce à sa marraine la fée, elle assiste à deux bals. Au second, elle s’enfuit à minuit et perd une pantoufle.',
       'La pantoufle de verre perdue lui va parfaitement.',
       'Cendrillon épouse le prince.',
     ],
@@ -265,7 +265,7 @@ const AVENTURE_SEQS = [
     steps: [
       'Un pauvre bûcheron vit avec ses deux enfants et leur belle-mère.',
       'Faute de pain, les enfants sont abandonnés dans la forêt.',
-      "Ils trouvent une maison en pain d'épice ; une sorcière les capture.",
+      'Ils trouvent une maison en pain, au toit de gâteau et aux fenêtres de sucre. Une sorcière les capture.',
       'Gretel pousse la sorcière dans le four.',
       'Les enfants rentrent chez leur père avec un trésor.',
     ],
@@ -277,10 +277,10 @@ const AVENTURE_DOCS = [
   {
     title: 'Ulysse et le Cyclope',
     source: "D'après Homère, l'Odyssée, chant IX, texte adapté",
-    text: "Le Cyclope demanda : « Quel est ton nom, étranger ? » Ulysse répondit : « Mon nom est Personne. » Pendant la nuit, Ulysse et ses compagnons enfoncèrent un pieu brûlant dans l'œil unique du géant. Polyphème hurla de douleur. Les autres Cyclopes accoururent : « Qui te fait du mal ? » — « Personne ! Personne me tue ! » cria-t-il. Alors ils repartirent sans l'aider.",
+    text: "Le Cyclope demanda : « Quel est ton nom, étranger ? » Ulysse répondit : « Mon nom est Personne. » Pendant la nuit, Ulysse et ses compagnons enfoncèrent un pieu brûlant dans l'œil unique du géant. Polyphème hurla de douleur. Les autres Cyclopes accoururent : « Qui te fait du mal ? » — « Personne ne me tue ! » cria-t-il. Alors ils repartirent sans l'aider.",
     questions: [
       Q('Pourquoi Ulysse dit-il s\'appeler « Personne » ?', ['Pour que les autres Cyclopes ne viennent pas aider Polyphème', 'Parce qu\'il a oublié son nom', 'Pour faire rire le Cyclope', 'Parce que c\'est son vrai nom'],
-        "Quand Polyphème crie « Personne me tue ! », les autres croient que <b>personne</b> ne l'attaque : la ruse a marché."),
+        "Quand Polyphème crie « Personne ne me tue ! », les autres croient que <b>personne</b> ne l'attaque : la ruse a marché."),
       Q("Combien d'yeux a un Cyclope ?", ['un seul', 'deux', 'trois', 'cent'],
         "Les Cyclopes sont des géants avec <b>un seul œil</b> au milieu du front."),
       Q('Quelle qualité d\'Ulysse ce passage montre-t-il ?', ['la ruse', 'la force', 'la naïveté', 'la paresse'],
@@ -321,7 +321,7 @@ const AVENTURE_QUIZ = [
 
 const MONSTRES_PAIRS = [
   { a: "👹 l'ogre", b: 'Le Petit Poucet', aText: "l'ogre", bText: 'Le Petit Poucet', explain: "Dans <b>Le Petit Poucet</b> de Perrault, Poucet vole les bottes de sept lieues de l'ogre." },
-  { a: '🌹 la Bête', b: 'La Belle et la Bête', aText: 'la Bête', bText: 'La Belle et la Bête', explain: "<b>La Belle et la Bête</b>, conte de Mme Leprince de Beaumont (1757)." },
+  { a: '🌹 la Bête', b: 'La Belle et la Bête', aText: 'la Bête', bText: 'La Belle et la Bête', explain: "<b>La Belle et la Bête</b> est notamment connue dans la version de Mme Leprince de Beaumont." },
   { a: '🧙 la sorcière', b: 'Hansel et Gretel', aText: 'la sorcière', bText: 'Hansel et Gretel', explain: "<b>Hansel et Gretel</b>, conte des frères Grimm." },
   { a: '🐂 le Minotaure', b: 'le mythe de Thésée', aText: 'le Minotaure', bText: 'le mythe de Thésée', explain: "Dans <b>le mythe de Thésée</b>, le héros tue le Minotaure dans le labyrinthe de Crète." },
   { a: '🐍 Méduse', b: 'le mythe de Persée', aText: 'Méduse', bText: 'le mythe de Persée', explain: "Dans <b>le mythe de Persée</b>, le héros coupe la tête de la Gorgone Méduse." },
@@ -363,13 +363,15 @@ const MONSTRES_QUIZ = [
   Q('Comment Thésée sort-il du labyrinthe ?', ["Grâce au fil d'Ariane", 'En volant', 'En creusant un tunnel', 'Grâce à une carte'],
     "Ariane lui donne une pelote de <b>fil</b> qu'il déroule pour retrouver la sortie."),
   Q('Dans un conte, le merveilleux, c\'est…', ['la présence de magie : fées, ogres, objets enchantés…', 'une histoire vraie', 'une description réaliste', 'la date du récit'],
-    "Le <b>merveilleux</b> : des événements surnaturels que personne ne trouve étranges dans le conte."),
+    "Dans un conte <b>merveilleux</b>, la magie et les événements surnaturels font partie du monde de l'histoire."),
   Q('Comment la Bête redevient-elle un prince ?', ["Belle accepte de l'épouser", 'Elle boit une potion', 'Un chevalier la combat', 'Le roi lui pardonne'],
     "Quand <b>Belle</b> promet de l'épouser, l'enchantement est rompu : la Bête redevient prince."),
   Q('Quel mot est de la même famille que « monstre » ?', ['monstrueux', 'montagne', 'moustique', 'monture'],
     "Monstre, <b>monstrueux</b>, monstruosité : même radical, même famille."),
-  Q('Dans « une faim de loup », le mot « loup » est employé au sens…', ['figuré : une très grande faim', "propre : l'animal", 'scientifique', 'historique'],
-    "Il n'y a pas de vrai loup : c'est le <b>sens figuré</b>, une image pour dire « très faim »."),
+  Q('Que veut dire « avoir une faim de loup » ?', ['Avoir très faim', 'Vouloir nourrir un loup', 'Avoir peur de manger', 'Ne plus avoir faim'],
+    "« Avoir une faim de loup » est une expression au <b>sens figuré</b> : elle signifie « avoir très faim »."),
+  Q("Dans La Belle et la Bête, que découvre Belle en apprenant à connaître la Bête ?", ["Son apparence effrayante cache de la bonté", "Son apparence suffit à savoir qui elle est", "La Bête est cruelle parce qu'elle lui fait peur", "La Bête veut lui voler sa rose"],
+    "Belle découvre que la Bête est <b>généreuse</b>. Le conte l'invite, comme nous, à se demander si l'apparence suffit pour juger quelqu'un."),
   Q('« Il était une fois… » ouvre souvent…', ['un conte', 'une pièce de théâtre', 'un poème', 'un article de journal'],
     "C'est la <b>formule d'ouverture</b> des contes : elle place l'histoire dans un passé lointain et imaginaire."),
   Q('Qui a écrit « Le Petit Poucet » et « Cendrillon » ?', ['Charles Perrault', 'les frères Grimm', 'Homère', 'Molière'],
@@ -380,14 +382,14 @@ export default {
   id: 'fr-ch6', subject: 'francais', title: 'Chapitre 6 – Lire : mythes, poésie, théâtre, aventures, monstres', short: 'Ch. 6',
   lessons: [
     {
-      id: '6e-fr6-origines', title: 'Récits des origines', icon: '🔥', engine: 'mix', topic: 'Créer, recréer le monde : récits des origines',
+      id: '6e-fr6-origines', title: 'Récits des origines', icon: 'flame', engine: 'mix', topic: 'Créer, recréer le monde : récits des origines',
       params: { parts: [
         { engine: 'doc', params: { docs: ORIGINES_DOCS, count: 2 } },
         { engine: 'quiz', params: { questions: ORIGINES_QUIZ, count: 4 } },
       ] },
     },
     {
-      id: '6e-fr6-poesie', title: 'Mots et merveilles : la poésie', icon: '🎶', engine: 'mix', topic: 'Chanter, enchanter le monde : la poésie',
+      id: '6e-fr6-poesie', title: 'Mots et merveilles : la poésie', icon: 'music', engine: 'mix', topic: 'Chanter, enchanter le monde : la poésie',
       params: { parts: [
         { engine: 'doc', params: { docs: POESIE_DOCS, count: 2 } },
         { engine: 'sort', params: { prompt: 'Comment sont disposées ces rimes (fin des 4 vers) ?', bins: RIME_BINS, items: RIME_ITEMS, perRound: 6 } },
@@ -395,7 +397,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr6-theatre', title: 'Ruses en action : le théâtre', icon: '🎭', engine: 'mix', topic: 'Se masquer, jouer, déjouer : ruses en action',
+      id: '6e-fr6-theatre', title: 'Ruses en action : le théâtre', icon: 'music', engine: 'mix', topic: 'Se masquer, jouer, déjouer : ruses en action',
       params: { parts: [
         { engine: 'doc', params: { docs: THEATRE_DOCS, count: 2 } },
         { engine: 'memory', params: { prompt: 'Le Roman de Renart : associe chaque nom à son animal !', pairs: RENART_PAIRS, perGame: 6 } },
@@ -403,7 +405,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr6-aventure', title: "Partir à l'aventure !", icon: '⛵', engine: 'mix', topic: "Partir à l'aventure : l'Odyssée et le schéma narratif",
+      id: '6e-fr6-aventure', title: "Partir à l'aventure !", icon: 'globe', engine: 'mix', topic: "Partir à l'aventure : l'Odyssée et le schéma narratif",
       params: { parts: [
         { engine: 'order', params: { sequences: AVENTURE_SEQS, count: 2 } },
         { engine: 'doc', params: { docs: AVENTURE_DOCS, count: 1 } },
@@ -411,7 +413,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr6-monstres', title: 'Rencontrer des monstres', icon: '🐲', engine: 'mix', topic: 'Rencontrer des monstres : contes et mythes',
+      id: '6e-fr6-monstres', title: 'Rencontrer des monstres', icon: 'leaf', engine: 'mix', topic: "Rencontrer des monstres : expérience de l'autre, expérience de soi",
       params: { parts: [
         { engine: 'memory', params: { prompt: 'Associe chaque personnage à son histoire !', pairs: MONSTRES_PAIRS, perGame: 5 } },
         { engine: 'sort', params: { prompt: 'Quel rôle joue ce personnage ?', bins: ROLE_BINS, items: ROLE_ITEMS, perRound: 6 } },
@@ -419,7 +421,7 @@ export default {
       ] },
     },
     {
-      id: '6e-fr6-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Lire : les cinq grandes entrées (révision)',
+      id: '6e-fr6-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Lire : les cinq grandes entrées (révision)',
       params: { parts: [
         { engine: 'order', params: { sequences: AVENTURE_SEQS, count: 2 } },
         { engine: 'sort', params: { prompt: 'Quel rôle joue ce personnage ?', bins: ROLE_BINS, items: ROLE_ITEMS, perRound: 4 } },

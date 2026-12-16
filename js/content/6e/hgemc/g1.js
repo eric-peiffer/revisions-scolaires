@@ -11,7 +11,7 @@ const METRO_MAP = {
   title: '🌍 Les grandes métropoles du monde',
   svg: WORLD_SVG, viewBox: WORLD_VIEWBOX, r: 8, count: 6,
   places: [
-    W('Tokyo', 139.7, 35.7, "capitale du <b>Japon</b>, en Asie de l'Est : une des plus grandes métropoles du monde (plus de 35 millions d'habitants)."),
+    W('Tokyo', 139.7, 35.7, "capitale du <b>Japon</b>, en Asie de l'Est : environ 33 millions d'habitants dans la ville au sens de l'ONU en 2025."),
     W('Delhi', 77.2, 28.6, "grande métropole du nord de l'<b>Inde</b>, en Asie du Sud ; elle grandit très vite."),
     W('Shanghai', 121.5, 31.2, "métropole de <b>Chine</b>, au bord de la mer de Chine : un immense port et un quartier de gratte-ciel."),
     W('São Paulo', -46.6, -23.5, "la plus grande métropole du <b>Brésil</b>, en Amérique du Sud, près de l'océan Atlantique."),
@@ -39,8 +39,8 @@ const METRO_QUIZ = [
     "Le Caire, capitale de l'Égypte, est construite au bord du <b>Nil</b>, comme presque toutes les villes du pays."),
   Q('Les métropoles des pays pauvres ou émergents (Lagos, Delhi…) grandissent…', ['très vite', 'très lentement', 'pas du tout', 'seulement en hiver'],
     "Beaucoup de ruraux viennent y chercher du travail (l'<b>exode rural</b>) et il y naît beaucoup d'enfants : ces villes grandissent <b>très vite</b>."),
-  Q('Aujourd\'hui, quelle part de l\'humanité vit en ville ?', ['Plus de la moitié', 'Moins d\'un dixième', 'Un quart environ', 'Tout le monde'],
-    "Depuis 2007 environ, <b>plus de la moitié</b> des humains vivent en ville, et cette part continue d'augmenter."),
+  Q('En 2025, selon l\'ONU, quelle part de l\'humanité vit dans des villes, sans compter les bourgs ?', ['Environ 45 %', 'Moins de 10 %', 'Environ 25 %', '100 %'],
+    "Selon la définition harmonisée de l'ONU en 2025, <b>45 %</b> vivent dans des villes, 36 % dans des bourgs et 19 % dans des espaces ruraux."),
 ];
 
 // ---------- 2. Centre, banlieue, périurbain ----------
@@ -126,7 +126,7 @@ const LIFE_DOCS = [
   {
     title: 'Le témoignage de Léa, 12 ans',
     source: 'Témoignage imaginé à partir de situations réelles, Seine-et-Marne (Île-de-France).',
-    text: "« J'habite une maison avec jardin dans un village à 50 km de Paris. Mes parents travaillent à Paris. Chaque matin, mon père part à 6 h 30 pour prendre le train à la gare voisine ; il rentre vers 19 h 30. Ma mère y va en voiture et reste souvent coincée dans les bouchons. »",
+    text: "« J'habite une maison avec jardin dans un village à 50 km de Paris. Elle coûtait moins cher qu'une maison à Paris. Mes parents travaillent à Paris. Chaque matin, mon père part à 6 h 30 pour prendre le train à la gare voisine ; il rentre vers 19 h 30. Ma mère y va en voiture et reste souvent coincée dans les bouchons. »",
     questions: [
       Q('Comment appelle-t-on les trajets quotidiens domicile → travail → domicile ?', ['Des mobilités pendulaires', 'Des migrations d\'été', 'Des voyages touristiques', 'Un exode rural'],
         "Comme le balancier d'une pendule, on fait l'aller le matin et le retour le soir : ce sont des <b>mobilités pendulaires</b>."),
@@ -152,7 +152,7 @@ const LIFE_DOCS = [
   {
     title: 'Se déplacer à Lagos (Nigeria)',
     source: 'Description d\'après des reportages.',
-    text: "Lagos compte plus de 15 millions d'habitants et sa population augmente chaque année. Chaque jour, des millions de personnes traversent la ville en voiture, en moto-taxi ou dans les minibus jaunes appelés <i>danfos</i>. Les embouteillages peuvent durer des heures. Depuis 2023, une première ligne de train urbain fonctionne, et d'autres sont prévues.",
+    text: "Lagos est une grande métropole du Nigeria. Chaque jour, les habitants se déplacent en voiture, en moto-taxi ou dans les minibus jaunes appelés <i>danfos</i>. Les embouteillages peuvent durer longtemps. Depuis 2023, une première ligne de train urbain fonctionne et le réseau se développe.",
     questions: [
       Q('Quel est le grand problème de déplacement à Lagos ?', ['Les embouteillages', 'Le manque de voitures', 'La neige', 'Les routes vides'],
         "Avec des millions d'habitants et peu de transports en commun, les <b>embouteillages</b> durent des heures."),
@@ -244,14 +244,14 @@ export default {
   id: 'hgemc-g1', subject: 'hgemc', title: 'Géographie 1 – Habiter une métropole', short: 'Géo. 1',
   lessons: [
     {
-      id: '6e-g1-carte', title: 'Les métropoles du monde', icon: '🌍', engine: 'mix', topic: 'Les grandes métropoles du monde',
+      id: '6e-g1-carte', title: 'Les métropoles du monde', icon: 'globe', engine: 'mix', topic: 'Les grandes métropoles du monde',
       params: { parts: [
         { engine: 'map', params: METRO_MAP },
         { engine: 'quiz', params: { questions: METRO_QUIZ, count: 4 } },
       ] },
     },
     {
-      id: '6e-g1-ville', title: 'Centre, banlieue, périurbain', icon: '🏙️', engine: 'mix', topic: 'Les espaces d\'une métropole',
+      id: '6e-g1-ville', title: 'Centre, banlieue, périurbain', icon: 'chart', engine: 'mix', topic: 'Les espaces d\'une métropole',
       params: { parts: [
         { engine: 'diagram', params: CITY_DIAGRAM },
         { engine: 'sort', params: { bins: CITY_BINS, items: CITY_ITEMS, perRound: 6, prompt: 'Où trouve-t-on cela dans une métropole ?' } },
@@ -259,22 +259,22 @@ export default {
       ] },
     },
     {
-      id: '6e-g1-vivre', title: 'Vivre dans une métropole', icon: '🚇', engine: 'mix', topic: 'Vivre et se déplacer dans une métropole',
+      id: '6e-g1-vivre', title: 'Vivre dans une métropole', icon: 'grid', engine: 'mix', topic: 'Vivre et se déplacer dans une métropole',
       params: { parts: [
         { engine: 'map', params: METRO_MAP_2 },
         { engine: 'doc', params: { docs: LIFE_DOCS, count: 2 } },
       ] },
     },
     {
-      id: '6e-g1-demain', title: 'La ville de demain', icon: '🌳', engine: 'mix', topic: 'La ville durable',
+      id: '6e-g1-demain', title: 'La ville de demain', icon: 'leaf', engine: 'mix', topic: 'La ville durable',
       params: { parts: [
-        { engine: 'catch', params: { goal: 'Attrape ce qui rend la ville plus durable 🌱', basket: '🧺', items: GREEN_ITEMS, count: 10, yes: 'Ville durable', no: 'Pas durable' } },
+        { engine: 'catch', params: { goal: 'Attrape ce qui rend la ville plus durable 🌱', basket: 'basket', items: GREEN_ITEMS, count: 10, yes: 'Ville durable', no: 'Pas durable' } },
         { engine: 'doc', params: { docs: FUTURE_DOCS, count: 1 } },
         { engine: 'quiz', params: { questions: FUTURE_QUIZ, count: 3 } },
       ] },
     },
     {
-      id: '6e-g1-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Habiter une métropole (révision)',
+      id: '6e-g1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Habiter une métropole (révision)',
       params: { parts: [
         { engine: 'map', params: { ...METRO_MAP, count: 4 } },
         { engine: 'sort', params: { bins: CITY_BINS, items: CITY_ITEMS, perRound: 4, prompt: 'Où trouve-t-on cela dans une métropole ?' } },

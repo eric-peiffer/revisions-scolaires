@@ -1,9 +1,10 @@
 // Engine "doc": analyse a short document (text extract, inscription, statistic…) through questions.
 // params: { docs: [{title, source, text: html, questions: [mcq Question]}], count?: number of documents, topic? }
 //   Every question is shown under its document, so it can be replayed alone (review, mock test).
+import { icon } from '../icons.js';
 import { sample } from '../core.js';
 
-export const docBox = (d) => `<div class="doc"><div class="doc-title">📜 ${d.title}</div><div class="doc-text">${d.text}</div>${d.source ? `<div class="doc-source">${d.source}</div>` : ''}</div>`;
+export const docBox = (d) => `<div class="doc"><div class="doc-title">${icon('file')} ${d.title}</div><div class="doc-text">${d.text}</div>${d.source ? `<div class="doc-source">${d.source}</div>` : ''}</div>`;
 const withDoc = (d, q, topic) => ({ ...q, topic: q.topic || topic, prompt: `${docBox(d)}<div class="doc-q">${q.prompt}</div>` });
 
 export default {

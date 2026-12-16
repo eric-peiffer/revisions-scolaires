@@ -3,7 +3,7 @@
 
 /* ---------- 1. Signaux et information ---------- */
 const SIGNAL_BINS = [
-  { id: 'lum', label: 'Signal lumineux', icon: '🚦', desc: 'on le voit' },
+  { id: 'lum', label: 'Signal lumineux', icon: '🚦', desc: 'transmis par de la lumière' },
   { id: 'son', label: 'Signal sonore', icon: '🔊', desc: 'on l\'entend' },
   { id: 'radio', label: 'Signal radio', icon: '📡', desc: 'invisible et inaudible, capté par un appareil' },
 ];
@@ -46,7 +46,9 @@ const SIGNAL_QUIZ = [
   { kind: 'mcq', prompt: 'Pourquoi une ambulance utilise-t-elle à la fois une sirène et un gyrophare ?', choices: ['Pour être entendue et vue de tous', 'Parce que la sirène éclaire', 'Pour faire de la musique', 'Parce que le gyrophare fait du bruit'], answer: 0,
     explain: 'Le signal <b>sonore</b> s\'entend même au coin de la rue ; le signal <b>lumineux</b> se voit même si on porte un casque.' },
   { kind: 'mcq', prompt: 'Au feu rouge, quelle information reçoit le conducteur ?', choices: ['Il doit s\'arrêter', 'Il peut passer', 'Il doit klaxonner', 'Il doit accélérer'], answer: 0,
-    explain: 'Le <b>code</b> du feu tricolore : rouge = arrêt, orange = ralentir et s\'arrêter si possible, vert = passer.' },
+    explain: 'Au feu <b>rouge</b>, le conducteur doit s\'arrêter. Au jaune fixe, il doit aussi s\'arrêter, sauf si l\'arrêt ne peut plus se faire en sécurité.' },
+  { kind: 'mcq', prompt: 'Dans un circuit de sonnette, on appuie sur un bouton pour faire passer le courant. Quel signal arrive à la sonnette ?', choices: ['Un signal électrique', 'Un signal lumineux', 'Un signal radio', 'Un signal sonore'], answer: 0,
+    explain: 'La sonnette reçoit un <b>signal électrique</b> dans ses fils lorsqu\'on appuie. Elle émet ensuite un signal sonore.' },
   { kind: 'mcq', prompt: 'Lequel de ces signaux peut traverser le vide de l\'espace ?', choices: ['Un signal radio', 'Un signal sonore', 'Le son d\'une cloche', 'Le bruit d\'un moteur'], answer: 0,
     explain: 'Les <b>signaux radio</b> (et la lumière) traversent le vide : c\'est ainsi qu\'on communique avec les satellites.' },
 ];
@@ -71,7 +73,7 @@ const SHADOW_QUIZ = [
     explain: 'La Lune ne produit pas de lumière : elle <b>diffuse</b> la lumière du Soleil, comme un mur éclairé.' },
   { kind: 'mcq', prompt: 'Dans le noir complet, je ne vois pas mon livre. Pourquoi ?', choices: ['Aucune lumière ne part du livre vers mes yeux', 'Mes yeux n\'envoient plus de rayons', 'Le livre a disparu', 'Le livre est trop lourd'], answer: 0,
     explain: 'Pour voir un objet, il faut que de la <b>lumière</b> venant de lui entre dans l\'œil. Le livre n\'est pas une source : sans lumière, il ne renvoie rien.' },
-  { kind: 'mcq', prompt: 'Dans un milieu comme l\'air, la lumière se propage…', choices: ['en ligne droite', 'en zigzag', 'en faisant des cercles', 'seulement vers le bas'], answer: 0,
+  { kind: 'mcq', prompt: 'Dans un milieu transparent et homogène, la lumière se propage…', choices: ['en ligne droite', 'en zigzag', 'en faisant des cercles', 'seulement vers le bas'], answer: 0,
     explain: 'La lumière se propage <b>en ligne droite</b> : c\'est pour ça qu\'on la dessine avec un rayon (un trait droit fléché).' },
   { kind: 'mcq', prompt: 'Comment représente-t-on le trajet de la lumière sur un schéma ?', choices: ['Par un trait droit avec une flèche (un rayon)', 'Par une ligne ondulée', 'Par un point', 'Par un cercle'], answer: 0,
     explain: 'Un <b>rayon lumineux</b> : un trait droit, avec une flèche dans le sens de la lumière, de la source vers l\'objet.' },
@@ -115,7 +117,7 @@ const CIRCUIT_SVG = `
 const CIRCUIT_QUIZ = [
   { kind: 'mcq', prompt: 'Pour qu\'une lampe s\'allume, le circuit doit être…', choices: ['fermé : une boucle sans coupure', 'ouvert', 'coupé en deux', 'sans pile'], answer: 0,
     explain: 'Le courant ne circule que dans une <b>boucle fermée</b> : pile → fil → lampe → fil → retour à la pile.' },
-  { kind: 'mcq', prompt: 'L\'interrupteur est ouvert. La lampe est…', choices: ['éteinte, car le circuit est ouvert', 'allumée', 'allumée à moitié', 'cassée'], answer: 0,
+  { kind: 'mcq', prompt: 'Dans un circuit à une seule boucle, l\'interrupteur est ouvert. La lampe est…', choices: ['éteinte, car le circuit est ouvert', 'allumée', 'allumée à moitié', 'cassée'], answer: 0,
     explain: 'Un interrupteur <b>ouvert</b> coupe la boucle : le courant ne passe plus, la lampe est éteinte.' },
   { kind: 'mcq', prompt: 'Dans un circuit simple, quel élément fournit l\'énergie électrique ?', choices: ['La pile (le générateur)', 'La lampe', 'L\'interrupteur', 'Le fil'], answer: 0,
     explain: 'La <b>pile</b> est le <b>générateur</b> : elle fournit l\'énergie électrique au circuit.' },
@@ -125,7 +127,7 @@ const CIRCUIT_QUIZ = [
     explain: 'C\'est un <b>court-circuit</b> : le fil et la pile chauffent, la pile s\'abîme, on peut se brûler. À ne jamais faire !' },
   { kind: 'mcq', prompt: 'Peut-on faire des expériences avec les prises électriques de la maison ?', choices: ['Non, jamais : le courant du secteur peut tuer', 'Oui, comme avec une pile', 'Oui, avec des gants en laine', 'Oui, si on a les mains mouillées'], answer: 0,
     explain: 'Le <b>secteur</b> (230 V) est très dangereux : risque d\'<b>électrocution</b>. On expérimente seulement avec des piles.' },
-  { kind: 'mcq', prompt: 'Une lampe est « grillée » : son filament est cassé. Dans le circuit…', choices: ['le courant ne passe plus, comme si le circuit était ouvert', 'le courant passe mieux', 'la pile se recharge', 'il ne se passe rien de spécial, la lampe brille'], answer: 0,
+  { kind: 'mcq', prompt: 'Dans un circuit à une seule boucle, le filament de la lampe se casse. Que se passe-t-il ?', choices: ['Le courant ne passe plus : le circuit est ouvert', 'Le courant passe mieux', 'La pile se recharge', 'La lampe brille encore'], answer: 0,
     explain: 'Le filament cassé fait une <b>coupure</b> dans la boucle : le circuit est ouvert.' },
   { kind: 'mcq', prompt: 'Pourquoi les fils électriques sont-ils entourés de plastique ?', choices: ['Le plastique est isolant : il protège des contacts', 'Pour que le courant passe plus vite', 'Pour faire joli seulement', 'Parce que le plastique produit l\'électricité'], answer: 0,
     explain: 'Le cuivre à l\'intérieur est <b>conducteur</b>, la gaine en plastique est <b>isolante</b> : elle évite les courts-circuits et les électrocutions.' },
@@ -145,8 +147,8 @@ const CIRCUIT_QUIZ = [
 
 /* ---------- 4. Conducteurs et isolants ---------- */
 const COND_BINS = [
-  { id: 'cond', label: 'Conducteur', icon: '⚡', desc: 'la lampe du circuit test s\'allume' },
-  { id: 'iso', label: 'Isolant', icon: '🚫', desc: 'la lampe reste éteinte' },
+  { id: 'cond', label: 'Conducteur', icon: '⚡', desc: 'laisse passer le courant ; la lampe peut s\'allumer' },
+  { id: 'iso', label: 'Isolant', icon: '🚫', desc: 's\'oppose au passage du courant' },
 ];
 
 const COND_ITEMS = [
@@ -176,7 +178,7 @@ export default {
   short: 'Ch. 6',
   lessons: [
     {
-      id: 'pc6-signaux', title: 'Signaux et information', icon: '🚦', engine: 'mix', topic: 'Signaux et information',
+      id: 'pc6-signaux', title: 'Signaux et information', icon: 'clipboard', engine: 'mix', topic: 'Signaux et information',
       params: {
         parts: [
           { engine: 'sort', params: { bins: SIGNAL_BINS, items: SIGNALS, perRound: 6, prompt: 'Signal lumineux, sonore ou radio ? Range chaque carte !' } },
@@ -185,7 +187,7 @@ export default {
       },
     },
     {
-      id: 'pc6-ombres', title: 'Lumière et ombres', icon: '🔦', engine: 'mix', topic: 'Lumière et ombres',
+      id: 'pc6-ombres', title: 'Lumière et ombres', icon: 'bulb', engine: 'mix', topic: 'Lumière et ombres',
       params: {
         parts: [
           { engine: 'diagram', params: {
@@ -208,7 +210,7 @@ export default {
       },
     },
     {
-      id: 'pc6-circuit', title: 'Le circuit électrique', icon: '🔋', engine: 'mix', topic: 'Le circuit électrique',
+      id: 'pc6-circuit', title: 'Le circuit électrique', icon: 'bolt', engine: 'mix', topic: 'Le circuit électrique',
       params: {
         parts: [
           { engine: 'diagram', params: {
@@ -229,11 +231,11 @@ export default {
       },
     },
     {
-      id: 'pc6-cond', title: 'Conducteur ou isolant ?', icon: '⚡', engine: 'sort', topic: 'Conducteurs et isolants',
+      id: 'pc6-cond', title: 'Conducteur ou isolant ?', icon: 'bolt', engine: 'sort', topic: 'Conducteurs et isolants',
       params: { bins: COND_BINS, items: COND_ITEMS, perRound: 8, prompt: 'On place chaque objet dans un circuit pile-lampe. La lampe s\'allume-t-elle ? Range chaque carte !' },
     },
     {
-      id: 'pc6-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Signaux, lumière et électricité (révision)', boss: true,
+      id: 'pc6-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Signaux, lumière et électricité (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: SIGNAL_BINS, items: SIGNALS, perRound: 4 } },

@@ -131,7 +131,7 @@ const DEMOCRATIE_DOCS = [
   {
     title: 'Un ostracon',
     source: 'Description d\'un tesson de poterie retrouvé sur l\'agora d\'Athènes, Ve siècle av. J.-C.',
-    text: 'Sur ce morceau de vase cassé (un <b>ostracon</b>), un citoyen a gravé : « Thémistocle, fils de Néoclès ». Une fois par an, les citoyens pouvaient écrire sur un tesson le nom d\'un homme jugé dangereux pour la démocratie. Celui qui avait le plus de votes devait quitter Athènes pendant <b>dix ans</b> : c\'est l\'<b>ostracisme</b>.',
+    text: 'Sur ce morceau de vase cassé (un <b>ostracon</b>) figure le nom de Thémistocle, fils de Néoclès. Les citoyens pouvaient décider d\'organiser un vote : chacun inscrivait un nom sur un tesson. Ce vote pouvait contraindre un citoyen à quitter Athènes pendant <b>dix ans</b> : c\'est l\'<b>ostracisme</b>.',
     questions: [
       Q('À quoi sert ce tesson ?', ['À voter pour exiler un homme', 'À payer au marché', 'À écrire une lettre', 'À décorer un temple'],
         'L\'<b>ostracon</b> est un bulletin de vote pour l\'ostracisme.'),
@@ -190,8 +190,8 @@ const ROME_DOCS = [
       Q('Qu\'ont trouvé les archéologues sur le Palatin ?', ['Des traces de cabanes du VIIIe s. av. J.-C.', 'La louve de Romulus', 'Un palais d\'empereur du VIIIe s.', 'Une pyramide'],
         'Des <b>trous de poteaux</b> de cabanes : il y avait un village sur le Palatin au VIIIe siècle av. J.-C.'),
       Q('Que montrent ces fouilles ?', ['Un village existait bien au VIIIe siècle av. J.-C.', 'Une louve a nourri Romulus', 'Rome a été fondée par Mars', 'Rome n\'a jamais existé'],
-        'L\'<b>archéologie</b> confirme une date proche de la légende (753), mais pas les détails merveilleux.'),
-      Q('Qui a raison : la légende ou l\'archéologie ?', ['L\'archéologie apporte des preuves', 'La légende, car elle est ancienne', 'Aucune des deux', 'La légende, car il y a des dieux'],
+        'Les vestiges attestent une occupation du <b>Palatin</b> au VIIIe siècle av. J.-C. Ils n\'établissent pas que Rome a été fondée en 753.'),
+      Q('Qu\'est-ce qui fournit des indices matériels sur cette occupation ?', ['Les vestiges découverts lors des fouilles', 'La fin merveilleuse du récit', 'Le nom de la louve', 'Les dieux du récit'],
         'L\'historien s\'appuie sur des <b>preuves</b> (fouilles, objets) et distingue le <b>mythe</b> de l\'<b>histoire</b>.'),
     ],
   },
@@ -299,8 +299,8 @@ const HEBREUX_QUIZ = [
     'Au Ier millénaire av. J.-C., les <b>Hébreux</b> affirment l\'existence d\'un Dieu unique, dans un monde polythéiste.'),
   Q('Comment s\'appelle le livre sacré des Hébreux ?', ['La Bible hébraïque', 'L\'Odyssée', 'Le code de Hammurabi', 'L\'Iliade'],
     'La <b>Bible hébraïque</b> rassemble les textes sacrés des Hébreux ; ses cinq premiers livres forment la Torah.'),
-  Q('Combien de temps a-t-il fallu pour écrire la Bible hébraïque ?', ['Plus de sept siècles', 'Une nuit', 'Un an', 'Dix ans'],
-    'Elle a été écrite par de nombreux auteurs pendant <b>plus de sept siècles</b> : ce n\'est pas l\'œuvre d\'une seule personne.'),
+  Q('Comment les textes de la Bible hébraïque ont-ils été rédigés ?', ['Par plusieurs auteurs, sur plusieurs siècles', 'Par un seul auteur en une nuit', 'Par un seul auteur en un an', 'En une seule fois à Rome'],
+    'La <b>Bible hébraïque</b> réunit des textes rédigés et rassemblés à différentes époques.'),
   Q('Selon la Bible, qui est l\'ancêtre des Hébreux ?', ['Abraham', 'Romulus', 'Périclès', 'Homère'],
     'Selon la Bible, <b>Abraham</b> quitte la Mésopotamie pour Canaan à l\'appel de Dieu.'),
   Q('Selon la Bible, qui fait construire le Temple de Jérusalem ?', ['Le roi Salomon', 'Jules César', 'Le pharaon Khéops', 'Périclès'],
@@ -345,7 +345,7 @@ export default {
   id: 'hgemc-h2', subject: 'hgemc', title: 'Histoire 2 – Récits fondateurs, croyances et citoyenneté en Méditerranée', short: 'Hist. 2',
   lessons: [
     {
-      id: '6e-h2-cites-grecques', title: 'Le monde des cités grecques', icon: '🏺', engine: 'mix', topic: 'Le monde des cités grecques',
+      id: '6e-h2-cites-grecques', title: 'Le monde des cités grecques', icon: 'landmark', engine: 'mix', topic: 'Le monde des cités grecques',
       params: {
         parts: [
           { engine: 'map', params: { title: 'La Méditerranée antique', svg: MEDITERRANEE_SVG, viewBox: MAP_VIEWBOX, places: MED_PLACES, count: 4, r: 11 } },
@@ -355,7 +355,7 @@ export default {
       },
     },
     {
-      id: '6e-h2-democratie', title: 'Athènes et la démocratie', icon: '🗳️', engine: 'mix', topic: 'La démocratie athénienne',
+      id: '6e-h2-democratie', title: 'Athènes et la démocratie', icon: 'clipboard', engine: 'mix', topic: 'La démocratie athénienne',
       params: {
         parts: [
           { engine: 'sort', params: { bins: ATHENES_BINS, items: ATHENES_ITEMS, perRound: 6, prompt: 'Au Ve siècle av. J.-C., qui est citoyen à Athènes ?' } },
@@ -365,7 +365,7 @@ export default {
       },
     },
     {
-      id: '6e-h2-rome', title: 'Rome, du mythe à l\'histoire', icon: '🐺', engine: 'mix', topic: 'Rome, du mythe à l\'histoire',
+      id: '6e-h2-rome', title: 'Rome, du mythe à l\'histoire', icon: 'shield', engine: 'mix', topic: 'Rome, du mythe à l\'histoire',
       params: {
         parts: [
           { engine: 'order', params: { sequences: ROME_SEQUENCES, count: 2 } },
@@ -375,7 +375,7 @@ export default {
       },
     },
     {
-      id: '6e-h2-hebreux', title: 'Le monothéisme juif', icon: '📜', engine: 'mix', topic: 'La naissance du monothéisme juif',
+      id: '6e-h2-hebreux', title: 'Le monothéisme juif', icon: 'file', engine: 'mix', topic: 'La naissance du monothéisme juif',
       params: {
         parts: [
           { engine: 'sort', params: { bins: RELIGION_BINS, items: RELIGION_ITEMS, perRound: 6, prompt: 'Un seul Dieu ou plusieurs dieux ? Range chaque carte !' } },
@@ -385,7 +385,7 @@ export default {
       },
     },
     {
-      id: '6e-h2-reperes', title: 'Frise du Ier millénaire av. J.-C.', icon: '🕰️', engine: 'mix', topic: 'Repères : le Ier millénaire av. J.-C.',
+      id: '6e-h2-reperes', title: 'Frise du Ier millénaire av. J.-C.', icon: 'clock', engine: 'mix', topic: 'Repères : le Ier millénaire av. J.-C.',
       params: {
         parts: [
           { engine: 'frise', params: { from: -1000, to: 100, step: 100, events: H2_EVENTS, count: 5 } },
@@ -394,7 +394,7 @@ export default {
       },
     },
     {
-      id: '6e-h2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Récits fondateurs, croyances et citoyenneté (révision)',
+      id: '6e-h2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Récits fondateurs, croyances et citoyenneté (révision)',
       params: {
         parts: [
           { engine: 'sort', params: { bins: ATHENES_BINS, items: ATHENES_ITEMS, perRound: 4 } },

@@ -15,7 +15,7 @@ export default {
         <p class="muted" style="margin-top:-.4rem">Touche les étapes dans l'ordre (touche une case pour la vider).</p>
         <div class="order-list">${seq.steps.map((_, i) => `<div class="order-slot" data-drop="${i}"></div>`).join('')}</div>
         <div class="cards" style="margin-top:.8rem"></div>
-        <div class="row center" style="margin-top:.8rem"><button class="btn big check" disabled>Vérifier ✔</button></div>
+        <div class="row center" style="margin-top:.8rem"><button class="btn big check" disabled>Vérifier</button></div>
       </div>`);
       stage.appendChild(box);
       const pool = box.querySelector('.cards');

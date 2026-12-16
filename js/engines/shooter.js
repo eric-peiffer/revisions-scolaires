@@ -1,5 +1,6 @@
 // Engine "shooter": timed challenge, pop the bubble holding the right answer before time runs out.
 // params: { questions?|generate? (MCQ only), count?: number, seconds?: number }
+import { icon } from '../icons.js';
 import { el, sfx, shuffle, floatXP } from '../core.js';
 import { addXP } from '../progress.js';
 import { drawQuestions, sampleFrom } from './util.js';
@@ -59,9 +60,9 @@ export default {
       if (result.ok && result.left > 0) {
         const bonus = Math.ceil(result.left);
         addXP(bonus);
-        floatXP(`⚡ +${bonus} rapidité`, innerWidth / 2, innerHeight / 2);
+        floatXP(`+${bonus} rapidité`, innerWidth / 2, innerHeight / 2);
       }
-      await api.answer(result.ok, result.timeout ? `⏰ Temps écoulé ! ${q.explain}` : q.explain, q, { keep: !result.ok });
+      await api.answer(result.ok, result.timeout ? `${icon('clock')} Temps écoulé ! ${q.explain}` : q.explain, q, { keep: !result.ok });
     }
   },
   sample: (params) => sampleFrom(params),

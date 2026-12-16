@@ -18,7 +18,7 @@ const NOM_DET_TAGS = [
   T('Le [boulanger] prépare le [pain].', 'Touche les deux noms communs.', "On peut mettre « le » devant <b>boulanger</b> et <b>pain</b> : ce sont des noms communs."),
   T('La [fée] offre une [baguette] magique.', 'Touche les deux noms communs.', "<b>Fée</b> et <b>baguette</b> sont précédés d'un déterminant : ce sont des noms. « Magique » est un adjectif."),
   T('[Paris] est la capitale de la [France].', 'Touche les deux noms propres.', "<b>Paris</b> et <b>France</b> désignent une ville et un pays précis : noms propres, avec une majuscule."),
-  T('[Ulysse] retrouve [Pénélope] à [Ithaque].', 'Touche les trois noms propres.', "Un nom propre désigne une personne ou un lieu unique et prend une <b>majuscule</b> : Ulysse, Pénélope, Ithaque."),
+  T('[Ulysse] retrouve [Pénélope] à [Ithaque].', 'Touche les trois noms propres.', "Un nom propre sert à nommer une personne ou un lieu, par exemple. On l'écrit avec une <b>majuscule</b> : Ulysse, Pénélope, Ithaque."),
   T('Le [renard] regarde le [corbeau] sur sa [branche].', 'Touche les trois noms communs.', "<b>Renard</b>, <b>corbeau</b> et <b>branche</b> sont chacun annoncés par un déterminant (le, le, sa) : ce sont des noms communs."),
 ];
 
@@ -41,7 +41,7 @@ const DET_ITEMS = [
   S('<u>Ce</u> livre est drôle.', 'demonstratif', "« Ce » montre le livre dont on parle : <b>déterminant démonstratif</b>."),
   S('<u>Cette</u> fleur sent bon.', 'demonstratif', "« Cette » montre la fleur : <b>déterminant démonstratif</b> (féminin)."),
   S('<u>Ces</u> nuages sont gris.', 'demonstratif', "« Ces » montre les nuages : <b>déterminant démonstratif</b> pluriel."),
-  S('<u>Cet</u> arbre est vieux.', 'demonstratif', "« Cet » s'emploie devant un nom masculin qui commence par une voyelle : <b>démonstratif</b>."),
+  S('<u>Cet</u> arbre est vieux.', 'demonstratif', "Au masculin, on emploie « <b>cet</b> » devant une voyelle ou un h muet : cet arbre, cet homme."),
 ];
 
 // ---------- 2. Adjectif, verbe, adverbe (et nom) ----------
@@ -87,17 +87,17 @@ const CLASS_TAGS = [
 // ---------- 3. Pronoms, prépositions, conjonctions ----------
 
 const PETITS_BINS = [
-  { id: 'pronom', label: 'Pronom', icon: '🔁', desc: 'remplace un nom' },
+  { id: 'pronom', label: 'Pronom', icon: '🔁', desc: 'reprend un groupe ou désigne sans nommer' },
   { id: 'preposition', label: 'Préposition', icon: '🚪', desc: 'introduit un complément' },
-  { id: 'conjonction', label: 'Conjonction de coordination', icon: '🔗', desc: 'mais, ou, et, donc, or, ni, car' },
+  { id: 'conjonction', label: 'Conjonction de coordination', icon: '🔗', desc: 'mais, ou, et, or, ni, car' },
 ];
 
 const PETITS_ITEMS = [
   S('Léo arrive : <u>il</u> sourit.', 'pronom', "« Il » remplace « Léo » : <b>pronom personnel</b>."),
-  S('Je <u>le</u> vois.', 'pronom', "Devant un verbe, « le » remplace un nom (le bateau…) : <b>pronom</b>, pas article."),
+  S('Je <u>le</u> vois.', 'pronom', "Ici « le » peut reprendre un groupe nominal (par exemple « le bateau ») : <b>pronom</b>, pas article."),
   S('<u>Nous</u> partons.', 'pronom', "« Nous » est le sujet et désigne des personnes : <b>pronom personnel</b>."),
   S('Elle <u>leur</u> parle.', 'pronom', "Devant le verbe « parle », « leur » veut dire « à eux » : <b>pronom</b>."),
-  S("C'est <u>celui</u> de Paul.", 'pronom', "« Celui » remplace un nom déjà cité (le stylo…) : <b>pronom démonstratif</b>."),
+  S("C'est <u>celui</u> de Paul.", 'pronom', "« Celui » peut reprendre un nom déjà cité, par exemple « stylo » : c'est un <b>pronom démonstratif</b>."),
   S('Le livre est <u>sur</u> la table.', 'preposition', "« Sur » introduit le complément « la table » : <b>préposition</b>, invariable."),
   S('Il vient <u>de</u> Lyon.', 'preposition', "Devant un nom de ville, « de » introduit un complément : <b>préposition</b>."),
   S("Je vais <u>à</u> l'école.", 'preposition', "« À » (avec accent) introduit le complément « l'école » : <b>préposition</b>."),
@@ -106,19 +106,19 @@ const PETITS_ITEMS = [
   S('Il sort <u>sans</u> parapluie.', 'preposition', "« Sans » introduit « parapluie » : <b>préposition</b>."),
   S('Il pleut, <u>mais</u> je sors.', 'conjonction', "« Mais » relie deux propositions en marquant une opposition : <b>conjonction de coordination</b>."),
   S('Tu viens <u>ou</u> tu restes ?', 'conjonction', "« Ou » (sans accent) marque le choix : <b>conjonction de coordination</b>."),
-  S('Je pense, <u>donc</u> je suis.', 'conjonction', "« Donc » annonce une conséquence : <b>conjonction de coordination</b>."),
+  S('Il devait venir, <u>or</u> il est absent.', 'conjonction', "« Or » relie deux propositions en marquant une opposition : <b>conjonction de coordination</b>."),
   S("Il rit <u>car</u> c'est drôle.", 'conjonction', "« Car » annonce une cause : <b>conjonction de coordination</b>."),
   S('Ni Paul <u>ni</u> Léa ne viennent.', 'conjonction', "« Ni » relie deux mots dans une phrase négative : <b>conjonction de coordination</b>."),
   S('Le chat <u>et</u> le chien.', 'conjonction', "« Et » (sans -s) ajoute un élément : <b>conjonction de coordination</b>."),
 ];
 
 const PETITS_QUIZ = [
-  Q('Quelle liste ne contient que des conjonctions de coordination ?', ['mais, ou, et, donc, or, ni, car', 'mais, avec, et, donc', 'dans, sur, sous, car', 'il, elle, on, nous'],
-    "Pour s'en souvenir : « <b>Mais où est donc Ornicar ?</b> » → mais, ou, et, donc, or, ni, car."),
+  Q('Quelle liste ne contient que des conjonctions de coordination ?', ['mais, ou, et, or, ni, car', 'mais, ou, et, donc, or, ni, car', 'dans, sur, sous, car', 'il, elle, on, nous'],
+    "Les six conjonctions de coordination sont <b>mais, ou, et, or, ni, car</b>. « Donc » est un adverbe : on peut dire « Tu pars, donc ? »."),
   Q('Dans « Je <b>la</b> regarde », « la » est…', ['un pronom personnel', 'un article défini', 'un nom commun', 'une préposition'],
-    "Placé devant un verbe, « la » remplace un nom (la fleur…) : <b>pronom personnel</b>. Devant un nom, ce serait un article."),
-  Q('À quoi sert un pronom ?', ['À remplacer un nom ou un GN', 'À relier deux propositions', 'À décrire un nom', 'À conjuguer un verbe'],
-    "Le <b>pronom</b> remplace un nom pour éviter les répétitions : « Léa chante. <b>Elle</b> chante bien. »"),
+    "Ici « la » peut reprendre un groupe nominal comme « la fleur » : c'est un <b>pronom personnel</b>. Dans « la fleur », « la » est un article."),
+  Q('Dans « Une fille chante. Elle chante bien », quel groupe « elle » reprend-il ?', ['une fille', 'chante bien', 'bien', 'aucun groupe'],
+    "« Elle » reprend <b>une fille</b>, son <b>antécédent</b>. Le pronom évite de répéter ce groupe nominal."),
   Q('Une préposition est un mot…', ['invariable qui introduit un complément', 'qui s\'accorde avec le nom', 'qui remplace un nom', 'qui se conjugue'],
     "à, de, dans, par, pour, sur, avec, sans… : la <b>préposition</b> ne change jamais et introduit un complément (« <b>dans</b> la forêt »)."),
   Q('« Or » est une conjonction dans…', ['Il devait venir, or il est absent.', 'Une couronne en or.', "L'or brille au soleil.", "Un bracelet d'or."],
@@ -155,9 +155,9 @@ const NATURE_QUIZ = [
   Q('Dans « <b>Elle</b> ouvre la boîte », « Elle » est…', ['un pronom personnel', 'un déterminant', 'un nom propre', 'un article'],
     "« Elle » remplace un nom (Pandore…) et sert de sujet : <b>pronom personnel</b>."),
   Q('Quel mot est une préposition ?', ['dans', 'donc', 'doux', 'dent'],
-    "« <b>Dans</b> » introduit un complément (dans la forêt). « Donc » est une conjonction."),
+    "« <b>Dans</b> » introduit un complément (dans la forêt). « Donc » est un adverbe."),
   Q('Quel groupe est un groupe nominal ?', ['la forêt profonde', 'marche vite', 'très lentement', 'il dort'],
-    "Un <b>groupe nominal</b> = un déterminant + un nom (+ souvent un adjectif) : <b>la forêt profonde</b>."),
+    "Le noyau d'un <b>groupe nominal</b> est un nom. Ici, « forêt » est accompagné du déterminant « la » et de l'adjectif « profonde »."),
   Q('Un adverbe est un mot…', ['invariable', 'qui s\'accorde avec le nom', 'qui se conjugue', 'toujours au pluriel'],
     "L'<b>adverbe</b> ne change jamais : il précise un verbe, un adjectif ou un autre adverbe."),
   Q('Dans « Le dragon <b>vole</b> », « vole » est…', ['un verbe conjugué', 'un nom commun', 'un adjectif', 'un adverbe'],
@@ -189,35 +189,35 @@ export default {
   id: 'fr-ch1', subject: 'francais', title: 'Chapitre 1 – Les classes de mots', short: 'Ch. 1',
   lessons: [
     {
-      id: '6e-fr1-nom-det', title: 'Le nom et le déterminant', icon: '🏷️', engine: 'mix', topic: 'Nom et déterminant',
+      id: '6e-fr1-nom-det', title: 'Le nom et le déterminant', icon: 'file', engine: 'mix', topic: 'Nom et déterminant',
       params: { parts: [
         { engine: 'tagger', params: { items: NOM_DET_TAGS, count: 6 } },
         { engine: 'sort', params: { prompt: 'Quelle sorte de déterminant est souligné ?', bins: DET_BINS, items: DET_ITEMS, perRound: 6 } },
       ] },
     },
     {
-      id: '6e-fr1-adj-verbe', title: 'Adjectif, verbe ou adverbe ?', icon: '🎨', engine: 'mix', topic: 'Nom, adjectif, verbe, adverbe',
+      id: '6e-fr1-adj-verbe', title: 'Adjectif, verbe ou adverbe ?', icon: 'pen', engine: 'mix', topic: 'Nom, adjectif, verbe, adverbe',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'Quelle est la nature du mot souligné ?', bins: CLASS_BINS, items: CLASS_ITEMS, perRound: 8 } },
         { engine: 'tagger', params: { items: CLASS_TAGS, count: 4 } },
       ] },
     },
     {
-      id: '6e-fr1-petits-mots', title: 'Pronoms et petits mots', icon: '🔗', engine: 'mix', topic: 'Pronom, préposition, conjonction',
+      id: '6e-fr1-petits-mots', title: 'Pronoms et petits mots', icon: 'review', engine: 'mix', topic: 'Pronom, préposition, conjonction',
       params: { parts: [
         { engine: 'sort', params: { prompt: 'Quelle est la nature du mot souligné ?', bins: PETITS_BINS, items: PETITS_ITEMS, perRound: 6 } },
         { engine: 'quiz', params: { questions: PETITS_QUIZ, count: 4 } },
       ] },
     },
     {
-      id: '6e-fr1-nature', title: 'Quelle est sa nature ?', icon: '🔍', engine: 'mix', topic: 'Classes de mots',
+      id: '6e-fr1-nature', title: 'Quelle est sa nature ?', icon: 'eye', engine: 'mix', topic: 'Classes de mots',
       params: { parts: [
         { engine: 'quiz', params: { questions: NATURE_QUIZ, count: 8 } },
         { engine: 'catch', params: { goal: 'Attrape uniquement les <b>adverbes</b> (mots invariables qui précisent un verbe, un adjectif…) !', items: ADV_CATCH, count: 12, yes: 'Adverbe', no: 'Pas un adverbe' } },
       ] },
     },
     {
-      id: '6e-fr1-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Classes de mots (révision)',
+      id: '6e-fr1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Classes de mots (révision)',
       params: { parts: [
         { engine: 'tagger', params: { items: [...NOM_DET_TAGS, ...CLASS_TAGS], count: 4 } },
         { engine: 'sort', params: { prompt: 'Quelle est la nature du mot souligné ?', bins: CLASS_BINS, items: CLASS_ITEMS, perRound: 4 } },

@@ -10,7 +10,7 @@ const S = (scene, ask, choices, explain) => Q(`<div class="scenario">${scene}</d
 const LIBERTE_DOCS = [
   {
     title: 'Déclaration des droits de l\'homme et du citoyen (1789), article 10',
-    text: '« Nul ne doit être inquiété pour ses opinions, <b>même religieuses</b>, pourvu que leur manifestation ne trouble pas l\'ordre public établi par la Loi. »',
+    text: '« Nul ne doit être inquiété pour ses opinions, <b>même religieuses</b>, pourvu que leur manifestation ne trouble pas l\'ordre public établi par la loi. »',
     source: 'DDHC, 26 août 1789, article 10',
     questions: [
       Q('D\'après l\'article 10 de la Déclaration de 1789, peut-on être menacé pour ses opinions religieuses ?', ['Non, personne ne doit être inquiété', 'Oui, toujours', 'Oui, si on est enfant'],
@@ -103,8 +103,8 @@ const LOIS_DOCS = [
 const LOIS_QUIZ = [
   Q('Que sépare la loi de 1905 ?', ['Les Églises et l\'État', 'Les filles et les garçons', 'Paris et la province', 'Les élèves et les professeurs'],
     "La loi de <b>1905</b> sépare les <b>Églises</b> (les religions) et l'<b>État</b> : chacun reste dans son domaine."),
-  Q('Que dit la loi de 2004 ?', ['Pas de signe religieux ostensible pour les élèves du public', 'Toutes les religions sont interdites', 'Les enseignants choisissent la religion des élèves'],
-    "Dans les écoles, collèges et lycées <b>publics</b>, les élèves ne portent pas de signes religieux <b>ostensibles</b> (très visibles)."),
+  Q('Que dit la loi de 2004 ?', ['Les signes ou tenues qui manifestent ostensiblement une appartenance religieuse sont interdits aux élèves du public', 'Toutes les religions sont interdites', 'Les enseignants choisissent la religion des élèves'],
+    "Dans les écoles, collèges et lycées <b>publics</b>, les signes ou tenues qui manifestent ostensiblement une appartenance religieuse sont interdits aux élèves. La règle ne se réduit pas à la taille d'un signe."),
   Q('Où est affichée la Charte de la laïcité à l\'École ?', ['Dans les écoles et établissements publics', 'Dans les magasins', 'Uniquement à l\'Élysée', 'Nulle part'],
     "Depuis 2013, la <b>Charte de la laïcité</b> est affichée dans les écoles, collèges et lycées publics."),
   Q('« Laïque » vient d\'un mot grec qui désigne…', ['le peuple', 'le prêtre', 'le roi', 'le soldat'],
@@ -135,7 +135,7 @@ const ECOLE_ITEMS = [
   { label: 'Un élève se moque d\'un camarade à cause de sa religion', icon: '😏', bin: 'non', explain: "Se moquer d'un camarade à cause de sa religion porte atteinte au <b>respect</b> dû à chacun." },
   { label: 'Un élève refuse un cours au nom de sa religion', icon: '🙅', bin: 'non', explain: "Aucun élève ne peut <b>contester un cours</b> du programme au nom de ses convictions." },
   { label: 'Un professeur porte un signe religieux en classe', icon: '🧑‍🏫', bin: 'non', explain: "Les enseignants de l'école publique doivent être <b>neutres</b> : aucun signe religieux." },
-  { label: 'Un élève porte un signe religieux très visible au collège public', icon: '🏫', bin: 'non', explain: "La loi de <b>2004</b> interdit aux élèves les signes religieux <b>ostensibles</b> à l'école publique." },
+  { label: 'Un élève porte une tenue qui manifeste ostensiblement son appartenance religieuse au collège public', icon: '🏫', bin: 'non', explain: "La loi de <b>2004</b> interdit aux élèves les signes et tenues qui manifestent ostensiblement une appartenance religieuse." },
   { label: 'Un élève pousse un camarade à adopter sa religion', icon: '📣', bin: 'non', explain: "C'est du <b>prosélytisme</b> : une pression qui empêche l'autre de choisir librement." },
   { label: 'Un professeur favorise les élèves de sa religion', icon: '📝', bin: 'non', explain: "L'enseignant doit traiter tous les élèves de façon <b>égale</b> et <b>neutre</b>." },
   { label: 'Refuser un camarade dans son équipe à cause de sa religion', icon: '🚷', bin: 'non', explain: "Rejeter quelqu'un pour sa religion, c'est une <b>discrimination</b>, contraire à l'égalité." },
@@ -156,11 +156,11 @@ const ECOLE_DOCS = [
   },
   {
     title: 'Charte de la laïcité à l\'École, article 14',
-    text: 'D\'après l\'article 14 : dans les établissements scolaires <b>publics</b>, les règles de vie, précisées dans le règlement intérieur, respectent la laïcité. Le port de signes ou tenues par lesquels les élèves montrent <b>ostensiblement</b> une appartenance religieuse est interdit.',
-    source: 'D\'après la Charte de la laïcité à l\'École (2013)',
+    text: '« Dans les établissements scolaires <b>publics</b>, les règles de vie des différents espaces, précisées dans le règlement intérieur, sont respectueuses de la laïcité. Le port de signes ou tenues par lesquels les élèves manifestent <b>ostensiblement</b> une appartenance religieuse est interdit. »',
+    source: 'Charte de la laïcité à l\'École (2013), article 14',
     questions: [
       Q('D\'après l\'article 14 de la Charte de la laïcité, quels signes sont interdits aux élèves ?', ['Les signes religieux ostensibles', 'Tous les bijoux', 'Les lunettes', 'Les cartables de couleur'],
-        "Seuls les signes religieux <b>ostensibles</b> (très visibles) sont interdits, pas les signes discrets."),
+        "L'interdiction concerne les signes ou tenues par lesquels l'élève manifeste ostensiblement son appartenance religieuse. Elle ne s'applique pas aux signes discrets."),
       Q('D\'après l\'article 14 de la Charte de la laïcité, où s\'applique cette règle ?', ['Dans les écoles, collèges et lycées publics', 'Dans la rue', 'À la maison', 'Au supermarché'],
         "Elle s'applique aux élèves des établissements scolaires <b>publics</b>, pas dans la rue ni à la maison."),
     ],
@@ -198,7 +198,7 @@ export default {
   short: 'EMC 2',
   lessons: [
     {
-      id: '6e-emc2-liberte', title: 'La liberté de conscience', icon: '🕊️', engine: 'mix', topic: 'Liberté de conscience et égalité',
+      id: '6e-emc2-liberte', title: 'La liberté de conscience', icon: 'leaf', engine: 'mix', topic: 'Liberté de conscience et égalité',
       params: {
         parts: [
           { engine: 'doc', params: { docs: LIBERTE_DOCS, count: 1 } },
@@ -207,7 +207,7 @@ export default {
       },
     },
     {
-      id: '6e-emc2-lois', title: 'Les textes de la laïcité', icon: '📜', engine: 'mix', topic: 'Les textes de la laïcité',
+      id: '6e-emc2-lois', title: 'Les textes de la laïcité', icon: 'file', engine: 'mix', topic: 'Les textes de la laïcité',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: LOIS_PAIRS, perGame: 5, prompt: 'Associe chaque date à son texte !' } },
@@ -217,7 +217,7 @@ export default {
       },
     },
     {
-      id: '6e-emc2-ecole', title: "La laïcité à l'école", icon: '🏫', engine: 'mix', topic: "La laïcité à l'école",
+      id: '6e-emc2-ecole', title: "La laïcité à l'école", icon: 'school', engine: 'mix', topic: "La laïcité à l'école",
       params: {
         parts: [
           { engine: 'sort', params: { bins: ECOLE_BINS, items: ECOLE_ITEMS, perRound: 6, prompt: 'Respecte la laïcité ou non ? Range chaque situation !' } },
@@ -227,7 +227,7 @@ export default {
       },
     },
     {
-      id: '6e-emc2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: "Comprendre la laïcité à l'école (révision)",
+      id: '6e-emc2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: "Comprendre la laïcité à l'école (révision)",
       params: {
         parts: [
           { engine: 'sort', params: { bins: ECOLE_BINS, items: ECOLE_ITEMS, perRound: 4 } },

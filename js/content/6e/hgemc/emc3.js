@@ -7,7 +7,7 @@ const S = (scene, ask, choices, explain) => Q(`<div class="scenario">${scene}</d
 // ---------- 1. Ma vie privée, mes données ----------
 
 const DONNEES_BINS = [
-  { id: 'perso', label: 'Donnée personnelle', icon: '🔐', desc: 'permet de m\'identifier' },
+  { id: 'perso', label: 'Donnée personnelle', icon: '🔐', desc: 'concerne une personne identifiable' },
   { id: 'pas', label: 'Pas personnelle', icon: '🌐', desc: 'ne dit rien sur moi' },
 ];
 
@@ -35,8 +35,8 @@ const PRIVEE_QUIZ = [
   S('📔 Le grand frère de Zoé lit son journal intime en cachette.', 'A-t-il le droit ?',
     ['Non : c\'est son intimité', 'Oui, c\'est son frère', 'Oui, s\'il ne dit rien'],
     "Le journal intime fait partie de l'<b>intimité</b> : le lire sans permission ne respecte pas la vie privée."),
-  Q('Qu\'est-ce qu\'une donnée personnelle ?', ['Une information qui permet de m\'identifier', 'Un jeu vidéo', 'Un mot de passe de wifi public', 'Une information sur la météo'],
-    "Nom, photo, adresse, numéro… : une <b>donnée personnelle</b> permet de savoir qui je suis."),
+  Q('Qu\'est-ce qu\'une donnée personnelle ?', ['Une information sur une personne identifiée ou identifiable', 'Un jeu vidéo', 'Un mot de passe de wifi public', 'Une information sur la météo'],
+    "Une <b>donnée personnelle</b> concerne une personne identifiée ou qu'on peut reconnaître, directement ou en rapprochant plusieurs informations."),
   Q('Quel mot de passe est le plus sûr ?', ['Lune!Vélo7Tigre', '123456', 'motdepasse', 'Mon prénom'],
     "Un bon <b>mot de passe</b> est long et mélange lettres, chiffres et symboles, sans info facile à deviner."),
   S('🔑 Ton meilleur ami te demande ton mot de passe pour jouer sur ton compte.', 'Que fais-tu ?',
@@ -52,11 +52,11 @@ const PRIVEE_QUIZ = [
 ];
 
 const PRIVEE_PAIRS = [
-  { a: '🔐 Donnée personnelle', b: 'Info qui permet de m\'identifier', explain: "Une <b>donnée personnelle</b> dit qui je suis : nom, photo, adresse…" },
+  { a: '🔐 Donnée personnelle', b: 'Info sur une personne identifiable', explain: "Une <b>donnée personnelle</b> peut servir à te reconnaître (ton nom, par exemple), ou donner une information sur toi quand on sait déjà qui tu es." },
   { a: '👣 Trace numérique', b: 'Ce que je laisse en ligne', explain: "Chaque clic, like ou publication laisse une <b>trace numérique</b>." },
   { a: '🛡️ CNIL', b: 'Protège nos données', explain: "La <b>CNIL</b> veille au respect de nos données personnelles." },
   { a: '🎭 Pseudonyme', b: 'Nom inventé en ligne', explain: "Un <b>pseudonyme</b> évite de donner son vrai nom sur Internet." },
-  { a: '🔞 Majorité numérique', b: '15 ans', explain: "La loi de 2023 prévoit une <b>majorité numérique</b> à 15 ans : avant, il faut l'autorisation d'un parent pour s'inscrire sur un réseau social." },
+  { a: 'Majorité numérique (loi de 2023)', b: 'Seuil de 15 ans prévu par le texte', explain: "La loi de 2023 prévoyait qu'avant <b>15 ans</b>, il faudrait l'accord d'un parent ou d'un autre titulaire de l'autorité parentale pour s'inscrire sur un réseau social. Cette règle n'est pas entrée en vigueur." },
   { a: '☎️ 3018', b: 'Numéro contre le cyberharcèlement', explain: "Le <b>3018</b> est le numéro national, gratuit et anonyme, contre le harcèlement et le cyberharcèlement." },
 ];
 
@@ -101,9 +101,9 @@ const IMAGE_QUIZ = [
   S('👨‍👩‍👧 Les parents de Clara veulent publier une photo d\'elle bébé dans son bain. Clara n\'est pas d\'accord.', 'Que dit la loi ?',
     ['Les parents doivent respecter la vie privée de Clara', 'Les parents font ce qu\'ils veulent', 'Clara n\'a aucun droit'],
     "Les parents protègent le <b>droit à l'image</b> de leur enfant et doivent tenir compte de son avis."),
-  S('🎥 Un élève filme un professeur en cachette pendant le cours.', 'Est-ce permis ?',
-    ['Non, sans accord c\'est interdit', 'Oui, pour s\'amuser', 'Oui, si la vidéo est courte'],
-    "Filmer quelqu'un <b>sans son accord</b> pour diffuser la vidéo porte atteinte à son droit à l'image."),
+  S('🎥 Un élève a filmé son professeur en classe et veut mettre la vidéo en ligne pour se moquer de lui.', 'Peut-il publier cette vidéo sans son accord ?',
+    ['Non, le professeur a un droit à l\'image', 'Oui, pour s\'amuser', 'Oui, si la vidéo est courte'],
+    "Le <b>droit à l'image</b> protège aussi le professeur : on ne diffuse pas cette vidéo sans son accord."),
 ];
 
 const IMAGE_CATCH = [
@@ -139,7 +139,7 @@ const CYBER_SEQ = [
 const CYBER_DOC = [
   {
     title: 'Déclaration des droits de l\'homme et du citoyen (1789), article 11',
-    text: '« La libre communication des pensées et des opinions est un des droits les plus précieux de l\'Homme : tout Citoyen peut donc parler, écrire, imprimer librement, <b>sauf à répondre de l\'abus de cette liberté</b> dans les cas déterminés par la Loi. »',
+    text: '« La libre communication des pensées et des opinions est un des droits les plus précieux de l\'homme : tout citoyen peut donc parler, écrire, imprimer librement, <b>sauf à répondre de l\'abus de cette liberté</b> dans les cas déterminés par la loi. »',
     source: 'DDHC, 26 août 1789, article 11',
     questions: [
       Q('D\'après l\'article 11 de la Déclaration de 1789, peut-on tout écrire en ligne sans conséquence ?', ['Non, on répond des abus devant la loi', 'Oui, la liberté n\'a pas de limite', 'Oui, sous un pseudonyme'],
@@ -151,9 +151,9 @@ const CYBER_DOC = [
 ];
 
 const CYBER_QUIZ = [
-  S('📱 Lou, 11 ans, veut s\'inscrire seule sur un réseau social.', 'Que prévoit la loi de 2023 ?',
-    ['Avant 15 ans, l\'accord d\'un parent', 'Elle peut, sans rien demander', 'C\'est autorisé dès 8 ans'],
-    "La loi de 2023 prévoit une <b>majorité numérique à 15 ans</b> : avant 15 ans, il faut l'autorisation d'un parent pour s'inscrire sur un réseau social."),
+  Q("La règle de la loi de 2023 sur l'inscription aux réseaux sociaux avant 15 ans est-elle entrée en vigueur ?",
+    ["Non, le décret qui devait fixer la date n'a pas été publié", "Oui, dès le vote de la loi", "Oui, dès la rentrée 2026"],
+    "La loi de 2023 prévoyait l'accord parental avant <b>15 ans</b>. Cette règle n'est pas entrée en vigueur. En 2026, une autre loi a été votée, mais le Conseil constitutionnel a censuré son article qui interdisait l'accès aux réseaux sociaux aux moins de 15 ans."),
   S('💬 Sur le groupe de classe, des élèves envoient chaque jour des moqueries à Nathan.', 'Comment appelle-t-on cela ?',
     ['Du cyberharcèlement', 'Une simple blague', 'Une discussion normale'],
     "Des attaques <b>répétées</b> en ligne, c'est du <b>cyberharcèlement</b> : c'est un délit."),
@@ -235,7 +235,7 @@ export default {
   short: 'EMC 3',
   lessons: [
     {
-      id: '6e-emc3-donnees', title: 'Ma vie privée, mes données', icon: '🔐', engine: 'mix', topic: 'Vie privée et données personnelles',
+      id: '6e-emc3-donnees', title: 'Ma vie privée, mes données', icon: 'lock', engine: 'mix', topic: 'Vie privée et données personnelles',
       params: {
         parts: [
           { engine: 'sort', params: { bins: DONNEES_BINS, items: DONNEES_ITEMS, perRound: 6, prompt: 'Donnée personnelle ou pas ? Range chaque carte !' } },
@@ -245,17 +245,17 @@ export default {
       },
     },
     {
-      id: '6e-emc3-image', title: "Le droit à l'image", icon: '📸', engine: 'mix', topic: "Le droit à l'image",
+      id: '6e-emc3-image', title: "Le droit à l'image", icon: 'file', engine: 'mix', topic: "Le droit à l'image",
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Attrape uniquement les <b>bons réflexes</b> pour protéger ton image et ta vie privée !', basket: '🛡️', items: IMAGE_CATCH, count: 8, yes: 'Un bon réflexe', no: 'Un mauvais réflexe' } },
+          { engine: 'catch', params: { goal: 'Attrape uniquement les <b>bons réflexes</b> pour protéger ton image et ta vie privée !', basket: 'shield', items: IMAGE_CATCH, count: 8, yes: 'Un bon réflexe', no: 'Un mauvais réflexe' } },
           { engine: 'doc', params: { docs: IMAGE_DOC, count: 1 } },
           { engine: 'quiz', params: { questions: IMAGE_QUIZ, count: 4 } },
         ],
       },
     },
     {
-      id: '6e-emc3-reseaux', title: 'Réseaux sociaux et cyberharcèlement', icon: '📱', engine: 'mix', topic: 'Réseaux sociaux et cyberharcèlement',
+      id: '6e-emc3-reseaux', title: 'Réseaux sociaux et cyberharcèlement', icon: 'lock', engine: 'mix', topic: 'Réseaux sociaux et cyberharcèlement',
       params: {
         parts: [
           { engine: 'order', params: { sequences: CYBER_SEQ, count: 1 } },
@@ -265,16 +265,16 @@ export default {
       },
     },
     {
-      id: '6e-emc3-infos', title: 'Vrai ou fake news ?', icon: '📰', engine: 'mix', topic: 'Vérifier une information',
+      id: '6e-emc3-infos', title: 'Vrai ou fake news ?', icon: 'file', engine: 'mix', topic: 'Vérifier une information',
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Attrape uniquement les <b>bons réflexes</b> face à une information !', basket: '🔎', items: INFO_CATCH, count: 8, yes: 'Un bon réflexe', no: 'Un mauvais réflexe' } },
+          { engine: 'catch', params: { goal: 'Attrape uniquement les <b>bons réflexes</b> face à une information !', basket: 'eye', items: INFO_CATCH, count: 8, yes: 'Un bon réflexe', no: 'Un mauvais réflexe' } },
           { engine: 'quiz', params: { questions: INFO_QUIZ, count: 5 } },
         ],
       },
     },
     {
-      id: '6e-emc3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Le droit à la vie privée (révision)',
+      id: '6e-emc3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Le droit à la vie privée (révision)',
       params: {
         parts: [
           { engine: 'sort', params: { bins: DONNEES_BINS, items: DONNEES_ITEMS, perRound: 4 } },

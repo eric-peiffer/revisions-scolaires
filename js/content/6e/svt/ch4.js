@@ -12,7 +12,7 @@ const CYCLES = [
     explain: "La chenille mange et grandit, puis se transforme dans la chrysalide : <b>métamorphose</b> complète." },
   { title: '🐞 Le cycle de vie de la coccinelle', steps: ['Œuf', 'Larve', 'Nymphe', 'Coccinelle adulte'],
     explain: "La larve de coccinelle ne lui ressemble pas du tout : <b>développement indirect</b> avec métamorphose." },
-  { title: '🦟 Le cycle de vie du moustique', steps: ['Œuf (à la surface de l\'eau)', 'Larve aquatique', 'Nymphe aquatique', 'Moustique adulte (vole)'],
+  { title: '🦟 Le cycle de vie d’un moustique', steps: ['Œuf', 'Larve aquatique', 'Nymphe aquatique', 'Moustique adulte (vole)'],
     explain: "La larve et la nymphe vivent dans l'eau, l'adulte dans l'air : <b>métamorphose</b>." },
   { title: '🪰 Le cycle de vie de la mouche', steps: ['Œuf', 'Asticot (larve)', 'Pupe', 'Mouche adulte'],
     explain: "L'asticot est la larve de la mouche : <b>métamorphose</b> complète." },
@@ -80,8 +80,8 @@ const FLOWER_QUIZ = [
     "La <b>pollinisation</b> est le transport du pollen vers le pistil d'une fleur de la même espèce."),
   Q('Quels animaux participent souvent à la pollinisation ?', ['Les insectes butineurs comme l\'abeille', 'Les vers de terre', 'Les poissons', 'Les taupes'],
     "En butinant le nectar, l'<b>abeille</b> se couvre de pollen et le dépose de fleur en fleur."),
-  Q('Les fleurs de graminées (blé, herbes) sont pollinisées surtout par…', ['le vent', 'les oiseaux', 'les poissons', 'l\'eau de pluie'],
-    "Leur pollen léger est transporté par le <b>vent</b> : c'est la cause des allergies au pollen."),
+  Q('Chez le noisetier, qu’est-ce qui transporte principalement le pollen d’une fleur à l’autre ?', ['Le vent', 'Les oiseaux', 'Les poissons', 'L\'eau de pluie'],
+    "Chez le noisetier, le <b>vent</b> transporte le pollen libéré par les chatons mâles."),
   Q('Après la fécondation, l\'ovaire se transforme en…', ['fruit', 'pollen', 'racine', 'pétale'],
     "L'<b>ovaire</b> grossit et devient le <b>fruit</b>."),
   Q('Après la fécondation, l\'ovule se transforme en…', ['graine', 'fruit', 'étamine', 'sépale'],
@@ -92,12 +92,12 @@ const FLOWER_QUIZ = [
     "La tomate est un fruit ; ses pépins sont des <b>graines</b>."),
   Q('Lequel est un fruit au sens des scientifiques ?', ['Le haricot vert (la gousse)', 'La carotte', 'La pomme de terre', 'La salade'],
     "La gousse vient de l'ovaire de la fleur et contient des graines : c'est un <b>fruit</b>. La carotte est une racine."),
-  Q('De quoi une graine a-t-elle besoin pour germer ?', ['D\'eau, d\'une température douce et d\'air (dioxygène)', 'De lumière forte seulement', 'De sel', 'D\'obscurité totale et de froid'],
-    "La <b>germination</b> demande de l'<b>eau</b>, une température adaptée et du <b>dioxygène</b>. Pas besoin de lumière au départ : la graine a des réserves."),
+  Q('De quoi une graine de haricot a-t-elle besoin pour germer ?', ['D\'eau, d\'une température adaptée et de dioxygène', 'De lumière forte seulement', 'De sel', 'D\'obscurité totale et de froid'],
+    "La graine de haricot a besoin d'<b>eau</b>, d'une température adaptée et de <b>dioxygène</b>. Elle peut germer dans l'obscurité en utilisant ses réserves."),
   Q('Où la jeune plante trouve-t-elle sa nourriture juste après la germination ?', ['Dans les réserves de la graine', 'Dans le pollen', 'Dans les insectes', 'Dans les pétales'],
     "La graine contient des <b>réserves</b> nutritives, utilisées jusqu'à ce que les feuilles fabriquent la matière."),
-  Q('Comment les graines du pissenlit sont-elles dispersées ?', ['Par le vent, grâce à leur aigrette', 'Par les poissons', 'Elles ne quittent jamais la plante', 'Par la pluie qui monte'],
-    "Chaque graine a un petit parachute (aigrette) : <b>dissémination par le vent</b>."),
+  Q('Comment les fruits secs du pissenlit sont-ils dispersés ?', ['Par le vent, grâce à leur aigrette', 'Par les poissons', 'Ils ne quittent jamais la plante', 'Par la pluie qui monte'],
+    "Chaque petit fruit contient une graine et porte une aigrette comme un parachute : <b>dissémination par le vent</b>."),
   Q('Un merle mange des cerises et rejette les noyaux plus loin. Il participe…', ['à la dissémination des graines', 'à la pollinisation', 'à la fécondation', 'à la germination'],
     "En rejetant les noyaux ailleurs, le merle <b>dissémine</b> les graines."),
   Q('À quoi servent surtout les pétales colorés ?', ['À attirer les insectes pollinisateurs', 'À fabriquer le pollen', 'À contenir les ovules', 'À puiser l\'eau'],
@@ -109,8 +109,8 @@ const FLOWER_QUIZ = [
 // ---------- 3. Reproduction sexuée et asexuée ----------
 
 const REPRO_BINS = [
-  { id: 'sex', label: 'Reproduction sexuée', icon: '💞', desc: 'fécondation, deux parents' },
-  { id: 'asex', label: 'Reproduction asexuée', icon: '🌿', desc: 'à partir d\'un morceau d\'un seul individu' },
+  { id: 'sex', label: 'Reproduction sexuée', icon: '💞', desc: 'avec fécondation' },
+  { id: 'asex', label: 'Reproduction asexuée', icon: '🌿', desc: 'sans fécondation, à partir d\'un seul individu' },
 ];
 
 const REPRO_ITEMS = [
@@ -122,8 +122,8 @@ const REPRO_ITEMS = [
   { label: 'Bouture de saule dans l\'eau', icon: '🌳', bin: 'asex', explain: "Une branche de saule fait vite des racines : <b>bouturage</b>." },
   { label: 'Une bactérie qui se divise en deux', icon: '🦠', bin: 'asex', explain: "La bactérie se coupe en deux bactéries identiques : <b>reproduction asexuée</b>." },
   { label: 'Feuille de plante grasse qui fait des racines', icon: '🌵', bin: 'asex', explain: "Une seule feuille peut donner une nouvelle plante : <b>bouturage de feuille</b>." },
-  { label: 'Pépin de pomme semé', icon: '🍎', bin: 'sex', explain: "Le pépin est une graine issue de la <b>fécondation</b> d'un ovule par un grain de pollen." },
-  { label: 'Graine de haricot semée', icon: '🫘', bin: 'sex', explain: "Toute graine résulte d'une <b>fécondation</b> : reproduction sexuée." },
+  { label: 'Pépin de pomme formé après fécondation', icon: '🍎', bin: 'sex', explain: "Le pépin est une graine formée après l'union d'une cellule apportée par le pollen et d'une cellule dans l'ovule." },
+  { label: 'Graine formée dans une fleur de haricot après fécondation', icon: '🫘', bin: 'sex', explain: "La graine de haricot est issue d'une <b>fécondation</b>, qui peut faire intervenir le pollen de la même fleur." },
   { label: 'Noyau de pêche planté', icon: '🍑', bin: 'sex', explain: "Le noyau contient une graine, issue de la <b>fécondation</b>." },
   { label: 'Œufs de grenouille fécondés', icon: '🐸', bin: 'sex', explain: "Le mâle féconde les ovules pondus par la femelle : <b>deux parents</b>." },
   { label: 'Chatons nés d\'un chat et d\'une chatte', icon: '🐈', bin: 'sex', explain: "Un mâle et une femelle : reproduction <b>sexuée</b>." },
@@ -134,21 +134,25 @@ const REPRO_ITEMS = [
 
 const REPRO_QUIZ = [
   Q('Qu\'est-ce que la fécondation ?', ['L\'union d\'une cellule reproductrice mâle et d\'une cellule reproductrice femelle', 'La division d\'une bactérie', 'Le fait de planter une bouture', 'La sortie d\'un stolon'],
-    "La <b>fécondation</b> réunit une cellule mâle (spermatozoïde ou cellule du pollen) et une cellule femelle (ovule)."),
+    "La <b>fécondation</b> réunit deux cellules reproductrices. Chez les humains, ce sont le spermatozoïde et l'ovule ; chez les plantes à fleurs, une cellule apportée par le pollen s'unit à une cellule située dans l'ovule."),
   Q('La reproduction sexuée nécessite…', ['l\'union de deux cellules reproductrices, une mâle et une femelle', 'un seul morceau de plante', 'de l\'eau salée', 'une bouture'],
     "Reproduction <b>sexuée</b> = fécondation : une cellule reproductrice mâle s'unit à une cellule reproductrice femelle. Le plus souvent, elles viennent de deux parents (mais une fleur peut parfois se féconder elle-même)."),
   Q('Les fraisiers obtenus par stolons sont…', ['identiques au plant de départ', 'tous différents', 'des graines', 'issus de fécondation'],
     "Un seul parent, pas de fécondation : les nouveaux plants sont des <b>copies</b> du fraisier de départ."),
   Q('Pourquoi les jardiniers utilisent-ils le bouturage ?', ['Pour obtenir rapidement des plantes identiques à la plante mère', 'Pour créer une nouvelle variété', 'Pour faire des graines', 'Pour polliniser'],
     "Le <b>bouturage</b> est rapide et donne des plantes identiques à celle qu'on aime."),
-  Q('Les enfants issus d\'une reproduction sexuée sont…', ['différents les uns des autres et de leurs parents', 'tous identiques', 'identiques à leur mère', 'identiques à leur père'],
-    "La fécondation mélange les caractères des deux parents : chaque enfant est <b>unique</b>."),
-  Q('Lequel est une reproduction asexuée chez une plante ?', ['Le bouturage', 'La fécondation', 'La pollinisation', 'La production de graines'],
+  Q('Pourquoi deux frères ou deux sœurs peuvent-ils se ressembler sans être identiques ?', ['Ils héritent généralement de combinaisons différentes de leurs parents', 'Ils héritent toujours exactement des mêmes caractères', 'Ils héritent seulement de leur mère', 'Ils héritent seulement de leur père'],
+    "Chaque enfant reçoit des informations des deux parents. Elles se combinent généralement différemment, sauf par exemple chez les vrais jumeaux issus de la même cellule-œuf."),
+  Q('Lequel est un exemple de reproduction asexuée chez le géranium ?', ['Faire pousser une plante à partir d’une bouture', 'L’union des cellules reproductrices', 'Former une graine après fécondation', 'Transporter le pollen vers une autre fleur'],
     "Le <b>bouturage</b> se fait sans fleur ni fécondation."),
   Q('Une plante peut-elle se reproduire des deux façons ?', ['Oui, le fraisier fait des graines et des stolons', 'Non, jamais', 'Seulement les arbres', 'Seulement en hiver'],
     "Le fraisier a des fleurs (graines, <b>sexuée</b>) et des stolons (<b>asexuée</b>). La pomme de terre aussi : fleurs et tubercules."),
   Q('Chez les animaux, les cellules reproductrices femelles s\'appellent…', ['les ovules', 'les spermatozoïdes', 'les grains de pollen', 'les stolons'],
     "Les <b>ovules</b> sont produits par les ovaires ; les spermatozoïdes par les testicules."),
+  Q('Où se produit normalement la fécondation chez les humains ?', ['À l’intérieur du corps, dans une trompe', 'Dans l’utérus', 'Dans un ovaire', 'À l’extérieur du corps'],
+    "Un spermatozoïde et un ovule peuvent s'unir dans une <b>trompe</b> : c'est une fécondation interne."),
+  Q('Pourquoi dit-on que les humains sont vivipares ?', ['Le futur bébé se développe dans l’utérus avant sa naissance', 'Le bébé sort d’un œuf pondu', 'Le bébé grandit dans un ovaire', 'Le développement commence à la naissance'],
+    "Après la fécondation, l'embryon s'implante dans l'<b>utérus</b>. Il s'y développe jusqu'à la naissance : c'est la viviparité."),
 ];
 
 // ---------- 4. Puberté ----------
@@ -168,8 +172,8 @@ const PUB_ITEMS = [
   { label: 'Émotions qui changent vite', bin: 'deux', explain: "Les changements de la puberté peuvent rendre les <b>émotions</b> plus fortes, chez les deux." },
   { label: 'Les seins se développent', bin: 'f', explain: "Chez les <b>filles</b>, la poitrine se développe." },
   { label: 'Les hanches s\'élargissent', bin: 'f', explain: "Chez les <b>filles</b>, le bassin s'élargit." },
-  { label: 'Premières règles', bin: 'f', explain: "Chez les <b>filles</b>, les règles (petit écoulement de sang par le vagin, environ une fois par mois) montrent que les ovaires fonctionnent." },
-  { label: 'Les ovaires libèrent des ovules', bin: 'f', explain: "Les <b>ovaires</b>, organes reproducteurs des filles, libèrent un ovule environ une fois par mois." },
+  { label: 'Premières règles', bin: 'f', explain: "Les règles sont un écoulement de sang par le vagin. Les premiers cycles sont souvent irréguliers." },
+  { label: 'Les ovaires peuvent libérer un ovule', bin: 'f', explain: "La libération d'un ovule s'appelle l'<b>ovulation</b>. Elle ne se produit pas forcément à chaque cycle, notamment au début de la puberté." },
   { label: 'La voix mue et devient nettement plus grave', bin: 'g', explain: "Chez les <b>garçons</b>, la voix mue et devient beaucoup plus grave : elle peut « dérailler » pendant quelques mois. (La voix des filles change aussi un peu, mais bien moins.)" },
   { label: 'Les épaules s\'élargissent', bin: 'g', explain: "Chez les <b>garçons</b>, les épaules s'élargissent et les muscles se développent." },
   { label: 'Les testicules produisent des spermatozoïdes', bin: 'g', explain: "Les <b>testicules</b>, organes reproducteurs des garçons, commencent à produire des spermatozoïdes." },
@@ -206,7 +210,7 @@ export default {
   short: 'Ch. 4',
   lessons: [
     {
-      id: 'svt4-cycles', title: 'Cycles de vie et métamorphoses', icon: '🦋', engine: 'mix', topic: 'Cycles de vie et métamorphoses',
+      id: 'svt4-cycles', title: 'Cycles de vie et métamorphoses', icon: 'shapes', engine: 'mix', topic: 'Cycles de vie et métamorphoses',
       params: {
         parts: [
           { engine: 'order', params: { sequences: CYCLES, count: 3 } },
@@ -215,7 +219,7 @@ export default {
       },
     },
     {
-      id: 'svt4-fleur', title: 'Fleurs, fruits et graines', icon: '🌸', engine: 'mix', topic: 'Reproduction des plantes à fleurs',
+      id: 'svt4-fleur', title: 'Fleurs, fruits et graines', icon: 'leaf', engine: 'mix', topic: 'Reproduction des plantes à fleurs',
       params: {
         parts: [
           { engine: 'diagram', params: {
@@ -239,7 +243,7 @@ export default {
       },
     },
     {
-      id: 'svt4-repro', title: 'Sexuée ou asexuée ?', icon: '🍓', engine: 'mix', topic: 'Reproduction sexuée et asexuée',
+      id: 'svt4-repro', title: 'Sexuée ou asexuée ?', icon: 'leaf', engine: 'mix', topic: 'Reproduction sexuée et asexuée',
       params: {
         parts: [
           { engine: 'sort', params: { bins: REPRO_BINS, items: REPRO_ITEMS, perRound: 6, prompt: 'Reproduction sexuée (fécondation) ou asexuée (un seul parent) ?' } },
@@ -248,7 +252,7 @@ export default {
       },
     },
     {
-      id: 'svt4-puberte', title: 'La puberté', icon: '🧑', engine: 'mix', topic: 'Puberté',
+      id: 'svt4-puberte', title: 'La puberté', icon: 'user', engine: 'mix', topic: 'Puberté',
       params: {
         parts: [
           { engine: 'sort', params: { bins: PUB_BINS, items: PUB_ITEMS, perRound: 6, prompt: 'Ce changement de la puberté concerne qui ?' } },
@@ -257,7 +261,7 @@ export default {
       },
     },
     {
-      id: 'svt4-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Développement et reproduction (révision)', boss: true,
+      id: 'svt4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Développement et reproduction (révision)', boss: true,
       params: {
         parts: [
           { engine: 'order', params: { sequences: CYCLES, count: 1 } },

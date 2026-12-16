@@ -1,6 +1,7 @@
 // Engine "map": find places on a schematic map. Each round names a place; the child taps its marker.
 // params: { title, svg: inner SVG drawing, viewBox: "0 0 W H", places: [{name, x, y, explain}], count?, topic?, r? }
 //   x, y: marker position in viewBox units. Maps are hand-drawn and schematic (see js/content/6e/hgemc/cartes.js).
+import { icon } from '../icons.js';
 import { el, sfx, sample, shuffle } from '../core.js';
 import { mcq } from './util.js';
 
@@ -43,7 +44,7 @@ export default {
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${params.title}</div>
-        <div class="fr-event">📍 Touche : <b>${params.places[target].name}</b></div>
+        <div class="fr-event">${icon('pin')} Touche : <b>${params.places[target].name}</b></div>
         <div class="center visual map-wrap">${drawing(params, { found })}</div>
       </div>`);
       stage.appendChild(box);

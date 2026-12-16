@@ -19,8 +19,9 @@ export function genRecon() {
   const prop = Math.random() < 0.5;
   if (!prop) { const i = rnd(1, 2); ys[i] = clean(ys[i] + pick([1, -1, 2])); }
   const [h1, h2] = pick(ITEMS);
+  const expected = xs.map((x) => clean(k * x));
   return mcqOf(T_REC, 'Ce tableau est-il un tableau de proportionnalité ?', prop ? 'Oui' : 'Non', [prop ? 'Non' : 'Oui'],
-    `On divise chaque nombre du bas par celui du haut : ${xs.map((x, i) => `${fmt(ys[i])} ÷ ${x} = ${fmt(clean(ys[i] / x))}`).join(' ; ')}. ${prop ? `On trouve toujours <b>${fmt(k)}</b> : c'est un tableau de proportionnalité, de coefficient ${fmt(k)}.` : 'Les quotients ne sont <b>pas tous égaux</b> : ce n\'est pas un tableau de proportionnalité.'}`,
+    `Dans la première colonne, ${fmt(ys[0])} ÷ ${xs[0]} = ${fmt(k)}. En multipliant tous les nombres du haut par ${fmt(k)}, on obtient ${expected.map(fmt).join(' ; ')}. ${prop ? "On retrouve bien toute la ligne du bas : <b>c'est proportionnel</b>." : "On ne retrouve pas toute la ligne du bas : <b>ce n'est pas proportionnel</b>."}`,
     { visual: tableHTML(xs, ys.map(fmt), h1, h2) });
 }
 const RECON_BANK = [
@@ -66,7 +67,7 @@ export function genTableau() {
 
 /* ---------- problèmes, échelles ---------- */
 export function genProbProp() {
-  const kind = pick(['recette', 'vitesse', 'echelle', 'echelle', 'echelleInv']);
+  const kind = pick(['recette', 'vitesse', 'echelle', 'echelle', 'echelleInv', 'echelleGraphique']);
   if (kind === 'recette') {
     const base = pick([2, 4, 6]), mult = pick([2, 3, 0.5, 1.5]), f = rnd(1, 6) * 100;
     const pers = base * mult, ans = f * mult;
@@ -84,6 +85,16 @@ export function genProbProp() {
     const [val, u] = real >= 100000 ? [real / 100000, 'km'] : real >= 100 ? [real / 100, 'm'] : [real, 'cm'];
     return num(T_PB, `Sur un plan à l'échelle <b>1/${fmt(e)}</b>, deux points sont à <b>${c} cm</b>. Quelle est la distance réelle, en <b>${u}</b> ?`, val,
       `Échelle 1/${fmt(e)} : 1 cm sur le plan représente ${fmt(e)} cm en vrai. ${c} cm → ${c} × ${fmt(e)} = ${fmt(real)} cm = <b>${fmt(clean(val))} ${u}</b>.`, { unit: u });
+  }
+  if (kind === 'echelleGraphique') {
+    const km = pick([1, 2, 5, 10]), steps = rnd(2, 5);
+    const visual = `<svg class="fig" viewBox="0 0 280 100" role="img" aria-label="L’échelle indique ${km} km par segment. A et B sont séparés par ${steps} segments de même longueur.">
+      <path d="M32 30 H72 M32 24 V36 M72 24 V36 M32 65 H${32 + steps * 40}" fill="none" stroke="#636e72" stroke-width="2"/>
+      ${Array.from({ length: steps + 1 }, (_, i) => `<circle cx="${32 + i * 40}" cy="65" r="3" fill="#0984e3"/>`).join('')}
+      <g fill="#2d3436" font-size="13"><text x="29" y="18">0</text><text x="69" y="18">${km} km</text><text x="28" y="86">A</text><text x="${28 + steps * 40}" y="86">B</text></g>
+    </svg>`;
+    return num(T_PB, "Sur ce plan, quelle distance réelle sépare A et B en kilomètres ? Utilise l'échelle dessinée.", km * steps,
+      `Chaque intervalle représente ${km} km. De A à B, il y a ${steps} intervalles, donc ${steps} × ${km} = <b>${km * steps} km</b>.`, { unit: 'km', visual });
   }
   const e = pick([100, 1000]), realM = rnd(2, 30) * (e === 100 ? 1 : 10);
   const cm = clean((realM * 100) / e);
@@ -130,11 +141,11 @@ export default {
   title: 'Chapitre 8 – Proportionnalité et pourcentages',
   short: 'Ch. 8',
   lessons: [
-    { id: 'm8-reconnaitre', title: 'Proportionnel ou pas ?', icon: '🤔', engine: 'shooter', topic: T_REC, params: { generate: genRecon, count: 8, seconds: 18 } },
-    { id: 'm8-tableau', title: 'Compléter un tableau', icon: '📋', engine: 'quiz', topic: T_TAB, params: { generate: genTableau, count: 8 } },
-    { id: 'm8-problemes', title: 'Problèmes et échelles', icon: '🗺️', engine: 'quiz', topic: T_PB, params: { generate: genProbProp, count: 7 } },
-    { id: 'm8-pourcentages', title: 'Pourcentages', icon: '💯', engine: 'quiz', topic: T_PCT, params: { generate: genPct, count: 8 } },
-    { id: 'm8-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Proportionnalité et pourcentages (révision du chapitre 8)', boss: true,
+    { id: 'm8-reconnaitre', title: 'Proportionnel ou pas ?', icon: 'question', engine: 'shooter', topic: T_REC, params: { generate: genRecon, count: 8, seconds: 18 } },
+    { id: 'm8-tableau', title: 'Compléter un tableau', icon: 'clipboard', engine: 'quiz', topic: T_TAB, params: { generate: genTableau, count: 8 } },
+    { id: 'm8-problemes', title: 'Problèmes et échelles', icon: 'map', engine: 'quiz', topic: T_PB, params: { generate: genProbProp, count: 7 } },
+    { id: 'm8-pourcentages', title: 'Pourcentages', icon: 'calculator', engine: 'quiz', topic: T_PCT, params: { generate: genPct, count: 8 } },
+    { id: 'm8-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Proportionnalité et pourcentages (révision du chapitre 8)', boss: true,
       params: { parts: [
         { engine: 'shooter', params: { generate: genRecon, count: 3, seconds: 14 } },
         { engine: 'quiz', params: { generate: () => pick([genTableau, genProbProp, genPct])(), count: 6 } },

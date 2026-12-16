@@ -2,6 +2,7 @@
 // British voice if possible, else any English voice); the child picks the matching answer.
 // Fallback: without an English voice the text is written on screen (reading comprehension instead).
 // params: { items: [{ say: 'a red apple', choices: ['🍎 une pomme rouge', …], answer: 0, explain }], count?, lang?: 'en-GB', prompt?, topic? }
+import { icon } from '../icons.js';
 import { sample } from '../core.js';
 import { hasVoice, speak, sayButton } from '../speech.js';
 
@@ -18,9 +19,9 @@ export default {
     for (const it of sample(params.items, Math.min(params.count || 6, params.items.length))) {
       const voice = hasVoice(lang);
       const prompt = voice
-        ? `${params.prompt || 'Écoute Loupio et choisis la bonne réponse.'}<div class="listen-box">${sayButton(it.say, lang, '🔊 Écouter')}
-            <button type="button" class="btn secondary small show-text" data-text="${esc(it.say)}">👀 Voir le texte</button></div>`
-        : `${params.prompt || 'Lis et choisis la bonne réponse.'}<div class="listen-box"><span class="said">${it.say}</span><div class="muted no-voice">🔇 Pas de voix anglaise sur cet appareil : lis le texte.</div></div>`;
+        ? `${params.prompt || 'Écoute Loupio et choisis la bonne réponse.'}<div class="listen-box">${sayButton(it.say, lang, 'Écouter')}
+            <button type="button" class="btn secondary small show-text" data-text="${esc(it.say)}">${icon('eye')} Voir le texte</button></div>`
+        : `${params.prompt || 'Lis et choisis la bonne réponse.'}<div class="listen-box"><span class="said">${it.say}</span><div class="muted no-voice">${icon('mute')} Pas de voix anglaise sur cet appareil : lis le texte.</div></div>`;
       const q = { kind: 'mcq', topic, prompt, choices: it.choices, answer: it.answer, explain: `« ${it.say} » — ${it.explain}` };
       const p = api.ask(q); // renders synchronously, then waits for the answer
       if (voice) setTimeout(() => { if (!api.stopped) speak(it.say, lang); }, 350);

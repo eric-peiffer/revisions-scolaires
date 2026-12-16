@@ -45,7 +45,7 @@ const WORLD_PORT_QUIZ = [
   Q('Quel est le premier port d\'Europe ?', ['Rotterdam', 'Marseille', 'Londres', 'Venise'],
     "<b>Rotterdam</b>, aux Pays-Bas, sur la mer du Nord, est le plus grand port européen."),
   Q('Comment voyage la grande majorité des marchandises échangées dans le monde ?', ['Par bateau', 'Par avion', 'Par camion', 'Par la poste'],
-    "Environ 80 % des marchandises du commerce mondial voyagent <b>par la mer</b> : c'est le moyen le moins cher pour transporter beaucoup."),
+    "Plus de 80 % du <b>volume du commerce international de marchandises</b> est transporté par la mer, selon la CNUCED."),
   Q('Quelle façade maritime est la plus active du monde ?', ['La façade est-asiatique', 'La façade arctique', 'La façade de l\'Antarctique', 'La façade africaine'],
     "Chine, Corée, Japon, Singapour : la <b>façade est-asiatique</b> concentre la plupart des plus grands ports."),
   Q('Le canal de Suez relie…', ['la Méditerranée à la mer Rouge', 'l\'Atlantique au Pacifique', 'la Manche à la mer du Nord', 'deux lacs suisses'],
@@ -153,7 +153,7 @@ const TOURISM_DOCS = [
   {
     title: 'Majorque, une île très touristique (Baléares, Espagne)',
     source: 'D\'après des articles de presse.',
-    text: "Majorque, la plus grande des îles Baléares, compte moins d'un million d'habitants mais accueille plus de dix millions de touristes chaque année, surtout l'été. Hôtels, résidences et restaurants bordent les plages. Mais les habitants se plaignent : les logements deviennent trop chers, l'eau manque et les routes sont bouchées. En 2024, des milliers de personnes ont manifesté contre le tourisme de masse.",
+    text: "Majorque, la plus grande des îles Baléares, accueille de nombreux touristes, surtout l'été. Hôtels, résidences et restaurants bordent les plages. Certains habitants dénoncent le prix des logements, la pression sur les ressources en eau et la circulation. En 2024, des manifestations ont eu lieu contre le tourisme de masse.",
     questions: [
       Q('Quelle est l\'activité principale du littoral de Majorque ?', ['Le tourisme', 'L\'industrie lourde', 'La culture du blé', 'La finance'],
         "Plages, hôtels, restaurants : Majorque vit surtout du <b>tourisme</b>."),
@@ -239,8 +239,8 @@ const THREAT_DOCS = [
 ];
 
 const THREAT_QUIZ = [
-  Q('De combien le niveau moyen des mers a-t-il monté depuis 1900 environ ?', ['Environ 20 cm', 'Environ 20 m', 'Il a baissé', 'Environ 2 km'],
-    "Le niveau des mers a monté d'environ <b>20 cm</b> depuis 1900, et la hausse s'accélère avec le réchauffement."),
+  Q('Selon le GIEC, de combien le niveau moyen mondial de la mer est-il monté entre 1901 et 2018 ?', ['Environ 20 cm', 'Environ 20 m', 'Il a baissé', 'Environ 2 km'],
+    "Le niveau moyen mondial de la mer a monté d'environ <b>20 cm entre 1901 et 2018</b>. Cette hausse s'accélère."),
   Q('Pourquoi le niveau des mers monte-t-il ?', ['Les glaces fondent et l\'eau se réchauffe', 'Il pleut plus sur les plages', 'Les poissons grossissent', 'Les bateaux sont plus nombreux'],
     "Le <b>réchauffement climatique</b> fait fondre les glaciers et dilate l'eau des océans qui se réchauffe."),
   Q('Quel aménagement protège une côte contre la mer ?', ['Une digue', 'Un parking', 'Une piscine', 'Un gratte-ciel'],
@@ -257,7 +257,7 @@ export default {
   id: 'hgemc-g3', subject: 'hgemc', title: 'Géographie 3 – Habiter les littoraux', short: 'Géo. 3',
   lessons: [
     {
-      id: '6e-g3-carte', title: 'Ports et façades du monde', icon: '⚓', engine: 'mix', topic: 'Les grandes façades maritimes',
+      id: '6e-g3-carte', title: 'Ports et façades du monde', icon: 'shield', engine: 'mix', topic: 'Les grandes façades maritimes',
       params: { parts: [
         { engine: 'map', params: PORTS_MAP },
         { engine: 'map', params: FACADES_MAP },
@@ -265,7 +265,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g3-port', title: 'Un littoral industrialo-portuaire', icon: '🏗️', engine: 'mix', topic: 'Le littoral industrialo-portuaire',
+      id: '6e-g3-port', title: 'Un littoral industrialo-portuaire', icon: 'landmark', engine: 'mix', topic: 'Le littoral industrialo-portuaire',
       params: { parts: [
         { engine: 'diagram', params: PORT_DIAGRAM },
         { engine: 'doc', params: { docs: PORT_DOCS, count: 1 } },
@@ -273,7 +273,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g3-tourisme', title: 'Un littoral touristique', icon: '🏖️', engine: 'mix', topic: 'Le littoral touristique',
+      id: '6e-g3-tourisme', title: 'Un littoral touristique', icon: 'globe', engine: 'mix', topic: 'Le littoral touristique',
       params: { parts: [
         { engine: 'sort', params: { bins: COAST_BINS, items: COAST_ITEMS, perRound: 6, prompt: 'Sur quel type de littoral trouve-t-on cela ?' } },
         { engine: 'doc', params: { docs: TOURISM_DOCS, count: 1 } },
@@ -281,7 +281,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g3-menaces', title: 'Des littoraux menacés', icon: '🌊', engine: 'mix', topic: 'Littoraux de France, conflits et menaces',
+      id: '6e-g3-menaces', title: 'Des littoraux menacés', icon: 'globe', engine: 'mix', topic: 'Littoraux de France, conflits et menaces',
       params: { parts: [
         { engine: 'map', params: FRANCE_COAST_MAP },
         { engine: 'doc', params: { docs: THREAT_DOCS, count: 1 } },
@@ -289,7 +289,7 @@ export default {
       ] },
     },
     {
-      id: '6e-g3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', boss: true, topic: 'Habiter les littoraux (révision)',
+      id: '6e-g3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Habiter les littoraux (révision)',
       params: { parts: [
         { engine: 'map', params: { ...PORTS_MAP, count: 4 } },
         { engine: 'sort', params: { bins: COAST_BINS, items: COAST_ITEMS, perRound: 4, prompt: 'Sur quel type de littoral trouve-t-on cela ?' } },

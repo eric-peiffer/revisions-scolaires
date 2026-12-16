@@ -4,6 +4,7 @@
 //   { prompt, ticks: n (number of intervals, ≤ 20), labels: {index: text}, target: index,
 //     answerText: string, wrongTexts: [3 strings] (for the review question), explain,
 //     big?: [indexes drawn as long ticks] }
+import { icon } from '../icons.js';
 import { el, sfx } from '../core.js';
 
 const X0 = 24, X1 = 336, Y = 52;
@@ -20,10 +21,10 @@ export function lineSVG(spec, { mark = null, markName = 'A', good = null } = {})
     s += `<line x1="${x}" y1="${Y - h}" x2="${x}" y2="${Y + h}" stroke="#2d3436" stroke-width="${big.has(i) ? 2.5 : 1.5}"/>`;
   }
   for (const [i, t] of Object.entries(spec.labels || {})) s += `<text x="${xOf(spec, Number(i))}" y="${Y + 32}" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d3436">${t}</text>`;
-  if (good !== null) s += `<circle cx="${xOf(spec, good)}" cy="${Y}" r="7" fill="#00b894"/>`;
+  if (good !== null) s += `<circle cx="${xOf(spec, good)}" cy="${Y}" r="7" fill="#08684e"/>`;
   if (mark !== null) {
     const x = xOf(spec, mark);
-    s += `<g class="nl-mark"><path d="M${x} ${Y - 3} l-7 -14 h14 z" fill="#e17055"/><text x="${x}" y="${Y - 22}" text-anchor="middle" font-size="16" font-weight="bold" fill="#e17055">${markName}</text></g>`;
+    s += `<g class="nl-mark"><path d="M${x} ${Y - 3} l-7 -14 h14 z" fill="#a53d33"/><text x="${x}" y="${Y - 22}" text-anchor="middle" font-size="16" font-weight="bold" fill="#a53d33">${markName}</text></g>`;
   }
   return s;
 }
@@ -39,12 +40,12 @@ export default {
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${spec.prompt}</div>
-        <p class="muted" style="margin-top:-.4rem">Touche la graduation, ajuste avec ◀ ▶, puis vérifie.</p>
+        <p class="muted" style="margin-top:-.4rem">Touche la graduation, ajuste avec les flèches, puis vérifie.</p>
         <div class="nl-wrap"></div>
         <div class="row center" style="margin-top:.6rem">
-          <button class="btn secondary nl-move" data-d="-1" aria-label="Graduation précédente">◀</button>
-          <button class="btn big nl-check" disabled>Vérifier ✔</button>
-          <button class="btn secondary nl-move" data-d="1" aria-label="Graduation suivante">▶</button>
+          <button class="btn secondary nl-move" data-d="-1" aria-label="Graduation précédente">${icon('back')}</button>
+          <button class="btn big nl-check" disabled>Vérifier</button>
+          <button class="btn secondary nl-move" data-d="1" aria-label="Graduation suivante">${icon('arrow')}</button>
         </div></div>`);
       stage.appendChild(box);
       const wrap = box.querySelector('.nl-wrap');

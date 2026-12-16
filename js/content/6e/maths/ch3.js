@@ -136,6 +136,7 @@ const MED_BANK = [
   ['Que signifie le petit carré au point I ?', 'Un angle droit : (d) ⊥ (AB)', ['I est le milieu', 'Une longueur de 1 cm', 'Le centre d\'un cercle'], 'Le petit carré code un <b>angle droit</b> : (d) est perpendiculaire à (AB).'],
   ['Un point P vérifie PA = PB. Où se trouve P ?', 'Sur la médiatrice de [AB]', ['Sur le segment [AB] forcément', 'Sur le cercle de diamètre [AB]', 'Sur la droite (AB) forcément'], 'Un point à <b>égale distance</b> de A et de B est sur la <b>médiatrice</b> de [AB] (c\'est la propriété caractéristique).'],
   ['Pour tracer la médiatrice de [AB] au compas, on trace deux arcs de même rayon centrés en…', 'A et en B', ['le milieu seulement', 'A seulement', 'un point au hasard'], 'On pique le compas en <b>A</b> puis en <b>B</b> avec le même écartement (plus grand que la moitié de AB) : les deux points d\'intersection des arcs sont sur la médiatrice.'],
+  ['Quel point est le centre du cercle qui passe par les trois sommets du triangle ABC ?', 'Le point de rencontre des médiatrices', ['Le milieu du plus grand côté dans tous les cas', 'Le sommet A', 'Un point quelconque du triangle'], 'Les médiatrices se coupent en un point à égale distance de A, B et C. C\'est le centre du <b>cercle circonscrit</b> au triangle.'],
 ].map(([prompt, r, w, e], i) => ({ kind: 'mcq', topic: T_MED, prompt, ...(i > 0 && i < 4 ? { visual: MED_PIC } : {}), choices: [r, ...w], answer: 0, explain: e }));
 export function genMed() {
   const kind = pick(['mid', 'full', 'eq', 'bank', 'bank']);
@@ -151,11 +152,11 @@ export default {
   title: 'Chapitre 3 – Droites, cercles et médiatrice',
   short: 'Ch. 3',
   lessons: [
-    { id: 'm3-notations', title: 'Droite, segment, demi-droite', icon: '✏️', engine: 'quiz', topic: T_NOT, params: { generate: genNotationMix, count: 8 } },
-    { id: 'm3-paraperp', title: 'Parallèles ou perpendiculaires ?', icon: '🛤️', engine: 'shooter', topic: T_PP, params: { generate: genPPMix, count: 8, seconds: 15 } },
-    { id: 'm3-cercle', title: 'Le cercle', icon: '⭕', engine: 'quiz', topic: T_CER, params: { generate: genCercle, count: 8 } },
-    { id: 'm3-mediatrice', title: 'Milieu et médiatrice', icon: '📐', engine: 'quiz', topic: T_MED, params: { generate: genMed, count: 8 } },
-    { id: 'm3-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Droites, cercles et médiatrice (révision du chapitre 3)', boss: true,
+    { id: 'm3-notations', title: 'Droite, segment, demi-droite', icon: 'pen', engine: 'quiz', topic: T_NOT, params: { generate: genNotationMix, count: 8 } },
+    { id: 'm3-paraperp', title: 'Parallèles ou perpendiculaires ?', icon: 'ruler', engine: 'shooter', topic: T_PP, params: { generate: genPPMix, count: 8, seconds: 15 } },
+    { id: 'm3-cercle', title: 'Le cercle', icon: 'shapes', engine: 'quiz', topic: T_CER, params: { generate: genCercle, count: 8 } },
+    { id: 'm3-mediatrice', title: 'Milieu et médiatrice', icon: 'ruler', engine: 'quiz', topic: T_MED, params: { generate: genMed, count: 8 } },
+    { id: 'm3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Droites, cercles et médiatrice (révision du chapitre 3)', boss: true,
       params: { parts: [
         { engine: 'shooter', params: { generate: genPPMix, count: 3, seconds: 12 } },
         { engine: 'quiz', params: { generate: () => pick([genNotationMix, genCercle, genMed])(), count: 6 } },

@@ -1,6 +1,7 @@
 // Engine "lab" (labo virtuel): run an experiment in a beaker, watch what happens, then interpret it.
 // params: { experiments: [{title, add: emoji/text, into: text, liquid: color, anim, observe, choices: [string], answer: index, explain}], count?, topic? }
 //   anim: 'bubbles' | 'dissolve' | 'settle' | 'melt' | 'color' | 'flame' | 'none'
+import { icon } from '../icons.js';
 import { el, sfx, sample, sleep } from '../core.js';
 
 function beaker(exp) {
@@ -27,10 +28,10 @@ export default {
       api.check();
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in center">
-        <div class="question">🔬 Labo : ${exp.title}</div>
+        <div class="question">${icon('flask')} Labo : ${exp.title}</div>
         <div class="lab-bench"><div class="ingredient">${exp.add}</div><div class="beaker-anim">${beaker(exp)}</div></div>
         <p class="muted">${exp.into}</p>
-        <button class="btn big go">${exp.action || 'Lancer l\'expérience ▶️'}</button>
+        <button class="btn big go">${exp.action || 'Lancer l’expérience'} ${icon('play')}</button>
         <div class="observe" style="min-height:1.5em;margin-top:.6rem;font-weight:bold"></div>
         <div class="q-zone"></div>
       </div>`);
@@ -42,7 +43,7 @@ export default {
       await sleep(600);
       box.querySelector('.beaker').classList.add('run');
       await sleep(exp.anim === 'none' ? 800 : 2200);
-      box.querySelector('.observe').innerHTML = `👀 Observation : ${exp.observe}`;
+      box.querySelector('.observe').innerHTML = `${icon('eye')} Observation : ${exp.observe}`;
       const q = { kind: 'mcq', topic, prompt: exp.question || 'Que s\'est-il passé ?', choices: exp.choices, answer: exp.answer, explain: exp.explain };
       const qz = box.querySelector('.q-zone');
       const grid = el(`<div><div class="question" style="margin-top:.6rem">${q.prompt}</div><div class="choices"></div></div>`);

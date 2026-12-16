@@ -1,5 +1,6 @@
 // XP, levels, stars, badges and the review queue.
 import { state, save, sfx, toast, confetti, dayKey } from './core.js';
+import { icon } from './icons.js';
 
 export const xpForLevel = (n) => 50 * (n - 1) * n; // level 2 at 100 XP, 3 at 300, 4 at 600...
 
@@ -19,12 +20,11 @@ export function refreshTopbar() {
   document.getElementById('level-badge').textContent = `Niv. ${lvl}`;
   document.getElementById('xp-fill').style.width = pct + '%';
   document.getElementById('xp-text').textContent = `${state.xp} XP`;
-  document.getElementById('star-count').textContent = `⭐ ${totalStars()}`;
+  document.getElementById('star-count').innerHTML = `${icon('star')} ${totalStars()}<span class="sr-only"> étoiles</span>`;
   const fl = document.getElementById('streak');
   const n = liveStreak();
-  fl.textContent = `🔥 ${n}`;
+  fl.innerHTML = `${icon('flame')} ${n}<span class="sr-only"> jours de suite</span>`;
   fl.classList.toggle('cold', !(state.streak.last === dayKey()));
-  document.getElementById('mute-btn').textContent = state.muted ? '🔇' : '🔊';
 }
 
 export function addXP(n) {
@@ -34,7 +34,7 @@ export function addXP(n) {
   if (after > before) {
     sfx.badge();
     confetti(80);
-    toast(`🎉 Niveau ${after} atteint !`);
+    toast(`${icon('spark')} Niveau ${after} atteint !`);
   }
   checkBadges();
   save();
@@ -42,21 +42,21 @@ export function addXP(n) {
 }
 
 export const BADGES = [
-  { id: 'first', ico: '🐣', name: 'Premier pas', desc: 'Terminer une première partie' },
-  { id: 'combo5', ico: '🔥', name: 'En feu', desc: 'Faire un combo de 5 bonnes réponses' },
-  { id: 'combo10', ico: '☄️', name: 'Inarrêtable', desc: 'Faire un combo de 10' },
-  { id: 'star3', ico: '🌟', name: 'Parfait', desc: 'Obtenir 3 étoiles à un niveau' },
-  { id: 'chapter', ico: '📗', name: 'Chapitre bouclé', desc: 'Au moins 1 étoile à toutes les leçons d\'un chapitre' },
-  { id: 'all', ico: '🏆', name: 'Grand explorateur', desc: 'Au moins 1 étoile à toutes les leçons' },
-  { id: 'streak3', ico: '🔥', name: 'Régulier', desc: 'Réviser 3 jours de suite' },
-  { id: 'streak7', ico: '🌋', name: 'Volcan', desc: 'Réviser 7 jours de suite' },
-  { id: 'exam10', ico: '📝', name: 'Contrôle réussi', desc: 'Avoir au moins 10/20 au contrôle blanc' },
-  { id: 'exam16', ico: '🏅', name: 'Très bien !', desc: 'Avoir au moins 16/20 au contrôle blanc' },
-  { id: 'exam20', ico: '👑', name: 'Vingt sur vingt', desc: 'Avoir 20/20 au contrôle blanc' },
-  { id: 'answers100', ico: '💯', name: 'Centenaire', desc: 'Répondre à 100 questions' },
-  { id: 'answers500', ico: '🚀', name: 'Marathonien', desc: 'Répondre à 500 questions' },
-  { id: 'review10', ico: '🔁', name: 'Rien ne m\'échappe', desc: 'Réussir 10 questions de révision' },
-  { id: 'level5', ico: '🦉', name: 'Sage hibou', desc: 'Atteindre le niveau 5' },
+  { id: 'first', ico: 'flag', name: 'Premier pas', desc: 'Terminer une première partie' },
+  { id: 'combo5', ico: 'flame', name: 'En feu', desc: 'Faire un combo de 5 bonnes réponses' },
+  { id: 'combo10', ico: 'bolt', name: 'Inarrêtable', desc: 'Faire un combo de 10' },
+  { id: 'star3', ico: 'star', name: 'Parfait', desc: 'Obtenir 3 étoiles à un niveau' },
+  { id: 'chapter', ico: 'book', name: 'Chapitre bouclé', desc: 'Au moins 1 étoile à toutes les leçons d\'un chapitre' },
+  { id: 'all', ico: 'trophy', name: 'Grand explorateur', desc: 'Au moins 1 étoile à toutes les leçons' },
+  { id: 'streak3', ico: 'calendar', name: 'Régulier', desc: 'Réviser 3 jours de suite' },
+  { id: 'streak7', ico: 'mountain', name: 'Volcan', desc: 'Réviser 7 jours de suite' },
+  { id: 'exam10', ico: 'clipboard', name: 'Contrôle réussi', desc: 'Avoir au moins 10/20 au contrôle blanc' },
+  { id: 'exam16', ico: 'medal', name: 'Très bien !', desc: 'Avoir au moins 16/20 au contrôle blanc' },
+  { id: 'exam20', ico: 'trophy', name: 'Vingt sur vingt', desc: 'Avoir 20/20 au contrôle blanc' },
+  { id: 'answers100', ico: 'target', name: 'Centenaire', desc: 'Répondre à 100 questions' },
+  { id: 'answers500', ico: 'bolt', name: 'Marathonien', desc: 'Répondre à 500 questions' },
+  { id: 'review10', ico: 'review', name: 'Rien ne m\'échappe', desc: 'Réussir 10 questions de révision' },
+  { id: 'level5', ico: 'bulb', name: 'Sage hibou', desc: 'Atteindre le niveau 5' },
 ];
 
 let chapterLessonIds = []; // array of arrays of lesson ids, one per chapter
@@ -89,7 +89,7 @@ export function grantBadge(id) {
   state.badges.push(id);
   save();
   sfx.badge();
-  toast(`${b.ico} Badge gagné : <b>${b.name}</b>`, 3500);
+  toast(`${icon(b.ico)} Badge gagné : <b>${b.name}</b>`, 3500);
 }
 
 export function checkBadges() {
@@ -113,7 +113,14 @@ export function checkBadges() {
 }
 
 /* ---------------- review queue ---------------- */
-const keyOf = (q) => q.topic + '|' + q.prompt;
+const keyOf = (q) => {
+  // Ignore decorative changes to prompts already present in a saved review queue.
+  const prompt = String(q.prompt)
+    .replace(/<svg class="icon"[^>]*><use href="#ico-[a-z-]+"\/><\/svg> /g, '')
+    .replace('<div class="doc-title">📜 ', '<div class="doc-title">')
+    .replace(/^📅 (?=À quelle date place-t-on)/, '');
+  return `${q.topic}|${prompt}`;
+};
 
 export function addToReview(q) {
   if (!q || !q.prompt) return;

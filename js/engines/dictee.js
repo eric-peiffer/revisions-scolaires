@@ -31,10 +31,10 @@ export default {
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${params.prompt || 'Écris le mot qui manque'}</div>
-        ${voice ? `<div class="row center" style="margin-bottom:.6rem">${sayButton(full, lang, '🔊 Écouter la phrase')}</div>` : ''}
+        ${voice ? `<div class="row center" style="margin-bottom:.6rem">${sayButton(full, lang, 'Écouter la phrase')}</div>` : ''}
         <div class="dictee-line">${before}${txtInput('class="gap"')}${after}</div>
         ${it.hint ? `<p class="muted center">Indice : ${it.hint}</p>` : ''}
-        <div class="row center" style="margin-top:.6rem"><button class="btn big txt-check">Valider ✔</button></div>
+        <div class="row center" style="margin-top:.6rem"><button class="btn big txt-check">Valider</button></div>
       </div>`);
       stage.appendChild(box);
       const inp = box.querySelector('input.txt');

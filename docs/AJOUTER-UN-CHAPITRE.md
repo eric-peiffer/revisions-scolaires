@@ -38,11 +38,11 @@ sélectionnable dès qu'une de ses matières a au moins un chapitre.
 Dans `js/content/<classe>/index.js`, ajoutez un objet à la liste :
 
 ```js
-{ id: 'francais', name: 'Français', icon: '📖', color: '#e17055', colorDark: '#b3553f', chapters: [francaisCh1] },
+{ id: 'francais', name: 'Français', icon: 'book', color: '#e17055', colorDark: '#b3553f', chapters: [francaisCh1] },
 ```
 
-`id` unique dans la classe ; `color` / `colorDark` = couleur du bandeau et des ronds du parcours.
-Un onglet apparaît sur l'accueil de cette classe.
+`id` unique dans la classe ; `color` / `colorDark` teintent les cartes. L’icône est un nom du [registre SVG](../js/icons.js).
+Une carte apparaît sur l’accueil de cette classe.
 
 ## Ajouter une classe (niveau)
 
@@ -55,23 +55,23 @@ Un onglet apparaît sur l'accueil de cette classe.
    // …
    { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: cinquieme },
    ```
-4. Vérifier : `node tests/content.test.mjs`, puis recharger : la tuile « 5e » n'est plus grisée dans le choix de la classe (accueil → « 🎒 Changer de classe »).
+4. Vérifier : `node tests/content.test.mjs`, puis recharger : la tuile « 5e » n’est plus grisée dans le choix de la classe (Profil → Réglages → Changer de classe).
 
 ## Une leçon
 
 ```js
-{ id: 'ch7-quiz', title: 'Les fractions', icon: '🍕', engine: 'quiz', topic: 'Fractions',
+{ id: 'ch7-quiz', title: 'Les fractions', icon: 'calculator', engine: 'quiz', topic: 'Fractions',
   params: { questions: QUESTIONS, count: 6 } }
 ```
 
 | Champ | Rôle |
 |---|---|
 | `id` | identifiant unique (sert à mémoriser les étoiles) |
-| `title`, `icon` | nom et émoji du rond sur le parcours |
+| `title`, `icon` | titre et icône de la carte. Choisir un nom dans [js/icons.js](../js/icons.js). Un chapitre peut préciser sa propre `icon` ; sinon, `chapters` est utilisé. |
 | `engine` | le mini-jeu utilisé (liste ci-dessous) |
 | `topic` | la notion : affichée dans les « points à revoir » du contrôle blanc |
 | `params` | les données du jeu |
-| `boss: true` | (facultatif) gros rond « défi » en fin de chapitre ; seul type de leçon avec des cœurs (5 erreurs = défi perdu, à retenter). Dans les autres leçons, chaque question ratée revient en fin de leçon jusqu'à être réussie : la question de révision du moteur (`mcq` ou `num`) doit donc être jouable seule. |
+| `boss: true` | (facultatif) carte « Défi final » en fin de chapitre ; seul type de leçon avec des cœurs (5 erreurs = défi perdu, à retenter). Dans les autres leçons, chaque question ratée revient en fin de leçon jusqu'à être réussie : la question de révision du moteur (`mcq` ou `num`) doit donc être jouable seule. |
 
 ## Format d'une question
 
@@ -86,6 +86,10 @@ Un onglet apparaît sur l'accueil de cette classe.
 - `visual` (facultatif) : un dessin SVG affiché au-dessus de la question.
 - Mise en scène d'une situation (EMC) : `prompt: '<div class="scenario">🧒 Léa…</div>Que doit-elle faire ?'`.
 - Bouton « écouter » dans n'importe quelle question : `sayButton('a red apple', 'en-GB')` (`js/speech.js`).
+- Pour faire écouter de courtes notes de synthèse dans un QCM, ajouter au `prompt`
+  `soundExample([[262, 0.18], [0, 0.35], [523, 0.48]], 'Un son bas, une pause, puis un son plus haut et plus long.')`
+  (`js/sound-example.js` : `[fréquence en hertz, durée en secondes]`, fréquence `0` pour un silence).
+  L'extrait est joué au toucher, hors ligne ; le repère (texte ou dessin accessible) permet de répondre sans le son.
 
 ## Les mini-jeux disponibles
 
@@ -135,9 +139,9 @@ const QUESTIONS = [
 export default {
   id: 'maths-ch7', subject: 'maths', title: 'Chapitre 7 – Les angles', short: 'Ch. 7',
   lessons: [
-    { id: 'm7-quiz', title: 'Quiz des angles', icon: '📐', engine: 'quiz', topic: 'Angles',
+    { id: 'm7-quiz', title: 'Quiz des angles', icon: 'ruler', engine: 'quiz', topic: 'Angles',
       params: { questions: QUESTIONS, count: 4 } },
-    { id: 'm7-tri', title: 'Aigu ou obtus ?', icon: '🗂️', engine: 'sort', topic: 'Angles',
+    { id: 'm7-tri', title: 'Aigu ou obtus ?', icon: 'chapters', engine: 'sort', topic: 'Angles',
       params: {
         bins: [{ id: 'aigu', label: 'Aigu', icon: '🔺' }, { id: 'obtus', label: 'Obtus', icon: '🔻' }],
         items: [

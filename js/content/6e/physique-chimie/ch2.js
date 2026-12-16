@@ -41,7 +41,7 @@ const SEPARATION_QUIZ = [
   { kind: 'mcq', prompt: 'On laisse reposer de l\'eau boueuse : la terre tombe au fond. Comment s\'appelle cette méthode ?', choices: ['La décantation', 'La filtration', 'La distillation', 'L\'évaporation'], answer: 0,
     explain: 'Laisser reposer pour que les particules les plus lourdes se déposent au fond, c\'est la <b>décantation</b>.' },
   { kind: 'mcq', prompt: 'Après une décantation, l\'eau est encore un peu trouble. Que faire pour retirer les petites particules ?', choices: ['Une filtration', 'Une évaporation', 'Ajouter du sel', 'Agiter fort'], answer: 0,
-    explain: 'La <b>filtration</b> (entonnoir + papier filtre) retient les petites particules solides non dissoutes.' },
+    explain: 'La <b>filtration</b> retient les particules solides trop grosses pour passer par les pores du filtre.' },
   { kind: 'mcq', prompt: 'Lors d\'une filtration, comment s\'appelle le liquide qui passe à travers le filtre ?', choices: ['Le filtrat', 'Le résidu', 'Le distillat', 'Le soluté'], answer: 0,
     explain: 'Le liquide récupéré sous le filtre est le <b>filtrat</b> ; ce qui reste dans le filtre est le <b>résidu</b>.' },
   { kind: 'mcq', prompt: 'Lors d\'une filtration, ce qui reste <b>dans</b> le papier filtre s\'appelle…', choices: ['Le résidu', 'Le filtrat', 'Le solvant', 'Le distillat'], answer: 0,
@@ -63,7 +63,7 @@ const SEPARATION_QUIZ = [
 ];
 
 const SEQUENCES = [
-  { title: 'Rendre limpide une eau boueuse', steps: ['Laisser reposer l\'eau boueuse', 'Les particules lourdes se déposent au fond (décantation)', 'Verser doucement le liquide dans un entonnoir muni d\'un filtre', 'Récupérer le filtrat limpide dans un bécher'],
+  { title: 'Séparer des particules d’une eau boueuse', steps: ['Laisser reposer l\'eau boueuse', 'Une partie des particules se dépose au fond (décantation)', 'Verser doucement le liquide dans un entonnoir muni d\'un filtre', 'Récupérer le filtrat dans un bécher'],
     explain: 'D\'abord la <b>décantation</b> (les grosses particules tombent), puis la <b>filtration</b> (les petites sont retenues). Le filtrat est limpide mais pas forcément pur.' },
   { title: 'Obtenir de l\'eau pure par distillation de l\'eau salée', steps: ['Chauffer l\'eau salée dans le ballon', 'L\'eau se vaporise : elle devient vapeur', 'La vapeur monte et entre dans le réfrigérant', 'Refroidie, la vapeur se liquéfie', 'Le distillat (eau pure) coule dans l\'erlenmeyer'],
     explain: 'Distillation = vaporisation puis liquéfaction. Le sel, lui, reste dans le ballon.' },
@@ -100,39 +100,39 @@ const DISTILLATION_SVG = `
 `;
 
 const LAB = [
-  { title: 'du sucre dans de l\'eau', add: '🍬', into: 'On verse du sucre dans un verre d\'eau, puis on agite.', liquid: '#dff9fb', anim: 'dissolve', action: 'Verser et agiter ▶️',
+  { title: 'du sucre dans de l\'eau', add: '🍬', into: 'On verse du sucre dans un verre d\'eau, puis on agite.', liquid: '#dff9fb', anim: 'dissolve', action: 'Verser et agiter',
     observe: 'Le sucre disparaît peu à peu, le liquide reste transparent et a un goût sucré.',
     choices: ['Une dissolution (le sucre est toujours là, invisible)', 'Une transformation chimique', 'Une fusion du sucre', 'Le sucre a disparu pour toujours'], answer: 0,
     explain: 'Le sucre s\'est <b>dissous</b> : il est toujours présent (goût sucré, masse conservée) mais dispersé dans l\'eau. Le sucre est le <b>soluté</b>, l\'eau le <b>solvant</b>, le mélange obtenu la <b>solution</b>. Attention : on ne dit pas que le sucre « fond » !' },
-  { title: 'du vinaigre sur du bicarbonate de soude', add: '🧪', into: 'On verse du vinaigre sur une cuillère de bicarbonate de soude.', liquid: '#ffeaa7', anim: 'bubbles', action: 'Verser le vinaigre ▶️',
+  { title: 'du vinaigre sur du bicarbonate de soude', add: '🧪', into: 'On verse du vinaigre sur une cuillère de bicarbonate de soude.', liquid: '#ffeaa7', anim: 'bubbles', action: 'Verser le vinaigre',
     observe: 'Une effervescence : beaucoup de bulles de gaz apparaissent !',
     choices: ['Une transformation chimique (un gaz nouveau se forme)', 'Une simple dissolution', 'Un changement d\'état', 'Un mélange hétérogène sans transformation'], answer: 0,
     explain: 'Des bulles d\'un gaz qui n\'existait pas avant apparaissent (du dioxyde de carbone) : de <b>nouvelles espèces chimiques</b> se forment, c\'est une <b>transformation chimique</b>.' },
-  { title: 'des glaçons dans un verre chauffé', add: '🧊', into: 'On chauffe doucement un verre contenant des glaçons.', liquid: '#dff9fb', anim: 'melt', action: 'Chauffer ▶️',
+  { title: 'des glaçons dans un verre chauffé', add: '🧊', into: 'On chauffe doucement un verre contenant des glaçons.', liquid: '#dff9fb', anim: 'melt', action: 'Chauffer',
     observe: 'Les glaçons deviennent de l\'eau liquide.',
     choices: ['Un changement d\'état (fusion), pas une transformation chimique', 'Une transformation chimique', 'Une dissolution', 'Une distillation'], answer: 0,
     explain: 'La glace et l\'eau liquide sont la <b>même espèce chimique</b> (l\'eau). C\'est une <b>fusion</b>, un changement d\'état : aucune nouvelle espèce n\'apparaît.' },
-  { title: 'du sable dans de l\'eau', add: '🏖️', into: 'On verse du sable dans l\'eau, on agite, puis on attend.', liquid: '#74b9ff', grain: '#e1b12c', anim: 'settle', action: 'Verser et agiter ▶️',
+  { title: 'du sable dans de l\'eau', add: '🏖️', into: 'On verse du sable dans l\'eau, on agite, puis on attend.', liquid: '#74b9ff', grain: '#e1b12c', anim: 'settle', action: 'Verser et agiter',
     observe: 'L\'eau se trouble, puis le sable se dépose au fond.',
     choices: ['Le sable est insoluble : mélange hétérogène', 'Le sable s\'est dissous', 'Une transformation chimique', 'Une solution saturée de sable'], answer: 0,
     explain: 'Le sable est <b>insoluble</b> dans l\'eau : on le voit toujours. On obtient un mélange <b>hétérogène</b>, et le sable se dépose (décantation).' },
-  { title: 'un comprimé effervescent dans l\'eau', add: '💊', into: 'On laisse tomber un comprimé effervescent dans un verre d\'eau.', liquid: '#dff9fb', anim: 'bubbles', action: 'Lâcher le comprimé ▶️',
+  { title: 'un comprimé effervescent dans l\'eau', add: '💊', into: 'On laisse tomber un comprimé effervescent dans un verre d\'eau.', liquid: '#dff9fb', anim: 'bubbles', action: 'Lâcher le comprimé',
     observe: 'Le comprimé pétille et produit de nombreuses bulles.',
     choices: ['Une transformation chimique (formation d\'un gaz)', 'Une simple dissolution', 'Une fusion', 'Une évaporation'], answer: 0,
     explain: 'Les substances du comprimé réagissent entre elles au contact de l\'eau et forment un <b>gaz nouveau</b> (dioxyde de carbone) : c\'est une transformation chimique.' },
-  { title: 'du sel ajouté encore et encore dans l\'eau', add: '🧂', into: 'On ajoute beaucoup de sel dans un petit verre d\'eau en agitant.', liquid: '#dff9fb', grain: '#fff', anim: 'settle', action: 'Ajouter le sel ▶️',
+  { title: 'du sel ajouté encore et encore dans l\'eau', add: '🧂', into: 'On ajoute beaucoup de sel dans un petit verre d\'eau en agitant.', liquid: '#dff9fb', grain: '#fff', anim: 'settle', action: 'Ajouter le sel',
     observe: 'Au début le sel se dissout, puis il en reste au fond même en agitant.',
     choices: ['La solution est saturée', 'Le sel est devenu insoluble par magie', 'Une transformation chimique', 'L\'eau s\'est évaporée'], answer: 0,
     explain: 'Une quantité d\'eau ne peut dissoudre qu\'une quantité limitée de sel. Quand le sel ne se dissout plus, la solution est <b>saturée</b>.' },
-  { title: 'du vinaigre sur de la craie (calcaire)', add: '🪨', into: 'On verse du vinaigre sur un morceau de craie.', liquid: '#ffeaa7', anim: 'bubbles', action: 'Verser le vinaigre ▶️',
+  { title: 'du vinaigre sur de la craie (calcaire)', add: '🪨', into: 'On verse du vinaigre sur un morceau de craie calcaire.', liquid: '#ffeaa7', anim: 'bubbles', action: 'Verser le vinaigre',
     observe: 'Des bulles se forment à la surface de la craie, qui s\'use peu à peu.',
     choices: ['Une transformation chimique', 'Une dissolution simple', 'Une fusion de la craie', 'Une filtration'], answer: 0,
     explain: 'Le vinaigre réagit avec le calcaire et produit un gaz (dioxyde de carbone) : nouvelles espèces chimiques → <b>transformation chimique</b>. C\'est pour ça que le vinaigre détartre !' },
-  { title: 'du sirop de grenadine dans l\'eau', add: '🍒', into: 'On verse du sirop de grenadine dans l\'eau et on mélange.', liquid: '#dff9fb', anim: 'color', action: 'Verser et mélanger ▶️',
+  { title: 'du sirop de grenadine dans l\'eau', add: '🍒', into: 'On verse du sirop de grenadine dans l\'eau et on mélange.', liquid: '#dff9fb', anim: 'color', action: 'Verser et mélanger',
     observe: 'Toute l\'eau devient rose, de façon uniforme.',
     choices: ['Un mélange homogène, sans nouvelle espèce', 'Une transformation chimique car la couleur change', 'Un mélange hétérogène', 'Une distillation'], answer: 0,
     explain: 'La couleur vient simplement du sirop qui se répartit dans l\'eau : c\'est un <b>mélange homogène</b>. Un changement de couleur n\'est pas toujours une transformation chimique : il faut que de nouvelles espèces se forment.' },
-  { title: 'une bougie qu\'on allume', add: '🕯️', into: 'On allume la mèche d\'une bougie.', liquid: '#ffffff', anim: 'flame', action: 'Allumer ▶️',
+  { title: 'une bougie qu\'on allume', add: '🕯️', into: 'On allume la mèche d\'une bougie.', liquid: '#ffffff', anim: 'flame', action: 'Allumer',
     observe: 'Une flamme apparaît ; la cire est consommée et la bougie raccourcit.',
     choices: ['Une combustion : transformation chimique', 'Une simple fusion de la cire', 'Une dissolution', 'Un mélange homogène'], answer: 0,
     explain: 'La <b>combustion</b> de la cire avec le dioxygène de l\'air produit de nouvelles espèces (dioxyde de carbone et eau) : c\'est une transformation chimique. (La cire qui fond autour de la mèche, elle, est un changement d\'état.)' },
@@ -140,9 +140,9 @@ const LAB = [
 
 const CATCH_ITEMS = [
   { label: '🔥 Du bois qui brûle', good: true, explain: 'Combustion : de nouvelles espèces se forment (dioxyde de carbone, eau, cendres).' },
-  { label: '🔩 Un clou qui rouille', good: true, explain: 'La rouille est une nouvelle espèce chimique formée à partir du fer, du dioxygène et de l\'eau.' },
+  { label: '🔩 Un clou qui rouille', good: true, explain: 'Le fer réagit en présence de dioxygène et d\'eau : il se forme de nouvelles substances qui constituent la rouille.' },
   { label: '🫧 Vinaigre + bicarbonate', good: true, explain: 'Effervescence : un nouveau gaz (dioxyde de carbone) se forme.' },
-  { label: '🍳 Un œuf qui cuit', good: true, explain: 'La cuisson transforme les substances de l\'œuf de façon irréversible : transformation chimique.' },
+  { label: '🕯️ La cire d’une bougie qui brûle', good: true, explain: 'Quand la cire brûle, elle réagit avec le dioxygène. De nouvelles substances se forment, dont du dioxyde de carbone.' },
   { label: '🍞 Du pain grillé qui noircit', good: true, explain: 'Le pain qui brunit puis noircit forme de nouvelles substances : transformation chimique.' },
   { label: '💊 Comprimé effervescent dans l\'eau', good: true, explain: 'Les constituants du comprimé réagissent et forment un gaz : transformation chimique.' },
   { label: '🔥 Une allumette qui brûle', good: true, explain: 'Combustion : transformation chimique.' },
@@ -202,19 +202,19 @@ export default {
   short: 'Ch. 2',
   lessons: [
     {
-      id: 'pc2-tri', title: 'Le grand tri des mélanges', icon: '🗂️', engine: 'sort', topic: 'Corps pur et mélanges',
+      id: 'pc2-tri', title: 'Le grand tri des mélanges', icon: 'chapters', engine: 'sort', topic: 'Corps pur et mélanges',
       params: { bins: BINS, items: MIXES, perRound: 8, prompt: 'Corps pur, mélange homogène ou hétérogène ? Range chaque carte !' },
     },
     {
-      id: 'pc2-sep', title: 'Méthodes de séparation', icon: '⚗️', engine: 'quiz', topic: 'Séparer les constituants d\'un mélange',
+      id: 'pc2-sep', title: 'Méthodes de séparation', icon: 'flask', engine: 'quiz', topic: 'Séparer les constituants d\'un mélange',
       params: { questions: SEPARATION_QUIZ, count: 7 },
     },
     {
-      id: 'pc2-order', title: 'Les étapes dans l\'ordre', icon: '🪜', engine: 'order', topic: 'Séparer les constituants d\'un mélange',
+      id: 'pc2-order', title: 'Les étapes dans l\'ordre', icon: 'chapters', engine: 'order', topic: 'Séparer les constituants d\'un mélange',
       params: { sequences: SEQUENCES, count: 3 },
     },
     {
-      id: 'pc2-distill', title: 'Schéma de la distillation', icon: '🔥', engine: 'diagram', topic: 'Distillation',
+      id: 'pc2-distill', title: 'Schéma de la distillation', icon: 'flame', engine: 'diagram', topic: 'Distillation',
       params: {
         title: 'Légende le montage de distillation',
         viewBox: '0 50 520 290',
@@ -233,19 +233,19 @@ export default {
       },
     },
     {
-      id: 'pc2-lab', title: 'Labo : que se passe-t-il ?', icon: '🔬', engine: 'lab', topic: 'Dissolution et transformation chimique',
+      id: 'pc2-lab', title: 'Labo : que se passe-t-il ?', icon: 'flask', engine: 'lab', topic: 'Dissolution et transformation chimique',
       params: { experiments: LAB, count: 5 },
     },
     {
-      id: 'pc2-catch', title: 'Pluie de transformations', icon: '🧺', engine: 'catch', topic: 'Transformation chimique ou non ?',
+      id: 'pc2-catch', title: 'Pluie de transformations', icon: 'basket', engine: 'catch', topic: 'Transformation chimique ou non ?',
       params: { goal: 'Attrape uniquement les <b>transformations chimiques</b> (de nouvelles espèces se forment) !', items: CATCH_ITEMS, count: 14, yes: 'Transformation chimique', no: 'Pas de nouvelle espèce (dissolution, mélange, changement d\'état…)' },
     },
     {
-      id: 'pc2-dissol', title: 'Le dico de la dissolution', icon: '🥄', engine: 'quiz', topic: 'Dissolution',
+      id: 'pc2-dissol', title: 'Le dico de la dissolution', icon: 'flask', engine: 'quiz', topic: 'Dissolution',
       params: { questions: DISSOLUTION_QUIZ, generate: massQuestion, generateRatio: 0.3, count: 8 },
     },
     {
-      id: 'pc2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Mélanges et transformations (révision)', boss: true,
+      id: 'pc2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Mélanges et transformations (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: BINS, items: MIXES, perRound: 4 } },

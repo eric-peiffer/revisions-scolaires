@@ -3,7 +3,7 @@
 
 /* ---------- 1. Sources d'énergie ---------- */
 const SOURCE_BINS = [
-  { id: 'renouv', label: 'Renouvelable', icon: '♻️', desc: 'ne s\'épuise pas à l\'échelle d\'une vie humaine' },
+  { id: 'renouv', label: 'Renouvelable', icon: '♻️', desc: 'se renouvelle naturellement à l\'échelle humaine' },
   { id: 'non', label: 'Non renouvelable', icon: '⛽', desc: 'stock limité, qui s\'épuise' },
 ];
 
@@ -11,7 +11,7 @@ const SOURCES = [
   { label: 'Le Soleil (énergie solaire)', icon: '☀️', bin: 'renouv', explain: 'Le Soleil brille chaque jour, pour encore des milliards d\'années : source <b>renouvelable</b>.' },
   { label: 'Le vent (énergie éolienne)', icon: '🌬️', bin: 'renouv', explain: 'Le vent souffle encore et encore : source <b>renouvelable</b>.' },
   { label: 'L\'eau d\'une rivière ou d\'un barrage (hydraulique)', icon: '🏞️', bin: 'renouv', explain: 'La pluie remplit sans cesse les rivières : source <b>renouvelable</b>.' },
-  { label: 'Les marées', icon: '🌊', bin: 'renouv', explain: 'Le mouvement régulier des marées, causé par la Lune, recommence sans cesse : source <b>renouvelable</b>.' },
+  { label: 'Les marées', icon: '🌊', bin: 'renouv', explain: 'Les marées se répètent sous l\'influence de la Lune et du Soleil : c\'est une source <b>renouvelable</b>.' },
   { label: 'Le bois des forêts (biomasse)', icon: '🪵', bin: 'renouv', explain: 'Les arbres repoussent : si on ne coupe pas plus de bois que la forêt n\'en produit, le bois est une source <b>renouvelable</b> (la biomasse).' },
   { label: 'La chaleur du sous-sol (géothermie)', icon: '🌋', bin: 'renouv', explain: 'L\'intérieur de la Terre est chaud en permanence : la géothermie est <b>renouvelable</b>.' },
   { label: 'Les déchets végétaux qui donnent du biogaz', icon: '🌾', bin: 'renouv', explain: 'Les déchets de plantes et d\'animaux se renouvellent chaque année : biomasse, <b>renouvelable</b>.' },
@@ -19,7 +19,7 @@ const SOURCES = [
   { label: 'Le pétrole', icon: '🛢️', bin: 'non', explain: 'Le pétrole a mis des millions d\'années à se former : quand on l\'utilise, il ne se reforme pas à notre échelle. <b>Non renouvelable</b>.' },
   { label: 'Le charbon', icon: '⚫', bin: 'non', explain: 'Le charbon vient de plantes enfouies il y a des millions d\'années : stock limité, <b>non renouvelable</b>.' },
   { label: 'Le gaz naturel', icon: '🔥', bin: 'non', explain: 'Comme le pétrole, il s\'est formé très lentement sous terre : <b>non renouvelable</b>.' },
-  { label: 'L\'uranium (centrales nucléaires)', icon: '☢️', bin: 'non', explain: 'L\'uranium est un minerai extrait du sol en quantité limitée : <b>non renouvelable</b>.' },
+  { label: 'L\'uranium (centrales nucléaires)', icon: '☢️', bin: 'non', explain: 'L\'uranium est un élément extrait de minerais. Le stock exploitable est limité : c\'est une source <b>non renouvelable</b>.' },
   { label: 'L\'essence', icon: '⛽', bin: 'non', explain: 'L\'essence est fabriquée à partir du pétrole : <b>non renouvelable</b>.' },
   { label: 'Le gazole (diesel)', icon: '🚚', bin: 'non', explain: 'Le gazole vient aussi du pétrole : <b>non renouvelable</b>.' },
   { label: 'Le fioul de la chaudière', icon: '🏠', bin: 'non', explain: 'Le fioul est tiré du pétrole : <b>non renouvelable</b>.' },
@@ -57,7 +57,11 @@ const FORMS_QUIZ = [
   { kind: 'mcq', prompt: 'Une lampe à DEL chauffe beaucoup moins qu\'une vieille ampoule à filament. Pour la même lumière, elle…', choices: ['consomme moins d\'énergie électrique', 'consomme plus d\'énergie électrique', 'ne consomme pas d\'énergie', 'produit de l\'énergie'], answer: 0,
     explain: 'Moins d\'énergie part en chaleur inutile : la DEL est plus <b>économe</b>.' },
   { kind: 'mcq', prompt: 'Lors d\'une conversion, l\'énergie…', choices: ['change de forme mais ne disparaît pas', 'disparaît complètement', 'est créée à partir de rien', 'reste toujours sous la même forme'], answer: 0,
-    explain: 'L\'énergie ne se crée pas et ne disparaît pas : elle se <b>convertit</b> d\'une forme à une autre (souvent avec un peu de chaleur « perdue »).' },
+    explain: 'L\'énergie ne se crée pas et ne disparaît pas : elle change de forme ou est transférée. Une partie peut être dissipée sous forme de chaleur dans l\'environnement.' },
+  { kind: 'mcq', prompt: 'Quelle énergie de l\'eau retenue en hauteur dans un barrage peut être convertie quand elle descend ?', choices: ['L\'énergie de pesanteur', 'L\'énergie lumineuse', 'L\'énergie nucléaire', 'L\'énergie électrique'], answer: 0,
+    explain: 'L\'eau retenue en hauteur possède de l\'<b>énergie de pesanteur</b>. Une partie se convertit en énergie de mouvement quand elle descend.' },
+  { kind: 'mcq', prompt: 'Quelle forme d\'énergie est libérée par les noyaux d\'uranium dans un réacteur ?', choices: ['Nucléaire', 'Lumineuse', 'Électrique', 'De pesanteur'], answer: 0,
+    explain: 'L\'énergie issue de transformations des noyaux des atomes est appelée <b>énergie nucléaire</b>.' },
   { kind: 'mcq', prompt: 'Un chauffe-eau solaire, sur un toit, convertit l\'énergie…', choices: ['lumineuse en énergie thermique', 'thermique en énergie électrique', 'électrique en énergie lumineuse', 'chimique en énergie lumineuse'], answer: 0,
     explain: 'Il capte la <b>lumière</b> du Soleil pour <b>chauffer</b> l\'eau : lumineuse → thermique.' },
 ];
@@ -142,11 +146,11 @@ export default {
   short: 'Ch. 5',
   lessons: [
     {
-      id: 'pc5-sources', title: 'Sources d\'énergie', icon: '☀️', engine: 'sort', topic: 'Sources d\'énergie',
+      id: 'pc5-sources', title: 'Sources d\'énergie', icon: 'flame', engine: 'sort', topic: 'Sources d\'énergie',
       params: { bins: SOURCE_BINS, items: SOURCES, perRound: 8, prompt: 'Source d\'énergie renouvelable ou non renouvelable ? Range chaque carte !' },
     },
     {
-      id: 'pc5-formes', title: 'Formes et convertisseurs', icon: '🔄', engine: 'mix', topic: 'Formes d\'énergie et conversions',
+      id: 'pc5-formes', title: 'Formes et convertisseurs', icon: 'review', engine: 'mix', topic: 'Formes d\'énergie et conversions',
       params: {
         parts: [
           { engine: 'memory', params: { pairs: CONVERTER_PAIRS, perGame: 5, prompt: 'Associe chaque convertisseur à sa conversion d\'énergie !' } },
@@ -155,7 +159,7 @@ export default {
       },
     },
     {
-      id: 'pc5-chaine', title: 'Chaînes d\'énergie', icon: '⛓️', engine: 'mix', topic: 'Chaînes d\'énergie',
+      id: 'pc5-chaine', title: 'Chaînes d\'énergie', icon: 'settings', engine: 'mix', topic: 'Chaînes d\'énergie',
       params: {
         parts: [
           { engine: 'order', params: { sequences: CHAINS, count: 2 } },
@@ -164,11 +168,11 @@ export default {
       },
     },
     {
-      id: 'pc5-eco', title: 'Chasse au gaspillage', icon: '🌍', engine: 'catch', topic: 'Économiser l\'énergie',
+      id: 'pc5-eco', title: 'Chasse au gaspillage', icon: 'globe', engine: 'catch', topic: 'Économiser l\'énergie',
       params: { goal: 'Attrape uniquement les gestes qui <b>économisent l\'énergie</b> !', items: ECO_ITEMS, count: 12, yes: 'Économise l\'énergie', no: 'Gaspille l\'énergie' },
     },
     {
-      id: 'pc5-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'L\'énergie (révision)', boss: true,
+      id: 'pc5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'L\'énergie (révision)', boss: true,
       params: {
         parts: [
           { engine: 'sort', params: { bins: SOURCE_BINS, items: SOURCES, perRound: 4 } },

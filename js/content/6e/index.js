@@ -43,6 +43,14 @@ import enCh2 from './anglais/ch2.js';
 import enCh3 from './anglais/ch3.js';
 import enCh4 from './anglais/ch4.js';
 import enCh5 from './anglais/ch5.js';
+import technoCh1 from './technologie/ch1.js';
+import technoCh2 from './technologie/ch2.js';
+import technoCh3 from './technologie/ch3.js';
+import musiqueCh1 from './education-musicale/ch1.js';
+import musiqueCh2 from './education-musicale/ch2.js';
+import artsCh1 from './arts-plastiques/ch1.js';
+import artsCh2 from './arts-plastiques/ch2.js';
+import artsCh3 from './arts-plastiques/ch3.js';
 
 // Chapters without lessons yet are hidden.
 const ready = (chapters) => chapters.filter((c) => c.lessons.length);
@@ -51,7 +59,7 @@ const SUBJECTS = [
   {
     id: 'maths',
     name: 'Mathématiques',
-    icon: '🧮',
+    icon: 'calculator',
     color: '#0984e3',
     colorDark: '#0761a8',
     chapters: ready([mathsCh1, mathsCh2, mathsCh3, mathsCh4, mathsCh5, mathsCh6, mathsCh7, mathsCh8, mathsCh9]),
@@ -59,7 +67,7 @@ const SUBJECTS = [
   {
     id: 'pc',
     name: 'Physique-chimie',
-    icon: '⚗️',
+    icon: 'flask',
     color: '#00a884',
     colorDark: '#007a60',
     chapters: ready([pcCh1, pcCh2, pcCh3, pcCh4, pcCh5, pcCh6]),
@@ -67,9 +75,9 @@ const SUBJECTS = [
   {
     id: 'svt',
     name: 'SVT',
-    icon: '🌱',
+    icon: 'leaf',
     color: '#6ab04c',
-    colorDark: '#47802d',
+    colorDark: '#3c7026',
     chapters: ready([svtCh1, svtCh2, svtCh3, svtCh4, svtCh5]),
   },
   {
@@ -77,7 +85,7 @@ const SUBJECTS = [
     // « Hist. », « Géo. », « EMC » (see docs/programme-6e.md).
     id: 'hgemc',
     name: 'Histoire-Géo-EMC',
-    icon: '🏛️',
+    icon: 'landmark',
     color: '#d35400',
     colorDark: '#a04000',
     chapters: ready([hgH1, hgH2, hgH3, hgG1, hgG2, hgG3, hgG4, hgEmc1, hgEmc2, hgEmc3]),
@@ -85,7 +93,7 @@ const SUBJECTS = [
   {
     id: 'francais',
     name: 'Français',
-    icon: '📖',
+    icon: 'book',
     color: '#e84393',
     colorDark: '#b0306f',
     chapters: ready([frCh1, frCh2, frCh3, frCh4, frCh5, frCh6]),
@@ -93,10 +101,34 @@ const SUBJECTS = [
   {
     id: 'anglais',
     name: 'Anglais',
-    icon: '🇬🇧',
+    icon: 'chat',
     color: '#3c40c6',
     colorDark: '#2a2d8f',
     chapters: ready([enCh1, enCh2, enCh3, enCh4, enCh5]),
+  },
+  {
+    id: 'technologie',
+    name: 'Technologie',
+    icon: 'settings',
+    color: '#356074',
+    colorDark: '#244353',
+    chapters: ready([technoCh1, technoCh2, technoCh3]),
+  },
+  {
+    id: 'education-musicale',
+    name: 'Éducation musicale',
+    icon: 'music',
+    color: '#7c4484',
+    colorDark: '#57305e',
+    chapters: ready([musiqueCh1, musiqueCh2]),
+  },
+  {
+    id: 'arts-plastiques',
+    name: 'Arts plastiques',
+    icon: 'shapes',
+    color: '#a24236',
+    colorDark: '#7a3028',
+    chapters: ready([artsCh1, artsCh2, artsCh3]),
   },
 ];
 

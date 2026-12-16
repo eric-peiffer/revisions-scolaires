@@ -1,0 +1,303 @@
+:root {
+  color-scheme: light;
+  --game-surface: #fff;
+  --game-surface-alt: #f3f1fa;
+  --game-text: #262238;
+  --game-muted: #595268;
+  --game-border: #7d748c;
+  --game-accent: #4f35aa;
+  --game-accent-bg: #eee8ff;
+  --game-ok: #075d48;
+  --game-ok-bg: #def8ee;
+  --game-bad: #96362a;
+  --game-bad-bg: #ffebe6;
+  --game-warn: #744600;
+  --game-warn-bg: #fff1c8;
+  --game-info: #165783;
+  --game-info-bg: #e8f5ff;
+  --game-action: #553bb5;
+  --game-action-ok: #08684e;
+  --game-action-bad: #a53d33;
+  --game-action-info: #165f92;
+  --game-paper: #fff;
+  --game-paper-ink: #262238;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --game-surface: #211e31;
+    --game-surface-alt: #302a43;
+    --game-text: #f8f5ff;
+    --game-muted: #cdc4dd;
+    --game-border: #9b8eaf;
+    --game-accent: #d6c9ff;
+    --game-accent-bg: #3e315d;
+    --game-ok: #8ee8c7;
+    --game-ok-bg: #164438;
+    --game-bad: #ffb6a8;
+    --game-bad-bg: #522c31;
+    --game-warn: #ffd788;
+    --game-warn-bg: #493517;
+    --game-info: #a4daff;
+    --game-info-bg: #223b53;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --game-surface: #211e31;
+  --game-surface-alt: #302a43;
+  --game-text: #f8f5ff;
+  --game-muted: #cdc4dd;
+  --game-border: #9b8eaf;
+  --game-accent: #d6c9ff;
+  --game-accent-bg: #3e315d;
+  --game-ok: #8ee8c7;
+  --game-ok-bg: #164438;
+  --game-bad: #ffb6a8;
+  --game-bad-bg: #522c31;
+  --game-warn: #ffd788;
+  --game-warn-bg: #493517;
+  --game-info: #a4daff;
+  --game-info-bg: #223b53;
+}
+
+/* Lesson, review and exam exercises share the stage. Feedback and keypad sit outside it. */
+:is(.stage, .lesson-end, .feedback, .keypad, .loupio-gallery) {
+  --ink: var(--game-text);
+  --muted: var(--game-muted);
+  --primary: var(--game-accent);
+  --primary-d: var(--game-accent);
+  color: var(--game-text);
+}
+
+.stage .panel,
+.lesson-end .bubble,
+.loupio-gallery,
+.stat-card {
+  background: var(--game-surface);
+  color: var(--game-text);
+}
+
+.game-head h2, .lesson-title, .end-title {
+  color: var(--game-text);
+  text-shadow: none;
+}
+
+.game-head .progress,
+.timer {
+  background: var(--game-surface-alt);
+  box-shadow: inset 0 0 0 1px var(--game-border);
+}
+
+.game-head .progress > div { background: var(--game-ok); }
+.timer > div { background: var(--game-bad); }
+
+.game-head .pill,
+.retry-pill,
+.lesson-title .combo {
+  background: var(--game-surface);
+  color: var(--game-text);
+}
+
+.lesson-title .combo.hot, .streak-up, .mastery-banner {
+  background: var(--game-warn-bg);
+  color: var(--game-warn);
+}
+
+:is(.stage, .lesson-end, .feedback) .btn {
+  background: var(--game-action);
+  color: #fff;
+  border: 2px solid var(--game-border);
+}
+
+:is(.stage, .lesson-end, .feedback) .btn.secondary {
+  background: var(--game-surface-alt);
+  color: var(--game-text);
+  box-shadow: 0 4px 0 var(--game-border);
+}
+
+:is(.stage, .feedback) .btn.ok, .keypad .kp-ok {
+  background: var(--game-action-ok);
+  color: #fff;
+}
+
+.feedback .btn.danger { background: var(--game-action-bad); }
+.stage .say-btn { background: var(--game-action-info); }
+.stage .panel .btn.check:disabled {
+  background: var(--game-surface-alt);
+  color: var(--game-muted);
+  opacity: 1;
+}
+
+:is(.stage, .lesson-end, .feedback, .keypad) :is(button, input:not([type='hidden']), select, summary):focus-visible {
+  outline: 2px solid var(--game-accent);
+  outline-offset: 3px;
+}
+
+.choice, .dcard, .tg-word, .bd-tok {
+  background: var(--game-surface);
+  color: var(--game-text);
+  border-color: var(--game-border);
+  box-shadow: 0 3px 0 var(--game-border);
+}
+
+.choice:hover { border-color: var(--game-accent); }
+.choice:active:not(:disabled) { box-shadow: 0 1px 0 var(--game-border); }
+
+input:is(.num, .txt), .posed input.d, .label-row select {
+  background: var(--game-surface);
+  color: var(--game-text);
+  border-color: var(--game-border);
+}
+
+input:is(.num, .txt)::placeholder { color: var(--game-muted); opacity: 1; }
+input:is(.num, .txt):focus, .posed input.d:focus { border-color: var(--game-accent); }
+
+.choice.chosen, input.num.chosen, .posed input.d:focus,
+.bin:is(.over, .target-ready), .order-slot.over, .bd-line .bd-tok {
+  background: var(--game-accent-bg);
+  border-color: var(--game-accent);
+  color: var(--game-accent);
+}
+
+.bin, .order-slot, .bd-line, .step-box, .pick, .corr {
+  background: var(--game-surface-alt);
+  color: var(--game-text);
+  border-color: var(--game-border);
+}
+
+.pr-btns .btn.secondary, .accent-bar .acc, .keypad button {
+  background: var(--game-surface);
+  color: var(--game-text);
+  box-shadow: 0 3px 0 var(--game-border);
+}
+
+.keypad { background: var(--game-surface-alt); }
+.keypad button:active { box-shadow: 0 1px 0 var(--game-border); }
+.keypad .kp-comma { color: var(--game-bad); }
+.keypad .kp-ok { border: 2px solid var(--game-border); box-shadow: 0 3px 0 #064d3b; }
+.keypad .kp-back { background: var(--game-warn-bg); color: var(--game-warn); }
+
+.order-slot::before, .label-row .num { background: var(--game-action); }
+.tok.op {
+  background: var(--game-accent-bg);
+  color: var(--game-accent);
+  border-color: var(--game-accent);
+  box-shadow: 0 3px 0 var(--game-accent);
+}
+.tok.op:hover:not(.sel, .bad-pick) { background: var(--game-action); color: #fff; }
+.tok.paren, .posed .cell.comma::after, .potence .cell.comma::after,
+.gtable td.unit::after, .posed input.carry { color: var(--game-bad); }
+.posed input.carry { border-color: var(--game-bad); }
+.posed .cell.shift, .potence .cell.shift, .gtable td.zero, .gtable td.unit.zero { color: var(--game-muted); }
+.gtable td { background: var(--game-surface); border-color: var(--game-border); }
+.gtable td.unit, .potence .cell.hl, .tok.sel, .partial, .dcard.selected, .tg-word.on {
+  color: var(--game-warn);
+  background: var(--game-warn-bg);
+  border-color: var(--game-warn);
+}
+
+.mcard .front { background: var(--game-surface); color: var(--game-text); }
+.mcard .back {
+  background: repeating-linear-gradient(45deg, #553bb5 0 10px, #664ccd 10px 20px);
+  color: #fff;
+}
+
+.choice.right, input:is(.num, .txt).right, .posed input.d.right, .label-row select.right,
+.tg-word.right, .bd-line.right, .dcard.placed-ok, .mcard.done .front, .faller.f-ok,
+.feedback.ok {
+  background: var(--game-ok-bg);
+  color: var(--game-ok);
+  border-color: var(--game-ok);
+}
+
+.choice.wrong, input:is(.num, .txt).wrong, .posed input.d.wrong, .label-row select.wrong,
+.tg-word.wrong, .bd-line.wrong, .dcard.placed-bad, .tok.bad-pick, .faller.f-bad,
+.feedback.bad {
+  background: var(--game-bad-bg);
+  color: var(--game-bad);
+  border-color: var(--game-bad);
+}
+
+.dcard.placed-ok { box-shadow: 0 3px 0 var(--game-ok); }
+.dcard.placed-bad { box-shadow: 0 3px 0 var(--game-bad); }
+.tg-word.missed { border-color: var(--game-ok); }
+.conj-fix, .final-num, .feedback.ok .title, .corr.ok summary { color: var(--game-ok); }
+.feedback.bad .title, .corr.bad summary { color: var(--game-bad); }
+.feedback .explain b { color: inherit; }
+.explain ul.recap li, .revise-list li, .loupio-gallery .lg-row { border-color: var(--game-border); }
+.score20 { color: var(--game-accent); }
+
+.stat-card.xp { border-color: var(--game-warn); }
+.stat-card.xp .lbl { background: var(--game-warn-bg); color: var(--game-warn); }
+.stat-card.acc { border-color: var(--game-ok); }
+.stat-card.acc .lbl { background: var(--game-ok-bg); color: var(--game-ok); }
+.stat-card.time { border-color: var(--game-info); }
+.stat-card.time .lbl { background: var(--game-info-bg); color: var(--game-info); }
+.stat-card.combo-c { border-color: var(--game-bad); }
+.stat-card.combo-c .lbl { background: var(--game-bad-bg); color: var(--game-bad); }
+
+.fr-event, .listen-box .said, .loupio-gallery .lg-live {
+  background: var(--game-accent-bg);
+  color: var(--game-accent);
+}
+
+.doc { background: var(--game-warn-bg); border-color: var(--game-warn); color: var(--game-text); }
+.doc-source { color: var(--game-warn); }
+.scenario { background: var(--game-info-bg); border-color: var(--game-info); color: var(--game-text); }
+.nest-box.d0 { background: var(--game-ok-bg); border-color: var(--game-ok); }
+.nest-box.d1 { background: var(--game-info-bg); border-color: var(--game-info); }
+.nest-box.d2 { background: var(--game-bad-bg); border-color: var(--game-bad); }
+.nest-box.d3 { background: var(--game-accent-bg); border-color: var(--game-accent); }
+.nest-box:is(.over, .target-ready) { box-shadow: inset 0 0 0 3px var(--game-warn); }
+
+.sky, .catch-area { background: linear-gradient(var(--game-info-bg), var(--game-surface-alt)); }
+.target { color: #1d1020; text-shadow: none; border: 2px solid #633750; }
+.target.reveal { box-shadow: 0 0 0 6px var(--game-ok); }
+.faller { background: var(--game-surface); color: var(--game-text); }
+
+/* Keep textbook drawings and the SGH red/white/black symbols on a fixed light canvas. */
+.nline, .protractor, .sgrid, .diagram, .map, .frise, .fig, .beaker,
+:is(.visual, .corr-body, .explain) svg[aria-label="éprouvette graduée"] {
+  background: var(--game-paper);
+  color: var(--game-paper-ink);
+  border-radius: 14px;
+}
+
+svg:is(.picto, .picto-sm, .picto-lg) {
+  background: var(--game-paper);
+  border-radius: 12%;
+}
+
+.target.miss { filter: none; }
+
+.diagram .spot circle, .frise .fr-mark .dot { fill: var(--game-action); }
+.diagram .spot.filled circle, .frise .fr-mark.right .dot, .map .map-spot.right .dot { fill: var(--game-action-ok); }
+.diagram .spot.wrong circle, .frise .fr-mark.wrong .dot, .map .map-spot.wrong .dot { fill: var(--game-action-bad); }
+.diagram .spot.active circle, .map .map-spot.active .dot { fill: #fdcb6e; }
+.diagram .spot.active text, .map .star { fill: var(--game-paper-ink); }
+.map text[fill="#636e72"] { fill: var(--game-paper-ink); }
+.fig text[fill="#0984e3"] { fill: var(--game-action-info); }
+.fig text[fill="#e17055"] { fill: var(--game-action-bad); }
+
+.ptable { background: var(--game-surface); color: var(--game-text); }
+.ptable th { background: var(--game-surface-alt); }
+.ptable :is(th, td) { border-color: var(--game-border); }
+.blk { color: var(--game-paper-ink); }
+.blk:is(.right, .left) { background: #b69aff; }
+
+.tube { background: var(--game-paper); border-color: #636e72; }
+.tube .layer.empty { color: #595268; }
+.tube .layer.over { background: #eee8ff; }
+.tube .layer .lname { color: var(--game-paper-ink); }
+.scene .hot { color: var(--game-paper-ink); }
+
+/* Loupio's fur, expression and animation are shared by both themes. */
+.mascot .howl-txt, .mascot .zzz {
+  fill: var(--game-text);
+  stroke: var(--game-surface-alt);
+  stroke-width: 1.5px;
+  paint-order: stroke;
+}

@@ -77,7 +77,7 @@ export function genFracLine() {
 /* ---------- quotient, égalités ---------- */
 const DEC_DEN = [2, 4, 5, 10, 20, 25, 50, 100];
 export function genQuotient() {
-  const kind = pick(['toDec', 'toDec', 'quotient', 'hole', 'equal', 'equal', 'mixed']);
+  const kind = pick(['toDec', 'toDec', 'quotient', 'hole', 'equal', 'equal', 'mixed', 'bound']);
   if (kind === 'toDec') {
     const b = pick(DEC_DEN), a = rnd(1, 3 * b);
     if (a % b === 0) return genQuotient();
@@ -104,9 +104,14 @@ export function genQuotient() {
         `On a multiplié le dénominateur par ${k} (${b} × ${k} = ${b * k}) : on multiplie aussi le numérateur par ${k} : ${a} × ${k} = <b>${a * k}</b>.`);
     }
     return mcqOf(T_QUOT, `Quelle fraction est égale à <b>${fr(a, b)}</b> ?`, fr(a * k, b * k), [[a + k, b + k], [a * k, b + k], [a + k, b * k], [b, a], [a * k + 1, b * k]].filter(([n, d], k, all) => n * b !== d * a && all.findIndex(([n2, d2]) => n2 * d === n * d2) === k).map(([n, d]) => fr(n, d)),
-      `On obtient une fraction égale en <b>multipliant</b> (ou divisant) le numérateur ET le dénominateur par le même nombre : ${fr(a, b)} = ${fr(`${a} × ${k}`, `${b} × ${k}`)} = ${fr(a * k, b * k)}. Ajouter le même nombre en haut et en bas ne donne pas, en général, une fraction égale !`);
+      `On obtient une fraction égale en <b>multipliant</b> (ou divisant) le numérateur ET le dénominateur par le même nombre non nul : ${fr(a, b)} = ${fr(`${a} × ${k}`, `${b} × ${k}`)} = ${fr(a * k, b * k)}. Ajouter le même nombre en haut et en bas ne donne pas, en général, une fraction égale !`);
   }
   const b = pick([2, 3, 4, 5]), e = rnd(1, 4), r = rnd(1, b - 1), a = e * b + r;
+  if (kind === 'bound') {
+    return mcqOf(T_QUOT, `Entre quels entiers consécutifs se trouve ${fr(a, b)} ?`, `Entre ${e} et ${e + 1}`,
+      [`Entre ${e - 1} et ${e}`, `Entre ${e + 1} et ${e + 2}`, `Entre ${a} et ${a + 1}`],
+      `${fr(a, b)} = ${e} + ${fr(r, b)}. La partie ${fr(r, b)} vaut moins de 1 et plus de 0 : on dépasse ${e} sans atteindre ${e + 1}.`);
+  }
   return mcqOf(T_QUOT, `Décompose ${fr(a, b)} en un entier + une fraction plus petite que 1.`, `${e} + ${fr(r, b)}`, [`${e + 1} + ${fr(r, b)}`, `${r} + ${fr(e, b)}`, `${e} + ${fr(r + 1, b)}`, `${a} + ${fr(1, b)}`],
     `${a} = ${b} × ${e} + ${r}, donc ${fr(a, b)} = ${fr(b * e, b)} + ${fr(r, b)} = <b>${e} + ${fr(r, b)}</b>.`);
 }
@@ -139,7 +144,7 @@ export function genCompareFrac() {
 
 /* ---------- calculer ---------- */
 export function genCalcFrac() {
-  const kind = pick(['add', 'sub', 'addMult', 'times', 'times']);
+  const kind = pick(['add', 'sub', 'addMult', 'subMult', 'addSimple', 'times', 'times']);
   if (kind === 'add' || kind === 'sub') {
     const b = rnd(3, 12);
     let a = rnd(1, 2 * b), c = rnd(1, 2 * b);
@@ -156,6 +161,20 @@ export function genCalcFrac() {
     return mcqOf(T_CALC, `Calcule : <b>${fr(a, b)} + ${fr(c, d)}</b>`, fr(r, d), [fr(a + c, b + d), fr(a + c, d), fr(r, b), fr(r + 1, d)],
       `On écrit d'abord ${fr(a, b)} avec le dénominateur ${d} : ${fr(a, b)} = ${fr(a * k, d)}. Puis ${fr(a * k, d)} + ${fr(c, d)} = <b>${fr(r, d)}</b>.`);
   }
+  if (kind === 'subMult') {
+    const b = rnd(2, 5), k = rnd(2, 3), d = b * k, a = rnd(1, b);
+    const c = rnd(1, a * k - 1), r = a * k - c;
+    return mcqOf(T_CALC, `Calcule : <b>${fr(a, b)} − ${fr(c, d)}</b>`, fr(r, d), [fr(r + 1, d), fr(a * k + c, d), fr(a * k, d)],
+      `On écrit ${fr(a, b)} = ${fr(a * k, d)}. Les deux fractions sont alors des ${den(d)} : on soustrait leurs numérateurs et on garde ${d}, soit <b>${fr(r, d)}</b>.`);
+  }
+  if (kind === 'addSimple') {
+    return pick([
+      mcqOf(T_CALC, `Calcule : <b>${fr(1, 2)} + ${fr(1, 3)}</b>`, fr(5, 6), [fr(2, 5), fr(2, 6), fr(3, 5)],
+        `On cherche un partage commun : ${fr(1, 2)} = ${fr(3, 6)} et ${fr(1, 3)} = ${fr(2, 6)}. On additionne les sixièmes : <b>${fr(5, 6)}</b>.`),
+      mcqOf(T_CALC, `Calcule : <b>${fr(1, 3)} + ${fr(1, 4)}</b>`, fr(7, 12), [fr(2, 7), fr(2, 12), fr(5, 12)],
+        `Les deux fractions s'écrivent en douzièmes : ${fr(1, 3)} = ${fr(4, 12)} et ${fr(1, 4)} = ${fr(3, 12)}. La somme vaut <b>${fr(7, 12)}</b>.`),
+    ]);
+  }
   const b = rnd(2, 10), a = rnd(1, b + 3), n = rnd(2, 9);
   return mcqOf(T_CALC, `Calcule : <b>${n} × ${fr(a, b)}</b>`, fr(n * a, b), [fr(n * a, n * b), fr(a, n * b), fr(n + a, b), fr(n * a + 1, b)],
     `${n} × ${fr(a, b)}, c'est ${n} fois ${a} ${den(b)}, soit ${n * a} ${den(b)} : on multiplie seulement le <b>numérateur</b> : <b>${fr(n * a, b)}</b>.`);
@@ -167,12 +186,12 @@ export default {
   title: 'Chapitre 2 – Les fractions',
   short: 'Ch. 2',
   lessons: [
-    { id: 'm2-parts', title: 'Partages et fractions', icon: '🍕', engine: 'quiz', topic: T_PART, params: { generate: genParts, count: 8 } },
-    { id: 'm2-droite', title: 'Fractions sur la droite', icon: '📏', engine: 'numberline', topic: T_LINE, params: { generate: genFracLine, count: 6 } },
-    { id: 'm2-quotient', title: 'Fraction quotient', icon: '➗', engine: 'quiz', topic: T_QUOT, params: { generate: genQuotient, count: 8 } },
-    { id: 'm2-compare', title: 'Plus grand, plus petit ?', icon: '⚖️', engine: 'shooter', topic: T_CMP, params: { generate: genCompareFrac, count: 8, seconds: 15 } },
-    { id: 'm2-calcul', title: 'Calculer avec des fractions', icon: '🧮', engine: 'quiz', topic: T_CALC, params: { generate: genCalcFrac, count: 8 } },
-    { id: 'm2-boss', title: 'Défi du chapitre', icon: '🐉', engine: 'mix', topic: 'Les fractions (révision du chapitre 2)', boss: true,
+    { id: 'm2-parts', title: 'Partages et fractions', icon: 'calculator', engine: 'quiz', topic: T_PART, params: { generate: genParts, count: 8 } },
+    { id: 'm2-droite', title: 'Fractions sur la droite', icon: 'ruler', engine: 'numberline', topic: T_LINE, params: { generate: genFracLine, count: 6 } },
+    { id: 'm2-quotient', title: 'Fraction quotient', icon: 'calculator', engine: 'quiz', topic: T_QUOT, params: { generate: genQuotient, count: 8 } },
+    { id: 'm2-compare', title: 'Plus grand, plus petit ?', icon: 'calculator', engine: 'shooter', topic: T_CMP, params: { generate: genCompareFrac, count: 8, seconds: 15 } },
+    { id: 'm2-calcul', title: 'Calculer avec des fractions', icon: 'calculator', engine: 'quiz', topic: T_CALC, params: { generate: genCalcFrac, count: 8 } },
+    { id: 'm2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Les fractions (révision du chapitre 2)', boss: true,
       params: { parts: [
         { engine: 'numberline', params: { generate: genFracLine, count: 2 } },
         { engine: 'shooter', params: { generate: genCompareFrac, count: 3, seconds: 12 } },
