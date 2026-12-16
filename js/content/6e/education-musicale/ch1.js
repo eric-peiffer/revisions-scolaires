@@ -194,6 +194,7 @@ const OEUVRES = [
 
 export default {
   id: '6e-musique-ch1', subject: 'education-musicale', title: 'Chapitre 1 – Écouter, décrire et comparer', short: 'Ch. 1',
+  detail: 'Après avoir écouté deux extraits en classe, choisis celui dont tu reconnais le mieux la pulsation. Marque-la, puis explique quelles différences de timbre ou d’intensité tu entends.',
   lessons: [
     { id: '6e-musique-son', title: 'Les quatre paramètres du son', icon: 'sound', engine: 'sort', topic: 'Paramètres du son',
       params: { ...PARAMETRES, perRound: 6 } },

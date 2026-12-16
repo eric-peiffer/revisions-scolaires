@@ -32,10 +32,10 @@ function divDecimal() {
 
 /* ---------- priorities ---------- */
 const TEMPLATES = [
-  'a + b × c', 'a × b + c', 'A − b × c', 'a × b − c × d', 'a + b × c − d', '(a + b) × c', 'a × (b + c)',
-  'a × (A − b)', '(A − b) × (c + d)', 'A + b ÷ c', 'A ÷ b + c × d', 'A − b + c', 'A ÷ b × c', 'a × b ÷ c',
-  '(a + b) ÷ c', 'A − (b + c)', 'a + (A − b) × c', '(a + b × c) − d', 'a × (b + c × d)', 'A − b − c', '(a × b − c) ÷ d', 'A − (b − c) × d',
+  'a + b × c', 'a × b + c', 'A − b × c', '(a + b) × c', 'a × (b + c)',
+  'a × (A − b)', 'A − (b + c)',
 ];
+const SIMPLE_RULES = 'Les parenthèses indiquent quel calcul faire d’abord. Sans parenthèses, dans ces exemples, fais la multiplication avant l’addition ou la soustraction.';
 export function genPriorities() {
   for (let guard = 0; guard < 2000; guard++) {
     const t = pick(TEMPLATES);
@@ -226,8 +226,8 @@ export default {
       params: { rounds: [divEuclid1, divEuclid1, divEuclid2, divDecimal, divDecimal] },
     },
     {
-      id: 'm6-prio', title: 'Priorités opératoires', icon: 'target', engine: 'priorities', topic: 'Priorités opératoires',
-      params: { generate: genPriorities, count: 5 },
+      id: 'm6-prio', title: 'Parenthèses et calculs simples', icon: 'target', engine: 'priorities', topic: 'Priorités opératoires',
+      params: { generate: genPriorities, count: 5, rules: SIMPLE_RULES },
     },
     {
       id: 'm6-ordre', title: 'Ordre de grandeur', icon: 'target', engine: 'shooter', topic: 'Ordre de grandeur',
@@ -265,5 +265,5 @@ function genPrioQ() {
   const expr = genPriorities();
   const { value, steps } = evaluate(expr);
   return { kind: 'num', topic: 'Priorités opératoires', prompt: `Calcule : <b>${expr}</b>`, answer: value,
-    explain: `${expr}${steps.map((s) => ` = ${s.after}`).join('')}. Parenthèses d'abord, puis × et ÷, puis + et −.` };
+    explain: `${expr}${steps.map((s) => ` = ${s.after}`).join('')}. ${SIMPLE_RULES}` };
 }

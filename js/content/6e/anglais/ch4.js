@@ -183,6 +183,7 @@ export default {
   subject: 'anglais',
   title: 'Unit 4 – Tales and legends',
   short: 'Unit 4',
+  detail: 'Dans les récits, entraîne-toi surtout à reconnaître des formes fréquentes du passé comme went, played, was et were. Les phrases à trous avec was et were sont un entraînement guidé.',
   lessons: [
     {
       id: '6e-en4-legends', title: 'British legends', icon: 'flag', engine: 'mix', topic: 'Légendes britanniques',
@@ -206,8 +207,8 @@ export default {
       id: '6e-en4-past', title: 'Once upon a time: was & were', icon: 'clock', engine: 'mix', topic: 'Was / were et verbes au passé',
       params: {
         parts: [
-          { engine: 'listen', params: { items: PAST_LISTEN, count: 4, lang: 'en-GB', prompt: 'Écoute ce qui s\'est passé et choisis la bonne traduction.' } },
-          { engine: 'dictee', params: { items: PAST_DICTEE, count: 3, lang: 'en-GB', accents: false } },
+          { engine: 'listen', params: { items: PAST_LISTEN, count: 6, lang: 'en-GB', prompt: 'Écoute ce qui s\'est passé et choisis la bonne traduction.' } },
+          { engine: 'dictee', params: { items: PAST_DICTEE, count: 2, lang: 'en-GB', accents: false } },
           { engine: 'quiz', params: { questions: PAST_QUIZ, count: 4 } },
         ],
       },

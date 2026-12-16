@@ -4,11 +4,14 @@ import { state, save, sfx, confetti, mascotSVG, el, parseNum, fmt, floatXP, shuf
 import { addXP, addToReview, grantBadge, checkBadges, refreshTopbar, touchStreak, liveStreak } from './progress.js';
 import { ENGINES } from './engines/index.js';
 import { icon, starsHTML } from './icons.js';
+import { stopSpeech } from './speech.js';
+import { addReadButton, readStage } from './read-aloud.js';
 
 export const HEARTS = 5;
 
 const PRAISE = ['Bravo !', 'Super !', 'Génial !', 'Excellent !', 'Trop fort !', 'Parfait !', 'Bien joué !', 'Yes !'];
 const OOPS = ['Oups !', 'Presque !', 'Pas tout à fait…', 'Aïe, raté !'];
+const GENTLE = ['Prends ton temps.', 'On apprend ensemble.', 'On regarde la réponse ?'];
 
 /** Thrown inside engines to stop a lesson (quit or no hearts left). */
 export class LessonStop extends Error {
@@ -21,12 +24,14 @@ export class LessonStop extends Error {
  *   { kind:'mcq', topic, prompt, visual?, choices:[html], answer:index, explain }
  *   { kind:'num', topic, prompt, visual?, answer:number, unit?, explain }
  */
-export function renderQ(area, q, { reveal = true } = {}) {
+export function renderQ(area, q, { reveal = true, readAloud } = {}) {
   return new Promise((resolve) => {
     area.innerHTML = '';
     const box = el(`<div class="panel pop-in"></div>`);
     if (q.visual) box.appendChild(el(`<div class="center visual">${q.visual}</div>`));
-    box.appendChild(el(`<div class="question">${q.prompt}</div>`));
+    const question = el(`<div class="question">${q.prompt}</div>`);
+    addReadButton(question, readAloud, 'Lire la consigne');
+    box.appendChild(question);
     area.appendChild(box);
     if (q.kind === 'mcq') {
       const order = q.keepOrder ? q.choices.map((c, i) => i) : shuffle(q.choices.map((c, i) => i));
@@ -97,15 +102,19 @@ function revealVisual(fb) {
 let closeFeedback;
 export function dismissFeedback() { closeFeedback?.(); }
 
-export function showFeedback(container, ok, explain, { auto = false, title } = {}) {
+export function showFeedback(container, ok, explain, { auto = false, title, profile } = {}) {
   return new Promise((resolve) => {
-    const t = title || (ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : OOPS[Math.floor(Math.random() * OOPS.length)]);
+    const messages = ok ? PRAISE : profile?.gentleFeedback ? GENTLE : OOPS;
+    const t = title || messages[Math.floor(Math.random() * messages.length)];
     dismissFeedback();
+    if (profile?.readAloud) stopSpeech();
     const fb = el(`<div class="feedback ${ok ? 'ok' : 'bad'}" role="dialog" aria-live="polite">
-      <div class="fb-head">${mascotSVG(ok ? 'happy' : 'sad')}<div class="title">${icon(ok ? 'check' : 'bulb')} ${t}</div></div>
+      <div class="fb-head">${mascotSVG(ok ? 'happy' : profile?.gentleFeedback ? 'think' : 'sad')}<div class="title">${icon(ok ? 'check' : 'bulb')} ${t}</div></div>
       ${explain ? `<div class="explain">${!ok ? `<b>${MASCOT_NAME} t'explique :</b> ` : ''}${explain}</div>` : ''}
-      <button class="btn big fb-continue ${ok ? 'ok' : 'danger'}">Continuer ${icon('arrow')}</button>
+      <button class="btn big fb-continue ${ok ? 'ok' : profile?.gentleFeedback ? 'secondary' : 'danger'}">Continuer ${icon('arrow')}</button>
     </div>`);
+    const explanation = fb.querySelector('.explain');
+    if (explanation) addReadButton(explanation, profile?.readAloud, 'Lire l’explication');
     document.body.appendChild(fb);
     document.body.classList.add('fb-open');
     revealVisual(fb);
@@ -118,6 +127,7 @@ export function showFeedback(container, ok, explain, { auto = false, title } = {
       window.removeEventListener('hashchange', finish);
       fb.remove();
       document.body.classList.remove('fb-open');
+      if (profile?.readAloud) stopSpeech();
       closeFeedback = null;
       resolve();
     };
@@ -142,13 +152,16 @@ const heartsHTML = (n) => `<span class="sr-only">${Math.min(n, HEARTS)} cœurs s
 export async function runLesson(app, lesson, onExit) {
   const engine = ENGINES[lesson.engine];
   if (!engine) throw new Error(`Unknown engine "${lesson.engine}" in lesson ${lesson.id}`);
+  const profile = lesson.chapter?.levelInfo?.profile;
+  const level = lesson.chapter?.levelInfo?.id || state.level;
+  const boss = Boolean(lesson.boss && !profile?.gentleFeedback);
   app.innerHTML = '';
   window.scrollTo(0, 0);
   const screen = el(`<div class="lesson">
     <div class="game-head">
       <button class="icon-btn quit" title="Retour au chapitre" aria-label="Quitter la leçon">${icon('back')}</button>
       <div class="progress"><div></div></div>
-      ${lesson.boss ? `<span class="hearts" title="Vies">${heartsHTML(HEARTS)}</span>` : '<span class="retry-pill" title="Questions ratées, à revoir en fin de leçon" hidden></span>'}
+      ${boss ? `<span class="hearts" title="Vies">${heartsHTML(HEARTS)}</span>` : '<span class="retry-pill" title="Questions ratées, à revoir en fin de leçon" hidden></span>'}
     </div>
     <div class="lesson-title"><h1 class="game-title">${icon(lesson.icon)} ${lesson.title}</h1><span class="combo"></span></div>
     <div class="stage"></div>
@@ -160,7 +173,6 @@ export async function runLesson(app, lesson, onExit) {
   const comboEl = screen.querySelector('.combo');
   const heartsEl = screen.querySelector('.hearts'); // défi only
   const retryEl = screen.querySelector('.retry-pill'); // regular lessons only
-  const boss = Boolean(lesson.boss);
   const retry = []; // missed questions of a regular lesson, asked again at the end
   const bar = screen.querySelector('.progress > div');
 
@@ -168,7 +180,7 @@ export async function runLesson(app, lesson, onExit) {
   let hearts = window.__REV6_TEST_HEARTS || HEARTS; // tests may raise it to play every step
   const t0 = Date.now();
   const expected = lesson.total || engine.defaultTotal?.(lesson.params) || 8;
-  const cleanupFns = [];
+  const cleanupFns = [readStage(stage, profile?.readAloud)];
   const cleanup = () => { cleanupFns.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); };
 
   screen.querySelector('.quit').onclick = () => { stopped = 'quit'; cleanup(); onExit(); };
@@ -188,6 +200,7 @@ export async function runLesson(app, lesson, onExit) {
   const api = {
     stage,
     lesson,
+    profile,
     get stopped() { return stopped; },
     onCleanup(f) { cleanupFns.push(f); },
     /** Throw if the lesson must stop (call between rounds in long engines). */
@@ -212,9 +225,9 @@ export async function runLesson(app, lesson, onExit) {
           hearts = Math.max(0, hearts - 1);
           heartsEl.classList.remove('hit'); void heartsEl.offsetWidth; heartsEl.classList.add('hit');
         }
-        if (!silent) sfx.bad();
+        if (!silent && !profile?.gentleFeedback) sfx.bad();
         if (reviewQ) {
-          addToReview({ ...reviewQ, topic: reviewQ.topic || lesson.topic, lessonId: lesson.id });
+          addToReview({ ...reviewQ, topic: reviewQ.topic || lesson.topic, lessonId: lesson.id, level });
           if (!boss && (reviewQ.kind === 'mcq' || reviewQ.kind === 'num')) retry.push({ ...reviewQ, topic: reviewQ.topic || lesson.topic });
         }
       }
@@ -225,18 +238,18 @@ export async function runLesson(app, lesson, onExit) {
     async answer(ok, explain, reviewQ, opts = {}) {
       api.check();
       api.record(ok, reviewQ, opts);
-      await showFeedback(fbZone, ok, explain, { ...opts, auto: Boolean(opts.timed && ok && !explain) });
+      await showFeedback(fbZone, ok, explain, { ...opts, profile, auto: Boolean(!profile?.gentleFeedback && opts.timed && ok && !explain) });
       if (hearts <= 0 && !stopped) stopped = 'hearts';
       api.check();
     },
     /** Ask a generic question with feedback. Returns ok. */
-    async ask(q) {
+    async ask(q, reviewQ = q) {
       api.check();
       const { ok } = await renderQ(stage, q);
-      await api.answer(ok, q.explain, q, { keep: !ok });
+      await api.answer(ok, q.explain, reviewQ, { keep: !ok });
       return ok;
     },
-    feedback: (ok, explain, opts) => showFeedback(fbZone, ok, explain, opts),
+    feedback: (ok, explain, opts) => showFeedback(fbZone, ok, explain, { ...opts, profile }),
   };
 
   /** Mastery loop: missed questions again, until each one is answered correctly (not counted in stars). */
@@ -245,16 +258,16 @@ export async function runLesson(app, lesson, onExit) {
       api.check();
       const q = retry.shift();
       stage.innerHTML = '';
-      const banner = el(`<div class="mastery-banner">${icon('review')} On revoit ce qui a été raté : réponds juste pour terminer la leçon ! <b>(${retry.length + 1} à revoir)</b></div>`);
+      const banner = el(`<div class="mastery-banner">${icon('review')} ${profile?.gentleFeedback ? 'On réessaie !' : 'On revoit ce qui a été raté : réponds juste pour terminer la leçon !'} <b>(${retry.length + 1} à revoir)</b></div>`);
       const area = el('<div class="mastery"></div>');
       if (TEST_MODE) area.dataset.testAnswer = q.kind === 'num' ? fmt(q.answer) : String(q.answer); // DOM test only
       stage.append(banner, area);
       updateHud();
       const { ok } = await renderQ(area, q);
       api.check();
-      if (ok) sfx.good(); else { sfx.bad(); retry.push(q); }
+      if (ok) sfx.good(); else { if (!profile?.gentleFeedback) sfx.bad(); retry.push(q); }
       updateHud();
-      await showFeedback(fbZone, ok, q.explain);
+      await showFeedback(fbZone, ok, q.explain, { profile });
       api.check();
     }
   };
@@ -292,15 +305,16 @@ function showLessonEnd(app, r, onExit) {
     : stars === 3 ? 'Incroyable, tu maîtrises !' : stars === 2 ? 'Très bien ! Encore un effort pour les 3 étoiles.'
       : stars === 1 ? 'C\'est un bon début, rejoue pour progresser !' : 'Courage ! Relis bien mes explications et réessaie.';
   const mm = Math.floor(r.seconds / 60), ss = String(r.seconds % 60).padStart(2, '0');
+  const profile = lesson.chapter?.levelInfo?.profile;
   app.innerHTML = '';
   const res = el(`<div class="lesson-end">
     <div class="end-mascot">${mascotSVG(outOfHearts ? 'sleep' : stars >= 1 ? 'howl' : 'think')}</div>
-    <h1 class="end-title">${outOfHearts ? 'Défi perdu' : lesson.boss ? 'Défi réussi !' : 'Leçon terminée !'}</h1>
+    <h1 class="end-title">${outOfHearts ? 'Défi perdu' : lesson.boss ? profile?.gentleFeedback ? 'Défi terminé !' : 'Défi réussi !' : 'Leçon terminée !'}</h1>
     <div class="result-stars">${starsHTML(stars)}</div>
     <div class="stat-cards">
       <div class="stat-card xp"><div class="lbl">XP gagnés</div><div class="val">${icon('bolt')} ${r.xpGained + bonus}</div></div>
       <div class="stat-card acc"><div class="lbl">Précision</div><div class="val">${icon('target')} ${Math.round(ratio * 100)} %</div></div>
-      <div class="stat-card time"><div class="lbl">Temps</div><div class="val">${icon('clock')} ${mm}:${ss}</div></div>
+      ${profile?.untimed ? '' : `<div class="stat-card time"><div class="lbl">Temps</div><div class="val">${icon('clock')} ${mm}:${ss}</div></div>`}
       <div class="stat-card combo-c"><div class="lbl">Meilleur combo</div><div class="val">${icon('flame')} ${r.bestCombo}</div></div>
     </div>
     ${streakUp ? `<div class="streak-up">${icon('flame')} Série : <b>${liveStreak()} jour${liveStreak() > 1 ? 's' : ''}</b> d'affilée !</div>` : ''}

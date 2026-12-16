@@ -112,6 +112,7 @@ const works = [
 
 export default {
   id: '6e-arts-representation', subject: 'arts-plastiques', title: 'Représenter et présenter', short: 'Arts 1',
+  detail: 'Dessine un objet, fais une copie puis une petite série en changeant le cadrage. Présente les dessins dans deux ordres différents. Dans chaque ordre, quel dessin regardes-tu d’abord ? Qu’est-ce qui a guidé ton regard ?',
   lessons: [
     { id: '6e-arts-representation-images', title: 'Composer une image', icon: 'shapes', engine: 'quiz', topic: imageTopic,
       params: { questions: images, count: 6 } },

@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 const source = readFileSync(new URL('../service-worker.js', import.meta.url), 'utf8');
 const scope = 'https://example.test/revisions-scolaires/';
 const prefix = `revisions-scolaires:${scope}:`;
-const assetPaths = ['index.html', 'js/app.js', 'manifest.test.webmanifest'];
+const assetPaths = ['index.html', 'js/app.js', 'js/read-aloud.js', 'js/content/ce1/index.js', 'manifest.test.webmanifest'];
 const current = new Map();
 const old = `${prefix}previous`;
 const other = 'revisions-scolaires:https://example.test/other-app/:previous';
@@ -65,6 +65,7 @@ const get = (path, mode, method = 'GET') => dispatch('fetch', { request: { url: 
 assert.equal(await get('?test=1', 'navigate'), `cached ${scope}index.html`);
 assert.equal(await get('index.html?test=1', 'navigate'), `cached ${scope}index.html`);
 assert.equal(await get('js/app.js', 'same-origin'), `cached ${scope}js/app.js`);
+assert.equal(await get('js/content/ce1/index.js', 'same-origin'), `cached ${scope}js/content/ce1/index.js`);
 assert.equal(get('docs/haptique-ios.md', 'navigate'), undefined);
 assert.equal(get('index.html', 'navigate', 'POST'), undefined);
 console.log('✅ PWA : cache complet, mise à jour explicite, navigation hors ligne et isolation du périmètre');

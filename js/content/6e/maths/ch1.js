@@ -3,7 +3,7 @@
 import { rnd, pick, fmt, clean, shuffle, mcqOf, num, fr, enLettres } from './outils.js';
 
 const RANKS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille', 'unités de millions', 'dizaines de millions', 'centaines de millions', 'unités de milliards'];
-const DEC_RANKS = ['dixièmes', 'centièmes', 'millièmes', 'dix-millièmes'];
+const DEC_RANKS = ['dixièmes', 'centièmes', 'millièmes'];
 const T_ENT = 'Les grands nombres';
 const T_DEC = 'Fractions décimales et écriture décimale';
 const T_LINE = 'Droite graduée';
@@ -82,11 +82,12 @@ export function genFracDec() {
       `On place chaque chiffre à son rang, et un <b>0</b> dans les rangs vides : <b>${fmt(x)}</b>.`);
   }
   if (kind === 'digit') {
-    const x = clean(rnd(1, 999) + rnd(1, 9999) / 10000);
-    const r = rnd(0, 3);
-    const d = Math.floor(clean(x * 10 ** (r + 1))) % 10;
+    const thousandths = rnd(1000, 999999);
+    const x = thousandths / 1000;
+    const r = rnd(0, 2);
+    const d = Math.floor(thousandths / 10 ** (2 - r)) % 10;
     return num(T_DEC, `Dans <b>${fmt(x)}</b>, quel est le chiffre des <b>${DEC_RANKS[r]}</b> ?`, d,
-      `Après la virgule : dixièmes, centièmes, millièmes, dix-millièmes. Le chiffre des ${DEC_RANKS[r]} de ${fmt(x)} est <b>${d}</b>.`);
+      `Après la virgule : dixièmes, centièmes, millièmes. Le chiffre des ${DEC_RANKS[r]} de ${fmt(x)} est <b>${d}</b>.`);
   }
   if (kind === 'auto') {
     const [f, v, e] = pick([[fr(1, 10), '0,1', 'un dixième'], [fr(1, 100), '0,01', 'un centième'], [fr(1, 1000), '0,001', 'un millième'],
@@ -151,13 +152,13 @@ export function genArrondi() {
   const kind = pick(['round', 'round', 'frame', 'between']);
   if (kind === 'round') {
     const [p, name] = pick([[1, 'à l\'unité'], [0.1, 'au dixième'], [0.01, 'au centième']]);
-    // exact integer arithmetic in ten-thousandths (no floating-point rounding surprises such as 1,005)
-    const step = Math.round(p * 10000);
+    // Work in whole thousandths to avoid binary rounding at the midpoint.
+    const step = Math.round(p * 1000);
     let N;
-    do { N = rnd(1, 999) * 10000 + rnd(1, 9999); } while (N % step === 0);
-    const x = N / 10000;
+    do { N = rnd(1, 999) * 1000 + rnd(1, 999); } while (N % step === 0);
+    const x = N / 1000;
     const loN = Math.floor(N / step) * step;
-    const lo = loN / 10000, hi = (loN + step) / 10000;
+    const lo = loN / 1000, hi = (loN + step) / 1000;
     const r = N - loN >= step / 2 ? hi : lo;
     return mcqOf(T_CMP, `Arrondi ${name} de <b>${fmt(x)}</b> ?`, fmt(r), [fmt(r === lo ? hi : lo), fmt(clean(Math.floor(x))), fmt(clean(Math.floor(x * 100) / 100)), fmt(clean(Math.round(x * 1000) / 1000)), fmt(clean(r + 10 * p))],
       `${fmt(x)} est entre ${fmt(lo)} et ${fmt(hi)}. On regarde le chiffre juste après : s'il vaut 5 ou plus, on prend ${fmt(hi)}, sinon ${fmt(lo)}. L'arrondi ${name} est <b>${fmt(r)}</b>.`);

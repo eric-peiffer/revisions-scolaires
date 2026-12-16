@@ -182,6 +182,9 @@ const MICRO_LAB = [
 ];
 
 const MICRO_QUIZ = [
+  Q('Un sac isotherme garde un goûter frais plus longtemps. Que fait sa paroi isolante ?',
+    ['Elle ralentit les échanges thermiques avec l’extérieur', 'Elle produit du froid comme un réfrigérateur', 'Elle élimine tous les micro-organismes'],
+    'L’isolant ralentit le réchauffement du goûter. Il ne refroidit pas activement et ne remplace pas un réfrigérateur.'),
   Q('Qu\'est-ce qu\'un micro-organisme ?', ['Un être vivant si petit qu\'on le voit seulement au microscope', 'Un tout petit caillou', 'Une poussière non vivante', 'Un insecte'],
     "Bactéries, levures, moisissures : ce sont des <b>micro-organismes</b>, des êtres vivants microscopiques."),
   Q('Les micro-organismes ont besoin, pour se multiplier, de…', ['nourriture, eau et chaleur douce', 'froid intense', 'sel en grande quantité', 'rien du tout'],

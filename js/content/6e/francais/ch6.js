@@ -380,6 +380,7 @@ const MONSTRES_QUIZ = [
 
 export default {
   id: 'fr-ch6', subject: 'francais', title: 'Chapitre 6 – Lire : mythes, poésie, théâtre, aventures, monstres', short: 'Ch. 6',
+  detail: 'Lis un extrait deux fois à voix haute : marque les pauses de ponctuation, puis varie le ton selon ce qui se passe. Raconte l’essentiel du passage à quelqu’un et justifie ton interprétation avec une phrase du texte. Sur papier, écris la suite en un paragraphe, puis relis et améliore un passage. Les extraits de l’app ne remplacent ni les lectures intégrales ni les lectures cursives.',
   lessons: [
     {
       id: '6e-fr6-origines', title: 'Récits des origines', icon: 'flame', engine: 'mix', topic: 'Créer, recréer le monde : récits des origines',

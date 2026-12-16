@@ -33,6 +33,8 @@ sélectionnable dès qu'une de ses matières a au moins un chapitre.
    ```
 4. **Vérifier** : `node tests/content.test.mjs` (identifiants uniques, moteurs connus, réponses valides), puis rechargez la page : le chapitre apparaît sur le parcours, et ses questions entrent automatiquement dans le **contrôle blanc** (de cette classe) et les **révisions**.
 
+Un chapitre peut définir un `detail` affiché au-dessus de ses leçons (par exemple une consigne à réaliser hors écran). Pour une leçon de rappel ou de complément à exclure du contrôle blanc, ajoutez `exam: false`.
+
 ## Ajouter une matière à une classe
 
 Dans `js/content/<classe>/index.js`, ajoutez un objet à la liste :
@@ -56,6 +58,10 @@ Une carte apparaît sur l’accueil de cette classe.
    { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: cinquieme },
    ```
 4. Vérifier : `node tests/content.test.mjs`, puis recharger : la tuile « 5e » n’est plus grisée dans le choix de la classe (Profil → Réglages → Changer de classe).
+
+Un niveau peut définir un `profile` dans le registre. Le CE1 combine `largeText` (texte et cibles plus grands),
+`readAloud: 'fr-FR'` (bouton de lecture des questions et corrections), `untimed` (jeux rapides convertis en QCM,
+temps masqué) et `gentleFeedback` (retours doux, défis sans perte de cœurs). Un niveau sans profil conserve les réglages habituels.
 
 ## Une leçon
 
@@ -86,6 +92,8 @@ Une carte apparaît sur l’accueil de cette classe.
 - `visual` (facultatif) : un dessin SVG affiché au-dessus de la question.
 - Mise en scène d'une situation (EMC) : `prompt: '<div class="scenario">🧒 Léa…</div>Que doit-elle faire ?'`.
 - Bouton « écouter » dans n'importe quelle question : `sayButton('a red apple', 'en-GB')` (`js/speech.js`).
+- Pour les profils avec lecture de la consigne, entourer d’un attribut `data-no-read` les mots dont l’élève
+  doit trouver lui-même le son ou l’orthographe, ou les extraits lus par un bouton dans une autre langue.
 - Pour faire écouter de courtes notes de synthèse dans un QCM, ajouter au `prompt`
   `soundExample([[262, 0.18], [0, 0.35], [523, 0.48]], 'Un son bas, une pause, puis un son plus haut et plus long.')`
   (`js/sound-example.js` : `[fréquence en hertz, durée en secondes]`, fréquence `0` pour un silence).

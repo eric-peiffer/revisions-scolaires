@@ -802,4 +802,18 @@ input.txt.gap { width: 9.5em; display: inline-block; margin: 0 .2rem; }
 .listen-box .said { font-size: 1.4rem; background: #f3f0ff; border-radius: 12px; padding: .3rem .8rem; }
 .listen-box .no-voice { width: 100%; text-align: center; font-size: .85rem; font-weight: normal; }
 .say-btn { background: #0984e3; box-shadow: 0 5px 0 #0761a8; }
+
+/* Early readers: use the same surfaces and theme tokens as the surrounding screen. */
+.read-aloud { margin-top: .65rem; }
+.read-aloud .say-btn { min-height: 44px; font-size: 1rem; background: #0761a8; box-shadow: 0 5px 0 #054a82; }
+.speech-status { display: block; font-size: .9rem; }
+.large-reading #app, .large-reading .feedback { font-size: 1.125rem; line-height: 1.5; }
+.large-reading .question { font-size: 1.45rem; line-height: 1.4; }
+.large-reading .feedback .explain { font-size: 1.125rem; }
+.large-reading .question .said,
+.large-reading .choice, .large-reading .tg-word, .large-reading .bd-tok { font-size: 1.25rem; }
+.large-reading .choice { min-height: 52px; }
+.gentle-feedback .choice.wrong { animation: none; }
+.gentle-feedback .feedback.bad { background: var(--card); border-color: var(--primary); }
+.gentle-feedback .feedback.bad .title { color: var(--ink); }
 .emoji-big { font-size: 3rem; display: block; text-align: center; line-height: 1.2; }

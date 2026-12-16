@@ -155,6 +155,24 @@ const COND_ITEMS = [
   S('tu auras', 'futur', "Radical « aur- » + <b>-as</b> : futur."),
 ];
 
+const AVOIR_DICTEE = [
+  D('Les cartes ? Nous les avons [rangées]. (ranger)', 'les = les cartes', ['rangé', 'rangés'], 'Le COD « les » est placé avant « avons rangées » et reprend « les cartes », féminin pluriel.'),
+  D('Ce livre ? Je l’ai [lu]. (lire)', 'l’ = le livre', ['lue', 'lus'], '« l’ » reprend « le livre », masculin singulier.'),
+  D('La lettre ? Vous l’avez [écrite]. (écrire)', 'l’ = la lettre', ['écrit', 'écrites'], '« l’ » reprend « la lettre », féminin singulier.'),
+  D('Les billets ? Tu les as [pris]. (prendre)', 'les = les billets', ['prise', 'prises'], '« les » reprend « les billets », masculin pluriel. « pris » se termine déjà par s.'),
+  D('Cette chanson ? On l’a [entendue]. (entendre)', 'l’ = cette chanson', ['entendu', 'entendues'], '« l’ » représente « cette chanson », féminin singulier.'),
+  D('Ces deux exercices ? Il les a [terminés]. (terminer)', 'les = ces deux exercices', ['terminé', 'terminées'], 'Le COD avant le verbe reprend un masculin pluriel.'),
+  D('Les affiches ? Elle les avait [collées]. (coller)', 'les = les affiches', ['collé', 'collés'], 'La règle vaut aussi au plus-que-parfait : « les » représente les affiches.'),
+  D('Jade et Zoé ? Les voisins les ont [invitées]. (inviter)', 'les = Jade et Zoé', ['invité', 'invités'], 'On accorde avec les deux personnes invitées, pas avec le sujet « les voisins ».'),
+  D('Les voisins ? Jade les a [invités]. (inviter)', 'les = les voisins', ['invitée', 'invitées'], 'On accorde avec « les voisins », masculin pluriel, pas avec Jade.'),
+  D('Cette soupe ? Mes amis l’ont [préparée]. (préparer)', 'l’ = cette soupe', ['préparé', 'préparés'], 'On accorde avec « cette soupe », féminin singulier.'),
+  D('Les photos ? Vous les avez [vues]. (voir)', 'les = les photos', ['vu', 'vus'], 'Le COD « les » précède l’auxiliaire et représente « les photos ».'),
+  D('Ces fleurs ? Malo les avait [cueillies]. (cueillir)', 'les = ces fleurs', ['cueilli', 'cueillis'], 'Le pronom COD placé avant « avait cueillies » représente « ces fleurs ».'),
+  D('Nous avons [rangé] les cartes. (ranger)', 'Nous avons rangé quoi ?', ['rangées', 'rangés'], 'Le COD « les cartes » est placé après : pas d’accord.'),
+  D('Elles ont [pris] des billets. (prendre)', 'Elles ont pris quoi ?', ['prise', 'prises'], 'Le COD est après. Avec avoir, on n’accorde pas avec le sujet « elles ».'),
+  D('Elle leur a [parlé]. (parler)', 'Elle a parlé à qui ?', ['parlée', 'parlés'], '« leur » répond à « à qui ? » : c’est un COI. Pas d’accord dans cette phrase.'),
+];
+
 export default {
   id: 'fr-ch4', subject: 'francais', title: 'Chapitre 4 – Conjuguer : temps composés, impératif, conditionnel', short: 'Ch. 4',
   lessons: [
@@ -189,6 +207,10 @@ export default {
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au conditionnel présent', items: COND_DICTEE, count: 6 } },
         { engine: 'conjug', params: { generate: () => genTable({ tenses: ['conditionnel'] }), count: 1 } },
       ] },
+    },
+    {
+      id: '6e-fr4-avoir-cod', title: 'Avec avoir : le COD avant le verbe', icon: 'pen', engine: 'dictee', topic: 'Participe passé avec avoir',
+      params: { items: AVOIR_DICTEE, count: 7, prompt: 'Écris le participe passé du verbe entre parenthèses. Avec avoir, accorde avec le COD placé avant le verbe.' },
     },
     {
       id: '6e-fr4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Temps composés, impératif, conditionnel (révision)',

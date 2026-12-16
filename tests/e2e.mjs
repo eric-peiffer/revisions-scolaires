@@ -78,7 +78,7 @@ async function act(page, profile) {
   const T = (l) => tap(page, profile, l);
   const used = (k) => { stats[k] = (stats[k] || 0) + 1; };
   // feedback "Continuer"
-  const cont = page.locator('.feedback button');
+  const cont = page.locator('.feedback .fb-continue');
   if (await vis(cont)) { await T(cont.first()); used('continuer'); return; }
   const hintBtn = page.locator('.step-box button:not([disabled])');
   if (await vis(hintBtn)) { await T(hintBtn.last()); used('step-ok'); return; }

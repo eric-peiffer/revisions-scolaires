@@ -241,6 +241,20 @@ const GROWTH_ORDER = [
   },
 ];
 
+const OCCUPATION_DOCS = [{
+  title: 'Même densité, trois formes d’occupation',
+  source: 'Situations fictives ; chaque territoire a la même surface et le même nombre d’habitants.',
+  text: `<ul><li><b>A</b> : plusieurs villages répartis dans tout le territoire, séparés par des champs.</li>
+    <li><b>B</b> : une bande d’habitations continue suit le littoral ; l’intérieur reste peu occupé.</li>
+    <li><b>C</b> : presque tous les habitants sont regroupés dans une grande ville centrale.</li></ul>`,
+  questions: [
+    Q('Quel territoire illustre une occupation linéaire ?', ['B, le long du littoral', 'A, dans les villages espacés', 'C, autour de la ville centrale'], 'Les logements suivent une ligne : ici, le rivage.'),
+    Q('Quel territoire a une occupation répartie entre plusieurs noyaux ?', ['A', 'B', 'C'], 'Le territoire A présente plusieurs villages distincts, entourés de champs.'),
+    Q('Pourquoi les densités moyennes sont-elles identiques ?', ['Même nombre d’habitants et même superficie', 'Les habitations sont disposées de la même façon', 'Tous les habitants vivent sur la même surface bâtie'], 'La densité moyenne ne décrit pas la forme du peuplement à l’intérieur du territoire.'),
+    Q('La ville centrale de C s’étend vers sa périphérie. Que décrit-on ?', ['Une modification de l’occupation de l’espace', 'Un changement de continent', 'Une hausse automatique de la densité moyenne'], 'La forme de la zone bâtie change. Pour calculer une nouvelle densité moyenne, il faudrait connaître la population et la superficie.'),
+  ],
+}];
+
 export default {
   id: 'hgemc-g4', subject: 'hgemc', title: 'Géographie 4 – Le monde habité', short: 'Géo. 4',
   lessons: [
@@ -270,6 +284,7 @@ export default {
     {
       id: '6e-g4-urbain', title: 'Un monde peuplé et urbain', icon: 'chart', engine: 'mix', topic: 'Croissance démographique, urbanisation, littoralisation',
       params: { parts: [
+        { engine: 'doc', params: { docs: OCCUPATION_DOCS, count: 1 } },
         { engine: 'doc', params: { docs: GROWTH_DOCS, count: 1 } },
         { engine: 'order', params: { sequences: GROWTH_ORDER, count: 1 } },
         { engine: 'quiz', params: { questions: GROWTH_QUIZ, count: 3 } },

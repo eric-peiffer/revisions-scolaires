@@ -1,8 +1,8 @@
 # Révisions scolaires 🐺
 
 Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
-Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Contenu disponible aujourd’hui : **6e**, mathématiques, physique-chimie, SVT, histoire-géographie-EMC, français, anglais, éducation musicale et arts plastiques ; les autres classes sont affichées « bientôt ».
-100 % statique (HTML, CSS, JavaScript), **sans Internet** : rien n'est chargé depuis l'extérieur. La progression est enregistrée dans le navigateur (localStorage).
+Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Les parcours **CE1** et **6e** sont disponibles ; les autres classes sont affichées « bientôt ».
+100 % statique (HTML, CSS, JavaScript), **utilisable hors ligne** après la première visite. Les liens optionnels vers certaines œuvres s’ouvrent en ligne. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
 
@@ -34,10 +34,14 @@ Sur iPhone, toucher une réponse ou « Vérifier » peut donner une petite impul
 
 ## Contenu
 
-Organisation : **classe → matière → chapitre → leçon** (du CP à la Terminale). Classe disponible : **6e**.
+Organisation : **classe → matière → chapitre → leçon** (du CP à la Terminale).
 
+En **CE1**, cinq matières : français, mathématiques, Questionner le monde, EMC et anglais. Les consignes
+et corrections peuvent être lues en français avec la voix de l’appareil, via le bouton haut-parleur.
+Le texte et les cibles sont agrandis ; les défis se jouent sans chrono ni perte de cœurs.
+Sources officielles et plan des chapitres : [programme CE1 2026–2027](docs/programme-ce1.md).
 
-Programme officiel de 6e en vigueur en 2026-2027 (sources et plan détaillé : [docs/programme-6e.md](docs/programme-6e.md)).
+En **6e**, le [programme officiel 2026–2027](docs/programme-6e.md) se décline ainsi :
 
 - **Mathématiques (9 chapitres)** : nombres entiers et décimaux (droite graduée interactive) ; fractions ; droites, cercle et médiatrice ; angles (rapporteur à double graduation : lire et construire) ; triangles, quadrilatères et symétrie axiale (quadrillage à colorier) ; calculs posés et priorités (ch. 6) ; longueurs, périmètres, aires, volumes, durées ; proportionnalité et pourcentages ; données, probabilités et programmation par blocs (robot). Questions générées au hasard.
 - **Physique-chimie (6 chapitres)** : états de la matière, masse et volume ; mélanges et séparations (ch. 2) ; sécurité et liquides non miscibles (ch. 3) ; mouvements et vitesse ; énergie ; signaux, lumière, ombres et circuit électrique.
@@ -50,7 +54,7 @@ Programme officiel de 6e en vigueur en 2026-2027 (sources et plan détaillé : [
 
 Chaque chapitre se termine par un **Défi du chapitre**, et chaque réponse est expliquée par Loupio.
 
-Depuis **Matières**, ouvre un chapitre ou reprends avec « Continuer où j’en étais ». Une question ratée revient en fin de leçon jusqu’à être réussie ; les cœurs ne comptent que dans le « Défi du chapitre ». La barre du bas donne aussi accès aux **Révisions** (questions ratées), au **contrôle blanc noté sur 20** et au **Profil** (XP, étoiles, série, badges et réglages).
+Depuis **Matières**, ouvre un chapitre ou reprends avec « Continuer où j’en étais ». Une question ratée revient en fin de leçon jusqu’à être réussie ; en 6e, les cœurs ne comptent que dans le « Défi du chapitre ». La barre du bas donne aussi accès aux **Révisions** (questions ratées de la classe), au **contrôle blanc noté sur 20** et au **Profil** (XP, étoiles, série, badges et réglages).
 
 Les réglages proposent le thème **Auto**, **Clair** ou **Sombre** et permettent de couper le son. Les vibrations sont toujours actives sur les téléphones compatibles.
 

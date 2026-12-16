@@ -1,0 +1,122 @@
+import { challenge, question as q, quiz } from './outils.js';
+
+const sadFace = `<svg width="160" height="90" viewBox="0 0 160 90" role="img" aria-label="Visage aux coins de la bouche baissés, avec une larme">
+  <circle cx="80" cy="45" r="36" fill="#ffd875" stroke="#573717" stroke-width="2"/>
+  <circle cx="66" cy="36" r="4" fill="#573717"/><circle cx="94" cy="36" r="4" fill="#573717"/>
+  <path d="M66 64Q80 47 94 64" fill="none" stroke="#573717" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 42Q48 56 60 59Q72 56 60 42Z" fill="#1976a4"/>
+</svg>`;
+
+const feelings = [
+  q('Que peut ressentir la personne du dessin ?', 'De la tristesse', ['De la joie', 'De la fierté'],
+    'La larme et la bouche tournée vers le bas peuvent montrer de la tristesse.', sadFace),
+  q('Noé sursaute au bruit du tonnerre. Que ressent-il peut-être ?', 'De la peur', ['De la joie', 'De la fierté'],
+    'On peut sursauter quand un bruit soudain nous fait peur.'),
+  q('Lola serre les poings quand on lui prend son tour. Que peut-elle ressentir ?', 'De la colère', ['De la joie', 'De la fierté'],
+    'Trouver une situation injuste peut mettre en colère.'),
+  q('Aya crie « Youpi ! » en retrouvant son chien. Que ressent-elle peut-être ?', 'De la joie', ['De la colère', 'De la tristesse'],
+    '« Youpi ! » peut montrer qu’Aya est heureuse de retrouver son chien.'),
+  q('Éli dit : « Je suis fier ! » après avoir fini son puzzle. Pourquoi ?', 'Il est content d’avoir réussi', ['Son puzzle est perdu', 'Il veut partir'],
+    'La fierté, c’est par exemple être content d’avoir réussi quelque chose.'),
+  q('Milo a perdu son dessin et pleure. Que peux-tu lui dire ?', 'Tu veux que je t’aide à le chercher ?', ['Arrête de pleurer !', 'Ton dessin ne compte pas.'],
+    'Proposer de chercher le dessin, c’est montrer que sa peine compte.'),
+  q('Lina reste seule et ne parle pas. Comment savoir ce qu’elle ressent ?', 'Lui demander doucement', ['Le deviner à coup sûr', 'Décider pour elle'],
+    'Une personne peut rester seule pour plusieurs raisons. Demande-lui sans la forcer à répondre.'),
+  q('Zoé te dit qu’elle a peur. Comment l’écouter ?', 'La laisser finir', ['Rire de sa peur', 'Parler plus fort qu’elle'],
+    'En la laissant finir, tu lui montres que tu prends sa peur au sérieux.'),
+  q('Adam est triste. Il préfère rester tranquille. Que faire ?', 'Respecter son choix', ['L’obliger à jouer', 'Lui demander de sourire'],
+    'Tu peux lui proposer ton aide et lui laisser du temps.'),
+  q('L’équipe perd un match. Lou est triste, Sam ne l’est pas. Est-ce possible ?', 'Oui, chacun ressent à sa façon', ['Non, ils doivent tous être tristes', 'Non, personne ne peut être triste'],
+    'Deux personnes peuvent ressentir des choses différentes au même moment.'),
+  q('Ilyes vient de gagner la course. Que lui dire ?', 'Bravo pour ta course !', ['Tu n’as pas le droit d’être content.', 'Ta course ne compte pas.'],
+    'Se réjouir pour quelqu’un, c’est aussi faire attention à ce qu’il ressent.'),
+  q('Anouk te dit : « J’ai peur de lire devant la classe. » Que répondre ?', 'Je comprends. Tu veux lire avec moi avant ?', ['Personne ne peut avoir peur de lire.', 'Lis tout de suite !'],
+    'Tu prends sa peur au sérieux et tu lui proposes de s’entraîner ensemble.'),
+  q('Hugo est en colère. Quel geste respecte les autres ?', 'Dire ce qui l’a fâché', ['Insulter son voisin', 'Jeter ses affaires'],
+    'On a le droit d’être en colère. On peut en parler sans blesser les autres.'),
+  q('Jade rit puis dit : « Je suis gênée. » Que croire ?', 'Ce qu’elle dit', ['Qu’elle est forcément heureuse', 'Qu’elle est en colère'],
+    'On peut rire quand on est gêné. Écoute ce que Jade dit de son émotion.'),
+  q('Que veut dire « faire preuve d’empathie » ?', 'Essayer de comprendre ce que l’autre ressent', ['Tout ressentir comme l’autre', 'Choisir ce que l’autre doit ressentir'],
+    'Avoir de l’empathie, c’est essayer de comprendre l’émotion de quelqu’un.'),
+];
+
+const differences = [
+  q('Un enfant dit : « Le foot, c’est pour les garçons. » Que répondre ?', 'Tout le monde peut jouer au foot.', ['Les filles doivent regarder.', 'Le foot est réservé aux filles.'],
+    'Être une fille ou un garçon ne décide pas à quel sport on peut jouer.'),
+  q('Nils veut danser. On lui dit : « La danse, ce n’est pas pour toi. » Que lui dire ?', 'Tu peux danser si cela te plaît.', ['Change de jeu pour leur plaire.', 'Il faut être une fille pour danser.'],
+    'Filles et garçons peuvent choisir les activités qui leur plaisent.'),
+  q('Un joueur utilise un fauteuil roulant. Comment jouer tous ensemble ?', 'Chercher avec lui une règle qui convient', ['Le laisser toujours regarder', 'Cacher le jeu'],
+    'On peut adapter le jeu avec lui pour que tout le monde participe.'),
+  q('Lila prononce un mot avec un accent différent. Que faire ?', 'Écouter ce qu’elle veut dire', ['Imiter son accent pour rire', 'Lui demander de se taire'],
+    'Un accent différent n’empêche pas d’écouter et de respecter la personne.'),
+  q('Tu ne connais pas le plat d’un camarade. Que lui dire ?', 'Quel est le nom de ton plat ?', ['Ton plat est ridicule.', 'Ne mange pas avec moi.'],
+    'Tu peux découvrir une autre habitude sans te moquer.'),
+  q('Une élève a deux papas. Comment parler de sa famille ?', 'Avec le même respect que des autres familles', ['En disant que sa famille compte moins', 'En riant de sa famille'],
+    'Les familles peuvent être différentes. Toutes méritent le respect.'),
+  q('Nina porte de grandes lunettes. Un élève l’appelle « quatre yeux ». Que peut-elle dire ?', 'Appelle-moi Nina, s’il te plaît.', ['Invente-moi un autre surnom méchant.', 'Mes lunettes autorisent les moqueries.'],
+    'Nina peut dire qu’elle préfère son prénom. Porter des lunettes n’est pas une raison de se moquer.'),
+  q('Un enfant parle une autre langue à la maison. Que peux-tu apprendre avec lui ?', 'Un mot s’il souhaite te l’apprendre', ['À rire de cette langue', 'À oublier sa langue'],
+    'Une autre langue peut nous faire découvrir de nouveaux mots.'),
+  q('Qui a le droit d’être respecté dans la classe ?', 'Chaque enfant', ['Les enfants qu’on connaît déjà', 'Les enfants qui ont les mêmes goûts'],
+    'La dignité, c’est la valeur de chaque personne. Tout le monde mérite le respect.'),
+  q('Un enfant a des chaussures usées. Est-ce une raison pour l’écarter du jeu ?', 'Non, ses chaussures ne changent rien', ['Oui, ce jeu demande des chaussures neuves', 'Oui, on invite seulement les mieux habillés'],
+    'Les affaires ou l’argent d’une famille ne changent pas la valeur d’un enfant.'),
+  q('Deux enfants aiment des jeux différents. Peuvent-ils être amis ?', 'Oui, ils peuvent découvrir leurs jeux', ['Non, il faut aimer les mêmes jeux', 'Non, chacun doit jouer seul'],
+    'On peut être amis avec des goûts différents et essayer les jeux de l’autre.'),
+  q('Une élève arrive en cours d’année. Comment l’accueillir ?', 'Lui montrer où poser ses affaires', ['Lui dire de trouver toute seule', 'Lui cacher le porte-manteau'],
+    'Un petit geste aide une nouvelle élève à trouver sa place.'),
+  q('On voit mal le dessin depuis la place de Tom. Comment l’aider ?', 'Lui proposer une place plus près', ['Cacher le dessin', 'Lui dire de ne plus regarder'],
+    'Changer de place peut permettre à Tom de regarder le dessin comme les autres.'),
+  q('Quelle phrase est un stéréotype, une idée toute faite ?', 'Les filles n’aiment jamais les sciences.', ['Lina aime les sciences.', 'Nils lit un livre de sciences.'],
+    'Un stéréotype colle la même idée à tout un groupe. Les goûts changent d’une personne à l’autre.'),
+  q('Peut-on deviner ce que sait faire un enfant à la couleur de sa peau ?', 'Non, elle ne dit pas ce qu’il sait faire', ['Oui, elle le dit toujours', 'Oui, si on le regarde longtemps'],
+    'La couleur de peau ne dit rien des talents d’une personne.'),
+  q('« Je ne connais pas Ali, mais je suis sûr qu’il triche. » Qu’est-ce que c’est ?', 'Un préjugé', ['Un fait vérifié', 'Un compliment'],
+    'Un préjugé, c’est juger quelqu’un sans le connaître et sans vérifier.'),
+  q('Un élève a oublié ses crayons. Quel geste montre de la solidarité ?', 'Lui prêter un crayon si tu en as un en plus', ['Lui montrer ta trousse sans l’aider', 'Lui dire de ne pas faire le travail'],
+    'Être solidaire, c’est donner un coup de main à quelqu’un qui en a besoin.'),
+];
+
+const boundaries = [
+  q('Nora dit « non » à un câlin. Que faire ?', 'Respecter son refus', ['Insister pour la convaincre', 'La serrer quand même'],
+    'Chacun peut refuser un câlin. Quand l’autre dit non, tu t’arrêtes.'),
+  q('Avant de prendre en photo un camarade, que faire ?', 'Lui demander s’il est d’accord', ['Le photographier en cachette', 'Décider à sa place'],
+    'On demande l’accord de la personne avant de prendre sa photo.'),
+  q('Que faire avant d’ouvrir une cabine de toilettes fermée ?', 'Attendre que la personne sorte', ['Regarder par-dessous', 'Essayer d’ouvrir'],
+    'Aux toilettes, chacun a droit à son intimité : c’est un moment privé.'),
+  q('Un ami veut lire ton message, mais tu ne veux pas. Que peux-tu dire ?', 'Non, ce message est privé.', ['Tu dois le lire.', 'Tu peux l’afficher.'],
+    'Tu as le droit de garder un message pour toi.'),
+  q('Un adulte te demande de garder un secret qui te fait peur. À qui en parler ?', 'À un adulte en qui tu as confiance', ['À personne, même si tu as peur', 'À une personne inconnue en ligne'],
+    'Un secret qui te fait peur ne doit pas te rester sur le cœur. Tu as le droit d’en parler.'),
+  q('Que faire si quelqu’un te touche et que cela te gêne ?', 'T’éloigner si tu peux et en parler à un adulte de confiance', ['Penser que c’est ta faute', 'Garder le silence pour toujours'],
+    'Tu as le droit d’être protégé. Même si tu n’as pas pu dire non, ce n’est pas ta faute.'),
+  q('Plusieurs élèves insultent Inès tous les jours. Comment appeler cela ?', 'Du harcèlement', ['Un jeu avec Inès', 'Un désaccord d’un seul jour'],
+    'Des paroles ou des gestes blessants qui se répètent peuvent être du harcèlement.'),
+  q('On s’est moqué de toi pour la première fois. Quand peux-tu en parler à un adulte ?', 'Dès maintenant', ['Seulement si ça recommence', 'Seulement si d’autres élèves l’ont vu'],
+    'Dès la première moquerie, tu peux en parler à un adulte de confiance. Tu n’as pas à attendre.'),
+  q('Tu vois des élèves se moquer d’Ilan. Comment l’aider ?', 'Raconter ce que tu as vu à un adulte', ['Attendre de voir si ça recommence', 'Accuser Ilan'],
+    'Même si tu ne l’as vu qu’une fois, tu peux aider Ilan en parlant à un adulte.'),
+  q('Un enfant tombe et d’autres le filment pour rire. Que peux-tu faire ?', 'Demander de l’aide à un adulte', ['Partager la vidéo', 'Lui demander de tomber encore'],
+    'On aide l’enfant et on ne fait pas circuler d’images qui le blessent.'),
+  q('On t’envoie un message méchant sur Léo. Que faire ?', 'Le montrer à un adulte de confiance', ['Le renvoyer à toute la classe', 'Y ajouter une insulte'],
+    'Un adulte peut aider. En relayant le message, on risque de blesser Léo encore plus.'),
+  q('Après en avoir parlé, les moqueries continuent. Que peux-tu faire ?', 'En reparler à un adulte de confiance', ['Croire que c’est ta faute', 'Ne plus jamais demander d’aide'],
+    'Si cela continue, reparle à un adulte ou choisis un autre adulte qui peut t’aider.'),
+  q('Quelqu’un te donne un surnom qui te blesse. Que peux-tu dire ?', 'Arrête, je n’aime pas ce surnom.', ['Je dois rire même si ça me blesse.', 'Tu peux le dire à tout le monde.'],
+    'Tu peux dire que le surnom te blesse. Tu peux aussi demander de l’aide tout de suite à un adulte de confiance.'),
+  q('Deux élèves ne veulent pas jouer au même jeu. Que peuvent-ils faire ?', 'S’écouter et chercher une solution', ['S’insulter pour décider', 'Attendre que l’un pleure'],
+    'On peut avoir des idées différentes sans se faire de mal.'),
+  q('Tu as besoin d’aide pour t’habiller et tu veux rester à l’écart du groupe. Que dire ?', 'J’aimerais qu’on m’aide dans un endroit tranquille.', ['Tout le monde doit venir me regarder.', 'Je n’ai pas le droit de demander.'],
+    'Tu peux demander de l’aide et avoir besoin d’intimité en même temps.'),
+];
+
+const lessons = [
+  quiz('ce1-e1-emotions', 'Les émotions des autres', 'heart', feelings),
+  quiz('ce1-e1-differences', 'Nos différences', 'group', differences),
+  quiz('ce1-e1-intimite', 'Dire stop et demander de l’aide', 'shield', boundaries),
+];
+
+export default {
+  id: 'ce1-e1', subject: 'emc', title: 'Comprendre et respecter les autres', short: 'Les autres', icon: 'group',
+  lessons: [...lessons, challenge('ce1-e1-defi', 'Respecter les autres', lessons)],
+};

@@ -2,7 +2,7 @@
 
 Recherche faite les 15 et 16 décembre 2026. Les ajouts en histoire-géographie, EMC, français, anglais et arts sont détaillés à la suite du premier plan.
 
-Voir le [rapport de vérification des 220 leçons](verification-contenu.md) pour les sources, les corrections et les limites de couverture.
+Voir l’[audit des programmes sur sources primaires](audit-programmes-6e.md) pour les textes applicables et le [rapport historique de vérification des 220 leçons](verification-contenu.md) pour les premiers contrôles de contenu.
 
 ## Quels textes s'appliquent en 6e en 2026-2027 ?
 
@@ -22,15 +22,13 @@ Voir le [rapport de vérification des 220 leçons](verification-contenu.md) pour
 - **Applicabilité confirmée par Eduscol :** « L'ancien programme du cycle 3, entré en vigueur à la rentrée 2023, reste en vigueur pour l'année scolaire 2026-2027 pour les classes de CM2 et 6e. » Source : https://eduscol.education.gouv.fr/6878/ressources-d-accompagnement-du-programme-de-sciences-et-technologie-au-cycle-3
 - **Nouveau programme (pas encore en 6e) :** arrêté du 5 juin 2026, BO n° 24 du 11 juin 2026.
   - BO : https://www.education.gouv.fr/bo/2026/Hebdo24/MENE2611650A
-  - Son article 3 fixe l'application à la rentrée 2026 en CP et en CM1, puis à la rentrée 2027 en CM2 et en 6e.
+  - Son article 3 fixe l'application à la rentrée 2026 en CP et en CM1, puis en CM2 et en 6e à la rentrée **2027-2028**.
 - **Les quatre thèmes du programme en vigueur :**
   - Matière, mouvement, énergie et information ;
   - Le vivant, sa diversité et les fonctions qui le caractérisent ;
   - Les objets techniques au cœur de la société (voir le périmètre des enseignements en fin de document) ;
-  - La planète Terre, les êtres vivants dans leur environnement.
+  - La Terre, une planète peuplée par des êtres vivants.
 - **Sources des thèmes :** annexe du programme, https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20de%20sciences%20et%20technologie%20du%20cycle%203-365166.pdf (extrait vu en résultat de recherche), et récapitulatif CM2/6e du SNALC, https://snalc.fr/wp-content/uploads/PROGRAMMES_SNALC_PHYSIQUE.pdf
-
-> ⚠️ **Limite :** les PDF officiels ne sont pas lisibles avec les outils utilisés (réponse 403 ou format PDF refusé). Les contenus ci-dessous viennent des extraits officiels affichés en résultat de recherche et de récapitulatifs secondaires (MathLvl, Eliott, SNALC, académies). Ils sont recoupés avec le vocabulaire habituel des programmes du cycle 3. À revérifier sur le PDF si un point est contesté.
 
 ## Contenus de 6e retenus
 
@@ -40,8 +38,8 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 
 - **Nombres et calculs**
   - Grands nombres, jusqu'au milliard.
-  - Nombres décimaux : jusqu'aux dix-millièmes ; fractions décimales ; comparer, ranger, encadrer ; arrondir à l'unité, au dixième ou au centième ; droite graduée.
-  - Calcul : multiplication de deux décimaux ; × et ÷ par 10, 100, 1 000 et × 0,1, 0,01, 0,001 ; division décimale par un entier inférieur à 10 ; division euclidienne par un entier inférieur à 100 ; priorités.
+  - Nombres décimaux : unités de numération jusqu’au millième ; fractions décimales ; comparer, ranger, encadrer ; arrondir à l'unité, au dixième ou au centième ; droite graduée.
+  - Calcul : multiplication de deux décimaux ; × et ÷ par 10, 100, 1 000 et × 0,1, 0,01, 0,001 ; division décimale par un entier inférieur à 10 ; division euclidienne par un entier inférieur à 100. Lecture des parenthèses et calculs à deux opérations ; la hiérarchie générale des opérations est systématisée en 5e.
   - Fractions : partage ; fraction quotient (a/b = a ÷ b) ; égalités à trous ; comparer et encadrer ; additionner et soustraire ; multiplier par un entier ; nombre mixte.
   - Pourcentages : sens et application.
   - Automatismes : 1/10 = 0,1 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 3/2 = 1,5.
@@ -54,19 +52,20 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 - **Espace et géométrie**
   - Distance, milieu, cercle (rayon, diamètre, corde) ; médiatrice.
   - Angles : aigu, obtus, droit, plat, adjacents, supplémentaires, opposés par le sommet ; mesurer et construire ; bissectrice.
-  - Triangles particuliers ; somme des angles du triangle (180°).
-  - Symétrie axiale ; solides usuels et assemblages de cubes.
-- **Données et probabilités :** tableaux et graphiques ; fréquence observée et probabilité (nombre entre 0 et 1 ; équiprobabilité).
+  - Triangles particuliers, construction du triangle et de son cercle circonscrit.
+  - Symétrie axiale, dont construction sur papier uni ; solides usuels et assemblages de cubes.
+- **Données et probabilités :** préparer une enquête, collecter, trier et filtrer les données ; tableaux et graphiques ; fréquence observée et probabilité (nombre entre 0 et 1 ; équiprobabilité).
 - **Proportionnalité :** définition ; linéarité ; retour à l'unité ; tableau ; échelles. Pas de produit en croix.
 - **Initiation à la pensée algébrique :** raisonner sur des quantités inconnues (par exemple avec une balance) et prolonger une suite.
-- **Initiation à la pensée informatique :** instructions, séquences, répétitions, programmation par blocs.
+- **Initiation à la pensée informatique :** écrire et tester une séquence d’instructions avec répétitions ; programmation par blocs possible, sans outil logiciel imposé.
 
-### Physique-chimie : thème « Matière, mouvement, énergie, information »
+### Physique-chimie : thème « Matière, mouvement, énergie et information »
 
 - **États et constitution de la matière**
   - États solide, liquide et gaz ; changements d'état.
+  - Propriétés et tri des matériaux à partir d’essais.
   - Masse et volume : mesures, dont celle du volume d'un gaz, et unités (g, kg, L, mL, cm³, 1 L = 1 dm³) ; la masse se conserve lors d'un changement d'état.
-  - Mélanges, solubilité, séparation : déjà traités au chapitre 2, et la sécurité au chapitre 3.
+  - Mélanges, solubilité, séparation (ch. 2), sécurité (ch. 3). Le montage détaillé de distillation est un complément ; les laboratoires de l’app sont des simulations.
 - **Mouvements**
   - Trajectoire rectiligne ou circulaire.
   - Vitesse constante ou variable (accélération, ralentissement).
@@ -78,7 +77,7 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 - **Signal et information**
   - Signaux lumineux, sonores et radio.
   - Lumière et ombres.
-  - Circuit électrique simple.
+  - Circuit électrique simple ; capteurs, traitement de l’information et actionneurs dans des objets usuels.
 
 ### SVT : « Le vivant… » et « La planète Terre… »
 
@@ -100,8 +99,8 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
   - Puberté.
 - **La planète Terre**
   - La Terre dans le système solaire ; rotation et révolution ; saisons, hauteur du Soleil et durée du jour.
-  - Météorologie et climat.
-  - Séismes et volcans ; risques.
+  - Réchauffement récent à partir de données, rôle des gaz à effet de serre, effets, adaptation et atténuation.
+  - Météo/climat de base, séismes et volcans : rappels du cours moyen, avec quelques enrichissements.
   - Peuplement des milieux et impact des activités humaines ; ressources.
 
 ## Plan des chapitres de l'application
@@ -116,22 +115,22 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 | 2 | Les fractions | partages en images, fraction quotient et droite graduée, égalités et comparaisons, calculer avec des fractions / pourcentages, Défi |
 | 3 | Droites, cercles et médiatrice | vocabulaire et notations, parallèles et perpendiculaires, cercle, médiatrice et milieu, Défi |
 | 4 | Les angles | nature d'un angle, mesurer au rapporteur, construire un angle, angles particuliers et somme dans le triangle, Défi |
-| 5 | Triangles, quadrilatères et symétrie axiale | triangles et quadrilatères particuliers, symétrie sur quadrillage, axes de symétrie et propriétés, Défi |
-| 6 ✱ | Calculer avec les nombres décimaux | calculs, glisse-nombre, problèmes (dont balance et suite), Défi |
+| 5 | Triangles, quadrilatères et symétrie axiale | figures et propriétés, symétrie sur quadrillage, constructions sur papier uni, Défi |
+| 6 ✱ | Calculer avec les nombres décimaux | calculs simples, parenthèses, glisse-nombre, problèmes (dont balance et suite), Défi |
 | 7 | Longueurs, périmètres, aires, volumes et durées | conversions, périmètres (dont cercle), aires, volumes en cm³ et solides, durées, Défi |
 | 8 | Proportionnalité et pourcentages | reconnaître, compléter un tableau, problèmes et échelles, pourcentages, Défi |
-| 9 | Données, probabilités et programmation | lire tableaux et graphiques, probabilités, le robot (programmes par blocs), Défi |
+| 9 | Données, probabilités et programmation | enquête, collecte, tri et filtres, tableaux et graphiques, probabilités, écrire et tester un programme, Défi |
 
 ### Physique-chimie (6 chapitres)
 
 | Ch. | Titre | Leçons |
 |---|---|---|
-| 1 | États de la matière, masse et volume | les trois états, changements d'état, mesurer masse et volume, unités et conversions, Défi |
-| 2 ✱ | Mélanges, séparations et transformations | (inchangé) |
+| 1 | États de la matière, masse et volume | propriétés des matériaux, les trois états, changements d'état, mesurer masse et volume, unités et conversions, Défi |
+| 2 ✱ | Mélanges, séparations et transformations | laboratoire simulé ; montage de distillation en complément |
 | 3 ✱ | Sécurité et liquides non miscibles | (inchangé) |
 | 4 | Les mouvements | trajectoires, vitesse constante ou variable, calcul en mouvement uniforme, ordres de grandeur, Défi |
 | 5 | L'énergie | sources d'énergie, formes et conversions, chaînes d'énergie, économiser l'énergie, Défi |
-| 6 | Signaux, lumière et électricité | signaux et information, lumière et ombres, le circuit électrique, conducteurs et isolants, Défi |
+| 6 | Signaux, lumière et électricité | signaux et information, lumière et ombres, circuit électrique, conducteurs et isolants, capteurs et actionneurs, Défi |
 
 ### SVT (5 chapitres)
 
@@ -141,18 +140,13 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 | 2 | Se nourrir : besoins et aliments | besoins alimentaires, groupes d'aliments et équilibre, transformer et conserver les aliments, micro-organismes, Défi |
 | 3 | Nutrition des végétaux et chaînes alimentaires | besoins des plantes vertes, producteurs/consommateurs/décomposeurs, chaînes et réseaux alimentaires, Défi |
 | 4 | Développement et reproduction | cycles de vie et métamorphoses, reproduction des plantes à fleurs, reproduction sexuée et asexuée, puberté, Défi |
-| 5 | La planète Terre et l'environnement | la Terre dans le système solaire, météo et climat, séismes et volcans, peuplement des milieux et impacts humains, Défi |
+| 5 | La Terre, une planète peuplée par des êtres vivants | système solaire, saisons, peuplement des milieux, argumentation sur le réchauffement récent ; rappels du cours moyen, Défi |
 
 ---
 
 # Histoire-géographie, EMC, français et anglais (ajout de décembre 2026)
 
 Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin officiel et d'Éduscol.
-
-> ⚠️ **Limite :** comme pour les sciences, les annexes PDF officielles n'ont pas pu être lues avec les outils
-> utilisés (PDF refusés). Les **textes applicables et leurs dates** sont lus à la source (pages du BO, Éduscol) ;
-> le **détail des contenus** de 6e vient d'Éduscol, de sites académiques et de récapitulatifs d'enseignants,
-> recoupés entre eux. Points marqués « non vérifié » à relire sur l'annexe si un point est contesté.
 
 ## Quels textes s'appliquent en 6e en 2026-2027 ?
 
@@ -175,28 +169,31 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
   - Histoire 2 – Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire av. J.-C. : le monde des cités grecques ; Rome du mythe à l'histoire ; la naissance du monothéisme juif dans un monde polythéiste.
   - Histoire 3 – L'empire romain dans le monde antique : conquêtes, paix romaine et romanisation ; des chrétiens dans l'empire ; les relations de l'empire romain avec les autres mondes anciens (route de la soie, Chine des Han).
   - Géographie 1 – Habiter une métropole ; 2 – Habiter un espace de faible densité ; 3 – Habiter les littoraux ; 4 – Le monde habité.
-  - Repères (récapitulatif d'enseignants, non vérifié sur l'annexe) : Préhistoire de plus de 3 millions d'années ; Néolithique vers −10 000 ; premières écritures vers −3 500 ; VIIIe s. av. J.-C. (Homère, fondation de Rome) ; Ve s. av. J.-C. (Athènes de Périclès) ; Ier-IIe s. (paix romaine) ; Ier-IVe s. (débuts du christianisme) ; IIe s. av. J.-C. – IIe s. ap. J.-C. (Chine des Han) ; localiser une dizaine de métropoles, les grands foyers de peuplement et « vides » humains, les grandes chaînes de montagnes, déserts, forêts équatoriales, façades maritimes.
+  - Deux métropoles de contextes différents sont comparées en Géo. 1. En Géo. 4 : « La répartition de la population mondiale et ses dynamiques » et « La variété des formes d’occupation spatiale dans le monde ».
+  - Exemples de repères de l’application, sans liste nationale exhaustive : Néolithique vers −10 000 ; premières écritures vers −3 500 ; Ve s. av. J.-C. (Athènes de Périclès) ; Ier-IIe s. (paix romaine) ; Chine des Han ; métropoles, foyers de peuplement, espaces faiblement peuplés et façades maritimes.
 
 ### EMC : nouveau programme de 2024
 
 - **Texte :** arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024 : https://education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
 - **Calendrier (article 3) :** 2024 CP, CM1, 5e ; 2025 CE1, CM2, 4e ; **2026 CE2, 6e, 3e, terminale**.
-- **6e – « Apprendre à vivre dans une société démocratique »**, trois séquences (résumé secondaire, non vérifié sur l'annexe) :
-  1. Représenter les autres et servir l'intérêt général (du délégué de classe au Parlement européen ; intérêt général et générations futures, développement durable) ;
-  2. Comprendre la laïcité à l'école (liberté de conscience, neutralité de l'État ; principe juridique distinct de l'athéisme) ;
-  3. Le droit à la vie privée (intimité, droit à l'image, majorité numérique à 15 ans, cyberharcèlement, désinformation, données personnelles, traces numériques).
+- **6e – « Apprendre à vivre dans une société démocratique »**, trois entrées de l’[annexe](https://www.education.gouv.fr/media/402159/download) :
+  1. « Représenter les autres et servir l’intérêt général » ;
+  2. « Respecter des règles et en comprendre la finalité : l’exemple de la laïcité à l’École » ;
+  3. « Avoir des droits en tant que personne et respecter ceux des autres : l’exemple du droit à la vie privée ».
+- La majorité numérique est une démarche pédagogique possible. Le seuil prévu par la loi du 7 juillet 2023 est distinct de son entrée en vigueur, subordonnée à un décret ; voir [l’audit](audit-programmes-6e.md).
 - Symboles de la République, DDHC, harcèlement (CM2), égalité filles-garçons (5e) ne sont **pas** des contenus de 6e : ils n'apparaissent qu'en appui.
 
 ### Français : programme du cycle 3 de 2025
 
 - **Texte :** arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025 (même arrêté que les mathématiques) : https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A — en 6e depuis la rentrée 2025. Les anciennes entrées (« Le monstre, aux limites de l'humain »…) sont obsolètes.
-- **Cinq entrées littéraires de 6e :** Créer, recréer le monde : récits des origines ; Chanter, enchanter le monde : mots et merveilles (poésie) ; Se masquer, jouer, déjouer : ruses en action (théâtre) ; Partir à l'aventure ! ; Rencontrer des monstres : expérience de l'autre, expérience de soi. Exemples d'œuvres (Éduscol) : Odyssée, contes de Perrault et Grimm, La Belle et la Bête, Chantefables de Desnos : https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-francaispdf-111534.pdf
-- **Grammaire et orthographe** (diaporamas académiques, non vérifié sur l'annexe) : classes de mots ; sujet, COD, COI, attribut du sujet, compléments circonstanciels ; épithète, complément du nom ; pronoms et antécédent ; phrase simple et complexe (juxtaposition, coordination, subordination) ; accords dans le GN, sujet-verbe, attribut, participe passé ; conjugaison : passé composé, plus-que-parfait, impératif présent et conditionnel présent (être, avoir, 1er et 2e groupes, faire, aller, dire, venir, pouvoir, voir, vouloir, prendre), variations de radical du 1er groupe ; présent, imparfait, futur, passé simple (vus au CM) réinvestis.
+- **Cinq entrées littéraires de 6e :** Créer, recréer le monde : récits des origines ; Chanter et enchanter le monde : mots et merveilles (poésie) ; Se masquer, jouer, déjouer : ruses en action (théâtre) ; Partir à l'aventure ! ; Rencontrer des monstres : expérience de l'autre, expérience de soi. Exemples d'œuvres (Éduscol) : Odyssée, contes de Perrault et Grimm, La Belle et la Bête, Chantefables de Desnos : https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-francaispdf-111534.pdf. Les extraits de l’app ne remplacent ni les lectures intégrales ni les lectures cursives.
+- **Grammaire et orthographe** : classes et fonctions ; pronoms et antécédent ; phrase simple et complexe ; accords, y compris le participe passé employé avec *avoir* lorsque le COD est un pronom personnel antéposé. Conjugaison : passé composé, plus-que-parfait, impératif présent et conditionnel présent ; présent, imparfait, futur, passé simple réinvestis.
+- **Vocabulaire et pratique de la langue** : dérivation et composition, sens en contexte et registres, initiation à l’étymologie. Les consignes ouvertes font travailler la lecture à voix haute, la reformulation orale et la rédaction hors écran.
 
 ### Anglais : programme de langues vivantes du collège de 2025
 
 - **Texte :** arrêté du 5 mai 2025, BO n° 22 du 29 mai 2025 : https://education.gouv.fr/bo/2025/Hebdo22/MENE2504621A ; annexe 3 (anglais) : https://education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf
-- **Niveau visé en fin de 6e :** A1+ (CECRL) en LVA.
+- **Niveau visé en fin de 6e :** A1+ (CECRL) en LVA, A1 en LVB bilangue. L’anglais est la langue vivante couverte par l’application.
 - **Cinq axes culturels obligatoires :** Personnes et personnages ; Le quotidien : vivre, jouer, apprendre ; Pays et paysages ; Imaginaire, contes et légendes ; Arts et expression des sentiments.
 - **Grammaire A1/A1+ :** présent simple (be, have, 3e personne), can/can't, must/mustn't, impératif, be + -ing, quelques prétérits courants reconnus (was/were, went, played…), I want to / I would like to, articles, this/that ; there is/are, possessifs, prépositions, mots interrogatifs (récapitulatif tiers, non vérifié).
 
@@ -204,15 +201,13 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
 
 - **Histoire, géographie et EMC = une seule matière « Histoire-Géo-EMC »** (identifiant `hgemc`, une seule carte),
   car c'est une seule discipline au collège (un professeur, un bulletin). Les chapitres sont étiquetés « Hist. 1 »,
-  « Géo. 1 », « EMC 1 » : trois sous-parties lisibles sans multiplier les cartes de matières sur téléphone (6 matières au total).
+  « Géo. 1 », « EMC 1 » : trois sous-parties lisibles sur une seule carte.
 - **Nouveaux mini-jeux génériques** (aucun n'est propre à une matière) : `frise` (placer un événement sur une frise),
   `map` (retrouver un lieu sur une carte schématique), `doc` (analyser un court document), `tagger` (toucher les mots
   demandés dans une phrase : nature, fonction), `conjug` (tableau de conjugaison à taper, barre de lettres accentuées),
   `dictee` (mot manquant à taper, phrase lue à voix haute si l'appareil a une voix), `builder` (construire une phrase en
   touchant les mots), `listen` (compréhension orale avec la synthèse vocale anglaise ; sans voix anglaise, le texte s'affiche).
-- **Conjugaison générée** (`js/content/6e/francais/conjugaison.js`) : les 8 temps du programme, pour être, avoir,
-  les 1er et 2e groupes (dont manger, commencer, appeler, acheter) et les dix verbes irréguliers du programme ; formes
-  vérifiées par `tests/content.test.mjs`.
+- **Conjugaison générée** (`js/content/6e/francais/conjugaison.js`) : les 8 temps, pour *être*, *avoir* et les 1er et 2e groupes (dont *manger, commencer, appeler, acheter*). Le programme cite huit autres verbes : *faire, aller, dire, venir, pouvoir, voir, vouloir, prendre*. La banque ajoute d’autres verbes d’entraînement ; les formes sont vérifiées par `tests/content.test.mjs`.
 
 ## Plan des chapitres (nouvelles matières)
 
@@ -231,7 +226,7 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
 | EMC 2 | Comprendre la laïcité à l'école |
 | EMC 3 | Le droit à la vie privée |
 
-### Français (6 chapitres)
+### Français (7 chapitres)
 
 | Ch. | Titre |
 |---|---|
@@ -241,6 +236,7 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
 | 4 | Conjuguer : temps composés, impératif, conditionnel |
 | 5 | Accords et orthographe |
 | 6 | Lire : récits, poésie, théâtre (les cinq entrées littéraires) |
+| 7 | Former et comprendre les mots |
 
 ### Anglais (5 unités, une par axe culturel)
 
@@ -252,7 +248,7 @@ Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin offic
 | 4 | Tales and legends | Imaginaire, contes et légendes |
 | 5 | Arts, likes and feelings | Arts et expression des sentiments |
 
-Chaque chapitre : 3 à 5 leçons (au moins 15 questions écrites à la main par leçon, sauf les tableaux de conjugaison générés) et un « Défi du chapitre ». Le détail des leçons est dans les fichiers de chapitre.
+Les cinq unités comportent des exercices guidés. Les unités 1 et 5 proposent aussi des dossiers culturels et des activités d’interaction et de médiation. En unité 4, le prétérit sert surtout à comprendre des récits ; la complétion de *was/were* est un entraînement guidé. Le détail des leçons et de leurs banques est dans les fichiers de chapitre.
 
 ---
 
@@ -270,8 +266,8 @@ Chaque chapitre : 3 à 5 leçons (au moins 15 questions écrites à la main par 
   Voir les colonnes du thème « Les objets techniques au cœur de la société » dans
   l'[annexe du programme de 2023](https://www.education.gouv.fr/sites/default/files/ensel101_annexe_okok.pdf)
   et la [réponse du ministère au Sénat du 18 juin 2026](https://www.senat.fr/questions/base/2026/qSEQ260307929.html#answer).
-   L'application suit cette répartition : certains liens avec les objets techniques sont travaillés
-   dans les parcours de physique-chimie et de SVT.
+   Les cartes « Physique-chimie » et « SVT » sont rattachées au parcours commun « Sciences et technologie ».
+   Conception et prototypage servent de rappels ; réseaux et programmation d’objets sont des exemples de réinvestissement.
 
 ## Arts : programme du cycle 3, une heure par discipline
 
@@ -281,12 +277,10 @@ Les projets du Conseil supérieur des programmes ne sont pas des textes en vigue
 La grille prévoit une heure hebdomadaire pour chacune des deux disciplines, aménageable sur un semestre.
 
 - **Éducation musicale** : chanter et interpréter ; écouter, comparer et commenter ; explorer, imaginer et créer ;
-  échanger, partager et argumenter. Le programme prévoit au moins quatre chants et six œuvres ou extraits
-  étudiés par année scolaire : le parcours de révision soutient le lexique et la comparaison. Les activités
-  en classe permettent de chanter, de créer ensemble et d'écouter les œuvres.
+  échanger, partager et argumenter. Le programme prévoit l’apprentissage d’au moins quatre chants et la découverte d’au moins six œuvres ou extraits par année ; ce ne sont pas des nombres de fiches. Le parcours est une aide à la révision. En classe, les élèves chantent, créent ensemble et écoutent les œuvres.
 - **Arts plastiques** : trois grandes questions abordées chaque année (représentation et présentation ;
   fabrications, objet et espace ; matérialité de la production). Les scènes et schémas de l'application
-  aident à décrire des choix plastiques et leurs effets ; expérimentation, création et exposition se pratiquent en classe.
+  aident à décrire des choix plastiques et leurs effets. Des consignes ouvertes d’expérimentation, de fabrication et de présentation complètent cette aide à la révision.
 - **Histoire des arts** : enseignement transversal (identifier, analyser, situer, se repérer).
   Il est travaillé dans les deux parcours artistiques. Les œuvres sélectionnées servent d'exemples ;
   l'annexe ne fixe pas de liste nationale d'œuvres à mémoriser.

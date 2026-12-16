@@ -13,6 +13,10 @@ export default {
     const total = params.count || 12;
     const pool = shuffle(params.items);
     const queue = Array.from({ length: total }, (_, i) => pool[i % pool.length]);
+    if (api.profile?.untimed) {
+      for (const it of queue) await api.ask(question(it, params, topic));
+      return;
+    }
     stage.innerHTML = '';
     const box = el(`<div class="panel pop-in">
       <div class="question">${params.goal}</div>

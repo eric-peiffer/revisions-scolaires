@@ -3,6 +3,12 @@
 import { icon } from './icons.js';
 
 const synth = () => (typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null);
+export const canSpeak = () => Boolean(synth());
+let waiting;
+export function stopSpeech() {
+  waiting = null;
+  synth()?.cancel();
+}
 
 export function speechVoices() {
   try { return synth()?.getVoices() || []; } catch { return []; }
@@ -99,17 +105,18 @@ export function voiceHint(lang, status = voiceStatus(lang)) {
 }
 
 /** Read `text` aloud (cancels what was being read). Returns false when it cannot. */
-export function speak(text, lang = 'en-GB', rate = 0.9) {
+export function speak(text, options = 'en-GB', rate = 0.9) {
+  const lang = typeof options === 'string' ? options : options.lang ?? 'en-GB';
   const s = synth();
   if (!s) return false;
   const voice = voiceFor(lang);
   if (!voice) return false;
   try {
-    s.cancel();
+    stopSpeech();
     const u = new window.SpeechSynthesisUtterance(text);
     u.lang = voice.lang.replaceAll('_', '-');
     u.voice = voice;
-    u.rate = rate;
+    u.rate = typeof options === 'string' ? rate : options.rate ?? 0.85;
     s.speak(u);
     return true;
   } catch { return false; }
@@ -126,11 +133,18 @@ export function revealSpeechText(trigger) {
   const text = document.createElement('span');
   text.className = 'said';
   text.textContent = trigger.dataset.text;
+  if (trigger.dataset.textLang) text.lang = trigger.dataset.textLang;
   trigger.replaceWith(text);
 }
 
 if (typeof document !== 'undefined') {
   waitForVoices();
+  synth()?.addEventListener?.('voiceschanged', () => {
+    if (waiting?.hint.isConnected && hasVoice(waiting.lang)) {
+      waiting.hint.textContent = 'La voix est prête. Touche à nouveau le bouton.';
+      waiting = null;
+    }
+  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest?.('.show-text[data-text]');
     if (t) { revealSpeechText(t); return; }
@@ -155,5 +169,6 @@ if (typeof document !== 'undefined') {
       b.after(hint);
     }
     hint.textContent = voiceHint(lang);
+    waiting = { hint, lang };
   });
 }

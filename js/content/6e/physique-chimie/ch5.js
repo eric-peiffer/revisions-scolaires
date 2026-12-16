@@ -95,6 +95,9 @@ const CHAINS = [
 ];
 
 const CHAIN_QUIZ = [
+  { kind: 'mcq', prompt: 'Dans un moulin à café électrique, quelle pièce convertit l’énergie électrique en mouvement pour entraîner les lames ?',
+    choices: ['Le moteur', 'L’interrupteur', 'Le bac à café'], answer: 0,
+    explain: 'Le moteur convertit l’énergie électrique en mouvement. L’interrupteur commande la mise en marche ; le bac recueille le café moulu.' },
   { kind: 'mcq', prompt: 'Dans une chaîne d\'énergie, dans quel ordre trouve-t-on les éléments ?', choices: ['Source → convertisseur → utilisation', 'Utilisation → source → convertisseur', 'Convertisseur → utilisation → source', 'Source → utilisation → convertisseur'], answer: 0,
     explain: 'On part de la <b>source</b> (ou du réservoir), puis un <b>convertisseur</b> change la forme de l\'énergie pour l\'<b>utilisation</b>.' },
   { kind: 'mcq', prompt: 'Dans une lampe de poche, quel élément est le réservoir d\'énergie ?', choices: ['La pile', 'La lampe', 'L\'interrupteur', 'Les fils'], answer: 0,

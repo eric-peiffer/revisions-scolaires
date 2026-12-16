@@ -10,6 +10,7 @@ export default {
   async play(stage, api, params) {
     const seconds = params.seconds || 10;
     for (const q of drawQuestions(params, params.count || 10)) {
+      if (api.profile?.untimed) { await api.ask(q); continue; }
       api.check();
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">

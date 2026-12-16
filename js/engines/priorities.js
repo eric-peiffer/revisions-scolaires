@@ -71,9 +71,9 @@ export const show = (toks) => toks.map((t) => (t.t === 'n' ? fmt(t.v) : t.t === 
 
 const RULES = '<b>Règles :</b> ① d\'abord les calculs entre parenthèses ; ② puis les × et ÷ ; ③ puis les + et − ; à priorité égale, on calcule de gauche à droite.';
 
-function explainAll(expr) {
+function explainAll(expr, rules) {
   const { value, steps } = evaluate(expr);
-  return `${RULES}<br>${expr}${steps.map((s) => `<br>= ${s.after} <span class="muted">(${s.line} = ${fmt(s.r)})</span>`).join('')}<br>Résultat : <b>${fmt(value)}</b>`;
+  return `${rules}<br>${expr}${steps.map((s) => `<br>= ${s.after} <span class="muted">(${s.line} = ${fmt(s.r)})</span>`).join('')}<br>Résultat : <b>${fmt(value)}</b>`;
 }
 
 function whyWrong(toks, i) {
@@ -86,11 +86,12 @@ function whyWrong(toks, i) {
   return 'Quand les opérations ont la même priorité, on calcule <b>de gauche à droite</b>.';
 }
 
-const question = (expr, topic) => ({ kind: 'num', topic, prompt: `Calcule en respectant les priorités : <b>${expr}</b>`, answer: evaluate(expr).value, explain: explainAll(expr) });
+const question = (expr, topic, rules) => ({ kind: 'num', topic, prompt: `Calcule en respectant les priorités : <b>${expr}</b>`, answer: evaluate(expr).value, explain: explainAll(expr, rules) });
 
 export default {
   defaultTotal: (p) => p.count || 5,
   async play(stage, api, params) {
+    const rules = params.rules || RULES;
     for (let n = 0; n < (params.count || 5); n++) {
       api.check();
       const expr = params.generate();
@@ -102,7 +103,7 @@ export default {
         <div class="history"></div>
         <div class="expr"></div>
         <div class="step-zone"></div>
-        <details class="rules"><summary>${icon('file')} Rappel des règles</summary><div style="margin-top:.4rem">${RULES}</div></details>
+        <details class="rules"><summary>${icon('file')} Rappel des règles</summary><div style="margin-top:.4rem">${rules}</div></details>
       </div>`);
       stage.appendChild(box);
       const exprEl = box.querySelector('.expr');
@@ -126,7 +127,7 @@ export default {
           sfx.bad();
           ops[chosen].classList.add('bad-pick');
           const good = valid[0];
-          zone.innerHTML = `<div class="step-box">${icon('close')} ${whyWrong(toks, chosen)} Ici, on commence par <b>${fmt(toks[good - 1].v)} ${toks[good].v} ${fmt(toks[good + 1].v)}</b>.
+          zone.innerHTML = `<div class="step-box">${icon('close')} ${params.rules || whyWrong(toks, chosen)} Ici, on commence par <b>${fmt(toks[good - 1].v)} ${toks[good].v} ${fmt(toks[good + 1].v)}</b>.
             <div class="row center" style="margin-top:.4rem"><button class="btn">D'accord</button></div></div>`;
           await new Promise((r) => (zone.querySelector('button').onclick = r));
           zone.innerHTML = '';
@@ -163,8 +164,8 @@ export default {
       }
       exprEl.innerHTML = `<span class="tok num final-num">${fmt(toks[0].v)}</span>`;
       const ok = errors === 0;
-      await api.answer(ok, ok ? `${expr} = <b>${fmt(toks[0].v)}</b>` : explainAll(expr), question(expr, api.lesson.topic), { keep: !ok });
+      await api.answer(ok, ok ? `${expr} = <b>${fmt(toks[0].v)}</b>` : explainAll(expr, rules), question(expr, api.lesson.topic, rules), { keep: !ok });
     }
   },
-  sample: (params) => question(params.generate(), params.topic),
+  sample: (params) => question(params.generate(), params.topic, params.rules || RULES),
 };

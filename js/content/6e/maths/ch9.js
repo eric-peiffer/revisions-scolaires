@@ -6,6 +6,41 @@ import { rnd, pick, shuffle, mcqOf, num, frt, pgcd } from './outils.js';
 const T_DON = 'Lire des tableaux et des graphiques';
 const T_PRO = 'Probabilités';
 const T_ALG = 'Programmer un robot';
+const T_ENQUETE = 'Mener une enquête : collecter, trier et filtrer';
+
+function genEnquete() {
+  const rows = shuffle([
+    ['Lun.', 'à pied', rnd(1, 9)], ['Lun.', 'à vélo', rnd(1, 9)],
+    ['Mar.', 'à pied', rnd(1, 9)], ['Mar.', 'à vélo', rnd(1, 9)],
+  ]);
+  const table = `<table class="ptable"><tr><th>Jour</th><th>Trajet</th><th>Effectif</th></tr>${rows.map((row) =>
+    `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</table>`;
+  const mode = pick(['à pied', 'à vélo']);
+  const day = pick(['Lun.', 'Mar.']);
+  const kind = pick(['collecte', 'filtre', 'total', 'tri']);
+  if (kind === 'collecte') {
+    return mcqOf(T_ENQUETE, `On enquête sur les trajets vers le collège. Quelle question permet de remplir ce tableau ?${table}`,
+      'Comment es-tu venu au collège ce matin ?', ['Ton collège est-il grand ?', 'Quel sport préfères-tu ?', 'À quelle heure es-tu parti ?'],
+      'On pose la même question chaque jour, puis on regroupe les réponses par jour et par mode de déplacement. Ici le tableau ne montre que la marche et le vélo.');
+  }
+  if (kind === 'filtre') {
+    const target = rows.find(([d, m]) => day === d && mode === m);
+    return num(T_ENQUETE, `Filtre le tableau : combien d’élèves sont venus <b>${mode}</b> le <b>${day}</b> ?${table}`,
+      target[2], `On garde seulement la ligne qui vérifie les deux critères : ${day} et ${mode}.`);
+  }
+  if (kind === 'total') {
+    const counts = rows.filter(([, m]) => m === mode).map(([, , n]) => n);
+    return num(T_ENQUETE, `Combien de trajets <b>${mode}</b> ont été comptés en tout sur les deux jours ?${table}`,
+      counts[0] + counts[1], `On ne garde que les lignes « ${mode} », puis on additionne leurs effectifs : ${counts.join(' + ')}.`);
+  }
+  const minimum = Math.min(...rows.map(([, , n]) => n));
+  const modes = new Set(rows.filter(([, , n]) => n === minimum).map(([, m]) => m));
+  const choices = ['à vélo uniquement', 'à pied uniquement', 'les deux modes à égalité'];
+  const answer = modes.size === 2 ? choices[2] : modes.has('à vélo') ? choices[0] : choices[1];
+  return mcqOf(T_ENQUETE, `On trie les lignes par effectif croissant. Quel mode apparaît en tête (ou quels modes si les premières lignes sont à égalité) ?${table}`,
+    answer, choices.filter((choice) => choice !== answer),
+    `Le plus petit effectif d’une ligne est ${minimum}. On relève le mode de chaque ligne qui a cet effectif : ${[...modes].join(' et ')}.`);
+}
 
 /* ---------- données ---------- */
 const THEMES = [
@@ -173,9 +208,11 @@ export default {
   id: 'maths-ch9',
   subject: 'maths',
   title: 'Chapitre 9 – Données, probabilités et programmation',
+  detail: 'Enquête : demande le mode de trajet de chaque volontaire deux matins, note le jour et le mode, trie les effectifs et compare les trajets à vélo. Programmation sans modèle : sur un quadrillage, programme un robot pour tracer un rectangle de 3 × 2 cases et revenir au départ. Utilise « avancer », « tourner » et une répétition. Fais exécuter ton programme sans donner le dessin et corrige-le si nécessaire.',
   short: 'Ch. 9',
   lessons: [
     { id: 'm9-donnees', title: 'Tableaux et graphiques', icon: 'chart', engine: 'quiz', topic: T_DON, params: { generate: genDonnees, count: 8 } },
+    { id: 'm9-enquete', title: 'Enquête, tri et filtres', icon: 'chart', engine: 'quiz', topic: T_ENQUETE, params: { generate: genEnquete, count: 6 } },
     { id: 'm9-proba', title: 'Probabilités', icon: 'shapes', engine: 'shooter', topic: T_PRO, params: { generate: genProba, count: 8, seconds: 18 } },
     { id: 'm9-robot', title: 'Programmer le robot', icon: 'bolt', engine: 'quiz', topic: T_ALG, params: { generate: genRobotMix, count: 7 } },
     { id: 'm9-blocs', title: 'Blocs dans l\'ordre', icon: 'grid', engine: 'order', topic: T_ALG, params: { sequences: ORDER_PROGS, count: 3 } },
@@ -183,7 +220,7 @@ export default {
       params: { parts: [
         { engine: 'shooter', params: { generate: genProba, count: 3, seconds: 14 } },
         { engine: 'order', params: { sequences: ORDER_PROGS, count: 1 } },
-        { engine: 'quiz', params: { generate: () => pick([genDonnees, genRobot])(), count: 5 } },
+        { engine: 'quiz', params: { generate: () => pick([genDonnees, genEnquete, genRobot])(), count: 5 } },
       ] } },
   ],
 };

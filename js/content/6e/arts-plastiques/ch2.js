@@ -96,6 +96,7 @@ const works = [
 
 export default {
   id: '6e-arts-fabrications', subject: 'arts-plastiques', title: 'Fabriquer : objets, volumes et espace', short: 'Arts 2',
+  detail: 'Assemble trois objets de récupération pour occuper un coin de la pièce. Essaie une autre disposition et présente celle que tu préfères. Décris ce que le spectateur voit en se déplaçant.',
   lessons: [
     { id: '6e-arts-fabrications-volumes', title: 'À plat, en relief ou en volume ?', icon: 'shapes', engine: 'sort', topic: volumeTopic, params: volumes },
     { id: '6e-arts-fabrications-projets', title: 'Construire étape par étape', icon: 'settings', engine: 'order', topic: projectTopic,

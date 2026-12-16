@@ -43,6 +43,21 @@ export function removeRetiredTechnology(progress) {
   return progress;
 }
 
+/** Retire only old question snapshots whose calculation no longer belongs to the 6e lesson. */
+export function removeOutdatedMathReviews(review) {
+  return review.filter((q) => {
+    if (q.level && q.level !== LEGACY_LEVEL) return true;
+    const text = String(q.prompt).replace(/<[^>]*>/g, '');
+    const decimalRank = q.topic === 'Fractions décimales et écriture décimale' || q.lessonId === 'm1-fracdec';
+    if (decimalRank && /dix-millième/i.test(text)) return false;
+    if (/^Arrondi .* de \d+,\d{4}\b/.test(text)) return false;
+    if (q.topic !== 'Priorités opératoires' && q.lessonId !== 'm6-prio') return true;
+    const expr = text.match(/^Calcule(?: en respectant les priorités)? :\s*(.+)$/)?.[1];
+    if (!expr) return true;
+    return !expr.includes('÷') && (expr.match(/[+−×]/g) || []).length <= 2 && /[×(]/.test(expr);
+  });
+}
+
 /**
  * Copy the progress of the former app into the new key, once.
  * - Never overwrites an existing new key, never deletes the old key (kept as a backup).

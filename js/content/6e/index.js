@@ -38,6 +38,7 @@ import frCh3 from './francais/ch3.js';
 import frCh4 from './francais/ch4.js';
 import frCh5 from './francais/ch5.js';
 import frCh6 from './francais/ch6.js';
+import frCh7 from './francais/ch7.js';
 import enCh1 from './anglais/ch1.js';
 import enCh2 from './anglais/ch2.js';
 import enCh3 from './anglais/ch3.js';
@@ -64,6 +65,7 @@ const SUBJECTS = [
   {
     id: 'pc',
     name: 'Physique-chimie',
+    label: 'Sciences et technologie',
     icon: 'flask',
     color: '#00a884',
     colorDark: '#007a60',
@@ -72,6 +74,7 @@ const SUBJECTS = [
   {
     id: 'svt',
     name: 'SVT',
+    label: 'Sciences et technologie',
     icon: 'leaf',
     color: '#6ab04c',
     colorDark: '#3c7026',
@@ -93,7 +96,7 @@ const SUBJECTS = [
     icon: 'book',
     color: '#e84393',
     colorDark: '#b0306f',
-    chapters: ready([frCh1, frCh2, frCh3, frCh4, frCh5, frCh6]),
+    chapters: ready([frCh1, frCh2, frCh3, frCh4, frCh5, frCh6, frCh7]),
   },
   {
     id: 'anglais',
@@ -106,6 +109,8 @@ const SUBJECTS = [
   {
     id: 'education-musicale',
     name: 'Éducation musicale',
+    label: 'Aide à la révision',
+    detail: 'Travaille le vocabulaire avec des sons de synthèse et des fiches. L’écoute des œuvres, le chant et la création se pratiquent aussi en classe.',
     icon: 'music',
     color: '#7c4484',
     colorDark: '#57305e',
@@ -114,6 +119,8 @@ const SUBJECTS = [
   {
     id: 'arts-plastiques',
     name: 'Arts plastiques',
+    label: 'Aide à la révision',
+    detail: 'Les quiz aident à analyser des œuvres. Les chapitres proposent aussi des activités à faire hors écran, seul ou en classe.',
     icon: 'shapes',
     color: '#a24236',
     colorDark: '#7a3028',

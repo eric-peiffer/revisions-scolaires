@@ -117,6 +117,7 @@ const CREATION = [
 
 export default {
   id: '6e-musique-ch2', subject: 'education-musicale', title: 'Chapitre 2 – Chanter, inventer et partager', short: 'Ch. 2',
+  detail: 'En groupe, inventez un rythme de quatre pulsations et proposez deux façons de le jouer. Écoutez les deux versions, puis choisissez celle qui exprime le mieux l’effet recherché.',
   lessons: [
     { id: '6e-musique-chant', title: 'Chanter et interpréter', icon: 'sound', engine: 'quiz', topic: 'Pratique du chant',
       params: { questions: CHANT, count: 6 } },

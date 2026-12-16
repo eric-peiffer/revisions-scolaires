@@ -116,6 +116,7 @@ const works = [
 
 export default {
   id: '6e-arts-materialite', subject: 'arts-plastiques', title: 'Matières, couleurs et gestes', short: 'Arts 3',
+  detail: 'Garde la même peinture. Change seulement l’outil ou seulement le support. Présente les deux traces côte à côte et explique l’effet produit par ce changement.',
   lessons: [
     { id: '6e-arts-materialite-effets', title: 'Choisir la matière pour son effet', icon: 'shapes', engine: 'quiz', topic: effectsTopic,
       params: { questions: effects, count: 6 } },

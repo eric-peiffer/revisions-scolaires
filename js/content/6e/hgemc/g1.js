@@ -240,8 +240,21 @@ const FUTURE_QUIZ = [
     "Un <b>métro</b> électrique transporte des centaines de personnes à la fois : par voyageur, il pollue très peu."),
 ];
 
+const COMPARE_METROS = [{
+  title: 'Habiter et se déplacer : Paris et Mumbai',
+  source: 'Situations fictives ; les villes et réseaux cités sont réels.',
+  text: `<p><b>Paris, France.</b> Samia vit en banlieue et prend le RER puis le métro pour rejoindre son travail. Près de chez elle, le logement est moins cher que dans le quartier où elle travaille.</p>
+    <p><b>Mumbai, Inde.</b> Arun vit à Thane et prend le train de banlieue, puis marche jusqu’à son travail à Mumbai. Sa cousine habite au-dessus de son atelier à Dharavi et n’a pas besoin de prendre de transport.</p>`,
+  questions: [
+    Q('Quel point commun les trajets de Samia et d’Arun montrent-ils ?', ['On peut habiter en périphérie et travailler plus loin grâce au train', 'Les deux personnes travaillent chez elles', 'Les deux personnes utilisent le RER'], 'Les réseaux ferrés relient des lieux de résidence et de travail dans les deux métropoles.'),
+    Q('Quelle différence oppose les trajets de Samia à Paris et d’Arun à Mumbai ?', ['Après le train, Samia prend le métro tandis qu’Arun continue à pied', 'Arun prend le métro à Paris et Samia va à pied à Mumbai', 'Samia n’utilise aucun transport'], 'On compare deux trajets particuliers. Même à Mumbai, la cousine d’Arun vit à côté de son travail tandis qu’Arun voyage en train.'),
+    Q('Que peut-on affirmer en comparant ces récits ?', ['Les transports et la localisation du logement influencent les trajets', 'Tout le monde à Mumbai travaille dans son quartier', 'Chaque logement en banlieue coûte moins cher que chaque logement à Paris'], 'Deux témoignages illustrent des situations. Il faudrait davantage de données pour établir une règle générale.'),
+  ],
+}];
+
 export default {
   id: 'hgemc-g1', subject: 'hgemc', title: 'Géographie 1 – Habiter une métropole', short: 'Géo. 1',
+  detail: 'Compare les deux métropoles du dossier Paris–Mumbai : où habitent les personnes, où travaillent-elles et comment s’y rendent-elles ? Cite un point commun et une différence en t’appuyant sur le texte.',
   lessons: [
     {
       id: '6e-g1-carte', title: 'Les métropoles du monde', icon: 'globe', engine: 'mix', topic: 'Les grandes métropoles du monde',
@@ -262,6 +275,7 @@ export default {
       id: '6e-g1-vivre', title: 'Vivre dans une métropole', icon: 'grid', engine: 'mix', topic: 'Vivre et se déplacer dans une métropole',
       params: { parts: [
         { engine: 'map', params: METRO_MAP_2 },
+        { engine: 'doc', params: { docs: COMPARE_METROS, count: 1 } },
         { engine: 'doc', params: { docs: LIFE_DOCS, count: 2 } },
       ] },
     },

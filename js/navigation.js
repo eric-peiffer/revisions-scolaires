@@ -1,7 +1,7 @@
 // Browse the school year without entering a game.
 import { dayKey, mascotSVG, save, sfx, state, resetProgress } from './core.js';
 import { allLessons, levelById, subjectsOf } from './content/registry.js';
-import { BADGES, levelInfo, liveStreak, totalStars } from './progress.js';
+import { BADGES, levelInfo, liveStreak, reviewsForLevel, totalStars } from './progress.js';
 import { icon, starsHTML } from './icons.js';
 
 const TABS = [
@@ -16,9 +16,10 @@ export function updateTabs(section = '') {
   bar.hidden = !section;
   document.body.classList.toggle('has-tabs', !!section);
   if (!section) return;
+  const reviewCount = reviewsForLevel().length;
   bar.innerHTML = TABS.map(([path, label, name]) =>
     `<a href="#${path}"${section === path ? ' aria-current="page"' : ''}>
-      <span class="tab-icon">${icon(name)}${name === 'review' && state.review.length ? `<span class="tab-count">${state.review.length}</span>` : ''}</span>
+      <span class="tab-icon">${icon(name)}${name === 'review' && reviewCount ? `<span class="tab-count">${reviewCount}</span>` : ''}</span>
       <span>${label}</span>
     </a>`).join('');
 }
@@ -65,8 +66,9 @@ function resumeLesson(lessons) {
 export function home(app) {
   const level = levelById(state.level);
   const today = state.streak.last === dayKey();
-  const next = resumeLesson(allLessons(level.id));
-  const started = Boolean(state.resume?.[level.id]) || Object.keys(state.stars).length > 0;
+  const lessons = allLessons(level.id);
+  const next = resumeLesson(lessons);
+  const started = Boolean(state.resume?.[level.id]) || lessons.some(complete);
   app.innerHTML = `
     <header class="welcome">
       <div><p class="eyebrow">Mon espace · ${level.name}</p><h1>À toi de jouer !</h1>
@@ -92,7 +94,7 @@ export function subjectPage(app, subject) {
   app.innerHTML = `
     ${breadcrumbs([['Matières', '#/']], subject.name)}
     <div ${accent(subject)}>
-      ${pageTitle('Parcours', `${icon(subject.icon)} ${subject.name}`, 'Choisis un chapitre pour voir ses leçons.')}
+      ${pageTitle(subject.label || 'Parcours', `${icon(subject.icon)} ${subject.name}`, subject.detail || 'Choisis un chapitre pour voir ses leçons.')}
       <ul class="card-list">${subject.chapters.map((chapter) => `<li>
         <a class="list-card" href="${chapterURL(chapter)}">
           <span class="card-icon">${icon(chapter.icon || 'chapters')}</span>
@@ -108,7 +110,7 @@ export function chapterPage(app, chapter) {
   app.innerHTML = `
     ${breadcrumbs([['Matières', '#/'], [subject.name, subjectURL(subject)]], chapter.short || 'Chapitre')}
     <div ${accent(subject)}>
-      ${pageTitle(subject.name, chapter.title)}
+      ${pageTitle(subject.name, chapter.title, chapter.detail)}
       <div class="chapter-progress">${progress(chapter.lessons)}</div>
       <ol class="card-list lesson-path">${chapter.lessons.map((lesson, i) => `<li>
         <a class="list-card lesson-link${lesson.boss ? ' challenge' : ''}${lesson === next ? ' next-lesson' : ''}" href="${lessonURL(lesson)}">

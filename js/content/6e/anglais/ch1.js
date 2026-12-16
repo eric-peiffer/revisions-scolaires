@@ -227,11 +227,62 @@ const DESCRIBE_QUIZ = [
     "<b>My friends</b> = they → <b>are</b>."),
 ];
 
+const PEOPLE_DOCS = [
+  {
+    title: 'Mary Seacole: a real person',
+    source: 'National Portrait Gallery, London, notice Mary Seacole.',
+    text: 'Mary Seacole is from Jamaica. She helps sick and injured people during the Crimean War. The National Portrait Gallery in London has a portrait of her.',
+    questions: [
+      Q('Where is Mary from?', ['Jamaica', 'London', 'Scotland'], '« She is from Jamaica » signifie qu’elle vient de Jamaïque. Son portrait est conservé à Londres.'),
+      Q('Who does Mary help?', ['Sick and injured people', 'A school football team', 'Artists in a gallery'], '« Sick » signifie malade ; « injured » signifie blessé.'),
+      Q('What does the London gallery have?', ['A portrait of Mary', 'Her school bag', 'Her garden'], 'Un « portrait » représente une personne ; cette galerie conserve le portrait de Mary Seacole.'),
+    ],
+  },
+  {
+    title: 'Charlie Brown: a comic character',
+    source: 'Peanuts, site officiel, fiche Charlie Brown.',
+    text: 'Charlie Brown is a character from the American comic strip <i>Peanuts</i> by Charles M. Schulz. Charlie has a dog called Snoopy and likes baseball.',
+    questions: [
+      Q('Who is Snoopy?', ['Charlie’s dog', 'Charlie’s brother', 'The artist'], '« A dog called Snoopy » : un chien qui s’appelle Snoopy.'),
+      Q('Which is true of Charlie Brown?', ['He is a character from an American comic strip', 'He is an artist from Jamaica', 'He is an injured soldier'], '« Comic strip » désigne une bande dessinée en quelques cases.'),
+      Q('Qui est une personne réelle dans ce texte ?', ['Charles M. Schulz', 'Snoopy', 'Charlie Brown'], 'Schulz est l’auteur américain de la bande dessinée ; les deux autres sont ses personnages.'),
+    ],
+  },
+];
+
+const SOUND_ITEMS = [
+  ['ship', 'ship', 'sheep', 'Le i de ship /ɪ/ est bref. Le ee de sheep /iː/ est plus long et plus fermé.'],
+  ['sheep', 'sheep', 'ship', 'Le ee de sheep correspond à /iː/.'],
+  ['sit', 'sit', 'seat', 'Le i de sit correspond à /ɪ/ ; ea dans seat correspond à /iː/.'],
+  ['seat', 'seat', 'sit', 'Le ea de seat se prononce /iː/, comme le ee de sheep.'],
+  ['leave', 'leave', 'live', 'Dans leave, ea se lit /iː/ ; dans le verbe live, i se lit /ɪ/.'],
+  ['fill', 'fill', 'feel', 'Fill a le son bref /ɪ/ ; feel a le son /iː/.'],
+  ['feel', 'feel', 'fill', 'On entend /iː/ dans feel, /ɪ/ dans fill.'],
+  ['bit', 'bit', 'beat', 'Bit contient /ɪ/, beat contient /iː/.'],
+  ['beat', 'beat', 'bit', 'Beat rime avec seat : le ea fait /iː/.'],
+  ['hat', 'hat', 'at', 'Le h de hat s’entend, comme le souffle d’un petit soupir.'],
+  ['at', 'at', 'hat', 'At commence directement par la voyelle.'],
+  ['hair', 'hair', 'air', 'Hair commence par un /h/ ; air commence par la voyelle.'],
+  ['air', 'air', 'hair', 'Il n’y a pas de souffle /h/ au début de air.'],
+  ['heat', 'heat', 'eat', 'Le h initial de heat se prononce.'],
+  ['eat', 'eat', 'heat', 'Eat commence par /iː/, sans /h/.'],
+].map(([say, right, other, explain]) => {
+  const vowels = ['ship', 'sit', 'fill', 'bit', 'sheep', 'seat', 'leave', 'feel', 'beat'];
+  const choices = vowels.includes(say)
+    ? (vowels.indexOf(say) < 4 ? ['/ɪ/ comme dans sit', '/iː/ comme dans seat'] : ['/iː/ comme dans seat', '/ɪ/ comme dans sit'])
+    : (say.startsWith('h') ? ['Le h se prononce', 'Le mot commence par une voyelle'] : ['Le mot commence par une voyelle', 'Le h se prononce']);
+  return {
+    ...L(say, [right, other], explain),
+    written: Q(`Sans audio : dans <b lang="en-GB">${say}</b>, ${vowels.includes(say) ? 'quel son fait la voyelle ?' : 'quel son entends-tu au début quand tu prononces ce mot ?'}`, choices, explain),
+  };
+});
+
 export default {
   id: 'en-ch1',
   subject: 'anglais',
   title: 'Unit 1 – Hello! Me, my family and my friends',
   short: 'Unit 1',
+  detail: 'À deux : présente Mary Seacole ou Charlie Brown en deux phrases en anglais sans lire le texte. Ton partenaire pose une question (« Where is … from? » ou « Who is …? »), puis explique en français à quelqu’un qui est la personne ou le personnage.',
   lessons: [
     {
       id: '6e-en1-hello', title: 'Hello! Se présenter', icon: 'chat', engine: 'mix', topic: 'Saluer et se présenter',
@@ -267,10 +318,15 @@ export default {
       params: {
         parts: [
           { engine: 'sort', params: { bins: DESCRIBE_BINS, items: DESCRIBE_ITEMS, perRound: 6, prompt: 'Physique ou caractère ? Range chaque mot !' } },
+          { engine: 'doc', params: { docs: PEOPLE_DOCS, count: 2 } },
           { engine: 'builder', params: { items: DESCRIBE_BUILDER, count: 4, lang: 'en-GB' } },
           { engine: 'quiz', params: { questions: DESCRIBE_QUIZ, count: 4 } },
         ],
       },
+    },
+    {
+      id: '6e-en1-sons', title: 'Sounds: ship or sheep? Hat or at?', icon: 'sound', engine: 'listen', topic: 'Sons /ɪ/, /iː/ et /h/',
+      params: { items: SOUND_ITEMS, count: 7, lang: 'en-GB', prompt: 'Quel mot entends-tu ? Après la correction, dis les deux mots en accentuant la différence.' },
     },
     {
       id: '6e-en1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Me, my family and my friends (révision)', boss: true,

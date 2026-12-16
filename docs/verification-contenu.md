@@ -1,5 +1,7 @@
 # Vérification du contenu de 6e — 2026-2027
 
+Ce rapport décrit l’instantané `a6786d1`. Pour les textes applicables, les limites et les corrections adoptées depuis, voir l’[audit sur sources primaires](audit-programmes-6e.md) et le [plan actuel](programme-6e.md).
+
 ## Méthode
 
 Audit du 16 décembre 2026, base `a6786d1`. Six relectures indépendantes en

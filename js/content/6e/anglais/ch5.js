@@ -193,11 +193,35 @@ const INVITE_QUIZ = [
     "Avec you et un verbe en -ing : <b>What are you doing?</b>"),
 ];
 
+const ARTS_DOCS = [
+  {
+    title: 'In a London gallery: A Bigger Splash',
+    source: 'Tate, notice A Bigger Splash, David Hockney, 1967.',
+    text: 'David Hockney is an English painter. <i>A Bigger Splash</i> shows a pool in California. There is a big splash, but we can’t see a swimmer. The painting belongs to Tate in London. <a href="https://www.tate.org.uk/art/artworks/hockney-a-bigger-splash-t03254" target="_blank" rel="noopener noreferrer">Voir le tableau chez Tate (en ligne)</a>.',
+    questions: [
+      Q('What can you see in the picture?', ['A pool and a splash', 'A swimmer in London', 'A guitar and a train'], 'Le tableau montre la piscine et l’éclaboussure, sans la personne qui a plongé.'),
+      Q('Is the pool in London?', ['No, it is in California', 'Yes, it is in London', 'No, it is in Jamaica'], 'La piscine représentée se trouve en Californie ; le tableau appartient à un musée londonien.'),
+      Q('Quelle phrase exprime une réaction à ce tableau ?', ['I like the bright colours', 'I can play the drums', 'Tate is in California'], '« I like the bright colours » donne un avis sur les couleurs vives du tableau.'),
+    ],
+  },
+  {
+    title: 'A song from Liverpool: Yellow Submarine',
+    source: 'The Beatles, site officiel, notice Yellow Submarine.',
+    text: 'The Beatles are a band from Liverpool, England. In the 1966 song <i>Yellow Submarine</i>, the singer tells a story about life in a submarine. The group sings the chorus together. <a href="https://www.thebeatles.com/yellow-submarine" target="_blank" rel="noopener noreferrer">Accéder à l’écoute depuis le site officiel (en ligne)</a>.',
+    questions: [
+      Q('What is Yellow Submarine in this text?', ['A song', 'A painting', 'A museum'], 'Le texte présente la chanson sortie en 1966. Il existe aussi un film portant ce titre.'),
+      Q('Where are The Beatles from?', ['Liverpool', 'California', 'Dublin'], 'Liverpool est la ville anglaise d’origine du groupe.'),
+      Q('Qu’est-ce que les voix chantent ensemble ?', ['The chorus', 'The title of the painting', 'The museum rules'], '« Chorus » désigne ici le refrain.'),
+    ],
+  },
+];
+
 export default {
   id: 'en-ch5',
   subject: 'anglais',
   title: 'Unit 5 – Arts, likes and feelings',
   short: 'Unit 5',
+  detail: 'À deux : l’un présente le tableau de Hockney, l’autre la chanson des Beatles. Demandez « Do you like it? Why? » et justifiez vos avis en anglais par un détail vu ou entendu. Hors ligne, appuyez-vous sur les descriptions. Puis transmettez en français à un camarade le titre, le type d’œuvre et l’avis de votre partenaire.',
   lessons: [
     {
       id: '6e-en5-feelings', title: 'How do you feel?', icon: 'user', engine: 'mix', topic: 'Les sentiments',
@@ -214,6 +238,7 @@ export default {
       params: {
         parts: [
           { engine: 'quiz', params: { questions: ARTS_QUIZ, count: 6 } },
+          { engine: 'doc', params: { docs: ARTS_DOCS, count: 2 } },
           { engine: 'sort', params: { bins: OPINION_BINS, items: OPINION_ITEMS, perRound: 6, prompt: 'Avis positif ou négatif ? Range chaque phrase.' } },
         ],
       },

@@ -28,12 +28,15 @@ export default {
       api.check();
       const { before, answer, after, full } = parse(it.text);
       const status = voiceStatus(lang);
+      const voice = status === 'available';
+      const young = Boolean(api.profile?.readAloud);
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
-        <div class="question">${params.prompt || 'Écris le mot qui manque'}</div>
+        <div class="question">${young && !voice ? 'Complète avec l’indice.' : params.prompt || 'Écris le mot qui manque'}</div>
         ${status === 'available' || status === 'pending' ? `<div class="row center" style="margin-bottom:.6rem">${sayButton(full, lang, 'Écouter la phrase')}</div>` : ''}
         <div class="dictee-line">${before}${txtInput('class="gap"')}${after}</div>
-        ${it.hint ? `<p class="muted center">Indice : ${it.hint}</p>` : ''}
+        ${it.hint && young && voice ? `<details><summary>Indice</summary><p>${it.hint}</p></details>` : ''}
+        ${it.hint && (!young || !voice) ? `<p class="muted center">Indice : ${it.hint}</p>` : ''}
         <div class="row center" style="margin-top:.6rem"><button class="btn big txt-check" data-haptic-touch>Valider</button></div>
       </div>`);
       stage.appendChild(box);

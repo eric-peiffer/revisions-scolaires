@@ -86,5 +86,20 @@ const OLD = {
     'retrait Technologie : normalisation répétable, données source inchangées');
 }
 
+{
+  const kept = { level: '6e', lessonId: 'm6-prio', prompt: 'Calcule : <b>(2 + 3) × 4</b>' };
+  const ce1 = { ...kept, level: 'ce1', lessonId: 'ce1-calcul', prompt: 'Calcule : <b>12 ÷ 3 × 2</b>' };
+  const review = [
+    kept, ce1,
+    { ...kept, prompt: 'Calcule : <b>12 ÷ 3 × 2</b>' },
+    { ...kept, prompt: 'Calcule : <b>2 × (3 + 4 × 5)</b>' },
+    { lessonId: 'm1-fracdec', prompt: 'Dans <b>5,6789</b>, quel est le chiffre des <b>dix-millièmes</b> ?' },
+    { lessonId: 'm1-ranger', prompt: 'Arrondi à l’unité de <b>5,6789</b> ?' },
+  ];
+  const state = normalizeState({ ...OLD, review });
+  check(state.review.length === 2 && state.review[0] === kept && state.review[1] === ce1 && review.length === 6,
+    'audit maths : questions hors programme écartées, priorités simples et autre niveau conservés');
+}
+
 console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Migration OK');
 process.exit(failed ? 1 : 0);

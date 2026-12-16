@@ -40,6 +40,14 @@ if (process.env.HAPTICS_IOS) {
   Object.defineProperty(w.HTMLInputElement.prototype, 'switch', { get() { return this.hasAttribute('switch'); } });
   Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 });
 }
+const playback = [];
+const speech = new w.EventTarget();
+let voices = [];
+speech.getVoices = () => voices;
+speech.speak = (utterance) => playback.push(utterance);
+speech.cancel = () => {};
+Object.defineProperty(w, 'speechSynthesis', { value: speech });
+w.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
 // the child's real progress (sentinel) must survive a full test run untouched
 // (both the current real key and the former app's key)
 const REAL_KEYS = ['revisions-scolaires.v1', 'revisions6e.v1'];
@@ -77,7 +85,7 @@ const used = {};
 const use = (k) => { used[k] = (used[k] || 0) + 1; };
 async function act() {
   let x;
-  if ((x = $('.feedback button'))) { tap(x); return use('continuer'); }
+  if ((x = $('.feedback .fb-continue'))) { tap(x); return use('continuer'); }
   if ((x = $('.go:not([disabled])'))) { tap(x); return use('lab'); }
   // mastery loop (missed questions again at the end): the random player answers right half the time,
   // reading the answer the test profile exposes, so every lesson can finish
@@ -259,14 +267,6 @@ await sleep(50);
   await go('#/');
 }
 {
-  const voices = [];
-  const calls = [];
-  w.speechSynthesis = Object.assign(new w.EventTarget(), {
-    getVoices: () => voices,
-    cancel() {},
-    speak: (utterance) => calls.push(utterance),
-  });
-  w.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   const routed = new Promise((resolve) => w.addEventListener('hashchange', resolve, { once: true }));
   w.location.hash = '#/voix';
   await routed;
@@ -275,19 +275,19 @@ await sleep(50);
   const fr = { name: 'Thomas', lang: 'fr-FR', localService: true };
   const en = { name: 'Daniel (Premium)', lang: 'en-GB', localService: true };
   if (english) tap(english);
-  const silent = calls.length === 0;
+  const silent = playback.length === 0;
   voices.push(fr, en);
   w.speechSynthesis.dispatchEvent(new w.Event('voiceschanged'));
   await sleep(30);
-  const loaded = calls.length === 0 && $$('.voice-list li').length === 2;
+  const loaded = playback.length === 0 && $$('.voice-list li').length === 2;
   if (english) tap(english);
   if (french) tap(french);
-  const ok = silent && loaded && calls.length === 2
-    && calls[0].voice === en && calls[0].lang === 'en-GB' && calls[1].voice === fr;
+  const ok = silent && loaded && playback.length === 2
+    && playback[0].voice === en && playback[0].lang === 'en-GB' && playback[1].voice === fr;
   results.push(`${ok ? '✅' : '❌'} banc des voix : liste mise à jour, lecture en anglais et en français uniquement au toucher`);
   if (!ok) failed++;
-  delete w.speechSynthesis;
-  delete w.SpeechSynthesisUtterance;
+  voices = [];
+  playback.length = 0;
   await go('#/');
 }
 // first launch (empty test profile): the level picker comes first
@@ -335,6 +335,60 @@ await sleep(50);
   if (!(ok3 && $('.subject-card'))) failed++;
 }
 if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche pas'); process.exit(1); }
+{
+  const legacy = { kind: 'mcq', topic: '6e', prompt: 'Question d’un ancien profil', choices: ['Oui', 'Non'], answer: 0 };
+  const review6e = { ...legacy, prompt: 'Question de 6e', lessonId: 'm1-grands', level: '6e' };
+  const removed = { ...review6e, lessonId: 'removed-lesson' };
+  w.__rev6.state.review.push(legacy, review6e, removed);
+  await go('#/niveau');
+  tap($('.level-tile[data-level="ce1"]'));
+  await sleep(45);
+  const picked = w.__rev6.state.level === 'ce1' && $$('.subject-card').length === 5 && d.body.classList.contains('large-reading');
+  await go('#/review');
+  const isolated = !$('.review-start') && w.__rev6.state.review.includes(review6e)
+    && !w.__rev6.state.review.includes(removed);
+  const lesson = w.__rev6.allLessons('ce1').find((l) => l.chapter.subjectInfo.id === 'anglais' && l.engine === 'listen');
+  const en = { lang: 'en-GB' };
+  const fr = { lang: 'fr-FR' };
+  voices = [en]; // iOS can initially enumerate only some installed voices.
+  await go(`#/lesson/${lesson.id}`);
+  const read = $('.question [data-lang="fr-FR"]');
+  const listen = $('.question [data-lang="en-GB"]');
+  const manual = playback.length === 0;
+  tap(read);
+  const noWrongVoice = playback.length === 0 && !!$('.speech-status');
+  voices.push(fr);
+  speech.dispatchEvent(new w.Event('voiceschanged'));
+  const ready = /prête/.test($('.speech-status')?.textContent || '');
+  tap(read);
+  tap(listen);
+  const spoke = playback.length === 2 && playback[0].voice === fr && playback[1].voice === en
+    && !playback[0].text.includes(listen.dataset.say);
+  tap($$('.choice')[1]); // A response ensures the feedback offers French read-aloud.
+  await sleep(45);
+  const correction = !!$('.feedback .explain [data-lang="fr-FR"]');
+  const challenge = w.__rev6.allLessons('ce1').find((l) => l.boss);
+  await go(`#/lesson/${challenge.id}`);
+  const untimed = !$('.hearts') && !$('.timer');
+  await go('#/exam');
+  const ce1Chapters = w.__rev6.LEVELS.find((level) => level.id === 'ce1').subjects.flatMap((s) => s.chapters);
+  const examBank = w.__rev6.buildExam(ce1Chapters);
+  tap($('.start'));
+  const examOk = examBank.length === 20 && examBank.every((q) => q.lessonId.startsWith('ce1-'))
+    && !!$('.stage [data-lang="fr-FR"]');
+  await go('#/niveau');
+  tap($('.level-tile[data-level="6e"]'));
+  await sleep(45);
+  await go('#/review');
+  const legacyKept = !!$('.review-start') && !d.body.classList.contains('large-reading')
+    && w.__rev6.state.review.includes(legacy) && w.__rev6.state.review.includes(review6e);
+  w.__rev6.state.review = w.__rev6.state.review.filter((q) => q !== legacy && q !== review6e);
+  voices = [];
+  await go('#/');
+  const ok = picked && isolated && manual && noWrongVoice && ready && spoke && correction && untimed && examOk && legacyKept;
+  results.push(`${ok ? '✅' : '❌'} CE1 : choix de classe, lecture FR/EN sur geste, voix tardive, correction lue, défi sans chrono, révisions et contrôle par classe`);
+  if (!ok) failed++;
+}
 {
   tap($('.subject-card'));
   await sleep(45);
@@ -395,7 +449,7 @@ for (const id of lessons) {
     if (!ok) failed++;
   }
   const steps = await until(() => $('.lesson-end'), 600);
-  const ok = steps >= 0 && errors.length === before;
+  const ok = steps >= 0 && errors.length === before && (!id.startsWith('ce1-') || !$('.stat-card.time'));
   if (!ok) { failed++; if (process.env.DEBUG) console.log(d.querySelector('.lesson')?.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, '').slice(0, 3000)); }
   results.push(`${ok ? '✅' : '❌'} ${id}${steps >= 0 ? ` (${steps} actions, ${$('.end-title')?.textContent.trim()})` : ' BLOQUÉ'}`);
 }
@@ -444,7 +498,7 @@ w.__REV6_TEST_HEARTS = 0; // normal (5) hearts
 }
 await go('#/');
 await go('#/review');
-const reviewCount = w.__rev6.state.review.length;
+const reviewCount = w.__rev6.state.review.filter((q) => (q.level || '6e') === w.__rev6.state.level).length;
 tap($('.review-start'));
 const rv = await until(() => $$('h1').some((h) => /Révision terminée/.test(h.textContent)), 300);
 results.push(`${rv >= 0 ? '✅' : '❌'} révisions (${reviewCount} questions en attente au départ)`);

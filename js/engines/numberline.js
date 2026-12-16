@@ -2,7 +2,7 @@
 // params: { generate: () => Spec, count?: number, topic? }
 // Spec (all positions are tick INDEXES, so decimals and fractions stay exact):
 //   { prompt, ticks: n (number of intervals, ≤ 20), labels: {index: text}, target: index,
-//     answerText: string, wrongTexts: [3 strings] (for the review question), explain,
+//     answerText: string, wrongTexts: [3 strings] (for the review question), explain, reviewPrompt?,
 //     big?: [indexes drawn as long ticks] }
 import { icon } from '../icons.js';
 import { el, sfx } from '../core.js';
@@ -40,7 +40,7 @@ export default {
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${spec.prompt}</div>
-        <p class="muted" style="margin-top:-.4rem">Touche la graduation, ajuste avec les flèches, puis vérifie.</p>
+        <p class="muted" style="margin-top:-.4rem">${api.profile?.largeText ? 'Touche un trait, puis vérifie.' : 'Touche la graduation, ajuste avec les flèches, puis vérifie.'}</p>
         <div class="nl-wrap"></div>
         <div class="row center" style="margin-top:.6rem">
           <button class="btn secondary nl-move" data-d="-1" aria-label="Graduation précédente">${icon('back')}</button>
@@ -72,7 +72,7 @@ export default {
     }
   },
   question(spec, topic) {
-    return { kind: 'mcq', topic, prompt: 'Quelle est l\'abscisse du point A ?', visual: lineSVG(spec, { mark: spec.target }),
+    return { kind: 'mcq', topic, prompt: spec.reviewPrompt || 'Quelle est l\'abscisse du point A ?', visual: lineSVG(spec, { mark: spec.target }),
       choices: [spec.answerText, ...spec.wrongTexts], answer: 0, explain: spec.explain };
   },
   sample(params) { return this.question(params.generate(), params.topic); },

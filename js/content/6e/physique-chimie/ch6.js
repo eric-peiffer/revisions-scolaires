@@ -171,6 +171,72 @@ const COND_ITEMS = [
   { label: 'Un morceau de tissu en laine sec', icon: '🧶', bin: 'iso', explain: 'La laine sèche est <b>isolante</b>.' },
 ];
 
+const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
+
+// Applications drawn from the former technology bank.
+const DEVICE_DOCS = [
+  {
+    title: 'Une lampe qui réagit à l’obscurité',
+    text: 'Une lampe de jardin mesure la luminosité avec un capteur. Sa carte programmable compare la valeur reçue à un seuil. Elle commande une LED : allumée si la mesure est inférieure à 30 lux, éteinte sinon.',
+    questions: [
+      Q('Quel composant fournit l’information sur la lumière ambiante ?', ['Le capteur de luminosité', 'La LED', 'La carte qui compare la mesure au seuil'],
+        'Le capteur mesure ; la carte utilise la mesure ; la LED produit la lumière.'),
+      Q('Que commande la carte pour une mesure de 30 ?', ['Éteindre la LED', 'Allumer la LED', 'Garder l’état précédent de la LED'],
+        'La mesure doit être <b>strictement</b> inférieure à 30 pour allumer la LED. À 30, on exécute « sinon ».'),
+      Q('Avec quelle modification la lampe s’allumerait-elle aussi pour une mesure de 35 ?', ['Allumer si la mesure est inférieure à 40', 'Allumer si la mesure est inférieure à 20', 'Allumer si la mesure vaut exactement 30'],
+        '35 est inférieur à 40. Relever le seuil change les valeurs pour lesquelles la condition est vraie.'),
+    ],
+  },
+  {
+    title: 'Un distributeur de savon sans contact',
+    text: 'Un capteur détecte une main devant le distributeur. La carte exécute le programme suivant : attendre une main, actionner la pompe pendant 1 seconde, attendre le retrait de la main, puis recommencer.',
+    questions: [
+      Q('Quelle pièce agit sur le savon ?', ['La pompe', 'Le capteur', 'La carte qui exécute le programme'],
+        'La pompe met le savon en mouvement : c’est un <b>actionneur</b>. Le capteur fournit une information.'),
+      Q('Pourquoi attendre que la main soit retirée ?', ['Pour éviter plusieurs doses de suite si la main reste en place', 'Pour que la pompe continue à tourner après la première seconde', 'Pour détecter si le réservoir est plein'],
+        'Le retrait de la main est nécessaire avant une nouvelle détection. La pompe ne redémarre donc pas tant que la main reste là.'),
+      Q('Quelle trace correspond à une utilisation normale ?', ['Main détectée → pompe active 1 s → pompe arrêtée, main retirée', 'Pompe active 1 s → main détectée → attente du retrait', 'Main détectée → attente du retrait → pompe active 1 s'],
+        'Le programme déclenche la pompe dès qu’il détecte la main et attend le retrait après la dose.'),
+    ],
+  },
+  {
+    title: 'Un signal pour traverser',
+    text: 'Dans cet exemple, un bouton transmet la demande d’un piéton. La carte attend la fin de la phase de circulation, puis commande un voyant et un haut-parleur.',
+    questions: [
+      Q('Quel élément signale qu’un piéton veut traverser ?', ['Le bouton', 'Le voyant', 'Le haut-parleur'], 'L’appui fournit une information à la carte.'),
+      Q('Quel actionneur aide une personne qui ne voit pas le voyant ?', ['Le haut-parleur', 'Le bouton', 'La carte'], 'Le haut-parleur transforme l’énergie électrique en signal sonore.'),
+      Q('Dans quel ordre l’information circule-t-elle ?', ['Bouton → carte → voyant et haut-parleur', 'Carte → bouton → haut-parleur', 'Voyant → haut-parleur → bouton'], 'L’entrée fournit l’information, la carte la traite, les actionneurs produisent les signaux.'),
+    ],
+  },
+];
+
+const DEVICE_EXTENSIONS = [
+  {
+    title: 'Réinvestissement : programmer l’arrosage d’une serre',
+    text: 'En mode automatique, une carte lit un capteur d’humidité toutes les minutes. Si la terre est sèche, elle démarre une petite pompe pendant 2 secondes. En mode manuel, le jardinier doit utiliser un bouton pour démarrer la pompe.',
+    questions: [
+      Q('Quelle différence décrit les deux modes ?', ['En mode automatique, la mesure peut déclencher l’arrosage sans appui sur le bouton', 'En mode manuel, la terre sèche déclenche à elle seule l’arrosage', 'En mode automatique, la pompe démarre chaque minute même si la terre est humide'],
+        'Le programme décide à partir du capteur en mode automatique. En mode manuel, c’est le jardinier qui donne l’ordre.'),
+      Q('Comment vérifier que le programme laisse la pompe éteinte quand la terre est suffisamment humide ?', ['Mettre le capteur en terre humide et observer la pompe au moment d’une mesure', 'Débrancher le capteur et regarder seulement le niveau du réservoir', 'Utiliser le bouton du mode manuel et observer si la pompe démarre'],
+        'Le test doit réellement faire lire au programme une situation de terre humide, sans commander la pompe à la main.'),
+      Q('Pourquoi recommencer la mesure plusieurs fois au lieu de mesurer seulement au démarrage ?', ['Parce que l’humidité de la terre peut changer au cours du temps', 'Parce qu’un capteur ne peut transmettre une information qu’une seule fois', 'Parce que la pompe doit fonctionner à chaque mesure'],
+        'Une répétition permet de réagir si la terre sèche plus tard, sans relancer le programme.'),
+    ],
+  },
+  {
+    title: 'Réinvestissement : transmettre des mesures par réseau',
+    text: 'Une station météo scolaire mesure la température et envoie ses relevés par Wi-Fi à l’ordinateur de la classe. L’ordinateur enregistre une ligne par mesure reçue. On suppose que la station n’a pas de mémoire pour garder les messages perdus.',
+    questions: [
+      Q('Quel est le rôle du réseau Wi-Fi dans cette situation ?', ['Transporter les données de la station vers l’ordinateur', 'Mesurer la température à la place du capteur', 'Garder le tableau des données sans ordinateur'],
+        'Le Wi-Fi est un moyen de communication entre appareils ; la mesure est faite par le capteur.'),
+      Q('Lors d’une coupure du réseau, que manque-t-il dans le tableau ?', ['Les mesures qui n’ont pas pu arriver à l’ordinateur', 'Toutes les mesures enregistrées avant la coupure', 'Seulement le nom de la station, mais aucune mesure'],
+        'L’ordinateur enregistre les données reçues. La station de l’exercice ne garde pas les messages perdus pour les renvoyer.'),
+      Q('Quel ajout limiterait ce problème lors d’une prochaine coupure ?', ['Garder les mesures en mémoire sur la station et les envoyer après le retour du réseau', 'Régler l’ordinateur pour qu’il affiche le tableau dans une autre couleur', 'Effacer les anciennes lignes avant d’envoyer les nouvelles mesures'],
+        'Stocker temporairement les données permet de les transmettre plus tard au lieu de les perdre.'),
+    ],
+  },
+];
+
 export default {
   id: 'pc-ch6',
   subject: 'pc',
@@ -233,6 +299,13 @@ export default {
     {
       id: 'pc6-cond', title: 'Conducteur ou isolant ?', icon: 'bolt', engine: 'sort', topic: 'Conducteurs et isolants',
       params: { bins: COND_BINS, items: COND_ITEMS, perRound: 8, prompt: 'On place chaque objet dans un circuit pile-lampe. La lampe s\'allume-t-elle ? Range chaque carte !' },
+    },
+    {
+      id: 'pc6-capteurs', title: 'Capteurs et actionneurs', icon: 'bolt', engine: 'mix', topic: 'Acquérir, traiter et transmettre une information',
+      params: { parts: [
+        { engine: 'doc', params: { docs: DEVICE_DOCS, count: 2 } },
+        { engine: 'doc', params: { docs: DEVICE_EXTENSIONS, count: 1 } },
+      ] },
     },
     {
       id: 'pc6-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Signaux, lumière et électricité (révision)', boss: true,

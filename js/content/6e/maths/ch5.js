@@ -93,6 +93,7 @@ const AXES = [
 
 export default {
   id: 'maths-ch5',
+  detail: 'Sur papier uni : trace AB = 6 cm, puis construis un triangle avec AC = 4 cm et BC = 5 cm à l’aide du compas. Trace deux médiatrices, puis le cercle passant par A, B et C. Pour vérifier, mesure les trois rayons. Trace ensuite un axe extérieur au triangle et construis son symétrique à l’équerre et au compas : chaque paire de points doit être à la même distance de l’axe, sur une même perpendiculaire.',
   subject: 'maths',
   title: 'Chapitre 5 – Triangles, quadrilatères et symétrie axiale',
   short: 'Ch. 5',

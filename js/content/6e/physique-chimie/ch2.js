@@ -37,7 +37,7 @@ const SEPARATION_QUIZ = [
   { kind: 'mcq', prompt: 'On veut récupérer le <b>sel</b> dissous dans de l\'eau salée. Quelle méthode utiliser ?', choices: ['L\'évaporation', 'La filtration', 'La décantation', 'L\'aimantation'], answer: 0,
     explain: 'Le sel est dissous : il traverse les filtres et ne se dépose pas. En faisant <b>évaporer</b> l\'eau (chauffage, soleil), le sel reste. C\'est le principe des marais salants.' },
   { kind: 'mcq', prompt: 'On veut obtenir de l\'<b>eau pure</b> à partir d\'eau salée. Quelle méthode ?', choices: ['La distillation', 'La filtration', 'La décantation', 'Ajouter du sucre'], answer: 0,
-    explain: 'La <b>distillation</b> : on chauffe, l\'eau se vaporise, puis la vapeur se liquéfie dans le réfrigérant. Le liquide recueilli (le distillat) est de l\'eau pure ; le sel reste dans le ballon.' },
+    explain: 'La <b>distillation</b> consiste à vaporiser l’eau puis à refroidir la vapeur pour récupérer de l’eau liquide. Le sel ne part pas avec la vapeur.' },
   { kind: 'mcq', prompt: 'On laisse reposer de l\'eau boueuse : la terre tombe au fond. Comment s\'appelle cette méthode ?', choices: ['La décantation', 'La filtration', 'La distillation', 'L\'évaporation'], answer: 0,
     explain: 'Laisser reposer pour que les particules les plus lourdes se déposent au fond, c\'est la <b>décantation</b>.' },
   { kind: 'mcq', prompt: 'Après une décantation, l\'eau est encore un peu trouble. Que faire pour retirer les petites particules ?', choices: ['Une filtration', 'Une évaporation', 'Ajouter du sel', 'Agiter fort'], answer: 0,
@@ -52,12 +52,6 @@ const SEPARATION_QUIZ = [
     explain: 'Le sel dissous est mélangé à l\'eau à une échelle invisible : il passe à travers le papier filtre. Il faut une évaporation ou une distillation.' },
   { kind: 'mcq', prompt: 'Pour séparer l\'huile de l\'eau, on utilise…', choices: ['Une ampoule à décanter (décantation)', 'Un papier filtre', 'Un aimant', 'Une évaporation'], answer: 0,
     explain: 'L\'huile et l\'eau ne se mélangent pas : on laisse reposer dans une <b>ampoule à décanter</b>, l\'huile reste au-dessus, puis on fait couler l\'eau par le robinet du bas.' },
-  { kind: 'mcq', prompt: 'Dans le réfrigérant d\'une distillation, la vapeur d\'eau…', choices: ['se liquéfie (redevient liquide)', 'se solidifie', 'se vaporise', 'se dissout'], answer: 0,
-    explain: 'Refroidie par l\'eau froide qui circule autour, la vapeur se <b>liquéfie</b> (passage de l\'état gazeux à l\'état liquide).' },
-  { kind: 'mcq', prompt: 'Pendant la distillation de l\'eau salée, où reste le sel ?', choices: ['Dans le ballon', 'Dans le distillat', 'Dans le réfrigérant', 'Il part avec la vapeur'], answer: 0,
-    explain: 'L\'eau se vaporise puis se liquéfie dans le réfrigérant. Le <b>sel reste dans le ballon</b>, dans une eau de plus en plus salée. On arrête le chauffage avant que le ballon soit sec.' },
-  { kind: 'mcq', prompt: 'Comment s\'appelle le liquide recueilli à la sortie d\'une distillation ?', choices: ['Le distillat', 'Le filtrat', 'Le résidu', 'Le solvant'], answer: 0,
-    explain: 'Le liquide obtenu après distillation est le <b>distillat</b>.' },
   { kind: 'mcq', prompt: 'Pour préparer du thé, on retire les feuilles avec une passoire. Quelle technique de séparation est-ce ?', choices: ['Une filtration', 'Une distillation', 'Une évaporation', 'Une dissolution'], answer: 0,
     explain: 'La passoire laisse passer le liquide et retient les feuilles : c\'est une <b>filtration</b> (grossière).' },
 ];
@@ -65,14 +59,26 @@ const SEPARATION_QUIZ = [
 const SEQUENCES = [
   { title: 'Séparer des particules d’une eau boueuse', steps: ['Laisser reposer l\'eau boueuse', 'Une partie des particules se dépose au fond (décantation)', 'Verser doucement le liquide dans un entonnoir muni d\'un filtre', 'Récupérer le filtrat dans un bécher'],
     explain: 'D\'abord la <b>décantation</b> (les grosses particules tombent), puis la <b>filtration</b> (les petites sont retenues). Le filtrat est limpide mais pas forcément pur.' },
-  { title: 'Obtenir de l\'eau pure par distillation de l\'eau salée', steps: ['Chauffer l\'eau salée dans le ballon', 'L\'eau se vaporise : elle devient vapeur', 'La vapeur monte et entre dans le réfrigérant', 'Refroidie, la vapeur se liquéfie', 'Le distillat (eau pure) coule dans l\'erlenmeyer'],
-    explain: 'Distillation = vaporisation puis liquéfaction. Le sel, lui, reste dans le ballon.' },
   { title: 'Récupérer le sel de l\'eau de mer (marais salant)', steps: ['Faire entrer l\'eau de mer dans des bassins peu profonds', 'Le soleil chauffe l\'eau et le vent favorise son évaporation', 'L\'eau s\'évapore peu à peu', 'Le sel reste au fond : le paludier le récolte'],
     explain: 'C\'est une <b>évaporation</b> : l\'eau part dans l\'air, le sel dissous reste.' },
   { title: 'Vérifier que la masse se conserve lors d\'une dissolution', steps: ['Peser l\'eau et le sucre séparément', 'Verser le sucre dans l\'eau', 'Agiter jusqu\'à ce que le sucre ne soit plus visible', 'Peser la solution : la masse totale n\'a pas changé'],
     explain: 'Lors d\'une dissolution, <b>la masse se conserve</b> : masse de la solution = masse du solvant + masse du soluté.' },
   { title: 'Obtenir une solution saturée d\'eau salée', steps: ['Verser de l\'eau dans un verre', 'Ajouter une cuillère de sel et agiter : il se dissout', 'Continuer d\'ajouter du sel en agitant', 'Le sel ne se dissout plus et reste au fond : la solution est saturée'],
     explain: 'Une quantité d\'eau donnée ne peut dissoudre qu\'une quantité limitée de soluté. Au-delà, la solution est <b>saturée</b>.' },
+];
+
+const DISTILLATION_QUIZ = [
+  { kind: 'mcq', prompt: 'Dans le réfrigérant d\'une distillation, la vapeur d\'eau…', choices: ['se liquéfie (redevient liquide)', 'se solidifie', 'se vaporise', 'se dissout'], answer: 0,
+    explain: 'Refroidie par l\'eau froide qui circule autour, la vapeur se <b>liquéfie</b> (passage de l\'état gazeux à l\'état liquide).' },
+  { kind: 'mcq', prompt: 'Pendant la distillation de l\'eau salée, où reste le sel ?', choices: ['Dans le ballon', 'Dans le distillat', 'Dans le réfrigérant', 'Il part avec la vapeur'], answer: 0,
+    explain: 'L\'eau se vaporise puis se liquéfie dans le réfrigérant. Le <b>sel reste dans le ballon</b>, dans une eau de plus en plus salée. On arrête le chauffage avant que le ballon soit sec.' },
+  { kind: 'mcq', prompt: 'Comment s\'appelle le liquide recueilli à la sortie d\'une distillation ?', choices: ['Le distillat', 'Le filtrat', 'Le résidu', 'Le solvant'], answer: 0,
+    explain: 'Le liquide obtenu après distillation est le <b>distillat</b>.' },
+];
+
+const DISTILLATION_STEPS = [
+  { title: 'Obtenir de l\'eau pure par distillation de l\'eau salée', steps: ['Chauffer l\'eau salée dans le ballon', 'L\'eau se vaporise : elle devient vapeur', 'La vapeur monte et entre dans le réfrigérant', 'Refroidie, la vapeur se liquéfie', 'Le distillat (eau pure) coule dans l\'erlenmeyer'],
+    explain: 'Distillation = vaporisation puis liquéfaction. Le sel, lui, reste dans le ballon.' },
 ];
 
 const DISTILLATION_SVG = `
@@ -199,6 +205,7 @@ export default {
   id: 'pc-ch2',
   subject: 'pc',
   title: 'Chapitre 2 – Mélanges, séparations et transformations',
+  detail: 'Le labo de l’application simule les observations : en classe, on manipule le matériel, on mesure et on note les résultats réels. Le montage détaillé de distillation est un complément.',
   short: 'Ch. 2',
   lessons: [
     {
@@ -214,26 +221,30 @@ export default {
       params: { sequences: SEQUENCES, count: 3 },
     },
     {
-      id: 'pc2-distill', title: 'Schéma de la distillation', icon: 'flame', engine: 'diagram', topic: 'Distillation',
-      params: {
-        title: 'Légende le montage de distillation',
-        viewBox: '0 50 520 290',
-        svg: DISTILLATION_SVG,
-        spots: [
-          { x: 45, y: 287, answer: 'Chauffe-ballon' },
-          { x: 90, y: 215, answer: 'Ballon contenant l\'eau salée' },
-          { x: 110, y: 90, answer: 'Thermomètre' },
-          { x: 290, y: 200, answer: 'Réfrigérant' },
-          { x: 378, y: 285, answer: 'Entrée de l\'eau froide' },
-          { x: 205, y: 120, answer: 'Sortie de l\'eau (tiède)' },
-          { x: 432, y: 315, answer: 'Distillat (eau pure)' },
-        ],
-        extraLabels: ['Papier filtre', 'Entonnoir'],
-        explain: '<br>On chauffe le mélange (chauffe-ballon). La vapeur monte, le thermomètre indique sa température, puis elle se <b>liquéfie</b> dans le réfrigérant refroidi par de l\'eau froide qui entre par le bas et ressort par le haut. Le distillat est recueilli dans l\'erlenmeyer.',
-      },
+      id: 'pc2-distill', title: 'Complément – Schéma de la distillation', icon: 'flame', engine: 'mix', topic: 'Distillation', exam: false,
+      params: { parts: [
+        { engine: 'diagram', params: {
+          title: 'Légende le montage de distillation',
+          viewBox: '0 50 520 290',
+          svg: DISTILLATION_SVG,
+          spots: [
+            { x: 45, y: 287, answer: 'Chauffe-ballon' },
+            { x: 90, y: 215, answer: 'Ballon contenant l\'eau salée' },
+            { x: 110, y: 90, answer: 'Thermomètre' },
+            { x: 290, y: 200, answer: 'Réfrigérant' },
+            { x: 378, y: 285, answer: 'Entrée de l\'eau froide' },
+            { x: 205, y: 120, answer: 'Sortie de l\'eau (tiède)' },
+            { x: 432, y: 315, answer: 'Distillat (eau pure)' },
+          ],
+          extraLabels: ['Papier filtre', 'Entonnoir'],
+          explain: '<br>On chauffe le mélange (chauffe-ballon). La vapeur monte, le thermomètre indique sa température, puis elle se <b>liquéfie</b> dans le réfrigérant refroidi par de l\'eau froide qui entre par le bas et ressort par le haut. Le distillat est recueilli dans l\'erlenmeyer.',
+        } },
+        { engine: 'order', params: { sequences: DISTILLATION_STEPS, count: 1 } },
+        { engine: 'quiz', params: { questions: DISTILLATION_QUIZ, count: 2 } },
+      ] },
     },
     {
-      id: 'pc2-lab', title: 'Labo : que se passe-t-il ?', icon: 'flask', engine: 'lab', topic: 'Dissolution et transformation chimique',
+      id: 'pc2-lab', title: 'Labo simulé : que se passe-t-il ?', icon: 'flask', engine: 'lab', topic: 'Dissolution et transformation chimique',
       params: { experiments: LAB, count: 5 },
     },
     {

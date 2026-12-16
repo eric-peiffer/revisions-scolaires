@@ -209,11 +209,68 @@ const RES_ITEMS = [
   { label: 'Poissons pêchés raisonnablement', icon: '🐟', bin: 'renouv', explain: "Si on laisse les poissons se reproduire, la ressource est <b>renouvelable</b>." },
 ];
 
+const CLIMATE_DOCS = [
+  {
+    title: 'Une hausse mesurée sur la planète',
+    source: 'GIEC, AR6, groupe I (2021), résumé A.1.2 et A.1.3. Les nombres sont les estimations centrales.',
+    text: `<p>Écart de température moyenne mondiale par rapport à 1850–1900 :</p>
+      <table class="ptable"><tr><th>Période</th><th>Écart moyen</th></tr>
+      <tr><td>1850–1900 (référence)</td><td>0 °C</td></tr>
+      <tr><td>2001–2020</td><td>+0,99 °C</td></tr>
+      <tr><td>2011–2020</td><td>+1,09 °C</td></tr></table>`,
+    questions: [
+      Q('Quel résultat montre un réchauffement récent ?', ['La moyenne de 2011–2020 dépasse celle de 1850–1900 de 1,09 °C', 'Chaque jour est plus chaud que le précédent', 'La Terre avait une température de 0 °C au XIXe siècle'], 'Le zéro est un écart par rapport à une référence, pas la température de la Terre.'),
+      Q('Quelle moyenne est la plus élevée dans le tableau ?', ['2011–2020', '2001–2020', '1850–1900'], 'Toutes ont la même référence ; +1,09 °C est le plus grand écart.'),
+      Q('Une semaine froide contredit-elle le tableau ?', ['Non, une semaine locale ne décrit pas la moyenne mondiale de plusieurs années', 'Oui, il fait toujours chaud en période de réchauffement', 'Oui, car la météo se mesure toujours sur dix ans'], 'Un épisode météo et une tendance du climat ne s’observent pas à la même échelle.'),
+      Q('Ce tableau de températures suffit-il à identifier la cause ?', ['Non, il faut aussi confronter les mesures à des explications testables', 'Oui, le signe + désigne les activités humaines', 'Oui, l’écart révèle directement la quantité de CO₂'], 'Ces données établissent la hausse. Pour identifier ses causes, il faut d’autres observations et comparaisons.'),
+      Q('Pourquoi 2001–2020 et 2011–2020 ne sont-elles pas deux périodes indépendantes ?', ['Elles partagent les années 2011 à 2020', 'Elles n’ont aucune année en commun', 'L’une est mondiale et l’autre locale'], 'La deuxième période est comprise dans la première.'),
+    ],
+  },
+  {
+    title: 'D’où vient la hausse ?',
+    source: 'GIEC, AR6, groupe I (2021), résumé A.1.3 et figure SPM.2.',
+    text: `<p>De 1850–1900 à 2010–2019, la hausse observée est d’environ 1,1 °C. Le GIEC estime la contribution des activités humaines entre +0,8 et +1,3 °C (meilleure estimation : +1,07 °C), et celle des facteurs naturels entre −0,1 et +0,1 °C (Soleil, volcans).</p>
+      <p>Les simulations qui prennent en compte les influences humaines et naturelles reproduisent la hausse mesurée. Celles qui ne prennent en compte que les influences naturelles restent proches de la température de référence.</p>
+      <p>Les combustibles fossiles libèrent du CO₂. Les gaz à effet de serre, comme le CO₂ et le méthane, retiennent une partie de l’énergie que la Terre émet vers l’espace.</p>`,
+    questions: [
+      Q('Quels chiffres appuient le mieux une origine principalement humaine ?', ['Environ 1,1 °C observé et 1,07 °C estimé pour les activités humaines', '1,1 °C observé et +1,09 °C pour les volcans', '−0,1 °C à +0,1 °C pour les facteurs naturels, donc toute la hausse'], 'La contribution humaine estimée est proche de la hausse observée ; les facteurs naturels seuls ne l’expliquent pas.'),
+      Q('Que libère la combustion du charbon ?', ['Du dioxyde de carbone (CO₂)', 'De la lumière uniquement', 'De l’air froid uniquement'], 'La combustion du charbon augmente la quantité de CO₂ dans l’air.'),
+      Q('Pourquoi davantage de CO₂ peut-il réchauffer la surface ?', ['Il freine la perte d’énergie vers l’espace', 'Il rend le Soleil plus chaud', 'Il empêche le jour de finir'], 'L’augmentation des gaz à effet de serre renforce l’effet de serre.'),
+      Q('Quel autre gaz à effet de serre le texte cite-t-il ?', ['Le méthane', 'Le dioxygène', 'Le diazote'], 'Le méthane participe lui aussi à l’effet de serre.'),
+      Q('Si on ne considère que le Soleil et les volcans, que manque-t-il ?', ['Une explication de presque toute la hausse observée', 'Une explication de la succession du jour et de la nuit', 'La preuve que la hausse dépasse 10 °C'], 'Leur contribution est estimée entre −0,1 et +0,1 °C, bien moins que la hausse observée.'),
+    ],
+  },
+  {
+    title: 'Des milieux qui changent : que faire ?',
+    source: 'Situations illustratives ; GIEC, AR6, synthèse (2023), sections A.2 et C.3.',
+    text: '<p>Dans un cours d’eau qui se réchauffe, certains poissons d’eau froide survivent moins bien dans les tronçons les plus chauds. Ils peuvent trouver refuge en amont si l’eau y reste assez fraîche et si le passage est possible. En ville, des arbres peuvent rendre une cour plus supportable pendant les fortes chaleurs.</p>',
+    questions: [
+      Q('Que peut-il arriver au peuplement de la rivière ?', ['Des poissons d’eau froide peuvent disparaître de certains tronçons', 'Tous les poissons restent au même endroit quoi qu’il arrive', 'L’eau chaude fait revenir toutes les espèces absentes'], 'Le peuplement dépend des conditions de vie propres à chaque espèce.'),
+      Q('Quel obstacle peut empêcher les poissons d’atteindre une zone fraîche ?', ['Un barrage qu’ils ne peuvent pas franchir', 'Une ombre sur la rive', 'Un thermomètre sur un pont'], 'Un refuge sert seulement si les individus peuvent l’atteindre.'),
+      Q('Quel exemple est surtout une adaptation aux fortes chaleurs ?', ['Créer de l’ombre dans la cour', 'Remplacer un chauffage fossile par une source moins émettrice', 'Réduire les trajets motorisés'], 'S’adapter, c’est réduire les effets subis ici, en limitant l’exposition à la chaleur.'),
+      Q('Quel exemple agit surtout sur les causes du réchauffement ?', ['Éviter des émissions de CO₂ en réduisant les trajets en voiture à essence', 'Ouvrir une salle fraîche pendant une canicule', 'Ombrager une cour'], 'Atténuer le réchauffement, c’est notamment réduire les émissions de gaz à effet de serre.'),
+      Q('Quelle combinaison répond aux deux objectifs ?', ['Créer de l’ombre et réduire l’usage de combustibles fossiles', 'Créer de l’ombre et ouvrir une salle fraîche', 'Réduire les trajets motorisés et mieux isoler les bâtiments pour moins les chauffer'], 'On peut réduire à la fois les effets actuels (adaptation) et les émissions futures (atténuation).'),
+    ],
+  },
+];
+
+const CLIMATE_SYNTHESIS = [{
+  title: 'Construis ton argumentation',
+  source: 'GIEC, AR6, groupe I (2021), résumé A.1.2–A.1.3 et figure SPM.2.',
+  text: `<p><b>Observation :</b> +1,09 °C en 2011–2020 par rapport à 1850–1900.</p>
+    <p><b>Attribution du réchauffement en 2010–2019 :</b> contribution humaine estimée entre +0,8 et +1,3 °C ; contribution des facteurs naturels estimée entre −0,1 et +0,1 °C.</p>
+    <p>Sur papier ou à l’oral, utilise les deux résultats pour répondre : « Que sait-on du réchauffement récent et de sa cause ? » Explique le rôle des gaz à effet de serre, donne un effet sur un milieu et propose une adaptation et une atténuation.</p>`,
+  questions: [
+    Q('Quel lien entre les résultats doit figurer dans ton argumentation ?', ['La hausse est mesurée et les facteurs naturels seuls ne permettent pas de l’expliquer', 'La hausse dépend d’une seule journée chaude', 'La contribution naturelle estimée est plus grande que la hausse mesurée'], 'Distingue bien ce que les mesures montrent et ce que la comparaison des simulations permet d’expliquer.'),
+  ],
+}];
+
 export default {
   id: 'svt-ch5',
   subject: 'svt',
-  title: 'Chapitre 5 – La planète Terre et l\'environnement',
+  title: 'Chapitre 5 – La Terre, une planète peuplée par des êtres vivants',
   short: 'Ch. 5',
+  detail: 'À l’oral ou sur papier : défends l’idée que le réchauffement récent est principalement dû aux activités humaines. Cite un chiffre pour établir la hausse, un chiffre pour expliquer sa cause, puis donne un effet sur un milieu et propose une adaptation et une atténuation.',
   lessons: [
     {
       id: 'svt5-systeme', title: 'La Terre dans le système solaire', icon: 'globe', engine: 'mix', topic: 'La Terre dans le système solaire',
@@ -225,7 +282,7 @@ export default {
       },
     },
     {
-      id: 'svt5-meteo', title: 'Météo et climat', icon: 'globe', engine: 'mix', topic: 'Météorologie et climat',
+      id: 'svt5-meteo', title: 'Rappel du cours moyen – Météo et climat', icon: 'globe', engine: 'mix', topic: 'Météorologie et climat', exam: false,
       params: {
         parts: [
           { engine: 'memory', params: { pairs: METEO_PAIRS.map((p) => ({ ...p, aText: p.a, bText: p.b })), perGame: 5, prompt: 'Associe chaque instrument à ce qu\'il mesure !' } },
@@ -235,7 +292,7 @@ export default {
       },
     },
     {
-      id: 'svt5-seismes', title: 'Séismes et volcans', icon: 'flame', engine: 'mix', topic: 'Séismes, volcans et risques',
+      id: 'svt5-seismes', title: 'Rappel et enrichissement – Séismes et volcans', icon: 'flame', engine: 'mix', topic: 'Séismes, volcans et risques', exam: false,
       params: {
         parts: [
           { engine: 'sort', params: { bins: SV_BINS, items: SV_ITEMS, perRound: 6, prompt: 'Ce mot concerne un séisme ou un volcan ?' } },
@@ -253,12 +310,19 @@ export default {
       },
     },
     {
+      id: 'svt5-climat', title: 'Argumenter sur le réchauffement récent', icon: 'chart', engine: 'mix', topic: 'Réchauffement climatique récent',
+      params: { parts: [
+        { engine: 'doc', params: { docs: CLIMATE_DOCS, count: 3 } },
+        { engine: 'doc', params: { docs: CLIMATE_SYNTHESIS, count: 1 } },
+      ] },
+    },
+    {
       id: 'svt5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'La planète Terre et l\'environnement (révision)', boss: true,
       params: {
         parts: [
           { engine: 'order', params: { sequences: SOLAR_SEQUENCES.slice(1), count: 1 } },
-          { engine: 'sort', params: { bins: MC_BINS, items: MC_ITEMS, perRound: 4 } },
-          { engine: 'quiz', params: { questions: [...SOLAR_QUIZ, ...SV_QUIZ, ...SEASON_QUIZ], count: 5 } },
+          { engine: 'doc', params: { docs: CLIMATE_DOCS, count: 1 } },
+          { engine: 'quiz', params: { questions: [...SOLAR_QUIZ, ...SEASON_QUIZ], count: 4 } },
         ],
       },
     },

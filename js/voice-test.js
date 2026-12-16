@@ -47,5 +47,8 @@ export function renderVoiceTest() {
   });
   refresh();
   waitForVoices().then(() => { if (panel.isConnected) refresh(); });
+  const synth = window.speechSynthesis;
+  synth?.addEventListener?.('voiceschanged', refresh);
+  window.addEventListener('hashchange', () => synth?.removeEventListener?.('voiceschanged', refresh), { once: true });
   return panel;
 }

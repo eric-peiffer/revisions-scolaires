@@ -221,11 +221,24 @@ const INTERET_QUIZ = [
     "S'<b>engager</b> bénévolement pour un lieu partagé, c'est agir pour l'intérêt général."),
 ];
 
+const DELIBERATION = [{
+  title: 'Le conseil des élèves délibère sur l’usage de la cour',
+  text: `<p>Une partie des élèves veut réserver le terrain au ballon pendant toute la récréation. D’autres veulent un espace tranquille pour discuter. Un élève en fauteuil signale que le passage vers la sortie est parfois bloqué.</p>
+    <p>Le conseil compare deux solutions : installer une zone calme à côté du terrain, ou alterner des jours avec et sans ballon ; le passage doit rester libre dans les deux cas. Il demande à l’équipe du collège d’essayer la première solution : les deux activités sont possibles chaque jour, mais les joueurs acceptent de réduire la taille du terrain. Le conseil fera un bilan après deux semaines.</p>`,
+  questions: [
+    Q('Que fait le conseil quand il délibère ?', ['Il écoute les arguments et compare les deux solutions', 'Il compte les voix avant d’entendre les élèves', 'Il laisse chaque groupe faire ce qu’il veut'], 'Délibérer, c’est examiner ensemble des raisons, des besoins et les conséquences de chaque solution avant de décider.'),
+      Q('Quel critère doit rester valable dans les deux solutions ?', ['Le passage doit rester accessible', 'Tout le monde doit jouer au ballon', 'Seuls les élèves qui parlent le plus peuvent passer'], 'L’accès de tous à la sortie ne dépend pas du choix d’une activité ou d’un vote majoritaire.'),
+      Q('Quel compromis le conseil retient-il ?', ['Jouer tous les jours sur un terrain plus petit et réserver une zone calme', 'Fermer le passage pour agrandir le terrain', 'Interdire toute activité dans la cour'], 'Le conseil préfère permettre les deux activités chaque jour. En échange, les joueurs disposent de moins d’espace.'),
+    Q('Pourquoi faire le bilan après l’essai ?', ['Pour vérifier si les différents besoins sont pris en compte et ajuster la solution', 'Pour remplacer le débat par un vote sans explication', 'Pour imposer ensuite l’avis d’un seul groupe'], 'Un essai fournit des observations utiles : on peut justifier ce qu’on garde et expliquer ce qu’on change.'),
+  ],
+}];
+
 export default {
   id: 'hgemc-emc1',
   subject: 'hgemc',
   title: "EMC 1 – Représenter les autres et servir l'intérêt général",
   short: 'EMC 1',
+  detail: 'Délibérez à plusieurs : chacun défend un besoin différent pour la cour. Reformulez l’argument d’un autre groupe, puis proposez une décision commune et expliquez pourquoi elle respecte l’accès de tous.',
   lessons: [
     {
       id: '6e-emc1-delegue', title: 'Le délégué de classe', icon: 'user', engine: 'mix', topic: 'Le délégué de classe',
@@ -260,6 +273,7 @@ export default {
       params: {
         parts: [
           { engine: 'sort', params: { bins: INTERET_BINS, items: INTERET_ITEMS, perRound: 6, prompt: 'Intérêt général ou intérêt particulier ? Range chaque carte !' } },
+          { engine: 'doc', params: { docs: DELIBERATION, count: 1 } },
           { engine: 'quiz', params: { questions: INTERET_QUIZ, count: 5 } },
         ],
       },

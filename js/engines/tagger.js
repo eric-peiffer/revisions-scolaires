@@ -60,8 +60,8 @@ export default {
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${it.ask}</div>
-        <p class="muted" style="margin-top:-.4rem">Touche le ou les mots, puis vérifie (touche encore un mot pour l'enlever).</p>
-        <div class="tg-sentence">${toks.map((k, i) => `${i && !k.glue ? ' ' : ''}${k.word ? `<button type="button" class="tg-word" data-i="${i}">${k.t}</button>` : `<span class="tg-punct">${k.t}</span>`}`).join('')}</div>
+        <p class="muted" style="margin-top:-.4rem">${api.profile?.largeText ? 'Puis touche Vérifier.' : "Touche le ou les mots, puis vérifie (touche encore un mot pour l'enlever)."}</p>
+        <div class="tg-sentence" data-read-with-question>${toks.map((k, i) => `${i && !k.glue ? ' ' : ''}${k.word ? `<button type="button" class="tg-word" data-i="${i}">${k.t}</button>` : `<span class="tg-punct">${k.t}</span>`}`).join('')}</div>
         <div class="row center" style="margin-top:1rem"><button class="btn big tg-check" data-haptic-touch disabled>Vérifier</button></div>
       </div>`);
       stage.appendChild(box);

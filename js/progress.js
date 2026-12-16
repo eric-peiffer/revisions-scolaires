@@ -61,10 +61,11 @@ export const BADGES = [
 
 let chapterLessonIds = []; // array of arrays of lesson ids, one per chapter
 let lessonIds = new Set();
-export function registerChapters(lists) {
+export function registerChapters(lists, inventory) {
   chapterLessonIds = lists;
   lessonIds = new Set(lists.flat());
-  state.review = state.review.filter((q) => !q.lessonId || lessonIds.has(q.lessonId));
+  const knownLessons = new Set(inventory.flat());
+  state.review = state.review.filter((q) => !q.lessonId || knownLessons.has(q.lessonId));
 }
 
 /** Update the daily streak; call when a lesson is completed. */
@@ -118,13 +119,17 @@ export function checkBadges() {
 }
 
 /* ---------------- review queue ---------------- */
+// Questions saved before there were multiple classes all came from 6e.
+const reviewLevel = (q) => q.level || '6e';
+export const reviewsForLevel = (level = state.level) => state.review.filter((q) => reviewLevel(q) === level);
+
 const keyOf = (q) => {
   // Ignore decorative changes to prompts already present in a saved review queue.
   const prompt = String(q.prompt)
     .replace(/<svg class="icon"[^>]*><use href="#ico-[a-z-]+"\/><\/svg> /g, '')
     .replace('<div class="doc-title">📜 ', '<div class="doc-title">')
     .replace(/^📅 (?=À quelle date place-t-on)/, '');
-  return `${q.topic}|${prompt}`;
+  return `${reviewLevel(q)}|${q.topic}|${prompt}|${q.visual || ''}`;
 };
 
 export function addToReview(q) {
@@ -132,7 +137,11 @@ export function addToReview(q) {
   const k = keyOf(q);
   state.review = state.review.filter((x) => keyOf(x) !== k);
   state.review.unshift({ ...q, addedAt: Date.now() });
-  if (state.review.length > 60) state.review.length = 60;
+  const sameLevel = reviewsForLevel(reviewLevel(q));
+  if (sameLevel.length > 60) {
+    const overflow = new Set(sameLevel.slice(60));
+    state.review = state.review.filter((item) => !overflow.has(item));
+  }
   save();
 }
 

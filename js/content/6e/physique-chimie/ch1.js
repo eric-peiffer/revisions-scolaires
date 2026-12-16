@@ -2,6 +2,45 @@
 // Hand-written question banks + generators (graduated cylinder reading, unit conversions).
 import { pick, fmt } from '../../../core.js';
 
+const MATERIAL_BINS = [
+  { id: 'transp', label: 'Transparence', icon: '👁️' },
+  { id: 'rigid', label: 'Rigidité', icon: '📏' },
+  { id: 'water', label: 'Imperméabilité', icon: '💧' },
+  { id: 'magnet', label: 'Attraction par un aimant', icon: '🧲' },
+];
+const MATERIAL_ITEMS = [
+  ['transp', 'Voir le titre à travers un protège-cahier', 'Une feuille de plastique transparent souple laisse lire le titre ; une feuille d’aluminium le masque.'],
+  ['transp', 'Lire une graduation à travers la paroi d’une éprouvette', 'La transparence permet de voir nettement à travers la paroi.'],
+  ['transp', 'Observer un insecte sans ouvrir sa boîte', 'Une paroi transparente permet de distinguer les détails de l’insecte.'],
+  ['transp', 'Lire des lettres derrière une plaque de verre clair', 'Les lettres restent nettes à travers le verre clair.'],
+  ['rigid', 'Comparer la flexion de deux bandes de mêmes dimensions', 'Pose les bandes sur des appuis identiques et applique la même charge au milieu. Celle qui fléchit le moins est la plus rigide dans cet essai.'],
+  ['rigid', 'Éviter qu’une étagère ne plie sous ses livres', 'Une étagère doit peu se déformer sous sa charge.'],
+  ['rigid', 'Garder une règle droite quand on appuie dessus', 'Une règle rigide se déforme peu.'],
+  ['rigid', 'Choisir une planche qui se courbe peu sous un poids', 'On compare la résistance à la déformation avec la même charge.'],
+  ['water', 'Empêcher la pluie de traverser la toile d’une tente', 'La toile doit arrêter l’eau.'],
+  ['water', 'Vérifier si l’eau traverse un échantillon de tissu', 'On verse la même quantité d’eau sur chaque tissu et on regarde si elle passe dessous.'],
+  ['water', 'Empêcher l’eau de traverser la paroi d’un récipient', 'Une paroi imperméable empêche l’eau de passer.'],
+  ['water', 'Vérifier si des gouttes traversent le film d’un sac', 'On observe si des gouttes apparaissent de l’autre côté du film.'],
+  ['magnet', 'Séparer des trombones en acier de morceaux de papier', 'L’aimant attire les trombones ordinaires en acier et laisse le papier.'],
+  ['magnet', 'Trier des clous en fer et des chutes d’aluminium', 'Le fer est attiré par l’aimant, contrairement à l’aluminium dans cet essai.'],
+  ['magnet', 'Reconnaître à distance une vis en acier ordinaire parmi des pièces en plastique', 'Approche un aimant et observe si une pièce se déplace vers lui.'],
+].map(([bin, label, explain]) => ({ bin, label, explain }));
+
+const MAGNET_BINS = [
+  { id: 'yes', label: 'Attiré par l’aimant', icon: '🧲' },
+  { id: 'no', label: 'Non attiré par l’aimant', icon: '➖' },
+];
+const MAGNET_ITEMS = [
+  ['yes', 'Clou en fer : il se déplace vers l’aimant.'],
+  ['no', 'Chute d’aluminium : elle ne bouge pas.'],
+  ['yes', 'Trombone en acier ordinaire : il se colle à l’aimant.'],
+  ['no', 'Lamelle de cuivre : elle ne bouge pas.'],
+  ['no', 'Morceau de bois : il reste immobile.'],
+  ['no', 'Pastille de plastique : elle reste en place.'],
+  ['yes', 'Fil de fer : il saute vers l’aimant.'],
+  ['no', 'Bande de papier : elle ne change pas de place.'],
+].map(([bin, label]) => ({ bin, label, explain: 'On classe chaque échantillon à partir du résultat de l’essai. Tous les métaux ne sont pas attirés par l’aimant.' }));
+
 /* ---------- 1. Les trois états ---------- */
 const STATE_BINS = [
   { id: 'solide', label: 'Solide', icon: '🧊', desc: 'forme propre et volume propre' },
@@ -246,10 +285,18 @@ function convQuestion() {
 
 export default {
   id: 'pc-ch1',
+  detail: 'Rappel de conception : avant de fabriquer un protège-cahier, compare des échantillons par des essais (souplesse, transparence, passage de l’eau). Un prototype permet ensuite de vérifier si le cahier est protégé et son titre lisible.',
   subject: 'pc',
   title: 'Chapitre 1 – États de la matière, masse et volume',
   short: 'Ch. 1',
   lessons: [
+    {
+      id: 'pc1-materiaux', title: 'Trier les matériaux par propriétés', icon: 'shapes', engine: 'mix', topic: 'Propriétés et choix des matériaux',
+      params: { parts: [
+        { engine: 'sort', params: { bins: MAGNET_BINS, items: MAGNET_ITEMS, perRound: 6, prompt: 'On approche le même aimant de chaque échantillon. Trie-les selon ce qui a été observé.' } },
+        { engine: 'sort', params: { bins: MATERIAL_BINS, items: MATERIAL_ITEMS, perRound: 6, prompt: 'Quelle propriété veut-on vérifier ? Un matériau peut avoir plusieurs propriétés.' } },
+      ] },
+    },
     {
       id: 'pc1-etats', title: 'Solide, liquide ou gaz ?', icon: 'shapes', engine: 'sort', topic: 'Les trois états de la matière',
       params: { bins: STATE_BINS, items: STATE_ITEMS, perRound: 8, prompt: 'Dans quel état est chaque matière, dans la situation décrite sur la carte ? Range chaque carte !' },

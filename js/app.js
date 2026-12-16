@@ -1,6 +1,6 @@
 // App shell: lesson path (home), lesson launch, mock test, review queue, badges.
 import { state, save, sfx, el, mascotSVG, confetti, shuffle, MASCOT_NAME, TEST_MODE } from './core.js';
-import { refreshTopbar, registerChapters, checkBadges, addXP, removeFromReview, addToReview } from './progress.js';
+import { refreshTopbar, registerChapters, checkBadges, addXP, removeFromReview, addToReview, reviewsForLevel } from './progress.js';
 import { dismissFeedback, runLesson, renderQ, showFeedback } from './runner.js';
 import { ENGINES } from './engines/index.js';
 import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
@@ -10,6 +10,8 @@ import { hapticExperiments } from './haptic-experiments.js';
 import { renderVoiceTest } from './voice-test.js';
 import { registerPwa } from './pwa.js';
 import { icon, iconSprite } from './icons.js';
+import { stopSpeech } from './speech.js';
+import { addReadButton } from './read-aloud.js';
 import { applyTheme, badges, breadcrumbs, chapterPage, chapterURL, home, pageTitle, profile, settings, subjectPage, updateTabs } from './navigation.js';
 
 const app = document.getElementById('app');
@@ -46,7 +48,7 @@ function levelPicker() {
 /* ======================= review queue ======================= */
 function reviewSetup() {
   updateTabs('/review');
-  const count = state.review.length;
+  const count = reviewsForLevel().length;
   app.innerHTML = `${pageTitle('Entraînement', 'Révisions', 'Retrouve les questions que tu avais ratées.')}
     <div class="panel activity-panel">
       <div class="activity-intro">${mascotSVG(count ? 'think' : 'happy')}<div>
@@ -62,10 +64,11 @@ function reviewSetup() {
 }
 
 async function review() {
-  if (!state.review.length) return reviewSetup();
+  const batch = reviewsForLevel().slice(0, 8);
+  if (!batch.length) return reviewSetup();
+  const profile = levelById(state.level)?.profile;
   updateTabs();
   app.innerHTML = '';
-  const batch = state.review.slice(0, 8);
   const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter la série">${icon('back')}</button><div class="progress"><div></div></div><span class="pill qn"></span></div>`);
   const stage = el('<div class="stage"></div>');
   const fb = el('<div></div>');
@@ -79,7 +82,7 @@ async function review() {
     head.querySelector('.qn').textContent = `${i + 1}/${batch.length}`;
     head.querySelector('.progress > div').style.width = (i / batch.length) * 100 + '%';
     const q = batch[i];
-    const { ok } = await renderQ(stage, q);
+    const { ok } = await renderQ(stage, q, { readAloud: profile?.readAloud });
     if (!stage.isConnected) return;
     if (ok) {
       good++;
@@ -87,17 +90,18 @@ async function review() {
       state.stats.reviewDone++;
       addXP(8);
       sfx.good(good);
-    } else { sfx.bad(); addToReview(q); }
+    } else { if (!profile?.gentleFeedback) sfx.bad(); addToReview(q); }
     save();
-    await showFeedback(fb, ok, ok ? `Question retirée de ta liste. ${q.explain || ''}` : q.explain, {});
+    await showFeedback(fb, ok, ok ? `Question retirée de ta liste. ${q.explain || ''}` : q.explain, { profile });
   }
   if (!stage.isConnected) return;
   checkBadges();
   if (good === batch.length) confetti(150);
   app.innerHTML = '';
+  const count = reviewsForLevel().length;
   app.appendChild(el(`<div class="panel center"><h1>Révision terminée</h1><p style="font-size:1.3rem">${good} / ${batch.length} réussies</p>
-    <p>${state.review.length ? `Questions en attente : <b>${state.review.length}</b>.` : 'Ta liste est vide !'}</p>
-    <div class="row center">${state.review.length ? `<button class="btn again">${icon('review')} Nouvelle série</button>` : ''}
+    <p>${count ? `Questions en attente : <b>${count}</b>.` : 'Ta liste est vide !'}</p>
+    <div class="row center">${count ? `<button class="btn again">${icon('review')} Nouvelle série</button>` : ''}
       <button class="btn secondary home">${icon('back')} Retour aux révisions</button></div></div>`));
   updateTabs('/review');
   const again = app.querySelector('.again');
@@ -151,21 +155,25 @@ function examSetup() {
 }
 
 export function buildExam(chapters, n = 20) {
-  const lessons = shuffle(chapters.flatMap((c) => c.lessons.filter((l) => !l.boss && ENGINES[l.engine].sample)));
+  const lessons = shuffle(chapters.flatMap((c) => c.lessons.filter((l) => !l.boss && l.exam !== false && ENGINES[l.engine].sample)));
   if (!lessons.length) return [];
   const out = [];
   const seen = new Set();
   for (let guard = 0; out.length < n && guard < n * 20; guard++) {
     const l = lessons[guard % lessons.length];
     const q = ENGINES[l.engine].sample({ topic: l.topic, ...l.params });
-    if (!q || seen.has(q.prompt)) continue;
-    seen.add(q.prompt);
+    if (!q) continue;
+    const key = `${q.prompt}|${q.visual || ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
     out.push({ ...q, topic: q.topic || l.topic, lessonId: l.id });
   }
   return out;
 }
 
 async function exam(chapters) {
+  const level = state.level;
+  const profile = levelById(level)?.profile;
   const qs = buildExam(chapters);
   if (!qs.length) return;
   updateTabs();
@@ -180,8 +188,9 @@ async function exam(chapters) {
   for (let i = 0; i < qs.length; i++) {
     head.querySelector('.qn').textContent = `${i + 1}/${qs.length}`;
     head.querySelector('.progress > div').style.width = (i / qs.length) * 100 + '%';
-    const r = await renderQ(stage, qs[i], { reveal: false });
+    const r = await renderQ(stage, qs[i], { reveal: false, readAloud: profile?.readAloud });
     if (!stage.isConnected) return;
+    if (profile?.readAloud) stopSpeech();
     results.push({ q: qs[i], ...r });
     sfx.click();
     await new Promise((res) => setTimeout(res, 350));
@@ -189,7 +198,7 @@ async function exam(chapters) {
   }
   const score = results.filter((r) => r.ok).length * (20 / qs.length);
   state.stats.exams.push({ date: Date.now(), score });
-  results.filter((r) => !r.ok).forEach((r) => addToReview(r.q));
+  results.filter((r) => !r.ok).forEach((r) => addToReview({ ...r.q, level }));
   addXP(Math.round(score * 5));
   save();
   checkBadges();
@@ -215,26 +224,36 @@ async function exam(chapters) {
     <div class="panel"><h2>${icon('file')} Correction détaillée</h2>${results.map((r, i) => `<details class="corr ${r.ok ? 'ok' : 'bad'}"><summary>${icon(r.ok ? 'check' : 'close')} Question ${i + 1} — ${r.q.topic}<span class="sr-only">${r.ok ? ' (juste)' : ' (fausse)'}</span></summary>
       <div class="corr-body">${r.q.visual ? `<div class="center">${r.q.visual}</div>` : ''}<div>${r.q.prompt}</div>
       <div>Ta réponse : <b>${r.given}</b>${r.ok ? '' : ` · Bonne réponse : <b>${r.q.kind === 'mcq' ? r.q.choices[r.q.answer] : String(r.q.answer).replace('.', ',') + (r.q.unit ? ' ' + r.q.unit : '')}</b>`}</div>
-      <div class="explain">${r.q.explain || ''}</div></div></details>`).join('')}</div>
+       <div class="explain">${r.q.explain || ''}</div></div></details>`).join('')}</div>
     <div class="row center"><button class="btn again">${icon('review')} Nouveau contrôle</button><a class="btn secondary" href="#/">Matières</a></div>
   </div>`);
   app.appendChild(res);
+  res.querySelectorAll('.corr .explain').forEach((explanation) =>
+    addReadButton(explanation, profile?.readAloud, 'Lire l’explication'));
   res.querySelector('.again').onclick = examSetup;
   updateTabs('/exam');
   app.focus({ preventScroll: true });
 }
 
 /* ======================= router ======================= */
+const inventory = allChapters().map((c) => c.lessons.map((l) => l.id));
 function route() {
   dismissFeedback();
+  stopSpeech();
   window.scrollTo(0, 0);
   const h = location.hash.replace(/^#\/?/, '');
   const [page, arg] = h.split('/');
   const lesson = page === 'lesson' ? findLesson(arg) : null;
   const subject = page === 'matiere' && subjectsOf(state.level).find((s) => s.id === arg);
   const chapter = page === 'chapitre' && allChapters(state.level).find((c) => c.id === arg);
+  const activeLevel = lesson?.chapter.levelInfo || levelById(state.level);
+  registerChapters(activeLevel?.subjects.flatMap((s) => s.chapters.map((c) => c.lessons.map((l) => l.id))) || [], inventory);
+  refreshTopbar();
+  document.body.classList.toggle('large-reading', Boolean(activeLevel?.profile?.largeText));
+  document.body.classList.toggle('gentle-feedback', Boolean(activeLevel?.profile?.gentleFeedback));
   if (lesson) {
     const level = lesson.chapter.levelInfo.id;
+    state.level = level;
     state.resume = { ...state.resume, [level]: lesson.id };
     save();
     updateTabs();
@@ -325,7 +344,6 @@ function loupioGallery() {
 /* ======================= boot ======================= */
 const problems = validateContent(ENGINES);
 if (problems.length) console.error('Problèmes dans le contenu :', problems);
-registerChapters(allChapters().map((c) => c.lessons.map((l) => l.id)));
 document.body.insertAdjacentHTML('afterbegin', iconSprite());
 applyTheme();
 document.addEventListener('click', (event) => {
@@ -338,7 +356,6 @@ if (TEST_MODE) {
   document.querySelector('link[rel="manifest"]').href = 'manifest.test.webmanifest';
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'Révisions test';
 }
-refreshTopbar();
 window.addEventListener('hashchange', () => { route(); app.focus({ preventScroll: true }); });
 route();
 initHapticButtons();

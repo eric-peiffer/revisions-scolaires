@@ -28,7 +28,7 @@ export default {
       api.check();
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in center">
-        <div class="question">${icon('flask')} Labo : ${exp.title}</div>
+        <div class="question">${icon('flask')} Labo simulé : ${exp.title}</div>
         <div class="lab-bench"><div class="ingredient">${exp.add}</div><div class="beaker-anim">${beaker(exp)}</div></div>
         <p class="muted">${exp.into}</p>
         <button class="btn big go">${exp.action || 'Lancer l’expérience'} ${icon('play')}</button>
@@ -43,7 +43,7 @@ export default {
       await sleep(600);
       box.querySelector('.beaker').classList.add('run');
       await sleep(exp.anim === 'none' ? 800 : 2200);
-      box.querySelector('.observe').innerHTML = `${icon('eye')} Observation : ${exp.observe}`;
+      box.querySelector('.observe').innerHTML = `${icon('eye')} Observation simulée : ${exp.observe}`;
       const q = { kind: 'mcq', topic, prompt: exp.question || 'Que s\'est-il passé ?', choices: exp.choices, answer: exp.answer, explain: exp.explain };
       const qz = box.querySelector('.q-zone');
       const grid = el(`<div><div class="question" style="margin-top:.6rem">${q.prompt}</div><div class="choices"></div></div>`);
@@ -59,11 +59,11 @@ export default {
           grid.querySelector('.choices').appendChild(b);
         });
       });
-      await api.answer(ok, exp.explain, { ...q, prompt: `Expérience : ${exp.title}. Observation : ${exp.observe}. ${q.prompt}` }, { keep: !ok });
+      await api.answer(ok, exp.explain, { ...q, prompt: `Simulation : ${exp.title}. Observation : ${exp.observe}. ${q.prompt}` }, { keep: !ok });
     }
   },
   sample(params) {
     const exp = params.experiments[Math.floor(Math.random() * params.experiments.length)];
-    return { kind: 'mcq', topic: params.topic, prompt: `Expérience : ${exp.title}. Observation : ${exp.observe}. ${exp.question || 'Que s\'est-il passé ?'}`, choices: exp.choices, answer: exp.answer, explain: exp.explain };
+    return { kind: 'mcq', topic: params.topic, prompt: `Simulation : ${exp.title}. Observation : ${exp.observe}. ${exp.question || 'Que s\'est-il passé ?'}`, choices: exp.choices, answer: exp.answer, explain: exp.explain };
   },
 };

@@ -36,6 +36,8 @@ test('with only French voices, English neither cancels nor speaks', () => {
   assert.equal(speak('Bonjour', 'fr-FR'), true);
   assert.strictEqual(calls[1].voice, french);
   assert.equal(calls[1].lang, 'fr-FR');
+  assert.equal(speak('Bonjour', { lang: 'fr-FR' }), true);
+  assert.strictEqual(calls[3].voice, french);
 });
 
 test('with only English voices, British English can use another English accent', () => {
@@ -135,7 +137,7 @@ test('listening presents a control for a pending voice and never queues playback
   await listen.play(null, { ...api, ask: async ({ prompt }) => {
     assert.match(prompt, /Lis et choisis/);
     assert.match(prompt, /Anglais/);
-    assert.match(prompt, /class="said">Hello</);
+    assert.match(prompt, /lang="en-GB" class="said">Hello</);
     assert.match(prompt, /Réessayer la lecture/);
     assert.doesNotMatch(prompt, /Écoute le mot/);
   } }, params);
