@@ -1,10 +1,10 @@
 // Engine "builder": build a sentence by tapping word tiles in order (English sentences, word order).
 // params: { items: [{ prompt: 'Traduis : Je m\'appelle Tom.', answer: 'My name is Tom.', alts?: [], extra?: ['are'], explain }],
-//           count?, lang?: 'en-GB' (read the right sentence aloud after the answer when a voice exists), topic? }
+//           count?, lang?: 'en-GB' (offer to read the right sentence aloud after the answer), topic? }
 //   Tiles = the words of `answer` (punctuation stays on its word) + the `extra` decoy words.
 import { el, sfx, sample, shuffle } from '../core.js';
 import { mcq } from './util.js';
-import { speak, hasVoice } from '../speech.js';
+import { sayButton, voiceStatus } from '../speech.js';
 
 const norm = (s) => s.trim().replace(/\s+/g, ' ').replace(/[’]/g, "'");
 const same = (s, it) => [it.answer, ...(it.alts || [])].some((a) => norm(a) === norm(s));
@@ -53,8 +53,10 @@ export default {
       const ok = same(built, it);
       box.querySelectorAll('.bd-tok').forEach((b) => (b.disabled = true));
       line.classList.add(ok ? 'right' : 'wrong', 'reveal');
-      if (params.lang && hasVoice(params.lang)) speak(it.answer, params.lang);
-      await api.answer(ok, `${ok ? '' : `La bonne phrase : <b>${it.answer}</b><br>`}${it.explain}`, question(it, topic), { keep: !ok });
+      const status = params.lang && voiceStatus(params.lang);
+      const audio = status === 'available' || status === 'pending'
+        ? `<div class="row">${sayButton(it.answer, params.lang, 'Écouter la phrase')}</div>` : '';
+      await api.answer(ok, `${ok ? '' : `La bonne phrase : <b>${it.answer}</b><br>`}${it.explain}${audio}`, question(it, topic), { keep: !ok });
     }
   },
   sample(params) {

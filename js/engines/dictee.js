@@ -6,7 +6,7 @@
 import { el, sfx, sample } from '../core.js';
 import { mcq } from './util.js';
 import { accentBar, sameAnswer, txtInput } from '../textinput.js';
-import { hasVoice, sayButton } from '../speech.js';
+import { sayButton, voiceStatus } from '../speech.js';
 
 const parse = (text) => {
   const m = text.match(/^(.*?)\[(.+?)\](.*)$/);
@@ -27,11 +27,11 @@ export default {
     for (const it of sample(params.items, Math.min(params.count || 6, params.items.length))) {
       api.check();
       const { before, answer, after, full } = parse(it.text);
-      const voice = hasVoice(lang);
+      const status = voiceStatus(lang);
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${params.prompt || 'Écris le mot qui manque'}</div>
-        ${voice ? `<div class="row center" style="margin-bottom:.6rem">${sayButton(full, lang, 'Écouter la phrase')}</div>` : ''}
+        ${status === 'available' || status === 'pending' ? `<div class="row center" style="margin-bottom:.6rem">${sayButton(full, lang, 'Écouter la phrase')}</div>` : ''}
         <div class="dictee-line">${before}${txtInput('class="gap"')}${after}</div>
         ${it.hint ? `<p class="muted center">Indice : ${it.hint}</p>` : ''}
         <div class="row center" style="margin-top:.6rem"><button class="btn big txt-check" data-haptic-touch>Valider</button></div>

@@ -1,5 +1,5 @@
 // Core utilities: state persistence, sound, confetti, mascot, helpers.
-import { migrateStorage } from './storage.js';
+import { migrateStorage, removeRetiredTechnology } from './storage.js';
 import { haptic } from './haptics.js';
 
 // Test profile: any URL with ?test (e.g. http://host:8642/?test=1#/exam) reads and writes its own
@@ -36,7 +36,7 @@ const DROPPED_KEYS = ['haptics'];
 export function normalizeState(s) {
   s = s && typeof s === 'object' ? { ...s } : {};
   DROPPED_KEYS.forEach((k) => delete s[k]);
-  return { ...structuredClone(DEFAULT_STATE), ...s, stats: { ...DEFAULT_STATE.stats, ...(s.stats || {}) } };
+  return removeRetiredTechnology({ ...structuredClone(DEFAULT_STATE), ...s, stats: { ...DEFAULT_STATE.stats, ...(s.stats || {}) } });
 }
 
 function loadState() {

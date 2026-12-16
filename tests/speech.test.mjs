@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+const listeners = {};
+globalThis.document = {
+  addEventListener(type, handler) { listeners[type] = handler; },
+  createElement() { return { setAttribute() {} }; },
+};
+
+const { hasVoice, speak, voiceFor, voiceHint, voiceStatus, waitForVoices } = await import('../js/speech.js');
+const { default: listen } = await import('../js/engines/listen.js');
+const french = { lang: 'fr-FR', name: 'French' };
+const american = { lang: 'en-US', name: 'American' };
+const british = { lang: 'en_GB', name: 'British' };
+
+function installSynth(voices) {
+  const calls = [];
+  globalThis.window = {
+    SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
+    speechSynthesis: Object.assign(new EventTarget(), {
+      getVoices: () => voices,
+      cancel: () => calls.push('cancel'),
+      speak: (utterance) => calls.push(utterance),
+    }),
+  };
+  return calls;
+}
+
+test('with only French voices, English neither cancels nor speaks', () => {
+  const calls = installSynth([french]);
+  assert.equal(voiceStatus(), 'missing');
+  assert.equal(hasVoice(), false);
+  assert.equal(speak('Hello'), false);
+  assert.deepEqual(calls, []);
+  assert.equal(hasVoice('fr-FR'), true);
+  assert.equal(speak('Bonjour', 'fr-FR'), true);
+  assert.strictEqual(calls[1].voice, french);
+  assert.equal(calls[1].lang, 'fr-FR');
+});
+
+test('with only English voices, British English can use another English accent', () => {
+  const calls = installSynth([american]);
+  assert.equal(hasVoice(), true);
+  assert.equal(hasVoice('fr-FR'), false);
+  assert.equal(speak('Bonjour', 'fr-FR'), false);
+  assert.deepEqual(calls, []);
+  assert.equal(speak('Hello', 'en-GB', 0.9), true);
+  assert.strictEqual(calls[1].voice, american);
+  assert.equal(calls[1].lang, 'en-US');
+  assert.equal(calls[1].rate, 0.9);
+});
+
+test('with French and English voices, prefer the requested accent over other accents', () => {
+  const calls = installSynth([french, american, british]);
+  assert.strictEqual(voiceFor('EN-gb'), british);
+  assert.strictEqual(voiceFor('en_US'), american);
+  assert.strictEqual(voiceFor('fr-CA'), french);
+  assert.equal(speak('Hello'), true);
+  assert.strictEqual(calls[1].voice, british);
+  assert.equal(calls[1].lang, 'en-GB');
+  assert.equal(calls[1].rate, 0.9);
+});
+
+test('choose UK, then US before other English accents, with better local voices first in each region', () => {
+  const canadian = { lang: 'en-CA', name: 'Enhanced', localService: true };
+  const regionalBritish = { lang: 'en-GB-x-test', name: 'Kate', localService: true };
+  const premiumBritish = { lang: 'en-GB', name: 'Daniel (Premium)', localService: true };
+  assert.strictEqual(voiceFor('en-GB', [canadian, american]), american);
+  assert.strictEqual(voiceFor('en-GB', [canadian, american, british, regionalBritish]), regionalBritish);
+  assert.strictEqual(voiceFor('en', [canadian, american, regionalBritish, premiumBritish]), premiumBritish);
+});
+
+test('a late voice can play on the next tap, never when voiceschanged fires', async () => {
+  const voices = [];
+  const calls = installSynth(voices);
+  const button = {
+    dataset: { say: 'Hello', lang: 'en-GB' },
+    nextElementSibling: null,
+    after(message) {
+      this.nextElementSibling = message;
+      message.classList = { contains: (name) => message.className.split(' ').includes(name) };
+      message.remove = () => { this.nextElementSibling = null; };
+    },
+  };
+  const click = () => listeners.click({
+    preventDefault() {},
+    target: { closest: (selector) => selector === '[data-say]' ? button : null },
+  });
+  assert.equal(voiceStatus(), 'pending');
+  const loading = waitForVoices();
+  click();
+  assert.match(button.nextElementSibling.textContent, /Réessaie/);
+  voices.push(british);
+  window.speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+  assert.deepEqual(await loading, [british]);
+  assert.deepEqual(calls, []);
+  click();
+  assert.equal(calls[1].text, 'Hello');
+  assert.equal(button.nextElementSibling, null);
+});
+
+test('voice discovery times out without playing and still accepts a later voice', async () => {
+  const voices = [];
+  const calls = installSynth(voices);
+  assert.deepEqual(await waitForVoices(5), []);
+  assert.equal(voiceStatus(), 'missing');
+  assert.equal(speak('Hello'), false);
+  voices.push(british);
+  assert.equal(voiceStatus(), 'available');
+  assert.deepEqual(calls, []);
+});
+
+test('listening presents a control for a pending voice and never queues playback', async () => {
+  const voices = [];
+  const calls = installSynth(voices);
+  const params = {
+    items: [{ say: 'Hello', choices: ['Bonjour', 'Salut'], answer: 0, explain: 'Une salutation.' }],
+    prompt: 'Écoute le mot.',
+  };
+  const api = { lesson: { topic: 'Greetings' }, ask: async ({ prompt }) => {
+    assert.match(prompt, /data-say="Hello"/);
+    assert.match(prompt, /Voir le texte/);
+  } };
+  await listen.play(null, api, params);
+  voices.push(american);
+  const mockSetTimeout = test.mock.method(globalThis, 'setTimeout');
+  try {
+    await listen.play(null, api, params);
+    assert.equal(mockSetTimeout.mock.callCount(), 0);
+    assert.deepEqual(calls, []);
+  } finally {
+    mockSetTimeout.mock.restore();
+  }
+  voices.splice(0, 1, french);
+  await listen.play(null, { ...api, ask: async ({ prompt }) => {
+    assert.match(prompt, /Lis et choisis/);
+    assert.match(prompt, /Anglais/);
+    assert.match(prompt, /class="said">Hello</);
+    assert.match(prompt, /Réessayer la lecture/);
+    assert.doesNotMatch(prompt, /Écoute le mot/);
+  } }, params);
+});
+
+test('voice hints distinguish missing speech support and use the requested language', () => {
+  installSynth([american]);
+  assert.match(voiceHint('fr-FR'), /Français/);
+  assert.doesNotMatch(voiceHint('fr-FR'), /Anglais/);
+  delete window.SpeechSynthesisUtterance;
+  assert.equal(voiceStatus('fr-FR'), 'unsupported');
+  assert.match(voiceHint('fr-FR'), /pas disponible dans ce navigateur/);
+});

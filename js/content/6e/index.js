@@ -43,9 +43,6 @@ import enCh2 from './anglais/ch2.js';
 import enCh3 from './anglais/ch3.js';
 import enCh4 from './anglais/ch4.js';
 import enCh5 from './anglais/ch5.js';
-import technoCh1 from './technologie/ch1.js';
-import technoCh2 from './technologie/ch2.js';
-import technoCh3 from './technologie/ch3.js';
 import musiqueCh1 from './education-musicale/ch1.js';
 import musiqueCh2 from './education-musicale/ch2.js';
 import artsCh1 from './arts-plastiques/ch1.js';
@@ -105,14 +102,6 @@ const SUBJECTS = [
     color: '#3c40c6',
     colorDark: '#2a2d8f',
     chapters: ready([enCh1, enCh2, enCh3, enCh4, enCh5]),
-  },
-  {
-    id: 'technologie',
-    name: 'Technologie',
-    icon: 'settings',
-    color: '#356074',
-    colorDark: '#244353',
-    chapters: ready([technoCh1, technoCh2, technoCh3]),
   },
   {
     id: 'education-musicale',

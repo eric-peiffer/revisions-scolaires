@@ -1,7 +1,7 @@
 # Révisions scolaires 🐺
 
 Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
-Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Contenu disponible aujourd’hui : **6e**, mathématiques, physique-chimie, SVT, histoire-géographie-EMC, français, anglais, technologie, éducation musicale et arts plastiques ; les autres classes sont affichées « bientôt ».
+Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Contenu disponible aujourd’hui : **6e**, mathématiques, physique-chimie, SVT, histoire-géographie-EMC, français, anglais, éducation musicale et arts plastiques ; les autres classes sont affichées « bientôt ».
 100 % statique (HTML, CSS, JavaScript), **sans Internet** : rien n'est chargé depuis l'extérieur. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
@@ -20,6 +20,8 @@ Python vient de `nix` (rien n'est installé sur la machine). Sans nix : `python3
 Ajouter `?test=1` à l'adresse (`http://192.168.1.20:8642/?test=1#/exam`) : un badge « MODE TEST » s'affiche et la progression est enregistrée à part (clé `revisions-scolaires.test.v1`). La progression de l'enfant (clé `revisions-scolaires.v1`) n'est ni lue ni modifiée. Les tests automatiques utilisent ce profil.
 Le [banc d’essai des vibrations](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/haptique)
 est réservé à ce profil. L’installer depuis cette page ajoute une app **Révisions test**, distincte de l’app habituelle.
+Le [banc d’essai des voix](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/voix)
+liste les voix détectées et permet de comparer l’anglais et le français.
 
 ### Installer et jouer hors ligne
 
@@ -43,7 +45,6 @@ Programme officiel de 6e en vigueur en 2026-2027 (sources et plan détaillé : [
 - **Histoire-Géo-EMC (10 chapitres)** : Hist. 1-3 (débuts de l'humanité, Néolithique, premières écritures ; cités grecques, Rome, monothéisme juif ; Empire romain, chrétiens, Chine des Han) ; Géo. 1-4 (métropoles, espaces de faible densité, littoraux, monde habité) ; EMC 1-3 (représenter les autres, laïcité à l'école, vie privée). Frises, cartes schématiques, documents.
 - **Français (6 chapitres)** : classes de mots ; fonctions ; conjugaison (deux chapitres, tableaux générés) ; accords et homophones ; lecture des cinq entrées littéraires de 6e.
 - **Anglais (5 unités, une par axe culturel)** : écoute avec la voix anglaise de l'appareil (texte affiché sinon), phrases à construire, mots à taper ; consignes en français.
-- **Technologie** (volet de sciences et technologie) : comprendre, concevoir et tester des objets techniques, lire leurs programmes.
 - **Éducation musicale** : décrire des sons, écouter des extraits de synthèse hors ligne avec repères accessibles, réviser les notions du chant et lire des fiches d'œuvres.
 - **Arts plastiques** : représentation, fabrication, matériaux, espace et œuvres ; repères d'histoire des arts dans les deux disciplines artistiques.
 
@@ -65,6 +66,7 @@ La progression est enregistrée par identifiant de leçon sous la clé `revision
 Au premier lancement de cette version, la progression de l'ancienne appli « Révisions 6e » (clé `revisions6e.v1`) est
 recopiée telle quelle (XP, étoiles, badges, révisions, série) et la classe est réglée sur 6e : rien n'est perdu,
 et l'ancienne clé est conservée en sauvegarde. Voir `js/storage.js` et `tests/migration.test.mjs`.
+Après le retrait du parcours de technologie en 6e, ses leçons et questions à revoir disparaissent de la progression affichée. Les XP, badges et résultats de contrôles déjà obtenus sont conservés.
 
 ## Tests
 
@@ -72,6 +74,7 @@ et l'ancienne clé est conservée en sauvegarde. Voir `js/storage.js` et `tests/
 node tests/content.test.mjs   # contenu : réponses, générateurs, divisions, priorités…
 node tests/migration.test.mjs # reprise de la progression de « Révisions 6e »
 node tests/haptics.test.mjs  # vibrations (faux navigateurs Android, iOS, sans support)
+node tests/speech.test.mjs   # sélection des voix et chargement différé
 node tests/pwa.test.mjs      # installation et mise à jour du cache, navigation hors ligne simulée
 ./tests/run-dom.sh            # joue chaque leçon au toucher dans un DOM simulé (jsdom), 0 erreur attendue
 ./tests/run-e2e.sh            # idem dans un vrai Chromium (Playwright), téléphone/tablette/ordinateur

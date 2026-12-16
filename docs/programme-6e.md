@@ -1,6 +1,6 @@
 # Programme officiel de 6e (année 2026-2027) et plan des chapitres
 
-Recherche faite les 15 et 16 décembre 2026. Les ajouts en histoire-géographie, EMC, français, anglais, technologie et arts sont détaillés à la suite du premier plan.
+Recherche faite les 15 et 16 décembre 2026. Les ajouts en histoire-géographie, EMC, français, anglais et arts sont détaillés à la suite du premier plan.
 
 Voir le [rapport de vérification des 220 leçons](verification-contenu.md) pour les sources, les corrections et les limites de couverture.
 
@@ -26,7 +26,7 @@ Voir le [rapport de vérification des 220 leçons](verification-contenu.md) pour
 - **Les quatre thèmes du programme en vigueur :**
   - Matière, mouvement, énergie et information ;
   - Le vivant, sa diversité et les fonctions qui le caractérisent ;
-  - Les objets techniques au cœur de la société (voir le volet Technologie en fin de document) ;
+  - Les objets techniques au cœur de la société (voir le périmètre des enseignements en fin de document) ;
   - La planète Terre, les êtres vivants dans leur environnement.
 - **Sources des thèmes :** annexe du programme, https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20de%20sciences%20et%20technologie%20du%20cycle%203-365166.pdf (extrait vu en résultat de recherche), et récapitulatif CM2/6e du SNALC, https://snalc.fr/wp-content/uploads/PROGRAMMES_SNALC_PHYSIQUE.pdf
 
@@ -270,9 +270,8 @@ Chaque chapitre : 3 à 5 leçons (au moins 15 questions écrites à la main par 
   Voir les colonnes du thème « Les objets techniques au cœur de la société » dans
   l'[annexe du programme de 2023](https://www.education.gouv.fr/sites/default/files/ensel101_annexe_okok.pdf)
   et la [réponse du ministère au Sénat du 18 juin 2026](https://www.senat.fr/questions/base/2026/qSEQ260307929.html#answer).
-  L'onglet « Technologie » réunit les liens avec les sciences et le réinvestissement des acquis du cours moyen
-  (besoins, fonctions, conception, programmation). Les exemples sont des situations de révision, sans horaire
-  ni programme annuel autonome de technologie en 6e.
+   L'application suit cette répartition : certains liens avec les objets techniques sont travaillés
+   dans les parcours de physique-chimie et de SVT.
 
 ## Arts : programme du cycle 3, une heure par discipline
 
@@ -296,9 +295,6 @@ La grille prévoit une heure hebdomadaire pour chacune des deux disciplines, am�
 
 | Matière | Chapitre | Leçons et compétences |
 |---|---|---|
-| Technologie | 1 – Objets techniques : des acquis à réinvestir | Besoins et fonctions, choix des matériaux, évolution des solutions et impacts |
-| Technologie | 2 – De l'idée au prototype | Définir les critères, concevoir, tester et présenter un objet |
-| Technologie | 3 – Le numérique et les objets programmés | Périphériques, capteurs, réseaux, lecture et correction de programmes |
 | Éducation musicale | 1 – Écouter, décrire et comparer | Hauteur, durée, intensité, timbre ; pulsation et rythme ; écoute de sons de synthèse hors ligne avec diagrammes accessibles ; lecture de six fiches d'œuvres avant l'écoute en classe |
 | Éducation musicale | 2 – Chanter, inventer et partager | Pratique vocale, création et organisation des sons, comparaison et avis argumenté |
 | Arts plastiques | 1 – Représenter et présenter | Images, écart au réel, narration, regard du spectateur et présentation |

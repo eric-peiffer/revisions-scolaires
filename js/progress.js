@@ -12,7 +12,7 @@ export function levelInfo() {
 }
 
 export function totalStars() {
-  return Object.values(state.stars).reduce((a, b) => a + b, 0);
+  return [...lessonIds].reduce((sum, id) => sum + (state.stars[id] || 0), 0);
 }
 
 export function refreshTopbar() {
@@ -60,7 +60,12 @@ export const BADGES = [
 ];
 
 let chapterLessonIds = []; // array of arrays of lesson ids, one per chapter
-export function registerChapters(lists) { chapterLessonIds = lists; }
+let lessonIds = new Set();
+export function registerChapters(lists) {
+  chapterLessonIds = lists;
+  lessonIds = new Set(lists.flat());
+  state.review = state.review.filter((q) => !q.lessonId || lessonIds.has(q.lessonId));
+}
 
 /** Update the daily streak; call when a lesson is completed. */
 export function touchStreak() {
@@ -96,7 +101,7 @@ export function checkBadges() {
   const s = state.stats;
   if (s.bestCombo >= 5) grantBadge('combo5');
   if (s.bestCombo >= 10) grantBadge('combo10');
-  if (Object.values(state.stars).some((v) => v >= 3)) grantBadge('star3');
+  if ([...lessonIds].some((id) => state.stars[id] >= 3)) grantBadge('star3');
   const done = (ids) => ids.length && ids.every((id) => state.stars[id] > 0);
   if (chapterLessonIds.some(done)) grantBadge('chapter');
   if (chapterLessonIds.length && chapterLessonIds.every(done)) grantBadge('all');

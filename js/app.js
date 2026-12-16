@@ -6,6 +6,8 @@ import { ENGINES } from './engines/index.js';
 import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
 import { initKeypad } from './keypad.js';
 import { canPlayHapticPatterns, haptic, hapticsSupported, initHapticButtons } from './haptics.js';
+import { hapticExperiments } from './haptic-experiments.js';
+import { renderVoiceTest } from './voice-test.js';
 import { registerPwa } from './pwa.js';
 import { icon, iconSprite } from './icons.js';
 import { applyTheme, badges, breadcrumbs, chapterPage, chapterURL, home, pageTitle, profile, settings, subjectPage, updateTabs } from './navigation.js';
@@ -240,6 +242,9 @@ function route() {
   } else if (page === 'haptique' && TEST_MODE) {
     updateTabs();
     hapticTest();
+  } else if (page === 'voix' && TEST_MODE) {
+    updateTabs();
+    app.replaceChildren(renderVoiceTest());
   } else if (!hasContent(levelById(state.level))) {
     updateTabs();
     levelPicker();
@@ -269,7 +274,7 @@ function hapticTest() {
   const timed = canPlayHapticPatterns();
   const nativeTick = !timed && hapticsSupported();
   const details = timed ? 'La durée et le rythme des vibrations varient selon le bouton.'
-    : nativeTick ? 'Sur iPhone, le toucher est silencieux ; les trois autres boutons donnent chacun un tic système. Il faut deux touchers pour les comparer.'
+    : nativeTick ? 'Sur iPhone, le toucher est silencieux ; les trois autres boutons testent chacun le tic système. Plus bas, essaie les variantes à plusieurs tics.'
     : 'Ce navigateur ne signale pas de support des vibrations.';
   const patterns = [
     ['tap', 'Toucher'],
@@ -280,6 +285,7 @@ function hapticTest() {
   const patternButton = ([kind, name]) => `<button type="button" class="btn big" data-haptic-pattern="${kind}"${kind === 'tap' ? '' : ' data-haptic-touch'}>${name}</button>`;
   const panel = el(`<section class="panel haptic-test"><h1>Test des vibrations</h1>
     <p class="muted">Mode : ${standalone ? 'application installée' : 'navigateur'}.</p>
+    <p><a href="#/voix">Tester les voix</a></p>
     <p>${details}</p>
     <div class="haptic-test-buttons">
       ${patterns.map(patternButton).join('')}
@@ -299,6 +305,7 @@ function hapticTest() {
       status.textContent = `Bouton touché : ${button.textContent}. Seul ton téléphone permet de sentir l’impulsion.`;
     };
   });
+  panel.appendChild(hapticExperiments());
   app.replaceChildren(panel);
 }
 

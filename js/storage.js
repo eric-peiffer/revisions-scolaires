@@ -13,6 +13,36 @@ export const LEGACY_KEYS = {
 /** Level of all the content that existed before levels were introduced. */
 export const LEGACY_LEVEL = '6e';
 
+const isRetiredTechnology = (id) => typeof id === 'string' && id.startsWith('6e-tech-');
+// Lesson reviews saved before the removal have a topic but no lesson id.
+const retiredTechnologyTopics = new Set([
+  'Besoins et fonctions',
+  'Fonctionnement des objets',
+  'Évolution et impacts des objets',
+  'Objets techniques et société',
+  'Conception et contraintes',
+  'Réalisation et essais',
+  'Validation et communication',
+  'De l’idée au prototype',
+  'Périphériques et stockage',
+  'Systèmes numériques et réseaux',
+  'Programmation des objets',
+  'Numérique et programmation',
+]);
+
+/** Strip retired references from loaded progress; keep earned XP, badges and historical stats. */
+export function removeRetiredTechnology(progress) {
+  for (const key of ['stars', 'plays', 'resume']) {
+    const entries = Object.entries(progress[key] || {});
+    progress[key] = Object.fromEntries(entries.filter(([id, value]) =>
+      !isRetiredTechnology(key === 'resume' ? value : id)));
+  }
+  const review = Array.isArray(progress.review) ? progress.review : [];
+  progress.review = review.filter((q) =>
+    q && (q.lessonId ? !isRetiredTechnology(q.lessonId) : !retiredTechnologyTopics.has(q.topic)));
+  return progress;
+}
+
 /**
  * Copy the progress of the former app into the new key, once.
  * - Never overwrites an existing new key, never deletes the old key (kept as a backup).

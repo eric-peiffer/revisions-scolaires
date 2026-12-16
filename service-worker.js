@@ -1,4 +1,4 @@
-const RELEASE = { version: "1b7a2b0f99fb9a362ff60628c33c79cb6754fa71", assets: [
+const RELEASE = { version: "a8100fa9aa23798540a60badef8821b6631656d6", assets: [
   "css/style.css",
   "css/theme.css",
   "css/ux.css",
@@ -60,9 +60,6 @@ const RELEASE = { version: "1b7a2b0f99fb9a362ff60628c33c79cb6754fa71", assets: [
   "js/content/6e/svt/ch3.js",
   "js/content/6e/svt/ch4.js",
   "js/content/6e/svt/ch5.js",
-  "js/content/6e/technologie/ch1.js",
-  "js/content/6e/technologie/ch2.js",
-  "js/content/6e/technologie/ch3.js",
   "js/content/_modele/chapitre-modele.js",
   "js/content/_modele/niveau-modele.js",
   "js/content/registry.js",
@@ -95,6 +92,7 @@ const RELEASE = { version: "1b7a2b0f99fb9a362ff60628c33c79cb6754fa71", assets: [
   "js/engines/tagger.js",
   "js/engines/tube.js",
   "js/engines/util.js",
+  "js/haptic-experiments.js",
   "js/haptics.js",
   "js/icons.js",
   "js/keypad.js",
@@ -106,6 +104,8 @@ const RELEASE = { version: "1b7a2b0f99fb9a362ff60628c33c79cb6754fa71", assets: [
   "js/speech.js",
   "js/storage.js",
   "js/textinput.js",
+  "js/vendor/ios-haptics-0.1.5.js",
+  "js/voice-test.js",
   "manifest.test.webmanifest",
   "manifest.webmanifest",
 ] };

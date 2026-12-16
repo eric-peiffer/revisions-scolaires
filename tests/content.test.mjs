@@ -221,12 +221,13 @@ function checkTextItems(id, p, engine) {
   }
   return n;
 }
-const ADDED_SUBJECTS = ['technologie', 'education-musicale', 'arts-plastiques'];
+const ADDED_SUBJECTS = ['education-musicale', 'arts-plastiques'];
 const HAND_WRITTEN_SUBJECTS = ['pc', 'svt', 'hgemc', 'francais', 'anglais', ...ADDED_SUBJECTS];
 const subjectIds = new Set(allChapters('6e').map((c) => c.subjectInfo.id));
 for (const id of ADDED_SUBJECTS) {
   if (!subjectIds.has(id)) fail(`6e: missing subject ${id}`);
 }
+if (subjectIds.has('technologie')) fail('6e: retired subject technologie still registered');
 for (const l of allLessons()) {
   const n = checkBank(l.id, l.params || {}, l.engine);
   const handWritten = HAND_WRITTEN_SUBJECTS.includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id) && !l.params?.generate;

@@ -214,7 +214,7 @@ export async function runLesson(app, lesson, onExit) {
         }
         if (!silent) sfx.bad();
         if (reviewQ) {
-          addToReview({ ...reviewQ, topic: reviewQ.topic || lesson.topic });
+          addToReview({ ...reviewQ, topic: reviewQ.topic || lesson.topic, lessonId: lesson.id });
           if (!boss && (reviewQ.kind === 'mcq' || reviewQ.kind === 'num')) retry.push({ ...reviewQ, topic: reviewQ.topic || lesson.topic });
         }
       }

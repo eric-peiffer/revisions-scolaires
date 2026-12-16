@@ -1,59 +1,159 @@
 // Text-to-speech with window.speechSynthesis (English listening, French dictations).
-// Graceful fallback: when the device has no voice for the language, hasVoice() is false and the
-// engines show the text instead. Any element with data-say="text" [data-lang="en-GB"] in the page
-// speaks its text on tap (delegated listener), so review questions can carry a listen button too.
+// Any element with data-say="text" [data-lang="en-GB"] can speak on tap.
 import { icon } from './icons.js';
 
 const synth = () => (typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null);
 
-function voices() {
-  const s = synth();
-  if (!s) return [];
-  try { return s.getVoices() || []; } catch { return []; }
+export function speechVoices() {
+  try { return synth()?.getVoices() || []; } catch { return []; }
 }
 
-/** Best voice for a BCP-47 tag: exact match (en-GB), else same language (en-US for en-GB). */
-export function voiceFor(lang) {
-  const all = voices();
-  const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
-  const want = lang.toLowerCase();
-  return all.find((v) => norm(v) === want) || all.find((v) => norm(v).startsWith(want.split('-')[0] + '-')) || all.find((v) => norm(v) === want.split('-')[0]) || null;
+const voiceLoads = new WeakMap();
+
+/** Prime the voice list without delaying or scheduling any playback. */
+export function waitForVoices(timeout = 1200) {
+  const s = synth();
+  const voices = speechVoices();
+  if (!s || voices.length) return Promise.resolve(voices);
+  if (voiceLoads.has(s)) return voiceLoads.get(s).promise;
+
+  const load = { done: false };
+  load.promise = new Promise((resolve) => {
+    const finish = (loaded) => {
+      load.done = true;
+      clearTimeout(timer);
+      s.removeEventListener?.('voiceschanged', onChange);
+      resolve(loaded);
+    };
+    const onChange = () => {
+      const loaded = speechVoices();
+      if (loaded.length) finish(loaded);
+    };
+    const timer = setTimeout(() => finish(speechVoices()), timeout);
+    s.addEventListener?.('voiceschanged', onChange);
+    onChange();
+  });
+  voiceLoads.set(s, load);
+  return load.promise;
+}
+
+const normalize = (lang) => lang.replaceAll('_', '-').toLowerCase();
+const language = (lang) => normalize(lang).split('-')[0];
+const matchesLanguage = (tag, prefix) => tag === prefix || tag.startsWith(`${prefix}-`);
+
+function voiceQuality(voice) {
+  const name = voice.name || '';
+  return (voice.localService ? 8 : 0)
+    + (/\bpremium\b/i.test(name) ? 4 : 0)
+    + (/\benhanced\b/i.test(name) ? 2 : 0)
+    + (/\b(Daniel|Kate|Serena|Samantha|Karen|Moira)\b/i.test(name) ? 1 : 0);
+}
+
+/** Prefer the requested region, then other same-language voices only. */
+export function voiceFor(lang = 'en-GB', voices = speechVoices()) {
+  const want = normalize(lang);
+  const base = language(want);
+  const regions = base === 'en'
+    ? [...new Set([...(want === 'en' ? [] : [want]), 'en-gb', 'en-us', 'en'])]
+    : [...new Set([want, base])];
+  const preferred = voices.filter((voice) => matchesLanguage(normalize(voice.lang || ''), base))
+    .sort((a, b) => voiceQuality(b) - voiceQuality(a));
+  for (const region of regions) {
+    const match = preferred.find((voice) => matchesLanguage(normalize(voice.lang || ''), region));
+    if (match) return match;
+  }
+  return null;
+}
+
+/** An empty list can mean the browser has not made its voices available yet. */
+export function voiceStatus(lang = 'en-GB', voices = speechVoices()) {
+  const s = synth();
+  if (!s) return 'unsupported';
+  if (!voices.length) return voiceLoads.get(s)?.done ? 'missing' : 'pending';
+  return voiceFor(lang, voices) ? 'available' : 'missing';
 }
 
 /** True when the device can read this language aloud. */
 export function hasVoice(lang = 'en-GB') {
-  return Boolean(synth() && voiceFor(lang));
+  return voiceStatus(lang) === 'available';
+}
+
+export function voiceHint(lang, status = voiceStatus(lang)) {
+  if (status === 'unsupported') return 'La lecture à voix haute n’est pas disponible dans ce navigateur.';
+  if (status === 'available') return 'La lecture n’a pas pu démarrer. Réessaie en touchant le bouton.';
+  const name = { en: 'Anglais', fr: 'Français' }[language(lang)] || lang;
+  const device = globalThis.navigator;
+  const agent = device?.userAgent || '';
+  const ios = /iPad|iPhone|iPod/.test(agent)
+    || (device?.platform === 'MacIntel' && device.maxTouchPoints > 1);
+  let setup = `Vérifie dans les réglages de synthèse vocale de ton appareil qu’une voix est installée pour cette langue (${name}).`;
+  if (ios) {
+    const voice = { en: 'une voix anglaise', fr: 'une voix française' }[language(lang)] || `une voix (${name})`;
+    setup = `Installe ${voice} : Réglages › Accessibilité › Contenu énoncé (ou Lire et énoncer) › Voix › ${name}.`;
+  }
+  else if (/Android/.test(agent)) setup = `Sur Android, cherche « Synthèse vocale » dans les paramètres et installe une voix : ${name}.`;
+  const message = status === 'pending'
+    ? 'Le navigateur n’a pas encore listé ses voix. Réessaie dans quelques secondes.'
+    : `Aucune voix disponible pour cette langue (${name}).`;
+  return `${message} ${setup}`;
 }
 
 /** Read `text` aloud (cancels what was being read). Returns false when it cannot. */
-export function speak(text, lang = 'en-GB', rate = 0.85) {
+export function speak(text, lang = 'en-GB', rate = 0.9) {
   const s = synth();
   if (!s) return false;
+  const voice = voiceFor(lang);
+  if (!voice) return false;
   try {
     s.cancel();
     const u = new window.SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    const v = voiceFor(lang);
-    if (v) u.voice = v;
+    u.lang = voice.lang.replaceAll('_', '-');
+    u.voice = voice;
     u.rate = rate;
     s.speak(u);
     return true;
   } catch { return false; }
 }
 
+const escapeAttribute = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
 /** HTML of a button that reads `text` (works anywhere thanks to the delegated listener). */
 export const sayButton = (text, lang = 'en-GB', label = 'Écouter') =>
-  `<button type="button" class="btn say-btn" data-say="${String(text).replace(/"/g, '&quot;')}" data-lang="${lang}">${icon('sound')} ${label}</button>`;
+  `<button type="button" class="btn say-btn" data-say="${escapeAttribute(text)}" data-lang="${escapeAttribute(lang)}">${icon('sound')} ${label}</button>`;
+
+export function revealSpeechText(trigger) {
+  if (!trigger) return;
+  const text = document.createElement('span');
+  text.className = 'said';
+  text.textContent = trigger.dataset.text;
+  trigger.replaceWith(text);
+}
 
 if (typeof document !== 'undefined') {
-  // some browsers fill the voice list asynchronously
-  try { synth()?.addEventListener?.('voiceschanged', () => {}); voices(); } catch { /* ignore */ }
+  waitForVoices();
   document.addEventListener('click', (e) => {
     const t = e.target.closest?.('.show-text[data-text]');
-    if (t) { const sp = document.createElement('span'); sp.className = 'said'; sp.textContent = t.dataset.text; t.replaceWith(sp); return; }
+    if (t) { revealSpeechText(t); return; }
     const b = e.target.closest?.('[data-say]');
     if (!b) return;
     e.preventDefault();
-    speak(b.dataset.say, b.dataset.lang || 'en-GB');
+    const lang = b.dataset.lang || 'en-GB';
+    const message = b.nextElementSibling;
+    const existing = message?.classList.contains('speech-status');
+    const box = b.closest?.('.listen-box');
+    if (speak(b.dataset.say, lang)) {
+      if (existing) message.remove();
+      box?.querySelector('.no-voice')?.remove();
+      return;
+    }
+    revealSpeechText(box?.querySelector('.show-text[data-text]'));
+    box?.querySelector('.no-voice')?.remove();
+    const hint = existing ? message : document.createElement('span');
+    if (!existing) {
+      hint.className = 'muted speech-status';
+      hint.setAttribute('role', 'status');
+      b.after(hint);
+    }
+    hint.textContent = voiceHint(lang);
   });
 }

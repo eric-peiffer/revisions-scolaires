@@ -1,6 +1,7 @@
 // Migration of the former "Révisions 6e" progress to the multi-level app, on a fake storage.
 // Run: node tests/migration.test.mjs
 import { migrateStorage, KEYS, LEGACY_KEYS } from '../js/storage.js';
+import { normalizeState } from '../js/core.js';
 
 let failed = 0;
 const check = (ok, msg) => { console.log(`${ok ? '✅' : '❌'} ${msg}`); if (!ok) failed++; };
@@ -46,7 +47,6 @@ const OLD = {
 }
 
 { // vibrations are always on: the former on/off setting (`haptics`) is dropped, nothing else is lost
-  const { normalizeState } = await import('../js/core.js');
   const st = normalizeState(JSON.parse(JSON.stringify({ ...OLD, level: '6e' })));
   check(!('haptics' in st) && st.muted === true && st.xp === 361 && st.stars['m6-mult'] === 3 && st.stats.reviewDone === 3, 'ancienne progression sans réglage « vibrations » : tout est gardé');
   for (const h of [false, true]) {
@@ -55,6 +55,35 @@ const OLD = {
     check(!('haptics' in n) && n.xp === 361 && n.level === '6e' && n.muted === true && saved.haptics === h, `ancien réglage « vibrations » = ${h} : clé ignorée et retirée, progression intacte`);
   }
   check(!('haptics' in normalizeState(null)) && normalizeState(null).xp === 0, 'données vides : état par défaut, sans réglage « vibrations »');
+}
+
+{ // Tech questions from exams have an id; older lesson questions only have a topic.
+  const kept = { prompt: 'Combien font 2 × 3 ?', answer: 6, kind: 'num', topic: 'Calcul' };
+  const saved = {
+    ...OLD,
+    level: '6e',
+    stars: { ...OLD.stars, '6e-tech-besoins': 3 },
+    plays: { ...OLD.plays, '6e-tech-besoins': 1 },
+    resume: { '6e': '6e-tech-besoins', '5e': '5e-tech-reseaux' },
+    review: [
+      { ...kept, lessonId: '6e-tech-besoins' },
+      { ...kept, topic: 'Fonctionnement des objets' },
+      kept,
+    ],
+  };
+  const original = JSON.stringify(saved);
+  const state = normalizeState(saved);
+  check(JSON.stringify(state.stars) === JSON.stringify(OLD.stars)
+    && JSON.stringify(state.plays) === JSON.stringify(OLD.plays)
+    && !state.resume['6e'] && state.resume['5e'] === '5e-tech-reseaux',
+    'retrait Technologie : étoiles, parties et reprise obsolètes écartées');
+  check(state.review.length === 1 && state.review[0] === kept,
+    'retrait Technologie : questions obsolètes écartées, ancienne question de maths gardée');
+  check(state.xp === OLD.xp && state.badges === OLD.badges
+    && JSON.stringify(state.stats) === JSON.stringify(OLD.stats),
+    'retrait Technologie : XP, badges et statistiques historiques conservés');
+  check(JSON.stringify(saved) === original && JSON.stringify(normalizeState(state)) === JSON.stringify(state),
+    'retrait Technologie : normalisation répétable, données source inchangées');
 }
 
 console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Migration OK');

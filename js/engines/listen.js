@@ -4,7 +4,7 @@
 // params: { items: [{ say: 'a red apple', choices: ['🍎 une pomme rouge', …], answer: 0, explain }], count?, lang?: 'en-GB', prompt?, topic? }
 import { icon } from '../icons.js';
 import { sample } from '../core.js';
-import { hasVoice, speak, sayButton } from '../speech.js';
+import { revealSpeechText, sayButton, voiceHint, voiceStatus, waitForVoices } from '../speech.js';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -17,15 +17,28 @@ export default {
     const topic = params.topic || api.lesson.topic;
     const lang = params.lang || 'en-GB';
     for (const it of sample(params.items, Math.min(params.count || 6, params.items.length))) {
-      const voice = hasVoice(lang);
-      const prompt = voice
+      const status = voiceStatus(lang);
+      const prompt = status === 'available' || status === 'pending'
         ? `${params.prompt || 'Écoute Loupio et choisis la bonne réponse.'}<div class="listen-box">${sayButton(it.say, lang, 'Écouter')}
-            <button type="button" class="btn secondary small show-text" data-text="${esc(it.say)}">${icon('eye')} Voir le texte</button></div>`
-        : `${params.prompt || 'Lis et choisis la bonne réponse.'}<div class="listen-box"><span class="said">${it.say}</span><div class="muted no-voice">${icon('mute')} Pas de voix anglaise sur cet appareil : lis le texte.</div></div>`;
+            <button type="button" class="btn secondary small show-text" data-text="${esc(it.say)}">${icon('eye')} Voir le texte</button>
+            ${status === 'pending' ? '<div class="muted no-voice" data-voice-wait role="status">Recherche d’une voix anglaise… Tu peux aussi afficher le texte.</div>' : ''}</div>`
+        : `Lis et choisis la bonne réponse.<div class="listen-box"><span class="said">${esc(it.say)}</span>
+            ${status === 'missing' ? sayButton(it.say, lang, 'Réessayer la lecture') : ''}
+            <div class="muted no-voice">${icon('mute')} ${esc(voiceHint(lang, status))}</div></div>`;
       const q = { kind: 'mcq', topic, prompt, choices: it.choices, answer: it.answer, explain: `« ${it.say} » — ${it.explain}` };
-      const p = api.ask(q); // renders synchronously, then waits for the answer
-      if (voice) setTimeout(() => { if (!api.stopped) speak(it.say, lang); }, 350);
-      await p;
+      const answer = api.ask(q);
+      const waiting = stage?.querySelector('[data-voice-wait]');
+      if (waiting) waitForVoices().then(() => {
+        if (!waiting.isConnected) return;
+        const status = voiceStatus(lang);
+        const box = waiting.parentElement;
+        if (status === 'available' || box.querySelector('.speech-status')) waiting.remove();
+        else {
+          revealSpeechText(box.querySelector('.show-text[data-text]'));
+          waiting.textContent = voiceHint(lang, status);
+        }
+      });
+      await answer;
     }
   },
   sample(params) {

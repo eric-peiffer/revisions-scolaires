@@ -30,7 +30,7 @@ w.setTimeout = (fn, ms = 0, ...a) => realSetTimeout(fn, Math.min(ms, 15), ...a);
 w.scrollTo = () => {};
 w.Element.prototype.scrollIntoView = function () {};
 w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} });
-w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+w.matchMedia = (query) => ({ matches: Boolean(process.env.HAPTICS_IOS && query === '(pointer: coarse)'), addEventListener() {}, removeEventListener() {} });
 let dropTarget = null;
 d.elementFromPoint = () => dropTarget;
 w.confirm = () => true;
@@ -228,6 +228,66 @@ await sleep(50);
   }
   results.push(`${ok ? '✅' : '❌'} banc haptique : quatre boutons accessibles sans choisir de classe${process.env.HAPTICS_IOS ? ', toucher silencieux et deux touchers pour comparer, aucune duplication' : ''}`);
   if (!ok) failed++;
+  if (process.env.HAPTICS_IOS) {
+    const experiments = $('.haptic-experiments');
+    let attempts = 0;
+    const countSwitchClicks = ({ target }) => {
+      if (target.matches?.('input[switch]') && (experiments.contains(target) || d.head.contains(target))) attempts++;
+    };
+    d.addEventListener('click', countSwitchClicks);
+    const discrepancies = [];
+    for (const [id, expected] of [['a-confirm', 2], ['a-error', 3], ['b', 2], ['c', 2], ['d', 2], ['e', 2]]) {
+      attempts = 0;
+      const control = experiments.querySelector(`[data-experiment="${id}"]`);
+      // jsdom's MouseEvent fallback has no PointerEvent.isPrimary property.
+      if (id === 'c') {
+        const down = new w.MouseEvent('pointerdown', { bubbles: true, button: 0 });
+        Object.defineProperty(down, 'isPrimary', { value: true });
+        control.dispatchEvent(down);
+        control.click();
+      } else {
+        tap(control);
+      }
+      await sleep(30);
+      if (attempts !== expected) discrepancies.push(`${id} : ${attempts}/${expected}`);
+    }
+    d.removeEventListener('click', countSwitchClicks);
+    results.push(discrepancies.length ? `❌ expériences haptiques A–E : ${discrepancies.join(', ')}`
+      : '✅ expériences haptiques A–E : nombre de déclenchements DOM attendu (pas de mesure physique)');
+    if (discrepancies.length) failed++;
+  }
+  await go('#/');
+}
+{
+  const voices = [];
+  const calls = [];
+  w.speechSynthesis = Object.assign(new w.EventTarget(), {
+    getVoices: () => voices,
+    cancel() {},
+    speak: (utterance) => calls.push(utterance),
+  });
+  w.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  const routed = new Promise((resolve) => w.addEventListener('hashchange', resolve, { once: true }));
+  w.location.hash = '#/voix';
+  await routed;
+  const english = $('.voice-test button[data-lang="en-GB"]');
+  const french = $('.voice-test button[data-lang="fr-FR"]');
+  const fr = { name: 'Thomas', lang: 'fr-FR', localService: true };
+  const en = { name: 'Daniel (Premium)', lang: 'en-GB', localService: true };
+  if (english) tap(english);
+  const silent = calls.length === 0;
+  voices.push(fr, en);
+  w.speechSynthesis.dispatchEvent(new w.Event('voiceschanged'));
+  await sleep(30);
+  const loaded = calls.length === 0 && $$('.voice-list li').length === 2;
+  if (english) tap(english);
+  if (french) tap(french);
+  const ok = silent && loaded && calls.length === 2
+    && calls[0].voice === en && calls[0].lang === 'en-GB' && calls[1].voice === fr;
+  results.push(`${ok ? '✅' : '❌'} banc des voix : liste mise à jour, lecture en anglais et en français uniquement au toucher`);
+  if (!ok) failed++;
+  delete w.speechSynthesis;
+  delete w.SpeechSynthesisUtterance;
   await go('#/');
 }
 // first launch (empty test profile): the level picker comes first
@@ -243,8 +303,9 @@ await sleep(50);
   const stillPicker = !!$('.level-picker') && w.__rev6.state.level === null;
   tap(d.querySelector('.level-tile[data-level="6e"]'));
   await sleep(50);
-  const ok2 = stillPicker && w.__rev6.state.level === '6e' && $$('.subject-card').length === 9 && /6e/.test($('.level-chip')?.textContent || '');
-  results.push(`${ok2 ? '✅' : '❌'} classe « bientôt » inactive ; 6e choisie → neuf cartes de matière`);
+  const ok2 = stillPicker && w.__rev6.state.level === '6e' && $$('.subject-card').length === 8
+    && !$('.subject-card[href="#/matiere/technologie"]') && /6e/.test($('.level-chip')?.textContent || '');
+  results.push(`${ok2 ? '✅' : '❌'} classe « bientôt » inactive ; 6e choisie → huit cartes de matière`);
   if (!ok2) failed++;
   tap($('#tabbar a[href="#/profil"]'));
   await sleep(50);
@@ -390,14 +451,15 @@ results.push(`${rv >= 0 ? '✅' : '❌'} révisions (${reviewCount} questions en
 if (rv < 0) failed++;
 await go('#/');
 await go('#/exam');
+const currentChapters = !$('.chapter-group input[value^="6e-tech-"]') && !$$('.chapter-group summary').some((s) => /Technologie/.test(s.textContent));
 tap($('.toggle-picks'));
 const emptySelection = $('.start').disabled;
 tap($('.toggle-picks'));
 if (!emptySelection || $('.start').disabled) failed++;
 tap($('.start'));
 const ex = await until(() => $('.score20'), 400);
-results.push(`${ex >= 0 ? '✅' : '❌'} contrôle blanc → ${$('.score20')?.textContent} ; points à revoir : ${$$('.revise-list li').length}`);
-if (ex < 0) failed++;
+results.push(`${ex >= 0 && currentChapters ? '✅' : '❌'} contrôle blanc sans technologie → ${$('.score20')?.textContent} ; points à revoir : ${$$('.revise-list li').length}`);
+if (ex < 0 || !currentChapters) failed++;
 await go('#/');
 const st = w.__rev6.state;
 results.push(`ℹ️ état : ${st.xp} XP, série ${st.streak.count ?? JSON.stringify(st.streak)}, ${Object.keys(st.stars).length} leçons étoilées, ${st.badges.length} badges`);
@@ -432,6 +494,39 @@ else console.log('✅ mode test : progression réelle intacte');
     && !errs2.length;
   console.log(`${ok ? '✅' : '❌'} migration « Révisions 6e » → ${now.xp} XP, ${Object.keys(now.stars || {}).length} leçons étoilées, classe ${now.level}, accueil direct sans choix de classe, ancienne clé conservée`);
   if (!ok) { failed++; console.log(errs2.join('\n')); }
+}
+// A returning 6e player can follow an old link without reopening any retired lesson.
+{
+  const legacy = new JSDOM(html, { url: 'http://rev6.local/#/lesson/6e-tech-besoins', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+  const oldWindow = legacy.window;
+  const oldDocument = oldWindow.document;
+  oldWindow.scrollTo = () => {}; oldWindow.matchMedia = w.matchMedia;
+  oldWindow.structuredClone ??= structuredClone;
+  oldWindow.localStorage.setItem('revisions-scolaires.v1', JSON.stringify({
+    level: '6e', xp: 361, stars: { 'm6-mult': 3, '6e-tech-besoins': 2, 'unknown-lesson': 3 },
+    resume: { '6e': '6e-tech-besoins' }, badges: ['chapter', 'exam16'],
+    review: [
+      { prompt: 'Objet technique ?', lessonId: '6e-tech-besoins' },
+      { prompt: 'Ancien exercice ?', lessonId: 'unknown-lesson' },
+      { prompt: 'Quel est le rôle du capteur ?', topic: 'Fonctionnement des objets' },
+      { prompt: 'Combien font 2 × 3 ?', answer: 6, kind: 'num', topic: 'Calcul' },
+    ],
+  }));
+  const before = errors.length;
+  oldWindow.eval(bundle);
+  let ok = oldDocument.querySelector('.resume-card')?.hash === '#/lesson/m6-div'
+    && !oldDocument.querySelector('.lesson')
+    && oldDocument.getElementById('star-count').textContent.trim() === '3 étoiles'
+    && oldDocument.querySelector('.tab-count')?.textContent === '1';
+  oldWindow.location.hash = '#/review';
+  await sleep(45);
+  ok &&= /1 question à revoir/.test(oldDocument.querySelector('.activity-intro')?.textContent || '');
+  oldWindow.location.hash = '#/badges';
+  await sleep(45);
+  ok &&= oldDocument.querySelectorAll('.achievement:not(.locked)').length === 2 && errors.length === before;
+  console.log(`${ok ? '✅' : '❌'} ancienne progression Technologie : reprise sur une leçon disponible, une question de maths et badges conservés`);
+  if (!ok) failed++;
+  oldWindow.close();
 }
 console.log(failed ? `\n❌ ${failed} problème(s)` : '\n✅ Tous les tests DOM passent');
 process.exit(failed ? 1 : 0);
