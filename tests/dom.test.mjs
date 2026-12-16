@@ -36,6 +36,10 @@ d.elementFromPoint = () => dropTarget;
 w.confirm = () => true;
 w.structuredClone ??= structuredClone;
 if (!w.PointerEvent) w.PointerEvent = w.MouseEvent;
+if (process.env.HAPTICS_IOS) {
+  Object.defineProperty(w.HTMLInputElement.prototype, 'switch', { get() { return this.hasAttribute('switch'); } });
+  Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 });
+}
 // the child's real progress (sentinel) must survive a full test run untouched
 // (both the current real key and the former app's key)
 const REAL_KEYS = ['revisions-scolaires.v1', 'revisions6e.v1'];
@@ -51,6 +55,7 @@ const pe = (type, el, x = 10, y = 10) => el.dispatchEvent(new w.PointerEvent(typ
 
 /** A finger tap: pointerdown → pointerup → click, as a touch screen sends them. */
 function tap(el) {
+  if (!el.matches(':disabled')) el = el.querySelector(':scope > .haptic-label') || el;
   pe('pointerdown', el); pe('pointerup', el);
   el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
 }
@@ -187,6 +192,36 @@ const go = async (hash) => { w.location.hash = hash; await sleep(30); };
 const results = [];
 let failed = 0;
 await sleep(50);
+{
+  await go('#/haptique');
+  const buttons = $$('[data-haptic-pattern]');
+  const expected = 'tap,good,bad,win';
+  let ok = buttons.map((b) => b.dataset.hapticPattern).join() === expected && w.__rev6.state.level === null
+    && d.querySelector('link[rel="manifest"]').getAttribute('href') === 'manifest.test.webmanifest';
+  if (process.env.HAPTICS_IOS) {
+    const sw = $('.haptic-switch');
+    let actions = 0;
+    buttons.forEach((b) => b.addEventListener('click', () => actions++));
+    for (const [i, button] of buttons.entries()) {
+      const label = button.querySelector('.haptic-label');
+      ok = ok && label?.control === sw;
+      const before = sw?.checked;
+      tap(button);
+      ok = ok && sw?.checked !== before && actions === i + 1;
+    }
+    const before = sw?.checked;
+    buttons[0]?.click(); // keyboard / programmatic button path: no switch
+    ok = ok && sw?.checked === before && actions === buttons.length + 1;
+    if (buttons[0]) {
+      buttons[0].disabled = true;
+      buttons[0].querySelector('.haptic-label')?.click();
+      ok = ok && sw?.checked === before && actions === buttons.length + 1;
+    }
+  }
+  results.push(`${ok ? '✅' : '❌'} banc haptique : quatre boutons accessibles sans choisir de classe${process.env.HAPTICS_IOS ? ', switch activé une fois par bouton, aucune duplication' : ''}`);
+  if (!ok) failed++;
+  await go('#/');
+}
 // first launch (empty test profile): the level picker comes first
 {
   const tiles = $$('.level-picker .level-tile');
@@ -304,7 +339,7 @@ else console.log('✅ mode test : progression réelle intacte');
   const vc2 = new VirtualConsole();
   const errs2 = [];
   vc2.on('jsdomError', (e) => errs2.push(e.message)); vc2.on('error', (...a) => errs2.push(a.join(' ')));
-  const dom2 = new JSDOM(html, { url: 'http://rev6.local/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc2 });
+  const dom2 = new JSDOM(html, { url: 'http://rev6.local/#/haptique', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc2 });
   const w2 = dom2.window;
   w2.scrollTo = () => {}; w2.matchMedia = w.matchMedia; w2.HTMLCanvasElement.prototype.getContext = w.HTMLCanvasElement.prototype.getContext;
   w2.structuredClone ??= structuredClone;
@@ -315,7 +350,9 @@ else console.log('✅ mode test : progression réelle intacte');
   const d2 = w2.document;
   const ok = now.xp === 361 && now.stars['m6-mult'] === 3 && now.stars['pc2-sep'] === 2 && now.level === '6e'
     && w2.localStorage.getItem('revisions6e.v1') === OLD && !!d2.querySelector('.node') && !d2.querySelector('.level-picker')
-    && d2.getElementById('xp-text').textContent === '361 XP' && d2.querySelectorAll('.node.done').length === 1 /* m6-mult in the Maths tab */ && !errs2.length;
+    && d2.getElementById('xp-text').textContent === '361 XP' && d2.querySelectorAll('.node.done').length === 1 /* m6-mult in the Maths tab */
+    && !d2.querySelector('[data-haptic-pattern]') && d2.querySelector('link[rel="manifest"]').getAttribute('href') === 'manifest.webmanifest'
+    && !errs2.length;
   console.log(`${ok ? '✅' : '❌'} migration « Révisions 6e » → ${now.xp} XP, ${Object.keys(now.stars || {}).length} leçons étoilées, classe ${now.level}, accueil direct sans choix de classe, ancienne clé conservée`);
   if (!ok) { failed++; console.log(errs2.join('\n')); }
 }

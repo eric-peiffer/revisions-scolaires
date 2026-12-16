@@ -857,7 +857,17 @@ body.card-open #app { padding-bottom: 340px; }
 .lg-frozen .mascot, .lg-frozen .mascot * { animation-play-state: paused !important; animation-delay: calc(var(--t) * -1) !important; }
 
 /* haptics: hidden native switch clicked to get the iOS system haptic (see js/haptics.js) */
-.haptic-switch { position: fixed; left: -200px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.haptic-switch { position: fixed; top: 0; left: 0; visibility: hidden; pointer-events: none; }
+:where(.haptic-target) { position: relative; }
+.haptic-label { position: absolute; inset: 0; border-radius: inherit; touch-action: manipulation; }
+button:disabled > .haptic-label { pointer-events: none; }
+.haptic-test-buttons { display: grid; gap: .75rem; }
+.haptic-test-buttons .btn { min-height: 56px; }
+.haptic-test-reference { display: flex; align-items: center; gap: .75rem; min-height: 48px; }
+.pwa-update {
+  position: fixed; z-index: 45; top: calc(64px + env(safe-area-inset-top));
+  left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem);
+}
 /* narrow phones: room for the sound toggle and the counters in the top bar */
 @media (max-width: 420px) {
   #topbar { gap: .35rem; padding-left: calc(.5rem + env(safe-area-inset-left)); padding-right: calc(.5rem + env(safe-area-inset-right)); }

@@ -18,7 +18,17 @@ Python vient de `nix` (rien n'est installé sur la machine). Sans nix : `python3
 ### Profil de test
 
 Ajouter `?test=1` à l'adresse (`http://192.168.1.20:8642/?test=1#/exam`) : un badge « MODE TEST » s'affiche et la progression est enregistrée à part (clé `revisions-scolaires.test.v1`). La progression de l'enfant (clé `revisions-scolaires.v1`) n'est ni lue ni modifiée. Les tests automatiques utilisent ce profil.
-Astuce : sur tablette, « Ajouter à l'écran d'accueil » donne une icône comme une appli.
+Le [banc d’essai des vibrations](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/haptique)
+est réservé à ce profil. L’installer depuis cette page ajoute une app **Révisions test**, distincte de l’app habituelle.
+
+### Installer et jouer hors ligne
+
+Sur iPhone ou iPad : dans Safari, **Partager → Sur l’écran d’accueil**, puis laisser **Ouvrir comme app web**
+activé si proposé. Lancer l’app une première fois avec Internet pour télécharger les leçons, puis les jouer hors ligne.
+Si une mise à jour est prête pendant que l’app est ouverte, **Nouvelle version — Actualiser** permet
+de l’appliquer après la leçon. Si toutes les fenêtres de l’app sont fermées, le navigateur peut l’appliquer au prochain lancement.
+Sur iPhone, un toucher sur un bouton peut donner une petite impulsion système ; voir
+[la recherche et le protocole de vérification](docs/haptique-ios.md).
 
 ## Contenu
 
@@ -57,6 +67,7 @@ et l'ancienne clé est conservée en sauvegarde. Voir `js/storage.js` et `tests/
 node tests/content.test.mjs   # contenu : réponses, générateurs, divisions, priorités…
 node tests/migration.test.mjs # reprise de la progression de « Révisions 6e »
 node tests/haptics.test.mjs  # vibrations (faux navigateurs Android, iOS, sans support)
+node tests/pwa.test.mjs      # installation et mise à jour du cache, navigation hors ligne simulée
 ./tests/run-dom.sh            # joue chaque leçon au toucher dans un DOM simulé (jsdom), 0 erreur attendue
 ./tests/run-e2e.sh            # idem dans un vrai Chromium (Playwright), téléphone/tablette/ordinateur
 ```
@@ -73,7 +84,9 @@ git commit ...                      # travailler et commiter normalement sur mas
 ./publish.sh "Nouveau chapitre 7"   # un seul commit, signé eric-peiffer <…@users.noreply.github.com>
 ```
 
-`publish.sh` prend l'arborescence de `master`, crée un commit avec l'adresse noreply GitHub au-dessus de la branche locale `publish`, vérifie que tout l'historique publié n'utilise que des adresses noreply, puis pousse `publish` vers `main`. Pages se redéploie tout seul en une minute environ. Ne jamais faire `git push` de `master`.
+`publish.sh` prend l'arborescence de `master`, génère la liste du cache hors ligne et sa version à partir de cette arborescence, puis crée un commit avec l'adresse noreply GitHub au-dessus de la branche locale `publish`. Il vérifie que tout l'historique publié n'utilise que des adresses noreply, puis pousse `publish` vers `main`. Pages se redéploie tout seul en une minute environ. Ne jamais faire `git push` de `master`.
+Le service worker précache HTML, styles, icônes et modules de toutes les leçons en un lot ; une version
+incomplète ne remplace pas l’ancienne. `./start.sh` sert les fichiers sources sans ce cache de publication.
 
 ## Organisation
 
@@ -81,7 +94,9 @@ git commit ...                      # travailler et commiter normalement sur mas
 index.html, css/style.css
 js/app.js          accueil (parcours), contrôle blanc, révisions, badges
 js/runner.js       déroulé d'une leçon : reprise des erreurs, cœurs (défis), combo, mascotte, écran de fin
-js/haptics.js      vibrations (navigator.vibrate ; astuce du switch natif sur iOS 18+)
+js/haptics.js      vibrations (navigator.vibrate ; toucher un label relié à un switch natif sur iOS 18+)
+js/pwa.js          installation du service worker, mise à jour sur demande
+service-worker.js cache hors ligne versionné lors de la publication
 js/core.js         sons, confettis, mascotte Loupio (SVG, 6 humeurs), glisser-déposer, profil de test
 js/progress.js     XP, étoiles, série, badges (localStorage)
 js/keypad.js       pavé numérique à l'écran

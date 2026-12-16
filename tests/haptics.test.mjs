@@ -3,15 +3,11 @@ let failed = 0;
 const check = (ok, msg) => { console.log(`${ok ? '✅' : '❌'} ${msg}`); if (!ok) failed++; };
 const setNav = (nav) => Object.defineProperty(globalThis, 'navigator', { value: nav, configurable: true, writable: true });
 
-// fake DOM: enough for the iOS switch path
-const clicks = [];
+// DOM stub for feature detection; activation/forwarding is covered in dom.test.mjs.
 const fakeDocument = (switchSupported) => ({
-  createElement(tag) {
-    const e = { tag, attrs: {}, children: [], setAttribute(k, v) { this.attrs[k] = v; if (k === 'switch' && switchSupported) this.switch = true; },
-      appendChild(c) { this.children.push(c); }, click() { clicks.push(this.tag); } };
-    return e;
+  createElement() {
+    return { setAttribute(k) { if (k === 'switch' && switchSupported) this.switch = true; } };
   },
-  body: { appendChild() {} },
 });
 
 const { haptic, hapticsSupported } = await import(`../js/haptics.js?android`);
@@ -28,25 +24,21 @@ const { haptic, hapticsSupported } = await import(`../js/haptics.js?android`);
   ua.isActive = true; haptic('nope');
   check(calls.length === 4, 'type inconnu : rien');
 }
-{ // iOS 18+: no Vibration API, native switch toggled through its label
-  const m = await import(`../js/haptics.js?ios`);
-  clicks.length = 0;
-  setNav({ userActivation: { isActive: true } });
+{ // iOS: available switch, but no programmatic haptic path
+  setNav({ userActivation: { isActive: true }, maxTouchPoints: 5 });
   globalThis.document = fakeDocument(true);
-  check(m.hapticsSupported(), 'iOS (switch natif) : vibrations disponibles');
-  m.haptic('good');
-  check(clicks.length === 1 && clicks[0] === 'label', 'iOS : bonne réponse = un clic sur le label du switch caché');
-  setNav({ userActivation: { isActive: false } });
-  m.haptic('good');
-  check(clicks.length === 1, 'iOS hors geste : rien');
+  check(hapticsSupported(), 'iOS : switch natif détecté');
+  let probes = 0;
+  globalThis.document = { createElement() { probes++; } };
+  haptic('good');
+  check(probes === 0, 'iOS : aucun clic programmatique demandé');
 }
 { // desktop / old iOS: nothing, no error
-  const m = await import(`../js/haptics.js?none`);
-  setNav({});
+  setNav({ maxTouchPoints: 5 });
   globalThis.document = fakeDocument(false);
   let threw = false;
-  try { m.haptic('bad'); } catch { threw = true; }
-  check(!m.hapticsSupported() && !threw, 'sans support : appel sans effet ni erreur');
+  try { haptic('bad'); } catch { threw = true; }
+  check(!hapticsSupported() && !threw, 'sans support : appel sans effet ni erreur');
 }
 
 console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Vibrations OK');

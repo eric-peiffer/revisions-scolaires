@@ -5,6 +5,8 @@ import { runLesson, renderQ, showFeedback } from './runner.js';
 import { ENGINES } from './engines/index.js';
 import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
 import { initKeypad } from './keypad.js';
+import { haptic, initHapticButtons } from './haptics.js';
+import { registerPwa } from './pwa.js';
 
 const app = document.getElementById('app');
 
@@ -133,7 +135,7 @@ function openLessonCard(nodeWrap, lesson, subject) {
   setTimeout(() => {
     // close on click (capture), not pointerdown: closing changes the page height, which would
     // otherwise move a tapped node away before its click and swallow it
-    // the hidden iOS haptic switch (haptics.js) is clicked programmatically: not an outside tap
+    // The click forwarded by an iOS haptic label goes through a shared switch outside the card.
     onOutside = (e) => { if (!card.contains(e.target) && !e.target.closest?.('.haptic-switch')) closeLessonCard(); };
     document.addEventListener('click', onOutside, true);
   }, 0);
@@ -317,12 +319,41 @@ function route() {
     const l = findLesson(arg);
     sessionStorage.setItem('subject', l.chapter.subjectInfo.id);
     runLesson(app, l, () => go('#/'));
-  } else if (page === 'niveau' || !hasContent(levelById(state.level))) levelPicker();
+  } else if (page === 'haptique' && TEST_MODE) hapticTest();
+  else if (page === 'niveau' || !hasContent(levelById(state.level))) levelPicker();
   else if (page === 'exam') examSetup();
   else if (page === 'review') review();
   else if (page === 'badges') badges();
   else if (page === 'loupio' && TEST_MODE) loupioGallery();
   else home();
+}
+
+/** Test mode only (?test=1#/haptique): compare the app buttons with a native switch. */
+function hapticTest() {
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const patterns = [
+    ['tap', 'Toucher'],
+    ['good', 'Bonne réponse'],
+    ['bad', 'Erreur'],
+    ['win', 'Fin de leçon'],
+  ];
+  const panel = el(`<section class="panel haptic-test"><h1>Test des vibrations</h1>
+    <p class="muted">Mode : ${standalone ? 'application installée' : 'navigateur'}.</p>
+    <p>Sur iPhone, les quatre boutons donnent la même petite impulsion. Sur Android, les motifs peuvent différer.</p>
+    <div class="haptic-test-buttons">
+      ${patterns.map(([kind, name]) => `<button type="button" class="btn big" data-haptic-pattern="${kind}">${name}</button>`).join('')}
+    </div>
+    <p role="status">Touche un bouton pour essayer.</p>
+    <label class="haptic-test-reference"><input type="checkbox" switch> Interrupteur natif (témoin iPhone)</label>
+  </section>`);
+  const status = panel.querySelector('[role="status"]');
+  panel.querySelectorAll('button').forEach((button) => {
+    button.onclick = () => {
+      haptic(button.dataset.hapticPattern);
+      status.textContent = `Bouton touché : ${button.textContent}. Seul ton téléphone permet de sentir l’impulsion.`;
+    };
+  });
+  app.replaceChildren(panel);
 }
 
 /** Test mode only (?test=1#/loupio): every mood of the mascot, live, then frozen at a few moments
@@ -348,9 +379,13 @@ initKeypad();
 if (TEST_MODE) {
   document.body.classList.add('test-mode');
   document.body.appendChild(el('<div class="test-badge" role="status">MODE TEST</div>'));
+  document.querySelector('link[rel="manifest"]').href = 'manifest.test.webmanifest';
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'Révisions test';
 }
 refreshTopbar();
 window.addEventListener('hashchange', route);
 route();
+initHapticButtons();
+registerPwa();
 // expose for automated tests
 window.__rev6 = { state, ENGINES, allLessons, buildExam, LEVELS, validateContent: () => validateContent(ENGINES) };
