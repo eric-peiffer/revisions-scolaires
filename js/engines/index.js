@@ -26,6 +26,8 @@ import conjug from './conjug.js';
 import dictee from './dictee.js';
 import builder from './builder.js';
 import listen from './listen.js';
+import buildAmount from './build-amount.js';
+import trace from './trace.js';
 
 export const ENGINES = {
   quiz,          // QCM / numeric answer with explanation
@@ -55,4 +57,6 @@ export const ENGINES = {
   dictee,        // type the missing word of a sentence (optionally read aloud)
   builder,       // build a sentence by tapping word tiles
   listen,        // listening comprehension (speechSynthesis, text fallback)
+  'build-amount': buildAmount, // compose a total or share a stock
+  trace,         // follow variables as a short program executes
 };

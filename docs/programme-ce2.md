@@ -18,9 +18,9 @@ Périmètre : CE2 de fin de cycle 2, programme national. Le [tableau Éduscol 20
 
 **Mathématiques — 4 chapitres, 12 leçons.**
 
-- **Nombres :** valeur des chiffres jusqu’à 10 000, lecture d’une longueur colorée sur une bande-unité ([fractions ≤ 1, dénominateur ≤ 12](https://eduscol.education.gouv.fr/sites/default/files/document/les-fractionsv2pdf-111831.pdf)), calcul mental (tables et calcul réfléchi).
-- **Calcul et données :** multiplication posée par un chiffre, problèmes multiplicatifs, partage exact et problèmes en deux étapes ; lecture de tableaux et de diagrammes en barres simplifiés.
-- **Mesures :** conversions simples de longueurs, masses et contenances, monnaie rendue, calcul de durées passant l’heure. Les écritures à virgule du chapitre restent dans le contexte monétaire.
+- **Nombres :** valeur des chiffres jusqu’à 10 000, lecture d’une bande-unité et placement sur une droite graduée ([fractions ≤ 1, dénominateur ≤ 12](https://eduscol.education.gouv.fr/sites/default/files/document/les-fractionsv2pdf-111831.pdf)), calcul mental (tables et calcul réfléchi).
+- **Calcul et données :** multiplication posée par un chiffre, problèmes multiplicatifs, partage exact et problèmes en deux étapes (ordonner les étapes ou calculer le résultat) ; lecture de tableaux et de diagrammes en barres simplifiés.
+- **Mesures :** conversions simples de longueurs, masses et contenances, dont des paires de mesures égales à retrouver ; monnaie rendue, calcul de durées passant l’heure. Les écritures à virgule du chapitre restent dans le contexte monétaire.
 - **Géométrie :** reconnaître des figures et des solides, calculer le tour d’un rectangle en additionnant les côtés.
 
 La grille ne vérifie pas l’ensemble des procédures : comparaison des entiers peu exercée, pas de calcul entre fractions, d’addition ou de soustraction posée de montants, de division avec reste, de lecture de cadrans, de construction réelle (règle/équerre/compas), de déplacement sur quadrillage, de symétrie ni de production de graphiques. Le sens de `÷` est abordé ; l’algorithme de division posée ne relève pas du CE2.
@@ -29,7 +29,7 @@ La grille ne vérifie pas l’ensemble des procédures : comparaison des entiers
 
 **EMC — 1 chapitre, 3 leçons.** Les situations d’école, de bibliothèque ou de quartier distinguent l’intérêt particulier et l’intérêt général et abordent les services publics, les associations, l’éducation pour tous, l’environnement, la sécurité et l’information. Une leçon traite de l’élection du président et du rôle local du maire (état civil, école, espaces publics) ; une autre applique les trois termes de la devise. Le jeu invite à identifier un premier principe dans une situation. Argumenter, arbitrer entre plusieurs principes, élire des délégués ou mener un projet collectif s’apprennent aussi par la pratique et la discussion.
 
-**Anglais — 1 chapitre, 3 leçons.** Les trois entrées du cycle (« l’enfant », « la classe », « l’univers enfantin ») sont représentées : routines et loisirs, consignes et échanges polis, contes et comptines. Les 45 phrases des exercices d’écoute réutilisent des MP3 Emma britanniques déjà présents. Pas de nouvelle synthèse ni de nouveau clip. Le bouton « Voir le texte » garde l’exercice accessible sans son ; le contrôle blanc montre le texte et peut proposer la lecture de la phrase. La production, les dialogues spontanés, la prononciation et une progression complète de phonologie et de culture ne sont pas évalués. Plusieurs explications invitent à répéter, mimer ou essayer une formule à deux.
+**Anglais — 1 chapitre, 3 leçons.** Les trois entrées du cycle (« l’enfant », « la classe », « l’univers enfantin ») sont représentées : routines et loisirs, consignes et échanges polis, contes et comptines. Les 45 phrases des exercices d’écoute réutilisent des MP3 Emma britanniques déjà présents. Sept consignes de classe peuvent aussi se reconstruire avec des mots à toucher ; le même clip peut se rejouer après la correction. Le bouton « Voir le texte » garde l’écoute accessible sans son ; les questions d’écoute au contrôle blanc montrent le texte et peuvent proposer la lecture de la phrase. La production libre, les dialogues spontanés, la prononciation et une progression complète de phonologie et de culture ne sont pas évalués. Plusieurs explications invitent à répéter, mimer ou essayer une formule à deux.
 
 ## Autres enseignements et parcours
 
@@ -44,6 +44,23 @@ Quelques parcours et éducations traversent les matières : l’[éducation arti
 
 ## Ergonomie, audio et fonctionnement hors ligne
 
-Sessions courtes et sans chrono : choix, nombres au pavé tactile, multiplication en colonnes, tri par toucher ou glisser, mots à toucher, étapes à remettre dans l’ordre, documents courts et écoute. Un défi reprend plusieurs formes d’activité par chapitre. Le contrôle blanc tire des questions compatibles avec le moteur de contrôle, avec choix par matière ou par chapitre. Le texte en gros caractères et le retour encourageant suivent le profil CE1 ; les explications donnent un repère pour réessayer.
+Sessions courtes et sans chrono. Un défi reprend les notions et les gestes du chapitre. Le contrôle blanc tire des QCM ou des saisies compatibles avec le moteur de contrôle, avec choix par matière ou par chapitre. Le texte en gros caractères et le retour encourageant suivent le profil CE1 ; les explications donnent un repère pour réessayer. Les cartes à ordonner ou à trier peuvent être touchées sans glisser ; le clavier seul ne permet pas de jouer à tous ces gestes.
 
-Les consignes et corrections se lisent à la demande avec la **voix française de l’appareil** lorsque la fonction est disponible ; l’usage hors ligne de cette voix dépend des voix installées. La lecture de la consigne n’énonce pas systématiquement les cartes, les choix et les visuels. Les clips anglais sont des fichiers du cache de publication ; ils jouent aussi sans voix système. Le worker servi en publication précache les fichiers des trois niveaux et les médias du même arbre Git, qui sert de version de cache. Le checkout brut n’active pas ce cache ; un premier chargement et une installation réussie du worker de publication sont nécessaires.
+Les consignes et corrections se lisent à la demande avec la **voix française de l’appareil** lorsque la fonction est disponible ; l’usage hors ligne de cette voix dépend des voix installées. La lecture de la consigne n’énonce pas systématiquement les cartes, les choix et les visuels. Les clips anglais sont des fichiers du cache de publication ; ils jouent aussi sans voix système. Le worker de publication précache les fichiers de l’application et les médias du même arbre Git, qui sert de version de cache. Le checkout brut n’active pas ce cache ; un premier chargement et une installation réussie du worker de publication sont nécessaires.
+
+### Avant / après par chapitre
+
+Chaque chapitre conserve **3 leçons et 1 défi**, soit **30 leçons et 10 défis**. Le tableau compte les actions réellement évaluées dans les leçons, puis reprises au défi. Un document ou un enchaînement n’ajoute pas de geste. La multiplication posée est une saisie guidée : le produit est corrigé, les cases de retenue servent de brouillon.
+
+| Matière — chapitre | Avant | Après |
+|---|---|---|
+| Français — Textes et mots | QCM, dont lecture d’un texte ; ordonner des phrases | Identique : l’ordre des phrases fait déjà l’objet d’une correction. |
+| Français — Étude de la langue | QCM ; pointer les mots de la phrase ; trier les temps | Identique : deux gestes évalués hors QCM. |
+| Mathématiques — Nombres | QCM, saisie numérique | Les mêmes, plus placer une fraction sur la droite graduée. |
+| Mathématiques — Calcul et données | Saisie numérique et saisie en colonnes ; lire un tableau ou un graphique avant de saisir | Les mêmes, plus ordonner les étapes d’un problème à plusieurs opérations. |
+| Mathématiques — Mesures | QCM, saisie numérique | Les mêmes, plus retourner et apparier des mesures égales. |
+| Mathématiques — Géométrie | Saisie numérique ; trier les figures et solides par propriétés | Identique : les deux tris corrigent l’association entre une propriété et une forme. |
+| Questionner le monde — Observer le monde | QCM ; trier l’eau et l’air | Les mêmes, plus ordonner un développement ou une chaîne alimentaire. |
+| Questionner le monde — Se repérer | QCM, dont lecture d’un plan ; ranger un événement dans sa période | Identique : le tri par période est déjà corrigé. Les questions sur le plan évaluent sa lecture par QCM. |
+| EMC — Vivre ensemble | QCM ; trier des situations selon liberté, égalité ou fraternité | Identique : le tri de plusieurs exemples donne un sens aux trois principes. |
+| Anglais — Écouter et comprendre | Écouter un MP3, puis répondre au QCM ; lecture facultative du texte | Les mêmes, plus construire les consignes de classe avec des mots à toucher. |

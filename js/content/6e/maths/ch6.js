@@ -230,8 +230,8 @@ export default {
       params: { generate: genPriorities, count: 5, rules: SIMPLE_RULES },
     },
     {
-      id: 'm6-ordre', title: 'Ordre de grandeur', icon: 'target', engine: 'shooter', topic: 'Ordre de grandeur',
-      params: { generate: genOrdre, count: 10, seconds: 12 },
+      id: 'm6-ordre', title: 'Ordre de grandeur', icon: 'target', engine: 'quiz', topic: 'Ordre de grandeur',
+      params: { generate: genOrdre, count: 10 },
     },
     {
       id: 'm6-shift', title: 'Le glisse-nombre', icon: 'chapters', engine: 'shifter', topic: 'Glisse-nombre : 10, 100, 1 000 et fractions décimales',
@@ -245,7 +245,7 @@ export default {
       id: 'm6-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Calculs (révision du chapitre 6)', boss: true,
       params: {
         parts: [
-          { engine: 'shooter', params: { generate: genOrdre, count: 3, seconds: 9 } },
+          { engine: 'quiz', params: { generate: genOrdre, count: 3 } },
           { engine: 'quiz', params: { count: 4, generate: () => pick([genProblem, () => ({ ...pick([genShiftQ, genPrioQ])() })])() } },
           { engine: 'posed-mult', params: { rounds: [mult.decInt] } },
           { engine: 'posed-div', params: { rounds: [divDecimal] } },

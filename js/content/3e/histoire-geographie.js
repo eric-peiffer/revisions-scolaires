@@ -1,4 +1,5 @@
 import { chapter, document, lesson, order, question, quiz, words } from './outils.js';
+import { amenager, dynamiques, franceUE } from './geographie.js';
 
 const subject = 'histoire-geographie';
 
@@ -236,6 +237,7 @@ export default [
         ['Reconstitue une phrase sur les campagnes.', 'Certains espaces ruraux attirent de nouveaux habitants.', 'Les espaces de faible densité ont des atouts : cadre de vie, tourisme, prix du logement.'],
         ['Reconstitue une phrase sur les mobilités.', 'Les périurbains se déplacent chaque jour vers la ville.', 'Les mobilités pendulaires relient domicile et lieu de travail.'],
       ]),
+      ...dynamiques,
     ]),
 
   chapter(subject, 'geo-amenager', 'Pourquoi et comment aménager le territoire ?', 'Aménager le territoire',
@@ -278,6 +280,7 @@ export default [
         { title: 'Classe ces acteurs du plus local au plus large.', steps: ['La commune', 'L’intercommunalité', 'Le département', 'La région', 'L’État', 'L’Union européenne'], explain: 'L’aménagement mobilise toutes les échelles : chacune a ses compétences et ses financements.' },
         { title: 'Ordonne ces étapes d’un conflit d’aménagement.', steps: ['Un projet d’autoroute est annoncé', 'Des riverains s’inquiètent pour l’environnement', 'Une enquête publique recueille les avis', 'Les autorités modifient ou confirment le projet'], explain: 'Les projets d’aménagement suscitent des débats : l’enquête publique permet d’exprimer les avis avant la décision.' },
       ]),
+      ...amenager,
     ]),
 
   chapter(subject, 'geo-france-ue', 'La France et l’Union européenne', 'France et UE',
@@ -326,6 +329,7 @@ export default [
         { label: 'Entrée de la Croatie', year: 2013, explain: 'L’UE atteint 28 membres.' },
         { label: 'Sortie du Royaume-Uni (Brexit)', year: 2020, explain: 'Le 31 janvier 2020 : l’UE compte 27 membres.' },
       ]),
+      ...franceUE,
     ]),
 
   chapter(subject, 'hg-methodes', 'Méthodes pour l’histoire-géographie au brevet', 'Méthodes HG',

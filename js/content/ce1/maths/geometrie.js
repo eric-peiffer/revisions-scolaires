@@ -1,4 +1,4 @@
-import { chapter, choice, num, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, choice, num, quiz, range, svg, text } from './outils.js';
 
 const SOLIDS = 'Reconnaître les solides';
 const SHAPES = 'Reconnaître les figures planes';
@@ -53,12 +53,16 @@ const FIGURES = [
   ['losange', '14,50 61,24 108,50 61,76', 'Quatre côtés égaux, mais aucun angle droit.'],
 ];
 
-const figures = FIGURES.flatMap(([name, points, clue], index) => range(4).map(i => {
+const drawnFigures = FIGURES.flatMap(([name, points, clue], index) => range(4).map(i => {
   const drawing = `<polygon points="${points}" transform="rotate(${i * 13} 61 50)" fill="#bce2be" stroke="#275551" stroke-width="2"/>`;
+  return { name, clue, index, visual: svg(124, 101, clue, drawing) };
+}));
+
+const figures = drawnFigures.map(({ clue, index, visual }) => {
   const names = ['carré', 'rectangle allongé', 'triangle', 'losange sans angle droit'];
   return choice(SHAPES, 'Quel nom décrit précisément cette figure ?', names[index], names.filter(other => other !== names[index]),
-    clue, svg(124, 101, clue, drawing));
-})).concat([
+    clue, visual);
+}).concat([
   choice(SHAPES, 'Quelle ligne faut-il tracer pour faire un cercle ?', 'Une ligne ronde fermée',
     ['Trois segments', 'Quatre segments'], 'Le cercle n’a pas de côtés droits.'),
   choice(SHAPES, 'Ce triangle a un angle droit. Quel est son nom ?', 'Un triangle rectangle',
@@ -152,4 +156,14 @@ export default chapter('geometrie', 'Solides, figures et déplacements', 'Géom�
   quiz('geometrie-figures', 'Observe côtés et sommets', 'ruler', SHAPES, figures),
   quiz('geometrie-angles', 'Utilise le coin de l’équerre', 'ruler', ANGLES, angles),
   quiz('geometrie-deplacements', 'Décode un trajet', 'arrow', MOVE, moves),
+  activity('geometrie-tri-figures', 'Range les figures', 'shapes', SHAPES, 'sort', {
+    prompt: 'Range les figures en regardant leurs côtés.',
+    bins: [{ id: 'trois', label: '3 côtés' }, { id: 'egaux', label: '4 côtés de même longueur' },
+      { id: 'differents', label: '4 côtés, des longs et des courts' }],
+    items: drawnFigures.map(({ name, index, visual, clue }) => ({
+      label: visual, bin: ['egaux', 'differents', 'trois', 'egaux'][index],
+      explain: `C’est un ${name}. ${clue}`,
+    })),
+    perRound: 5,
+  }),
 ]);

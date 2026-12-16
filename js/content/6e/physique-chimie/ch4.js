@@ -211,7 +211,7 @@ export default {
       params: {
         parts: [
           { engine: 'sort', params: { bins: TRAJ_BINS, items: TRAJ_ITEMS, perRound: 4 } },
-          { engine: 'shooter', params: { questions: SPEED_QUIZ.filter((q) => q.kind === 'mcq'), count: 3, seconds: 20 } },
+          { engine: 'quiz', params: { questions: SPEED_QUIZ.filter((q) => q.kind === 'mcq'), count: 3 } },
           { engine: 'quiz', params: { questions: [...CALC_QUIZ, ...MAGNITUDE_QUIZ], generate: speedQuestion, generateRatio: 0.3, count: 4 } },
           { engine: 'order', params: { sequences: MAGNITUDE_ORDER, count: 1 } },
         ],

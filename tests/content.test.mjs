@@ -44,6 +44,20 @@ for (const l of allLessons()) {
   }
 }
 
+// CE1 change questions are also drawn into the mock exam.
+const ce1Change = allLessons('ce1').find(({ id }) => id === 'ce1-m-monnaie-rendu').params.questions;
+for (const [cost, paid, answer] of [
+  ['10 euros et 20 centimes', '11 euros', 80],
+  ['2 euros et 10 centimes', '3 euros et 5 centimes', 95],
+]) {
+  const prompt = `Une carte coûte ${cost}. Tu donnes ${paid}. Combien de centimes te rend-on ?`;
+  const question = ce1Change.find((q) => q.prompt === prompt);
+  if (question?.kind !== 'num' || question.answer !== answer || question.unit !== 'c'
+    || !question.explain.includes(`de ${cost} à ${paid}, ajoute ${answer} centimes`)) {
+    fail(`CE1 change: "${prompt}" should give ${answer} centimes`);
+  }
+}
+
 // 2. long division reproduces the real quotient
 for (let i = 0; i < 2000; i++) {
   const d = 2 + Math.floor(Math.random() * 30);

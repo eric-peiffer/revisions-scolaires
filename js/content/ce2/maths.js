@@ -1,5 +1,5 @@
 import { fmt, rnd } from '../../core.js';
-import { chapter, quiz, sort } from './format.js';
+import { chapter, quiz, sort, withPractice } from './format.js';
 
 const maths = (...args) => chapter('maths', ...args);
 const samples = (makeRow) => Array.from({ length: 18 }, (_, i) => makeRow(i));
@@ -34,6 +34,22 @@ const fractions = quiz('fractions', 'Lire une fraction sur une bande', 'ruler', 
   ['Quelle fraction représente une unité entière partagée en six parts égales ?', ['6/6', '1/6', '5/6'], 'Six sixièmes, c’est toute la bande : 6/6 = 1.'],
   ['Quelle longueur est la plus grande sur la même bande-unité ?', ['5/8', '3/8', '1/8'], 'Les huitièmes ont tous la même taille. Cinq huitièmes couvrent une plus grande longueur que trois ou qu’un seul.'],
 ]));
+
+function fractionPoint() {
+  const denominator = rnd(3, 12);
+  const numerator = rnd(1, denominator);
+  const answer = `${numerator}/${denominator}`;
+  const adjacent = numerator < denominator ? numerator + 1 : numerator - 2;
+  return {
+    prompt: `Place <b>${answer}</b> sur la droite.`,
+    ticks: denominator, labels: { 0: '0', [denominator]: '1' }, target: numerator,
+    answerText: answer, wrongTexts: [numerator - 1, adjacent].map((n) => `${n}/${denominator}`),
+    reviewPrompt: 'Quelle fraction se trouve au point A ?',
+    explain: `De 0 à 1, il y a ${denominator} parts égales. Avance de ${numerator} ${numerator === 1 ? 'part' : 'parts'} depuis 0.`,
+  };
+}
+
+const fractionPractice = withPractice(fractions, 'numberline', { generate: fractionPoint, count: 3 });
 
 const mental = quiz('mental', 'Calculer de tête', 'bolt', samples((i) => {
   const a = 3 + i % 7;
@@ -72,6 +88,37 @@ const problems = quiz('problemes', 'Résoudre des problèmes', 'target', samples
     total + size - away, `Après le don : ${total} + ${size} = ${total + size}. On retire les feuilles utilisées : ${total + size} − ${away} = ${total + size - away}.`);
 }));
 
+const problemPractice = withPractice(problems, 'order', {
+  count: 3,
+  sequences: [
+    {
+      title: '3 boîtes de 6 œufs. On en mange 4. Calcule le reste.',
+      steps: ['Compte tous les œufs : 3 × 6.', 'Retire les 4 œufs mangés.', 'Il reste 14 œufs.'],
+      explain: 'Il y a 18 œufs au départ. 18 − 4 = 14.',
+    },
+    {
+      title: 'Deux classes de 24 élèves. 3 élèves sont absents. Combien partent ?',
+      steps: ['Compte les élèves des deux classes : 2 × 24.', 'Retire les 3 absents.', '45 élèves partent.'],
+      explain: '2 × 24 = 48. Puis 48 − 3 = 45.',
+    },
+    {
+      title: '20 billes à partager entre 4 enfants. 2 de plus pour Léa. Combien pour elle ?',
+      steps: ['Partage les 20 billes en 4 parts égales.', 'Ajoute 2 billes à la part de Léa.', 'Léa a 7 billes.'],
+      explain: 'Chaque part vaut 5 billes. Léa reçoit ensuite 2 autres billes : 5 + 2 = 7.',
+    },
+    {
+      title: '4 équipes de 8. 7 personnes les rejoignent. Combien en tout ?',
+      steps: ['Compte les personnes déjà là : 4 × 8.', 'Ajoute 7 personnes.', 'Il y a 39 personnes.'],
+      explain: '4 × 8 = 32, puis 32 + 7 = 39.',
+    },
+    {
+      title: '5 paquets de 12 feuilles. Il en faut 70. Combien en manque-t-il ?',
+      steps: ['Calcule le nombre de feuilles : 5 × 12.', 'Calcule l’écart avec 70.', 'Il manque 10 feuilles.'],
+      explain: 'La classe a 60 feuilles. 70 − 60 = 10.',
+    },
+  ],
+});
+
 const data = quiz('donnees', 'Lire un tableau ou un graphique', 'chart', samples((i) => {
   const a = 4 + i % 6;
   const b = a + 2 + i % 3;
@@ -88,15 +135,27 @@ const data = quiz('donnees', 'Lire un tableau ou un graphique', 'chart', samples
     `Le chien a ${b} voix et le chat ${a} : ${b} − ${a} = ${b - a}.`, { visual });
 }));
 
-const mesures = quiz('unites', 'Relier les unités de mesure', 'ruler', samples((i) => {
-  const [big, small, factor] = [
-    ['m', 'cm', 100], ['km', 'm', 1000], ['cm', 'mm', 10],
-    ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'dL', 10],
-  ][i % 6];
-  const n = 2 + Math.floor(i / 6);
-  return numeric(`Complète : ${n} ${big} = … ${small}.`, n * factor,
-    `1 ${big} = ${fmt(factor)} ${small}, donc ${n} ${big} = ${fmt(n * factor)} ${small}.`);
-}));
+const conversions = [
+  ['m', 'cm', 100], ['km', 'm', 1000], ['cm', 'mm', 10],
+  ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'dL', 10],
+];
+const conversionExplain = (n, big, small, factor) =>
+  `1 ${big} = ${fmt(factor)} ${small}, donc ${n} ${big} = ${fmt(n * factor)} ${small}.`;
+
+const mesures = quiz('unites', 'Relier les unités de mesure', 'ruler',
+  [2, 3, 4].flatMap((n) => conversions.map(([big, small, factor]) =>
+    numeric(`Complète : ${n} ${big} = … ${small}.`, n * factor, conversionExplain(n, big, small, factor)))));
+
+const measurePractice = withPractice(mesures, 'memory', {
+  prompt: 'Retourne les cartes. Associe deux mesures égales.',
+  perGame: 3,
+  // Use one submultiple per large unit so that a card has exactly one match.
+  pairs: [2, 3, 4].flatMap((n) => conversions.filter(([, small]) => small !== 'dL').map(([big, small, factor]) => {
+    const a = `${n} ${big}`;
+    const b = `${fmt(n * factor)} ${small}`;
+    return { a, b, aText: a, bText: b, explain: conversionExplain(n, big, small, factor) };
+  })),
+});
 
 const monnaie = quiz('monnaie', 'Calculer un prix et sa monnaie', 'basket', samples((i) => {
   const euros = 2 + i % 8;
@@ -155,8 +214,8 @@ const solids = sort('solides', 'Décrire les solides', 'shapes', 'Quel solide co
   ]);
 
 export default [
-  maths('nombres', 'Nombres entiers et fractions', 'Nombres', 'calculator', [entiers, fractions, mental]),
-  maths('calcul', 'Opérations, problèmes et données', 'Calcul et données', 'chart', [posed, problems, data]),
-  maths('mesures', 'Mesures, monnaie et durées', 'Mesures', 'ruler', [mesures, monnaie, temps]),
+  maths('nombres', 'Nombres entiers et fractions', 'Nombres', 'calculator', [entiers, fractionPractice, mental]),
+  maths('calcul', 'Opérations, problèmes et données', 'Calcul et données', 'chart', [posed, problemPractice, data]),
+  maths('mesures', 'Mesures, monnaie et durées', 'Mesures', 'ruler', [measurePractice, monnaie, temps]),
   maths('geometrie', 'Figures, périmètres et solides', 'Géométrie', 'shapes', [figures, perimeter, solids]),
 ];

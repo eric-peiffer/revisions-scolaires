@@ -157,7 +157,28 @@ const lessons = [
   quiz('ce1-e3-symboles', 'Le drapeau et La Marseillaise', 'flag', symbols),
 ];
 
+const republicPairs = [
+  ['Le drapeau français', 'Bleu, blanc, rouge', 'Sur le drapeau français, le bleu est près de la hampe.'],
+  ['La Marseillaise', 'L’hymne national', 'La Marseillaise est l’hymne français.'],
+  ['Marianne', 'Un personnage qui représente la République', 'On voit souvent le buste de Marianne à la mairie.'],
+  ['La devise', 'Liberté, Égalité, Fraternité', 'Ces trois mots forment la devise de la République.'],
+  ['Le 14 juillet', 'La fête nationale', 'La fête nationale française a lieu le 14 juillet.'],
+  ['Un buste', 'Une statue de la tête et des épaules', 'Le buste de Marianne montre sa tête et ses épaules.'],
+  ['Une mairie', 'Le bâtiment où travaille le maire', 'La mairie est un bâtiment de la commune.'],
+  ['Une hampe', 'Le bâton qui porte un drapeau', 'On attache le drapeau à la hampe.'],
+  ['Un refrain', 'Des paroles qui reviennent', 'On retrouve le refrain de La Marseillaise après les couplets.'],
+  ['Un sillon', 'Une trace creusée dans la terre', 'On peut semer des graines dans un sillon.'],
+  ['La liberté', 'Pouvoir choisir en respectant les règles', 'La liberté permet de faire des choix dans le respect des autres et de la loi.'],
+  ['L’égalité', 'Les mêmes droits pour tous', 'La loi donne les mêmes droits à tous.'],
+  ['La fraternité', 'S’entraider', 'L’entraide est une façon de vivre la fraternité.'],
+  ['La liberté de conscience', 'Choisir de croire ou non', 'Chacun peut choisir de croire, de ne pas croire ou de changer d’avis.'],
+  ['Une cérémonie', 'Un moment officiel pour se souvenir ou fêter', 'On peut chanter La Marseillaise lors d’une cérémonie officielle.'],
+].map(([a, b, explain]) => ({ a, b, explain }));
+
 export default {
   id: 'ce1-e3', subject: 'emc', title: 'Les principes et les symboles de la République', short: 'La République', icon: 'flag',
-  lessons: [...lessons, challenge('ce1-e3-defi', 'Principes et symboles de la République', lessons)],
+  lessons: [...lessons, {
+    id: 'ce1-e3-paires', title: 'Retrouve les bonnes paires', topic: 'Principes et symboles de la République', icon: 'flag',
+    engine: 'memory', params: { prompt: 'Associe chaque mot à sa définition.', pairs: republicPairs, perGame: 3 },
+  }, challenge('ce1-e3-defi', 'Principes et symboles de la République', lessons)],
 };

@@ -7,8 +7,9 @@ export function lesson(id, title, icon, engine, params) {
   return { id: `5e-${id}`, title, icon, engine, topic: title, params };
 }
 
-export function chapter(subject, id, title, short, lessons, detail) {
-  const activities = lessons.map((activity) => ({ ...activity, topic: `${title} — ${activity.topic}` }));
+export function chapter(subject, id, title, short, lessons, detail, practice = []) {
+  const withTopic = (activity) => ({ ...activity, topic: `${title} — ${activity.topic}` });
+  const activities = lessons.map(withTopic);
   return {
     id: `5e-${id}`,
     subject,
@@ -17,6 +18,7 @@ export function chapter(subject, id, title, short, lessons, detail) {
     detail,
     lessons: [
       ...activities,
+      ...practice.map((activity) => withTopic({ ...activity, exam: false })),
       {
         ...lesson(`${id}-defi`, 'Défi du chapitre', 'trophy', 'mix', {
           parts: activities.map(({ engine, topic, params }) => ({

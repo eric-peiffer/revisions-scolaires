@@ -37,6 +37,34 @@ const CONTEXTE = bank([
   ['« Ce bouquet a un parfum délicat. » Quel sens de « délicat » ?', ['Léger et agréable', 'Difficile à résoudre', 'Qui risque de casser'], 'Le nom « parfum » permet de choisir le sens qui convient.'],
 ]);
 
+const CONTEXT_CLUES = [
+  {
+    sentence: 'Le jardinier ramasse les feuilles [tombées du chêne].',
+    ask: 'Ici, « feuilles » ne désigne pas du papier. Touche les trois mots qui indiquent d’où elles viennent.',
+    explain: 'Le chêne est un arbre : « tombées du chêne » désigne l’origine des feuilles et révèle leur sens.',
+  },
+  {
+    sentence: 'Lina dépose sa souris [près du clavier].',
+    ask: 'Touche les trois mots qui orientent vers le sens informatique de « souris ».',
+    explain: 'Un clavier sert à utiliser un ordinateur. « Près du clavier » aide donc à comprendre qu’il s’agit d’un accessoire informatique.',
+  },
+  {
+    sentence: 'Les [spectateurs applaudissent] quand le rideau tombe.',
+    ask: 'Touche le sujet et le verbe qui indiquent que la scène se passe pendant un spectacle.',
+    explain: 'Les « spectateurs applaudissent » à la fin de la représentation : ici, le rideau est celui de la scène, pas celui d’une fenêtre.',
+  },
+  {
+    sentence: 'Au restaurant, Mahmoud commande une glace [à la vanille].',
+    ask: 'Touche les trois mots qui indiquent le parfum de cette glace.',
+    explain: '« À la vanille » indique un parfum. La glace est un dessert et non de l’eau gelée : le contexte permet de préciser le sens.',
+  },
+  {
+    sentence: 'Sur le chantier, la grue [soulève des poutres].',
+    ask: 'Touche les trois mots qui montrent que « grue » désigne ici une machine et non un oiseau.',
+    explain: 'Une grue de chantier soulève de lourdes charges, comme des poutres. Le verbe et son complément permettent de reconnaître ce sens.',
+  },
+];
+
 const ORIGINES = bank([
   ['En grec ancien, biblion signifie « livre ». Quel mot en garde une trace ?', ['Bibliothèque', 'Bicyclette', 'Biscuit'], 'Dans « bibliothèque », biblio- renvoie aux livres.'],
   ['Télé- signifie « à distance ». Quel mot désigne un instrument pour observer au loin ?', ['Télescope', 'Thermomètre', 'Microscope'], 'Le télescope sert à voir des objets éloignés.'],
@@ -60,7 +88,11 @@ export default {
   detail: 'Fabrique un carnet de mots : relève un mot dans une lecture, propose un sens à partir du contexte et de sa formation, puis vérifie dans un dictionnaire. Réutilise-le dans une phrase dans un autre contexte.',
   lessons: [
     { id: '6e-fr7-formation', title: 'Familles, dérivation et composition', icon: 'pen', engine: 'quiz', topic: 'Formation des mots', params: { questions: FORMATION, count: 6 } },
-    { id: '6e-fr7-contexte', title: 'Sens en contexte et registres', icon: 'book', engine: 'quiz', topic: 'Polysémie et registres', params: { questions: CONTEXTE, count: 6 } },
+    { id: '6e-fr7-contexte', title: 'Sens en contexte et registres', icon: 'book', engine: 'mix', topic: 'Polysémie et registres',
+      params: { parts: [
+        { engine: 'tagger', params: { items: CONTEXT_CLUES, count: 3 } },
+        { engine: 'quiz', params: { questions: CONTEXTE, count: 3 } },
+      ] } },
     { id: '6e-fr7-origines', title: 'Les origines des mots', icon: 'file', engine: 'quiz', topic: 'Initiation à l’étymologie', params: { questions: ORIGINES, count: 6 } },
     { id: '6e-fr7-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Vocabulaire (révision)', boss: true,
       params: { parts: [FORMATION, CONTEXTE, ORIGINES].map((questions) => ({ engine: 'quiz', params: { questions, count: 3 } })) } },

@@ -116,7 +116,31 @@ const lessons = [
   quiz('ce1-e1-intimite', 'Dire stop et demander de l’aide', 'shield', boundaries),
 ];
 
+const feelingsBins = [{ id: 'joie', label: 'Joie' }, { id: 'tristesse', label: 'Tristesse' },
+  { id: 'peur', label: 'Peur' }];
+const spokenFeelings = [
+  ['joie', 'Je suis ravie de te voir !', '« Ravie » indique une grande joie.'],
+  ['joie', 'Comme je suis heureux de revoir mon frère !', 'Il dit qu’il est heureux.'],
+  ['joie', 'J’ai réussi ! Ça me fait plaisir.', 'La réussite lui fait plaisir.'],
+  ['joie', 'Quelle joie : tu viens chez moi !', 'La personne dit sa joie.'],
+  ['joie', 'J’adore ce jeu, je suis contente !', 'Elle dit qu’elle est contente.'],
+  ['tristesse', 'Mon ami me manque. Je me sens triste.', 'La personne dit qu’elle se sent triste.'],
+  ['tristesse', 'Mon chat est mort, j’ai du chagrin.', 'Avoir du chagrin, c’est être triste.'],
+  ['tristesse', 'Mon ami déménage. Ça me fait de la peine.', 'Avoir de la peine, c’est être triste.'],
+  ['tristesse', 'Je suis triste : la sortie est annulée.', 'La personne nomme sa tristesse.'],
+  ['tristesse', 'Mon doudou est perdu. J’ai beaucoup de peine.', 'La personne dit qu’elle a de la peine.'],
+  ['peur', 'J’ai peur quand le tonnerre gronde.', 'La personne dit qu’elle a peur.'],
+  ['peur', 'Je n’ose pas entrer. Le noir m’effraie.', 'Ce qui nous effraie nous fait peur.'],
+  ['peur', 'Ce bruit me fait peur. Reste avec moi.', 'La personne demande de la compagnie parce qu’elle a peur.'],
+  ['peur', 'Je suis effrayée par ce gros chien.', 'Être effrayé, c’est avoir peur.'],
+  ['peur', 'La hauteur me fait peur, je reste en bas.', 'La personne nomme sa peur.'],
+].map(([bin, label, explain]) => ({ bin, label, explain }));
+
 export default {
   id: 'ce1-e1', subject: 'emc', title: 'Comprendre et respecter les autres', short: 'Les autres', icon: 'group',
-  lessons: [...lessons, challenge('ce1-e1-defi', 'Respecter les autres', lessons)],
+  lessons: [...lessons, {
+    id: 'ce1-e1-emotions-cartes', title: 'Range les paroles', topic: 'Les émotions des autres', icon: 'heart',
+    engine: 'sort', params: { prompt: 'Range chaque parole selon l’émotion exprimée.',
+      bins: feelingsBins, items: spokenFeelings, perRound: 5 },
+  }, challenge('ce1-e1-defi', 'Respecter les autres', lessons)],
 };

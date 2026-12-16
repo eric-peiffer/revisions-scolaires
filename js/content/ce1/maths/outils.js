@@ -17,6 +17,10 @@ export function quiz(id, title, icon, topic, questions) {
   return { id: `ce1-m-${id}`, title, icon, topic, engine: 'quiz', params: { questions, count: 6 } };
 }
 
+export function activity(id, title, icon, topic, engine, params) {
+  return { id: `ce1-m-${id}`, title, icon, topic, engine, params };
+}
+
 export function chapter(id, title, short, icon, lessons, extraQuestions = []) {
   const questions = lessons.flatMap(lesson => lesson.params.questions || []).concat(extraQuestions);
   const boss = quiz(`${id}-defi`, 'Défi du chapitre', 'trophy', short, questions);

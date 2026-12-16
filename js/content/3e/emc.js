@@ -1,4 +1,4 @@
-import { chapter, document, order, question, quiz, words } from './outils.js';
+import { chapter, document, order, question, quiz, sort, words } from './outils.js';
 
 const subject = 'emc';
 
@@ -110,6 +110,16 @@ export default [
         ['Reconstitue un conseil pour vérifier une information.', 'Je vérifie la source avant de partager une information.', 'Se demander qui a publié, quand et pourquoi est le premier réflexe face à une information.'],
         ['Reconstitue la définition de la liberté d’expression.', 'Chacun peut exprimer ses opinions dans les limites fixées par la loi.', 'La liberté d’expression est un droit fondamental, encadré pour protéger les autres.'],
       ]),
+    ], [
+      sort('emc-opinion-redaction', 'Au bureau de vérification', 'Le journal du collège prépare un article sur sa cantine. Classe chaque note du dossier fictif avant publication.',
+        [['preuve', 'Fait documenté dans le dossier'], ['avis', 'Opinion assumée'], ['verifier', 'Affirmation à vérifier']], [
+          ['Le menu daté affiché au réfectoire annonce des lentilles le jeudi 12.', 'preuve', 'Le menu permet de documenter ce qui est annoncé ; il ne prouve pas ce qui a été servi.'],
+          ['Le compte rendu signé du conseil indique 8 voix pour le nouveau menu et 3 contre.', 'preuve', 'Le document identifié établit le résultat annoncé du vote.'],
+          ['Yanis écrit : « À mon avis, les plats sans viande sont plus savoureux. »', 'avis', 'Yanis exprime un jugement de goût attribué à son auteur.'],
+          ['L’éditorial affirme : « Le collège devrait consulter plus souvent les élèves. »', 'avis', 'C’est une proposition argumentable, pas un événement observé.'],
+          ['Un message anonyme affirme que la cantine fermera vendredi, sans préciser sa source.', 'verifier', 'L’affirmation est vérifiable : demander une confirmation et consulter un avis officiel avant diffusion.'],
+          ['Une photo sans date circule comme preuve que les portions ont diminué cette semaine.', 'verifier', 'Il faut dater et situer la photo, puis comparer des portions mesurées dans des conditions comparables.'],
+        ]),
     ]),
 
   chapter(subject, 'emc-engagement', 'S’engager collectivement', 'Engagement collectif',

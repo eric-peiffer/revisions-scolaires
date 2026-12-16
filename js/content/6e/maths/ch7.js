@@ -168,6 +168,24 @@ export function genVol() {
 
 /* ---------- durées ---------- */
 const hm = (m) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+function genTimeLine() {
+  const hour = rnd(8, 15) * 60;
+  const start = rnd(5, 7);
+  const duration = rnd(4, 7);
+  const target = start + duration;
+  const timeAt = (tick) => hm(hour + tick * 5);
+  return {
+    prompt: `Le trajet commence à <b>${timeAt(start)}</b> et dure <b>${duration * 5} min</b>. Place l’arrivée sur la frise. Une graduation vaut 5 min.`,
+    ticks: 16,
+    labels: { 0: timeAt(0), 4: timeAt(4), 8: timeAt(8), 12: timeAt(12), 16: timeAt(16) },
+    target,
+    answerText: timeAt(target),
+    wrongTexts: [target - 2, target - 1, target + 1].map(timeAt),
+    reviewPrompt: 'La frise avance de 5 min par graduation. Quelle heure indique le repère A ?',
+    explain: `Depuis ${timeAt(start)}, avance de ${duration} graduations de 5 min (${duration * 5} min). L’arrivée est à <b>${timeAt(target)}</b>.`,
+  };
+}
+
 export function genDuree() {
   const kind = pick(['end', 'len', 'len', 'convH', 'convMin', 'bis', 'bank']);
   if (kind === 'end') {
@@ -207,10 +225,14 @@ export default {
     { id: 'm7-perimetres', title: 'Périmètres', icon: 'grid', engine: 'quiz', topic: T_PER, params: { generate: genPerim, count: 8 } },
     { id: 'm7-aires', title: 'Aires', icon: 'shapes', engine: 'quiz', topic: T_AIR, params: { generate: genAire, count: 8 } },
     { id: 'm7-volumes', title: 'Volumes et solides', icon: 'shapes', engine: 'quiz', topic: T_VOL, params: { generate: genVol, count: 7 } },
-    { id: 'm7-durees', title: 'Durées', icon: 'clock', engine: 'quiz', topic: T_DUR, params: { generate: genDuree, count: 8 } },
+    { id: 'm7-durees', title: 'Durées', icon: 'clock', engine: 'mix', topic: T_DUR,
+      params: { parts: [
+        { engine: 'numberline', params: { generate: genTimeLine, count: 3 } },
+        { engine: 'quiz', params: { generate: genDuree, count: 5 } },
+      ] } },
     { id: 'm7-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Grandeurs et mesures (révision du chapitre 7)', boss: true,
       params: { parts: [
-        { engine: 'shooter', params: { questions: CONV_BANK, count: 3, seconds: 12 } },
+        { engine: 'quiz', params: { questions: CONV_BANK, count: 3 } },
         { engine: 'quiz', params: { generate: () => pick([genPerim, genAire, genVol, genDuree])(), count: 6 } },
       ] } },
   ],

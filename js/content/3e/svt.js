@@ -1,4 +1,4 @@
-import { chapter, document, order, question, quiz, words } from './outils.js';
+import { chapter, document, order, pairs, question, quiz, words } from './outils.js';
 
 const S = 'svt';
 
@@ -132,6 +132,14 @@ const evolution = chapter(S, 'svt-evolution', 'Biodiversité et évolution', 'Ch
       ['Qu’est-ce que la biodiversité ?', 'La biodiversité est la diversité du vivant.',
         'Elle comprend la diversité des écosystèmes, des espèces et des allèles au sein d’une espèce.'],
     ]),
+  ], [
+    pairs('svt-evolution-mecanismes', 'Associer des mécanismes de l’évolution',
+      'Retourne les cartes et associe chaque indice à son mécanisme.', [
+        ['Succès reproducteur inégal selon un caractère hérité', 'Sélection naturelle', 'Les individus porteurs de certains caractères laissent davantage de descendants dans un milieu donné.'],
+        ['Fréquence d’un allèle modifiée par hasard', 'Dérive génétique', 'La dérive est particulièrement marquée dans les petites populations. Elle ne suppose aucun avantage du caractère.'],
+        ['Nouvelle version d’un gène après modification de l’ADN', 'Mutation', 'Une mutation peut créer un nouvel allèle ; elle ne se produit pas pour répondre à un besoin.'],
+        ['Des arrivants se reproduisent dans une autre population', 'Flux de gènes', 'Les individus qui migrent puis se reproduisent peuvent transmettre leurs allèles à la population d’accueil.'],
+      ]),
   ]);
 
 const immunity = chapter(S, 'svt-sante', 'Immunité, micro-organismes et système nerveux', 'Ch. 3',
@@ -263,6 +271,19 @@ const earth = chapter(S, 'svt-planete', 'Climat, ressources et action humaine', 
         'Pollinisation, eau potable, stockage du carbone : leur dégradation a des coûts réels.'],
       ['Comment limiter le changement climatique ?', 'Il faut réduire les émissions de gaz à effet de serre.',
         'Sobriété, efficacité énergétique et énergies bas carbone agissent ensemble ; s’adapter reste aussi nécessaire.'],
+    ]),
+  ], [
+    order('svt-planete-causes', 'Reconstruire des chaînes de causes', [
+      {
+        title: 'Reconstitue la chaîne qui relie les combustibles fossiles au réchauffement.',
+        steps: ['La combustion émet du CO₂', 'Une partie de ce CO₂ s’accumule dans l’atmosphère', 'L’atmosphère absorbe davantage de rayonnement infrarouge terrestre', 'La surface se réchauffe jusqu’à un nouvel équilibre'],
+        explain: 'Le CO₂ renforce l’effet de serre. La hausse de concentration modifie d’abord les échanges d’énergie, puis la température s’ajuste.',
+      },
+      {
+        title: 'Reconstitue la boucle de la banquise à partir du réchauffement initial.',
+        steps: ['La température de l’air et de l’eau augmente', 'La banquise recule et découvre davantage d’océan sombre', 'L’océan absorbe une plus grande part de la lumière solaire', 'Le réchauffement initial est amplifié'],
+        explain: 'La glace claire réfléchit davantage de lumière que l’océan sombre. Sa disparition amplifie le réchauffement : c’est une rétroaction.',
+      },
     ]),
   ]);
 

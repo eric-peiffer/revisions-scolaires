@@ -111,4 +111,37 @@ const circuler = quiz('ce1-q-espace-circuler', 'Se déplacer ici et ailleurs', '
   ['Qu’est-ce qui change d’un trajet à l’autre ?', ['Le moyen de transport : bus ou bateau', 'Le lieu de départ : maison ou école', 'Le but : aller à l’école ou au marché'], 'Dans les deux cas, on va de la maison à l’école. Seul le moyen de transport comparé change.', ecoles],
 ]);
 
-export default chapitre('ce1-q-espace', 'L’espace et les modes de vie', 'L’espace', 'globe', [plan, habiter, circuler]);
+const places = [
+  ['Le parc', '🌳', 'un arbre', 'C’est un espace vert.'],
+  ['La poste', '✉️', 'une enveloppe', 'On peut y envoyer des lettres.'],
+  ['L’école', '🎒', 'un cartable', 'Les enfants y apprennent.'],
+  ['La gare', '🚆', 'un train', 'On peut y prendre le train.'],
+  ['La piscine', '🏊', 'une personne qui nage', 'On peut y nager.'],
+  ['La pharmacie', '💊', 'une gélule', 'On peut y acheter des médicaments.'],
+  ['Le stade', '⚽', 'un ballon de football', 'On peut y jouer au football.'],
+  ['Le cinéma', '🎬', 'un clap de cinéma', 'On y voit des films.'],
+  ['La boulangerie', '🥖', 'une baguette de pain', 'On y achète du pain.'],
+  ['Le garage', '🔧', 'une clé à molette', 'On peut y faire réparer une voiture.'],
+  ['La bibliothèque', '📚', 'des livres', 'On peut y emprunter des livres.'],
+  ['Le marché', '🍎', 'une pomme', 'On peut y acheter des fruits.'],
+  ['Le pont', '🌉', 'un pont au-dessus de l’eau', 'Il sert à franchir la rivière.'],
+  ['Le théâtre', '🎭', 'deux masques de scène', 'On peut y voir des pièces.'],
+  ['L’hôpital', '🚑', 'une ambulance', 'On peut y recevoir des soins.'],
+].map(([name, symbol, hint, explain], i) => ({
+  name, symbol, hint: `Rangée ${Math.floor(i / 4) + 1}, colonne ${i % 4 + 1} : ${hint}`,
+  explain, x: 40 + i % 4 * 80, y: 35 + Math.floor(i / 4) * 70,
+}));
+
+const quartierJeu = `
+  <rect x="0" y="0" width="320" height="284" fill="#ecf2f7"/>
+  <path d="M80 0v210M160 0v284M240 0v284M0 70h320M0 140h320M0 210h320" stroke="#718094" stroke-width="5"/>
+  <path d="M80 213v71" stroke="#3983a9" stroke-width="12"/>
+  <g aria-hidden="true" font-size="21" text-anchor="middle">
+    ${places.map(({ x, y, symbol }) => `<text x="${x}" y="${y + 23}">${symbol}</text>`).join('')}
+  </g>`;
+
+export default chapitre('ce1-q-espace', 'L’espace et les modes de vie', 'L’espace', 'globe', [plan, habiter, circuler], [{
+  id: 'ce1-q-espace-reperes', title: 'Trouve le lieu sur le plan', icon: 'map',
+  topic: 'Se repérer et représenter un lieu', engine: 'map',
+  params: { title: 'Cherche le bon dessin.', viewBox: '0 0 320 284', svg: quartierJeu, places, count: 5, r: 14 },
+}]);

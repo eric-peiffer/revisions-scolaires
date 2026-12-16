@@ -12,13 +12,13 @@ export function tri(id, title, icon, topic, prompt, labels, rows) {
   return { id, title, icon, topic, engine: 'sort', params: { prompt, bins, items, perRound: 5 } };
 }
 
-export function chapitre(id, title, short, icon, lessons) {
+export function chapitre(id, title, short, icon, lessons, workshops = []) {
   const parts = lessons.map(({ engine, topic, params }) => ({
     engine, params: { ...params, topic, count: 2, perRound: 2 },
   }));
   return {
     id, title, short, icon, subject: 'qlm',
-    lessons: [...lessons, {
+    lessons: [...lessons, ...workshops, {
       id: `${id}-defi`, title: 'Défi du chapitre', icon: 'trophy', topic: title,
       engine: 'mix', boss: true, params: { parts },
     }],

@@ -1,4 +1,4 @@
-import { chapter, quiz, sort } from './format.js';
+import { chapter, quiz, sort, withPractice } from './format.js';
 
 const qlm = (...args) => chapter('qlm', ...args);
 const vivant = quiz('vivant', 'Grandir, se nourrir et être en bonne santé', 'leaf', [
@@ -18,6 +18,37 @@ const vivant = quiz('vivant', 'Grandir, se nourrir et être en bonne santé', 'l
   ['Comment composer des repas variés ?', ['Faire varier les aliments au fil des repas', 'Choisir toujours le même aliment', 'Ne prendre que des boissons'], 'Différents aliments apportent des éléments différents à ton corps.'],
   ['Pourquoi observer plusieurs escargots dans un jardin ?', ['Pour comparer leurs ressemblances et différences', 'Pour prouver que tous les animaux sont identiques', 'Pour trouver la date du jardin'], 'Comparer des observations aide à décrire des êtres vivants.'],
 ]);
+
+const livingPractice = withPractice(vivant, 'order', {
+  count: 3,
+  sequences: [
+    {
+      title: 'Remets le développement du papillon dans l’ordre.',
+      steps: ['Œuf', 'Chenille', 'Chrysalide', 'Papillon adulte'],
+      explain: 'La chenille sort de l’œuf. Elle devient une chrysalide, d’où sort le papillon.',
+    },
+    {
+      title: 'Pars du gland. Comment pousse le chêne ?',
+      steps: ['Gland', 'Première racine', 'Jeune pousse avec des feuilles', 'Arbre adulte'],
+      explain: 'Le gland germe. Sa racine sort avant la pousse qui se développe au-dessus de la terre.',
+    },
+    {
+      title: 'Pars de l’œuf. Comment grandit la grenouille ?',
+      steps: ['Œuf', 'Têtard sans pattes', 'Têtard avec des pattes', 'Grenouille sans queue'],
+      explain: 'Le têtard grandit, ses pattes se développent et sa queue disparaît peu à peu.',
+    },
+    {
+      title: 'Pars de la graine. Comment pousse le haricot ?',
+      steps: ['Graine', 'Première racine', 'Fleur', 'Gousse'],
+      explain: 'Après la germination, le haricot pousse et fleurit. Une fleur fécondée donne une gousse.',
+    },
+    {
+      title: 'Pars de l’herbe. Construis la chaîne alimentaire.',
+      steps: ['Herbe', 'Criquet', 'Mésange'],
+      explain: 'L’herbe est mangée par le criquet. Le criquet peut être mangé par la mésange.',
+    },
+  ],
+});
 
 const matter = sort('matiere', 'Observer l’eau et l’air', 'drop', 'Classe la matière décrite sur chaque carte.',
   ['Eau solide', 'Eau liquide', 'Air', 'Vapeur d’eau'], [
@@ -114,6 +145,6 @@ const paysages = quiz('paysages', 'Lire des paysages et des modes de vie', 'moun
 ]);
 
 export default [
-  qlm('observer', 'Le vivant, la matière et les objets', 'Observer le monde', 'leaf', [vivant, matter, objets]),
+  qlm('observer', 'Le vivant, la matière et les objets', 'Observer le monde', 'leaf', [livingPractice, matter, objets]),
   qlm('se-reperer', 'Le temps, l’espace et les modes de vie', 'Se repérer', 'globe', [histoire, espace, paysages]),
 ];

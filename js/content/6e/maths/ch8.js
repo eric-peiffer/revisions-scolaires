@@ -37,6 +37,22 @@ const RECON_BANK = [
   ['Le nombre de buts marqués et la durée du match.', 'Pas proportionnel', 'Aucune règle fixe : un match deux fois plus long n\'a pas forcément deux fois plus de buts. <b>Pas proportionnel</b>.'],
 ].map(([prompt, r, e]) => ({ kind: 'mcq', topic: T_REC, prompt: `Proportionnel ou pas ? ${prompt}`, choices: [r, r === 'Proportionnel' ? 'Pas proportionnel' : 'Proportionnel'], answer: 0, explain: e }));
 
+const PRICE_OFFERS = {
+  prompt: 'Marché de la classe : range les tarifs. Pour être proportionnel, le prix par article doit rester le même, quelle que soit la quantité achetée.',
+  bins: [
+    { id: 'constant', label: 'Proportionnel : même prix par article' },
+    { id: 'variable', label: 'Non proportionnel : le prix par article change' },
+  ],
+  items: [
+    { label: 'Badges : 2 pour 3 €, 4 pour 6 €, 6 pour 9 €', bin: 'constant', explain: 'Le prix est toujours de 1,50 € par badge.' },
+    { label: 'Cahiers : 2 pour 5 €, 3 pour 7,50 €, 5 pour 12,50 €', bin: 'constant', explain: 'Chaque prix est égal au nombre de cahiers multiplié par 2,50 €.' },
+    { label: 'Cartes : 3 pour 2,40 €, 5 pour 4 €, 8 pour 6,40 €', bin: 'constant', explain: '8 = 3 + 5 et 6,40 € = 2,40 € + 4 €. On vérifie aussi le coefficient : chaque carte coûte 0,80 € dans les trois lots.' },
+    { label: 'Affiches : 2 pour 5 €, 4 pour 10 €, 6 pour 14 €', bin: 'variable', explain: 'Les deux premiers lots suivent le même tarif, mais 6 affiches devraient alors coûter 3 × 5 € = 15 €.' },
+    { label: 'Autocollants : 1 pour 2 €, 2 pour 3 €, 4 pour 5 €', bin: 'variable', explain: 'Doubler le nombre d’autocollants de 1 à 2 ne double pas le prix : 3 € au lieu de 4 €.' },
+    { label: 'Porte-clés : 2 pour 8 €, 3 pour 11 €, 4 pour 14 €', bin: 'variable', explain: 'Le prix augmente toujours de 3 € quand on ajoute un porte-clé, mais il ne double pas quand on passe de 2 à 4 : 14 € au lieu de 16 €.' },
+  ],
+};
+
 /* ---------- compléter un tableau ---------- */
 export function genTableau() {
   const kind = pick(['coef', 'add', 'mult', 'unit']);
@@ -141,13 +157,17 @@ export default {
   title: 'Chapitre 8 – Proportionnalité et pourcentages',
   short: 'Ch. 8',
   lessons: [
-    { id: 'm8-reconnaitre', title: 'Proportionnel ou pas ?', icon: 'question', engine: 'shooter', topic: T_REC, params: { generate: genRecon, count: 8, seconds: 18 } },
+    { id: 'm8-reconnaitre', title: 'Proportionnel ou pas ?', icon: 'question', engine: 'mix', topic: T_REC,
+      params: { parts: [
+        { engine: 'sort', params: PRICE_OFFERS },
+        { engine: 'quiz', params: { generate: genRecon, count: 2 } },
+      ] } },
     { id: 'm8-tableau', title: 'Compléter un tableau', icon: 'clipboard', engine: 'quiz', topic: T_TAB, params: { generate: genTableau, count: 8 } },
     { id: 'm8-problemes', title: 'Problèmes et échelles', icon: 'map', engine: 'quiz', topic: T_PB, params: { generate: genProbProp, count: 7 } },
     { id: 'm8-pourcentages', title: 'Pourcentages', icon: 'calculator', engine: 'quiz', topic: T_PCT, params: { generate: genPct, count: 8 } },
     { id: 'm8-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Proportionnalité et pourcentages (révision du chapitre 8)', boss: true,
       params: { parts: [
-        { engine: 'shooter', params: { generate: genRecon, count: 3, seconds: 14 } },
+        { engine: 'quiz', params: { generate: genRecon, count: 3 } },
         { engine: 'quiz', params: { generate: () => pick([genTableau, genProbProp, genPct])(), count: 6 } },
       ] } },
   ],

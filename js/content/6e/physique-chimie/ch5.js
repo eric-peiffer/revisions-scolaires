@@ -1,5 +1,6 @@
 // Physique-chimie – Chapitre 5 : l'énergie (sources, formes, convertisseurs, chaînes d'énergie, économies).
 // Hand-written question banks.
+import { classification } from '../classify.js';
 
 /* ---------- 1. Sources d'énergie ---------- */
 const SOURCE_BINS = [
@@ -171,8 +172,8 @@ export default {
       },
     },
     {
-      id: 'pc5-eco', title: 'Chasse au gaspillage', icon: 'globe', engine: 'catch', topic: 'Économiser l\'énergie',
-      params: { goal: 'Attrape uniquement les gestes qui <b>économisent l\'énergie</b> !', items: ECO_ITEMS, count: 12, yes: 'Économise l\'énergie', no: 'Gaspille l\'énergie' },
+      id: 'pc5-eco', title: 'Chasse au gaspillage', icon: 'globe', engine: 'sort', topic: 'Économiser l\'énergie',
+      params: classification('Classe les gestes selon leur effet sur la consommation d’énergie.', ECO_ITEMS, 12, 'Économise l’énergie', 'Gaspille l’énergie'),
     },
     {
       id: 'pc5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'L\'énergie (révision)', boss: true,

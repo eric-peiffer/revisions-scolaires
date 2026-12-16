@@ -65,6 +65,10 @@ const $$ = (sel) => [...d.querySelectorAll(sel)].filter((e) => e.isConnected && 
 const $ = (sel) => $$(sel)[0];
 const rand = (n) => Math.floor(Math.random() * n);
 const pe = (type, el, x = 10, y = 10) => el.dispatchEvent(new w.PointerEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, pointerType: 'touch' }));
+const press = (el, key) => {
+  el.focus();
+  el.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+};
 
 /** A finger tap: pointerdown → pointerup → click, as a touch screen sends them. */
 function tap(el) {
@@ -134,12 +138,24 @@ async function act() {
     return use('builder');
   }
   if ((x = $('.bd-check:not([disabled])'))) { tap(x); return use('builder'); }
+  if ((x = $('.amount-check:not([disabled])'))) {
+    const add = $$('.amount-change[data-delta="1"]');
+    tap(add[rand(add.length)]);
+    tap(x);
+    return use('build-amount');
+  }
   if ((x = $$('.posed input.d:not(.carry):not([disabled])')).length) {
     for (const i of x.slice(-3)) keypadType(i, String(rand(10)));
     const fin = $('input.final:not([disabled])');
     if (fin) keypadType(fin, '12,5');
     if ($('.check')) tap($('.check'));
     return use('posed');
+  }
+  if ((x = $$('.trace-in:not([disabled])')).length) {
+    const answers = JSON.parse($('.trace').dataset.testAnswers);
+    x.forEach((input, i) => keypadType(input, answers[i].replace(/\s/g, '')));
+    tap($('.trace-check'));
+    return use('trace');
   }
   if ((x = $$('input.num:not([disabled])')).length) {
     for (const i of x) keypadType(i, String(rand(30)) + (Math.random() < 0.3 ? ',5' : ''));
@@ -564,6 +580,46 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
       && examBank.length === 20 && examBank.every((q) => q.lessonId.startsWith('ce1-'))
       && !!$('.stage [data-lang="fr-FR"]') && $('.exam-subject')?.textContent === 'Anglais';
   }
+  await go('#/lesson/ce1-m-monnaie-caisse');
+  const amount = Number($('.question').textContent.match(/\d+/)?.[0]);
+  const addOne = $('.amount-change[data-row="0"][data-delta="1"]');
+  const addTwo = $('.amount-change[data-row="1"][data-delta="1"]');
+  tap(addOne);
+  tap($('.amount-change[data-row="0"][data-delta="-1"]'));
+  tap(addTwo);
+  for (let i = 0; i < amount - 2; i++) tap(addOne);
+  const exact = $('.stage [role="status"]').textContent.includes(`Total : ${amount} euros`);
+  tap($('.amount-check'));
+  await sleep(45);
+  const paid = exact && !!$('.feedback.ok') && !!$('.stage [data-lang="fr-FR"]') && !$('.timer');
+
+  await go('#/lesson/ce1-m-problemes-distribue');
+  const stock = Number($('.question').textContent.match(/\d+/)?.[0]);
+  const addToFirst = $('.amount-change[data-row="0"][data-delta="1"]');
+  for (let i = 0; i < stock; i++) tap(addToFirst);
+  const exhausted = addToFirst.getAttribute('aria-disabled') === 'true';
+  tap(addToFirst);
+  tap($('.amount-check'));
+  await sleep(45);
+  const review = w.__rev6.state.review.find((q) => q.lessonId === 'ce1-m-problemes-distribue');
+  const unequal = exhausted && !!$('.feedback.bad .explain [data-lang="fr-FR"]')
+    && review?.kind === 'num' && review.answer === stock / $$('.amount-count').length;
+  const workshopOk = paid && unequal;
+  results.push(`${workshopOk ? '✅' : '❌'} CE1 : compose un prix, retire une pièce, refuse un partage inégal et crée sa révision`);
+  if (!workshopOk) failed++;
+  w.__rev6.state.review = w.__rev6.state.review.filter((q) => q !== review);
+
+  await go('#/lesson/ce1-q-espace-reperes');
+  const mapLesson = w.__rev6.allLessons('ce1').find((l) => l.id === 'ce1-q-espace-reperes');
+  const targetName = $('.fr-event b').textContent;
+  const target = mapLesson.params.places.findIndex((place) => place.name === targetName);
+  const marker = $(`.map-spot[data-i="${target}"][role="button"][tabindex="0"]`);
+  const readTarget = $('.question [data-lang="fr-FR"]').dataset.say.includes(targetName);
+  marker?.dispatchEvent(new w.KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'Enter' }));
+  await sleep(45);
+  const mapOk = !!marker?.getAttribute('aria-label') && readTarget && !!$('.feedback.ok');
+  results.push(`${mapOk ? '✅' : '❌'} CE1 : plan du quartier, repère activé au clavier, consigne et lieu lisibles en français`);
+  if (!mapOk) failed++;
   await go('#/niveau');
   tap($('.level-tile[data-level="6e"]'));
   await sleep(45);
@@ -679,6 +735,170 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   results.push(`${routeOk ? '✅' : '❌'} 3e : douze matières, leçon de maths terminée, progression mémorisée et défi réussi`);
   if (!routeOk) failed++;
 
+  const geography = subjects.find((subject) => subject.id === 'histoire-geographie');
+  const geographyChapters = geography.chapters.filter(({ id }) => id.startsWith('3e-geo-'));
+  const maths = subjects.find((subject) => subject.id === 'maths');
+  const mathsChapters = maths.chapters.filter(({ id }) => /-(fonctions|geometrie|algorithmes)$/.test(id));
+  const geoLessons = geographyChapters.flatMap((c) => c.lessons);
+  const map = geoLessons.find((lesson) => lesson.engine === 'map');
+  const diagram = geoLessons.find((lesson) => lesson.engine === 'diagram');
+
+  await go(`#/lesson/${map.id}`);
+  const mapTarget = () => map.params.places.findIndex((place) => place.name === $('.fr-event b')?.textContent);
+  const target = mapTarget();
+  const incorrect = (target + 1) % map.params.places.length;
+  const wrongPin = $(`.map-spot[data-i="${incorrect}"]`);
+  const keyboardPin = wrongPin.tabIndex === 0 && wrongPin.getAttribute('role') === 'button';
+  press(wrongPin, ' ');
+  await sleep(40);
+  const mapCorrection = !!$('.feedback.bad') && !!$(`.map-spot.right[data-i="${target}"] .map-name`)
+    && !!$(`.map-spot.wrong[data-i="${incorrect}"]`) && !$('.map-spot[tabindex]');
+  const addedToReview = w.__rev6.state.review.some((q) => q.lessonId === map.id && q.level === '3e' && q.visual?.includes('class="map"'));
+  tap($('.fb-continue'));
+  await sleep(35);
+  for (let round = 1; round < map.params.places.length && $('.map-spot[tabindex]') && !$('.feedback'); round++) {
+    tap($(`.map-spot[data-i="${mapTarget()}"]`));
+    await sleep(35);
+    if (!$('.feedback.ok')) break;
+    tap($('.fb-continue'));
+    await sleep(35);
+  }
+  const mapRetry = !!$('.mastery .map-spot.active');
+  if (mapRetry) tap($(`.mastery .choice[data-i="${$('.mastery').dataset.testAnswer}"]`));
+  const mapEnded = await until(() => $('.lesson-end'), 50);
+  await go('#/review');
+  tap($('.review-start'));
+  let reviewMap = false;
+  const reviewEnded = await until(() => {
+    if ($('.stage .map-spot.active')) {
+      reviewMap = true;
+      const correct = $('.stage .choice[data-i="0"]:not([disabled])');
+      if (correct) tap(correct);
+    }
+    return /Révision terminée/.test($('#app h1')?.textContent || '');
+  }, 200);
+  const mapOk = keyboardPin && mapCorrection && addedToReview && mapRetry && mapEnded >= 0
+    && reviewMap && reviewEnded >= 0 && !w.__rev6.state.review.some((q) => q.lessonId === map.id);
+  results.push(`${mapOk ? '✅' : '❌'} 3e carte : clavier, toucher, repère corrigé, révision avec visuel, leçon terminée`);
+  if (!mapOk) failed++;
+
+  await go(`#/lesson/${diagram.id}`);
+  const labels = $$('.label-row select');
+  const legendKeyboard = labels.length === diagram.params.spots.length
+    && labels.every((control) => control.getAttribute('aria-label')?.includes('repère'))
+    && $('.check').disabled;
+  labels.forEach((select, i) => {
+    select.focus();
+    select.value = diagram.params.spots[i].answer;
+    select.dispatchEvent(new w.Event('change', { bubbles: true }));
+  });
+  const legendReady = !$('.check').disabled;
+  tap($('.check'));
+  await sleep(40);
+  const legendCorrect = !!$('.feedback.ok') && $$('.spot.filled').length === labels.length;
+  const legendEnded = await until(() => $('.lesson-end'), 50);
+  const legendOk = legendKeyboard && legendReady && legendCorrect && legendEnded >= 0;
+  results.push(`${legendOk ? '✅' : '❌'} 3e légende guidée : listes nommées, figurés reliés, validation et correction`);
+  if (!legendOk) failed++;
+
+  const mathsLessons = mathsChapters.flatMap((c) => c.lessons);
+  const sort = mathsLessons.find((lesson) => lesson.engine === 'sort');
+  await go(`#/lesson/${sort.id}`);
+  const card = $('.cards .dcard');
+  const cardBin = sort.params.items.find((item) => card.textContent.includes(item.label)).bin;
+  const bin = $(`.bin[data-drop="${cardBin}"]`);
+  press(card, 'Enter');
+  const sortSelected = card.getAttribute('aria-pressed') === 'true'
+    && d.activeElement === $('.bin[role="button"]');
+  press(bin, ' ');
+  await sleep(40);
+  const sorted = sortSelected && card.parentElement === bin && card.tabIndex === -1
+    && !!$('.feedback.ok');
+  const sortEnded = await until(() => $('.lesson-end'), 120);
+
+  const order = mathsLessons.find((lesson) => lesson.id === '3e-maths-geometrie-redaction');
+  await go(`#/lesson/${order.id}`);
+  const firstStep = $('.cards .dcard[data-i="0"]');
+  press(firstStep, 'Enter');
+  const orderSelected = firstStep.parentElement === $('.order-slot')
+    && firstStep.getAttribute('aria-pressed') === 'true';
+  press(firstStep, ' ');
+  const orderRemoved = firstStep.parentElement === $('.cards')
+    && firstStep.getAttribute('aria-pressed') === 'false';
+  $$('.order-slot').forEach((_, i) => press($(`.cards .dcard[data-i="${i}"]`), 'Enter'));
+  const orderReady = d.activeElement === $('.check:not([disabled])');
+  tap($('.check'));
+  await sleep(40);
+  const ordered = orderSelected && orderRemoved && orderReady && !!$('.feedback.ok') && !!$('.stage .visual svg');
+  const orderEnded = await until(() => $('.lesson-end'), 120);
+  const keyboardMaths = sorted && sortEnded >= 0 && ordered && orderEnded >= 0;
+  results.push(`${keyboardMaths ? '✅' : '❌'} 3e maths : tri et résolution ordonnée au clavier, correction et fin de leçon`);
+  if (!keyboardMaths) failed++;
+
+  const trace = mathsLessons.find((lesson) => lesson.engine === 'trace');
+  await go(`#/lesson/${trace.id}`);
+  const inputs = $$('.trace-in');
+  const answers = JSON.parse($('.trace').dataset.testAnswers);
+  const traceInitiallyDisabled = $('.trace-check').disabled;
+  keypadType(inputs[0], String(Number(answers[0].replace(/\s/g, '')) + 1));
+  press(inputs[0], 'Enter');
+  const nextCell = d.activeElement === inputs[1];
+  inputs.slice(1).forEach((input, i) => keypadType(input, answers[i + 1].replace(/\s/g, '')));
+  const traceReady = !$('.trace-check').disabled;
+  press(inputs.at(-1), 'Enter');
+  await sleep(40);
+  const traceCorrection = !!$('.feedback.bad') && inputs[0].disabled
+    && $('.trace-in.wrong + .trace-fix')?.textContent === answers[0]
+    && $$('.trace-in.right').length === inputs.length - 1;
+  const traceReview = w.__rev6.state.review.some((q) => q.lessonId === trace.id && q.kind === 'num'
+    && q.visual.includes('trace-table') && q.answer === Number(answers[0].replace(/\s/g, '')));
+  const traceEnded = await until(() => $('.lesson-end'), 150);
+  const traceOk = traceInitiallyDisabled && nextCell && traceReady && traceCorrection && traceReview && traceEnded >= 0;
+  results.push(`${traceOk ? '✅' : '❌'} 3e algorithme : pavé, passage de case par Entrée, correction du tableau et question de révision`);
+  if (!traceOk) failed++;
+
+  w.__REV6_TEST_HEARTS = 999;
+  for (const chapter of [...geographyChapters, ...mathsChapters]) {
+    await go(`#/chapitre/${chapter.id}`);
+    const challenge = $('.lesson-link.challenge');
+    tap(challenge);
+    let countdown = false;
+    const ended = await until(() => {
+      countdown ||= Boolean($('.stage .timer'));
+      return /Défi réussi/.test($('.end-title')?.textContent || '');
+    }, 400);
+    const ok = ended >= 0 && !countdown;
+    results.push(`${ok ? '✅' : '❌'} 3e ${chapter.short} : défi jusqu’au résultat, sans chrono`);
+    if (!ok) failed++;
+  }
+  w.__REV6_TEST_HEARTS = 0;
+
+  for (const chapters of [geographyChapters, mathsChapters]) {
+    await go('#/');
+    await go('#/exam');
+    tap($('.toggle-picks'));
+    for (const chapter of chapters) {
+      const pick = d.querySelector(`.chapter-pick[value="${chapter.id}"]`);
+      pick.closest('details').open = true;
+      tap(pick.closest('label'));
+    }
+    const selected = $$('.chapter-pick:checked').map((pick) => pick.value).sort().join();
+    const topics = new Set(chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.topic)));
+    tap($('.start'));
+    let prematureFeedback = false;
+    const ended = await until(() => {
+      prematureFeedback ||= Boolean($('.stage .choice.right, .stage .choice.wrong, .feedback'));
+      return $('.score20');
+    }, 400);
+    const corrections = $$('.corr');
+    const ok = selected === chapters.map((chapter) => chapter.id).sort().join() && ended >= 0 && !prematureFeedback
+      && corrections.length === 20 && corrections.every((entry) => [...topics].some((topic) => entry.textContent.includes(topic)))
+      && corrections.some((entry) => entry.querySelector('.corr-body .center svg'));
+    results.push(`${ok ? '✅' : '❌'} 3e ${chapters[0].subject} : contrôle des chapitres ciblés, 20 corrections et visuel`);
+    if (!ok) failed++;
+  }
+
+  await go('#/');
   const listening = w.__rev6.allLessons('3e').find((l) => l.engine === 'listen');
   voices = [{ name: 'Thomas', lang: 'fr-FR' }];
   const recordedBefore = recordedPlayback.length;

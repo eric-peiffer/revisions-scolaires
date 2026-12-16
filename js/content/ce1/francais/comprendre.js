@@ -108,9 +108,29 @@ const listening = [
 ].map(([say, ask, right, first, second, explain]) =>
   ({ say, ask, choices: [right, first, second], answer: 0, explain }));
 
+const evidence = [
+  ['Lina a mis ses [bottes mouillées] à sécher.', 'Qu’est-ce qui a besoin de sécher ?', 'Ce sont les bottes mouillées.'],
+  ['La classe est vide. Sami attend près de la porte [après la sonnerie].', 'Quels mots disent quand Sami attend ?', '« Après la sonnerie » donne le moment.'],
+  ['Le vent souffle. Jade reprend [son bonnet] avant de sortir.', 'Que reprend Jade ?', 'Jade reprend son bonnet.'],
+  ['Mia met la table : [trois assiettes] sont déjà posées.', 'Quels mots disent combien il y a d’assiettes ?', 'On lit « trois assiettes ».'],
+  ['Le chat remue les oreilles. Un grillon chante [sous le banc].', 'Où le grillon chante-t-il ?', 'Le lieu du chant est « sous le banc ».'],
+  ['Nora est perdue. Elle demande de l’aide [à la bibliothécaire].', 'À qui Nora demande-t-elle de l’aide ?', '« À la bibliothécaire » dit à qui elle parle.'],
+  ['Noé porte un sac [rempli de livres]. Il le pose par terre.', 'Quels mots expliquent pourquoi le sac est lourd ?', 'Les livres rendent le sac lourd.'],
+  ['Lila cherche ses clés. Elle les trouve [dans sa poche].', 'Où étaient les clés ?', '« Dans sa poche » donne le lieu.'],
+  ['Un bruit réveille Malo. Au loin, [le tonnerre gronde].', 'Quels mots expliquent le bruit ?', 'Le bruit vient du tonnerre.'],
+  ['Zoé sort dans la neige. Elle [frissonne de froid].', 'Quels mots montrent que Zoé a froid ?', '« Frissonne de froid » décrit ce que Zoé ressent.'],
+  ['Les enfants se cachent derrière le canapé. Ils préparent [une surprise].', 'Que préparent les enfants ?', 'La dernière phrase dit qu’ils préparent une surprise.'],
+  ['Le soleil se couche. La rue devient sombre. [Les lampes] s’allument.', 'Qu’est-ce qui s’allume ?', 'La dernière phrase nomme les lampes.'],
+  ['Ali range ses affaires. Il veut retrouver [son cahier] demain.', 'Que veut retrouver Ali ?', '« Son cahier » désigne ce qu’Ali veut retrouver.'],
+  ['La salle est silencieuse. Les enfants [lisent sans parler].', 'Quels mots expliquent le silence ?', 'Les enfants ne parlent pas pendant leur lecture.'],
+  ['Le vélo de Tom ne roule plus. Il a [un pneu crevé].', 'Quels mots expliquent la panne ?', 'Le pneu crevé explique pourquoi le vélo ne roule plus.'],
+].map(([sentence, ask, explain]) => ({ sentence, ask: `Touche l’indice. ${ask}`, explain }));
+
 export default chapter('comprendre', 2, 'Comprendre des textes et écouter', 'file', [
   lesson('comprendre-infos', 'Retrouver une information', 'eye', 'doc', { docs: details, count: 2 }),
   lesson('comprendre-indices', 'Chercher des indices', 'bulb', 'doc', { docs: clues, count: 2 }),
   lesson('comprendre-reprises', 'Suivre de qui on parle', 'group', 'doc', { docs: characters, count: 2 }),
   lesson('comprendre-oral', 'Écouter et répondre (ou lire le message)', 'sound', 'listen', { items: listening, lang: 'fr-FR', count: 5 }),
+], [
+  lesson('comprendre-surligne', 'Surligne l’indice', 'eye', 'tagger', { items: evidence, count: 4 }),
 ]);

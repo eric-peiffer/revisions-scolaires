@@ -1,5 +1,6 @@
 import { soundExample } from '../../../sound-example.js';
 import { chapter, lesson, question } from '../outils.js';
+import { reconstruction, reponsesRythmiques, miseEnScene } from './ateliers.js';
 
 const subject = 'education-musicale';
 
@@ -107,13 +108,19 @@ export default [
   chapter(subject, 'musique-ecoute', 'Entendre les motifs et comparer les sons', 'Musique 1', [
     lesson('musique-ecoute-motifs', 'Comparer hauteur, durée et timbre', 'sound', 'quiz', { questions: ecoute, count: 4 }),
     lesson('musique-ecoute-bolero', 'Suivre une répétition chez Ravel', 'file', 'doc', { docs: [bolero], count: 1 }),
-  ], 'Les deux motifs sonores sont des exemples originaux avec repère écrit. La fiche de Ravel prépare l’écoute d’un enregistrement en classe : elle ne contient pas l’œuvre.'),
+  ], 'Les motifs sonores sont des exemples originaux avec repère écrit. La fiche de Ravel prépare l’écoute d’un enregistrement en classe : elle ne contient pas l’œuvre.', [
+    lesson('musique-ecoute-reconstruction', 'Reconstituer un motif entendu', 'sound', 'builder', reconstruction),
+  ]),
   chapter(subject, 'musique-creation', 'Interpréter et créer en groupe', 'Musique 2', [
     lesson('musique-creation-pulsation', 'Entrer, varier et répondre', 'clock', 'quiz', { questions: interpretation, count: 4 }),
     lesson('musique-creation-refrain', 'Améliorer une interprétation collective', 'file', 'doc', { docs: [atelier], count: 1 }),
-  ], 'En classe, chante ou joue deux versions d’un refrain, puis justifie le choix du groupe à partir de ce qui s’entend. Le jeu prépare la répétition ; il ne valide ni le chant ni le jeu collectif.'),
+  ], 'En classe, chante ou joue deux versions d’un refrain, puis justifie le choix du groupe à partir de ce qui s’entend. Le jeu prépare la répétition ; il ne valide ni le chant ni le jeu collectif.', [
+    lesson('musique-creation-reponse', 'Écrire une réponse rythmique', 'music', 'builder', reponsesRythmiques),
+  ]),
   chapter(subject, 'musique-scene', 'Raconter et argumenter par le son', 'Musique 3', [
     lesson('musique-scene-intentions', 'Relier des choix sonores à un récit', 'sound', 'quiz', { questions: scene, count: 4 }),
     lesson('musique-scene-orfeo', 'Découvrir L’Orfeo à la cour de Mantoue', 'file', 'doc', { docs: [orfeo], count: 1 }),
-  ], 'Repère d’histoire des arts : Le sacre de l’artiste (XIVe–début du XVIIe siècle). En classe, compare des interprétations de la scène et argumente à partir d’un passage écouté. Les œuvres proposées sont des exemples.'),
+  ], 'Repère d’histoire des arts : Le sacre de l’artiste (XIVe–début du XVIIe siècle). En classe, compare des interprétations de la scène et argumente à partir d’un passage écouté. Les œuvres proposées sont des exemples.', [
+    lesson('musique-scene-regie', 'Préparer les effets d’une scène', 'sound', 'sort', miseEnScene),
+  ]),
 ];

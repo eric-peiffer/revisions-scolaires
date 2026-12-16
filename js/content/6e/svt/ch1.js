@@ -1,5 +1,6 @@
 // SVT – Chapitre 1 : le vivant et sa diversité (vivant / non vivant, la cellule, classer en groupes emboîtés, biodiversité).
 // Hand-written question bank. Explanations are what Loupio says after an answer.
+import { classification } from '../classify.js';
 
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
 
@@ -230,7 +231,7 @@ const BIODIV_QUIZ = [
   Q('On ne retrouve plus d’ammonites dans les couches de roche postérieures à la crise d’il y a environ 66 millions d’années. Quel changement cela illustre-t-il ?', ['La disparition d’un groupe d’animaux marins', 'L’apparition des premières plantes', 'Le retour des ammonites après la crise', 'La formation des premières mers'], "Les fossiles montrent que certains groupes, comme les <b>ammonites</b>, disparaissent lors d'une crise biologique."),
 ];
 
-const BIODIV_CATCH = [
+const BIODIVERSITY_CARDS = [
   { label: '🌳 Couper une forêt pour construire', good: true, explain: "La <b>déforestation</b> détruit le milieu de vie de nombreuses espèces." },
   { label: '🧪 Verser des pesticides partout', good: true, explain: "Les <b>pesticides</b> tuent aussi des insectes utiles comme les abeilles." },
   { label: '🎣 Pêcher toujours plus de poissons', good: true, explain: "La <b>surpêche</b> fait disparaître des espèces de poissons." },
@@ -300,7 +301,7 @@ export default {
       id: 'svt1-biodiv', title: 'La biodiversité', icon: 'globe', engine: 'mix', topic: 'Biodiversité',
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Attrape uniquement ce qui <b>menace la biodiversité</b> !', basket: 'basket', items: BIODIV_CATCH, count: 10, yes: 'Une menace pour la biodiversité', no: 'Une action qui protège la biodiversité' } },
+          { engine: 'sort', params: classification('Classe les activités selon leur effet sur la biodiversité.', BIODIVERSITY_CARDS, 10, 'Menace la biodiversité', 'Protège la biodiversité') },
           { engine: 'quiz', params: { questions: BIODIV_QUIZ, count: 5 } },
         ],
       },

@@ -1,7 +1,19 @@
 import { soundExample } from '../../sound-example.js';
-import { chapter, document, order, question, quiz, words } from './outils.js';
+import { chapter, document, lesson, order, question, quiz, words } from './outils.js';
 
 const subject = 'education-musicale';
+
+// Short original motifs, heard before reconstructing their pitch contour one move at a time.
+const contours = [
+  [[262, 330, 330, 294], 'monte reste descend', 'Positions de la première à la quatrième note : 1, 3, 3, 2 (1 est le plus grave).'],
+  [[392, 330, 262, 294], 'descend descend monte', 'Positions : 4, 3, 1, 2 (1 est le plus grave).', ['reste', 'reste']],
+  [[294, 294, 330, 392], 'reste monte monte', 'Positions : 2, 2, 3, 4 (2 est plus grave que 3 et 4).', ['descend', 'descend']],
+].map(([notes, answer, alternative, extra]) => ({
+  prompt: `Écoute les quatre notes. Assemble les trois déplacements de hauteur, du premier au dernier.${soundExample(notes.map((frequency) => [frequency, 0.38]), alternative)}`,
+  answer,
+  extra,
+  explain: `Compare les hauteurs deux par deux : ${answer.split(' ').join(' → ')}. Une note identique conserve la même hauteur.`,
+}));
 
 const comparer = [
   question(`Écoute les deux accords arpégés. Lequel sonne en mode mineur ?${soundExample([[262, 0.35], [330, 0.35], [392, 0.5], [0, 0.4], [262, 0.35], [311, 0.35], [392, 0.5]], 'Premier arpège : do, mi, sol. Second arpège : do, mi bémol, sol. Seule la note du milieu change, abaissée d’un demi-ton dans le second.')}`,
@@ -115,9 +127,11 @@ const vocabulaire = [
 
 export default [
   chapter(subject, 'musique-comparer', 'Écouter et comparer', 'Musique 1',
-    'Écouter, comparer, construire une culture musicale : mode, tempo, effectif, transposition et musique répétitive. Les deux motifs sonores sont générés par l’appareil, avec un repère écrit si le son n’est pas disponible ; la fiche sur Reich prépare l’écoute en classe.', [
+    'Écouter, comparer, construire une culture musicale : hauteur, mode, tempo, effectif, transposition et musique répétitive. Les exemples sonores sont générés par l’appareil, avec un repère écrit si le son n’est pas disponible ; la fiche sur Reich prépare l’écoute en classe.', [
       quiz('musique-comparer-criteres', 'Comparer avec des critères précis', comparer),
       document('musique-comparer-reich', 'Analyser Clapping Music de Steve Reich', [reich]),
+    ], [
+      lesson('musique-comparer-contours', 'Reconstruire le contour d’un motif', 'music', 'builder', { items: contours, count: 3 }),
     ]),
   chapter(subject, 'musique-projet', 'Interpréter, créer et argumenter', 'Musique 2',
     'Explorer, imaginer, créer et produire ; échanger, partager, argumenter. Le jeu prépare un projet collectif : il ne remplace ni la pratique vocale ni sa préparation en classe.', [

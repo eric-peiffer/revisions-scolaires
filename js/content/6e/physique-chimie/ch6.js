@@ -313,7 +313,7 @@ export default {
         parts: [
           { engine: 'sort', params: { bins: SIGNAL_BINS, items: SIGNALS, perRound: 4 } },
           { engine: 'quiz', params: { questions: [...SIGNAL_QUIZ, ...SHADOW_QUIZ], count: 3 } },
-          { engine: 'shooter', params: { questions: CIRCUIT_QUIZ, count: 3, seconds: 20 } },
+          { engine: 'quiz', params: { questions: CIRCUIT_QUIZ, count: 3 } },
           { engine: 'sort', params: { bins: COND_BINS, items: COND_ITEMS, perRound: 4 } },
         ],
       },

@@ -1,4 +1,4 @@
-import { chapter } from './format.js';
+import { chapter, withPractice } from './format.js';
 
 // Use only existing Emma clips; exact punctuation selects the bundled recording.
 function listening(id, title, icon, ask, rows) {
@@ -44,6 +44,27 @@ const classroom = listening('classe', 'Comprendre les consignes et les échanges
   ["You're welcome!", 'De rien !', 'Merci beaucoup !', 'Excuse-moi !', 'On peut répondre « You’re welcome! » quand quelqu’un nous remercie.'],
 ]);
 
+// Build a familiar instruction; the builder can play the same Emma clip as the listening round.
+const classroomPractice = withPractice(classroom, 'builder', {
+  count: 3,
+  lang: 'en-GB',
+  items: [
+    ['Open your books!', 'Close'],
+    ['Close your books, please.', 'Open'],
+    ['Put your hand up, please.', 'down,'],
+    ['Everybody, sit down!', 'stand'],
+    ['Everybody, stand up!', 'sit'],
+    ['Show me your school bag.', 'book.'],
+    ['Take a pencil.', 'ruler.'],
+  ].map(([answer, decoy]) => {
+    const { choices, explain } = classroom.params.items.find((item) => item.say === answer);
+    return {
+      prompt: `Construis en anglais : <b>${choices[0]}</b>`,
+      answer, extra: [decoy], explain,
+    };
+  }),
+});
+
 const stories = listening('histoires', 'Reconnaître les mots des contes et comptines', 'book', 'Que dit le passage ?', [
   ['Once upon a time, there were three little pigs.', 'Il était une fois trois petits cochons.', 'Il était une fois trois ours.', 'Hier, il y avait trois loups.', '« Once upon a time » est la formule « Il était une fois » ; « pigs » veut dire « cochons ».'],
   ['Once upon a time, there was a king.', 'Il était une fois un roi.', 'Il était une fois une reine.', 'Il était une fois un géant.', 'On reconnaît la formule du conte et le mot « king », roi.'],
@@ -63,5 +84,5 @@ const stories = listening('histoires', 'Reconnaître les mots des contes et comp
 ]);
 
 export default [
-  chapter('anglais', 'comprendre', 'Comprendre en anglais : journée, classe et histoires', 'Écouter et comprendre', 'chat', [child, classroom, stories]),
+  chapter('anglais', 'comprendre', 'Comprendre en anglais : journée, classe et histoires', 'Écouter et comprendre', 'chat', [child, classroomPractice, stories]),
 ];

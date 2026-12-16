@@ -1,6 +1,7 @@
 // Anglais – Unit 5 : Arts, likes and feelings (axe « Arts et expression des sentiments »).
 // Feelings (How are you? / I feel…), music and instruments, art and films, opinions (I think it's… because…),
 // I'd like to / I want to, be + -ing (present continuous), must / mustn't, invitations.
+import { classification } from '../classify.js';
 
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
 const E = (e) => '<span class="emoji-big">' + e + '</span>';
@@ -159,7 +160,7 @@ const DOING_DICTEE = [
 
 // ---------- 4. Rules and invitations ----------
 
-const RULES_CATCH = [
+const RULE_CARDS = [
   { label: '🤫 You must be quiet in the museum.', good: true, explain: "Au musée, il faut être silencieux : <b>must</b> = il faut, obligation." },
   { label: '🚫🖐️ You mustn\'t touch the paintings.', good: true, explain: "<b>mustn't</b> = interdiction : on ne touche pas les tableaux, ils sont fragiles." },
   { label: '🚫🍔 You mustn\'t eat in the museum.', good: true, explain: "Manger est interdit près des œuvres : <b>mustn't</b>." },
@@ -256,7 +257,7 @@ export default {
       id: '6e-en5-rules', title: 'Rules & invitations', icon: 'file', engine: 'mix', topic: 'Must / mustn\'t et invitations',
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Ce musée demande de parler doucement, de marcher et de ne pas toucher les œuvres, manger ni utiliser le flash. Attrape les <b>phrases qui respectent ses règles</b> !', basket: 'basket', items: RULES_CATCH, count: 8, yes: 'Respecte le règlement', no: 'Ne respecte pas le règlement' } },
+          { engine: 'sort', params: classification('Ce musée demande de parler doucement, de marcher et de ne pas toucher les œuvres, manger ni utiliser le flash. Classe les phrases selon ce règlement.', RULE_CARDS, 8, 'Respecte le règlement', 'Ne respecte pas le règlement') },
           { engine: 'quiz', params: { questions: INVITE_QUIZ, count: 5 } },
         ],
       },

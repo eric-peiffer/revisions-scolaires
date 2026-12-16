@@ -1,4 +1,4 @@
-import { chapitre, dessin, quiz, tri } from './outils.js';
+import { chapitre, dessin, quiz } from './outils.js';
 
 const circuit = dessin('Une pile en bas et une lampe en haut. À droite, un espace coupe le fil.', `
   <rect x="32" y="12" width="206" height="96" rx="8" fill="#eaf4fb"/>
@@ -64,4 +64,19 @@ const numerique = quiz('ce1-q-objets-numerique', 'Utiliser un ordinateur', 'file
   ['Sur une tablette, comment ouvrir une activité ?', ['Toucher son icône', 'Souffler sur l’écran', 'Cacher l’écran'], 'L’écran tactile réagit quand tu touches une icône.'],
 ]);
 
-export default chapitre('ce1-q-objets', 'Les objets autour de nous', 'Les objets', 'settings', [fonctions, electricite, numerique]);
+const tools = [
+  ['📏 Règle', 'Mesurer une longueur'], ['✂️ Ciseaux', 'Découper le papier'],
+  ['☂️ Parapluie', 'Rester au sec'], ['💡 Lampe', 'Éclairer'],
+  ['🧽 Éponge', 'Absorber de l’eau'], ['🔍 Loupe', 'Grossir les détails'],
+  ['⚖️ Balance', 'Peser des fruits'], ['⏳ Sablier', 'Mesurer une durée'],
+  ['⌨️ Clavier', 'Taper un texte'], ['🖨️ Imprimante', 'Imprimer un dessin'],
+  ['🎧 Casque', 'Écouter sans gêner'], ['🖱️ Souris', 'Déplacer la flèche à l’écran'],
+  ['📎 Trombone', 'Tenir des feuilles ensemble'], ['🛞 Roue', 'Rouler'],
+  ['🌡️ Thermomètre', 'Mesurer la température'],
+].map(([a, b]) => ({ a, b, explain: `Objet : ${a}. Usage : ${b.toLowerCase()}.` }));
+
+export default chapitre('ce1-q-objets', 'Les objets autour de nous', 'Les objets', 'settings', [fonctions, electricite, numerique], [{
+  id: 'ce1-q-objets-paires', title: 'Rassemble objet et usage', icon: 'settings',
+  topic: 'Fonctions et matériaux des objets', engine: 'memory',
+  params: { prompt: 'Associe chaque objet à son usage.', pairs: tools, perGame: 3 },
+}]);

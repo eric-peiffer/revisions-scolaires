@@ -121,7 +121,14 @@ const dictation = [
   ['La poule boit de l’[eau].', 'La poule boit le même liquide que celui d’une rivière.', ['o', 'au'], 'Ici, le son o s’écrit avec les trois lettres eau.'],
 ].map(([text, hint, wrong, explain]) => ({ text, hint, wrong, explain }));
 
-export default chapter('verbes', 6, 'Écrire les verbes et les mots', 'pen', [
+const compoundTiles = compoundPast.map(([text, verb, answer, first, second, explain]) => ({
+  prompt: `Construis le verbe « ${verb} » au passé composé.<br>« ${text} »`,
+  answer,
+  extra: [...new Set(`${first} ${second}`.split(' '))].filter(word => !answer.split(' ').includes(word)),
+  explain,
+}));
+
+const verbs = chapter('verbes', 6, 'Écrire les verbes et les mots', 'pen', [
   lesson('verbes-present', 'Les verbes au présent', 'clock', 'quiz', { questions: forms(present, 'au présent'), count: 6 }),
   lesson('verbes-imparfait', 'Les verbes à l’imparfait', 'clock', 'quiz', { questions: forms(imperfect, 'à l’imparfait'), count: 6 }),
   lesson('verbes-futur', 'Les verbes au futur', 'clock', 'quiz', { questions: forms(future, 'au futur'), count: 6 }),
@@ -129,3 +136,13 @@ export default chapter('verbes', 6, 'Écrire les verbes et les mots', 'pen', [
   lesson('verbes-parties', 'Infinitif, radical et terminaison', 'chapters', 'quiz', { questions: verbParts, count: 6 }),
   lesson('verbes-dictee', 'Dictée : un mot à la fois', 'sound', 'dictee', { items: dictation, lang: 'fr-FR', count: 5 }),
 ]);
+
+export default {
+  ...verbs,
+  lessons: verbs.lessons.map(entry => entry.id === 'ce1-f-verbes-passe-compose'
+    ? { ...entry, engine: 'mix', params: { parts: [
+      { engine: 'builder', params: { items: compoundTiles, count: 3 } },
+      { engine: entry.engine, params: entry.params },
+    ] } }
+    : entry),
+};

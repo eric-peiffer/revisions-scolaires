@@ -1,4 +1,5 @@
 import { chapter, lesson, question } from '../outils.js';
+import { conduiteDanse, couloirs } from './ateliers.js';
 
 const subject = 'eps';
 
@@ -148,9 +149,13 @@ export default [
   chapter(subject, 'eps-prestation', 'Composer une prestation artistique ou acrobatique', 'EPS 3', [
     lesson('eps-prestation-composition', 'Composer, montrer, observer', 'eye', 'quiz', { questions: prestation, count: 4 }),
     lesson('eps-prestation-danse', 'Analyser une répétition de danse', 'file', 'doc', { docs: [choregraphie], count: 1 }),
-  ], 'Exemples : danse et acrosport. En séance encadrée, l’enseignant choisit les figures, le matériel et les conditions de sécurité. Le jeu aide à observer et ne valide pas l’exécution des figures.'),
+  ], 'Exemples : danse et acrosport. En séance encadrée, l’enseignant choisit les figures, le matériel et les conditions de sécurité. Le jeu aide à observer et ne valide pas l’exécution des figures.', [
+    lesson('eps-prestation-conduite', 'Établir la conduite d’une danse', 'music', 'order', { sequences: conduiteDanse }),
+  ]),
   chapter(subject, 'eps-opposition', 'Conduire un affrontement individuel ou collectif', 'EPS 4', [
     lesson('eps-opposition-decisions', 'Saisir une occasion de gagner le point', 'eye', 'quiz', { questions: opposition, count: 4 }),
     lesson('eps-opposition-demarquage', 'Lire un jeu collectif aménagé', 'file', 'doc', { docs: [jeuCollectif], count: 1 }),
-  ], 'Exemples : badminton et jeu collectif aménagé. Les règles et situations dépendent de la programmation de l’établissement. Les décisions vues ici sont à tester en séance, avec l’enseignant.'),
+  ], 'Exemples : badminton et jeu collectif aménagé. Les règles et situations dépendent de la programmation de l’établissement. Les décisions vues ici sont à tester en séance, avec l’enseignant.', [
+    lesson('eps-opposition-couloirs', 'Repérer les couloirs de passe et de tir', 'target', 'diagram', couloirs),
+  ]),
 ];

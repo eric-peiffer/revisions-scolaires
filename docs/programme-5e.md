@@ -34,7 +34,7 @@ Périmètre vérifié le 16 décembre 2026 à partir du [tableau Éduscol du cyc
 
 ## Contenu jouable et lacunes par matière
 
-55 chapitres, 112 leçons régulières et 55 défis. Chaque matière possède un contrôle blanc écrit de 20 questions tirées du parcours. Les six axes sont proposés dans chacune des deux langues pour laisser le choix des quatre axes non imposés au professeur, sans ordre obligatoire.
+55 chapitres, 120 leçons régulières et 55 défis. Chaque matière possède un contrôle blanc écrit de 20 questions tirées du parcours. Les huit ateliers ajoutés en arts, musique et EPS gardent les exercices, défis et banques de contrôle historiques. Les six axes sont proposés dans chacune des deux langues pour laisser le choix des quatre axes non imposés au professeur, sans ordre obligatoire.
 
 | Matière (chapitres / leçons, défis compris) | Sélection jouable | Limites et prolongements |
 |---|---|---|
@@ -47,12 +47,76 @@ Périmètre vérifié le 16 décembre 2026 à partir du [tableau Éduscol du cyc
 | [Physique-chimie](../js/content/5e/physique-chimie/index.js) (4 / 12) | Matière et mélanges ; mouvements et interactions ; énergie et circuits ; lumière, son et information. Comparaison de montages, lecture de situations et classement des phénomènes. | Les schémas et scénarios ne réalisent ni mesures ni manipulations. Masse volumique comme quotient hors périmètre. |
 | [SVT](../js/content/5e/svt/index.js) (3 / 9) | Terre et risques ; nutrition, reproduction et parentés ; respiration, digestion et santé. Analyse de données fictives, de témoins et de parcours biologiques. | Une sélection des trois thèmes de cycle ; pas de progression locale imposée, de travail sur le terrain ni d'observation directe du vivant. |
 | [Technologie](../js/content/5e/technologie/index.js) (3 / 10) | Usages, impacts et données ; entrées, sorties, paramétrage et circulation d'une mesure en réseau local ; mini-projet d'arrosage, de l'exigence au test de la maquette. | Les exercices proposent de prévoir, comparer et interpréter des résultats ; réglage sur matériel, mise en réseau, programmation, fabrication et démarche de projet restent à faire en atelier. |
-| [Arts plastiques](../js/content/5e/arts-plastiques/index.js) (3 / 9) | Réel et fiction ; matière, geste et détournement ; œuvre, lieu et spectateur. Descriptions de *Vertumne*, *Tête de taureau* et *Les Ambassadeurs*. | Descriptions plutôt que reproductions : outils, matières, installations et visites à expérimenter. Arcimboldo et Holbein illustrent le « sacre de l'artiste », une thématique d'histoire des arts parmi celles du cycle. |
-| [Éducation musicale](../js/content/5e/education-musicale/index.js) (3 / 9) | Hauteur, durée, timbre et comparaison ; interprétation et création collective ; récit et argumentation. Repères sur le *Boléro* et *L'Orfeo* (histoire des arts). | Deux motifs de notes courts sur le moteur sonore existant, avec repères écrits ; pas d'enregistrement d'œuvre, de chant évalué ni de production collective sur écran. |
-| [EPS](../js/content/5e/eps/index.js) (4 / 12) | Exemples de mesure d'une performance, course d'orientation, prestation artistique ou acrobatique, affrontement. Choix de stratégie, observation, rôles et sécurité. | Aucun exercice moteur réalisé ou évalué dans l'application. Activités et règles concrètes dépendent de la séance et du professeur. |
+| [Arts plastiques](../js/content/5e/arts-plastiques/index.js) (3 / 12) | Associer images et cadrages, classer des traces, légender un parcours. Descriptions de *Vertumne*, *Tête de taureau* et *Les Ambassadeurs*. | Schémas originaux et descriptions plutôt que reproductions : outils, matières, installations et visites à expérimenter. Arcimboldo et Holbein illustrent le « sacre de l'artiste », une thématique d'histoire des arts parmi celles du cycle. |
+| [Éducation musicale](../js/content/5e/education-musicale/index.js) (3 / 12) | Reconstituer un motif entendu, bâtir une réponse rythmique, classer des choix de mise en scène. Repères sur le *Boléro* et *L'Orfeo* (histoire des arts). | Courts motifs de notes avec repères écrits ; pas d'enregistrement d'œuvre, de chant évalué ni de production collective sur écran. |
+| [EPS](../js/content/5e/eps/index.js) (4 / 14) | Exemples de mesure d'une performance et de course d'orientation ; ordonner une danse, légender des couloirs de passe et de tir. | Aucun exercice moteur réalisé ou évalué dans l'application. Activités et règles concrètes dépendent de la séance et du professeur. |
+
+### Audit des interactions en 5e
+
+Les leçons sont comptées défi inclus ; les gestes sont relevés dans les leçons ordinaires. Un document ou un défi ne constitue pas un geste en soi. **Q** : QCM, y compris sur document. **N** : saisie numérique. **A** : écoute d’un signal disponible localement, avec repère écrit ; lorsqu’elle est suivie d’un QCM, l’écoute est réelle mais le geste évalué reste le choix d’une réponse. Les autres termes désignent les actions évaluées.
+
+| Matière | Chapitre (`5e-` omis) | Leçons avant → après | Actions avant → après |
+|---|---|---:|---|
+| Français | `fr-heros` | 3 → 3 | Q, tri |
+| | `fr-poesie` | 3 → 3 | Q, tri |
+| | `fr-theatre` | 3 → 3 | Q, tri |
+| | `fr-recits` | 3 → 3 | Q, tri |
+| | `fr-lecture` | 3 → 3 | Q, tri |
+| | `fr-ecriture` | 3 → 3 | Q, mise en ordre |
+| | `fr-oral` | 3 → 3 | Q, tri |
+| | `fr-vocabulaire` | 3 → 3 | Q, tri |
+| | `fr-orthographe` | 3 → 3 | Q, sélection de mots dans une phrase |
+| | `fr-grammaire` | 3 → 3 | Q, sélection de mots dans une phrase |
+| Mathématiques | `maths-nombres` | 3 → 3 | Q, N, tri |
+| | `maths-geometrie` | 3 → 3 | Q, tri |
+| | `maths-donnees` | 3 → 3 | Q, tri |
+| | `maths-proportionnalite` | 3 → 3 | Q, tri |
+| | `maths-algorithmique` | 3 → 3 | Q, mise en ordre de blocs |
+| Histoire-géographie | `hist-chretientes-islam` | 3 → 3 | Q, placement sur frise |
+| | `hist-occident-feodal` | 3 → 3 | Q, tri |
+| | `hist-europe-moderne` | 3 → 3 | Q, placement sur frise |
+| | `geo-population-developpement` | 3 → 3 | Q, tri |
+| | `geo-ressources` | 3 → 3 | Q, tri |
+| | `geo-risques` | 3 → 3 | Q, tri |
+| EMC | `emc-egalite` | 3 → 3 | Q, tri |
+| | `emc-solidarite` | 3 → 3 | Q, tri |
+| Anglais | `en-portraits` | 3 → 3 | Q, construction de phrases |
+| | `en-quotidien` | 4 → 4 | Q, construction de phrases, A (Emma) |
+| | `en-ecole-loisirs` | 3 → 3 | Q, construction de phrases |
+| | `en-reel-imaginaire` | 3 → 3 | Q, construction de phrases |
+| | `en-langues-lieux-histoires` | 3 → 3 | Q, construction de phrases |
+| | `en-royaume-uni` | 3 → 3 | Q, construction de phrases |
+| Espagnol | `es-portraits` | 3 → 3 | Q, construction de phrases |
+| | `es-quotidien` | 3 → 3 | Q, construction de phrases |
+| | `es-ecole-loisirs` | 3 → 3 | Q, construction de phrases |
+| | `es-reel-imaginaire` | 3 → 3 | Q, construction de phrases |
+| | `es-langues-lieux-histoires` | 3 → 3 | Q, construction de phrases |
+| | `es-mexique` | 3 → 3 | Q, construction de phrases |
+| Physique-chimie | `pc-matiere` | 3 → 3 | Q, tri |
+| | `pc-mouvements` | 3 → 3 | Q, mise en ordre de protocoles |
+| | `pc-energie` | 3 → 3 | Q, tri |
+| | `pc-signaux` | 3 → 3 | Q, mise en ordre |
+| SVT | `svt-planete` | 3 → 3 | Q, tri |
+| | `svt-vivant` | 3 → 3 | Q, mise en ordre |
+| | `svt-corps-sante` | 3 → 3 | Q, mise en ordre |
+| Technologie | `technologie-usages` | 3 → 3 | Q, tri |
+| | `technologie-fonctionnement` | 4 → 4 | Q, tri |
+| | `technologie-creation` | 3 → 3 | Q, mise en ordre |
+| Arts plastiques | `arts-representation` | 3 → 4 | Q → Q, association visuel/cadrage |
+| | `arts-matiere` | 3 → 4 | Q → Q, tri de traces |
+| | `arts-espace` | 3 → 4 | Q → Q, légendage sur un plan |
+| Éducation musicale | `musique-ecoute` | 3 → 4 | Q + A → Q + A, codage du motif écouté |
+| | `musique-creation` | 3 → 4 | Q → Q, construction de rythmes |
+| | `musique-scene` | 3 → 4 | Q → Q, tri de choix sonores d’après leur rôle narratif |
+| EPS | `eps-performance` | 3 → 3 | Q, tri |
+| | `eps-deplacements` | 3 → 3 | Q, mise en ordre |
+| | `eps-prestation` | 3 → 4 | Q → Q, mise en ordre d’une danse |
+| | `eps-opposition` | 3 → 4 | Q → Q, légendage de trajectoires |
+
+47 chapitres sur 55 comportaient déjà un geste évalué au-delà du choix ou de la saisie ; 55 sur 55 après ajout. Les 8 ateliers sont sans chrono et leurs erreurs alimentent la révision avec les moteurs existants. Les activités écrites d’espagnol restent en construction de phrases : elles ne prétendent pas évaluer l’écoute.
 
 ### Audio et hors ligne
 
-Les quatre phrases de la leçon d'écoute anglaise réutilisent des enregistrements Emma déjà distribués avec le jeu (« I get up at seven o'clock. », « I have breakfast at half past seven. », « He goes to school by bus. », « It's windy today. »). La transcription est accessible dans la leçon et utilisée au contrôle blanc. Aucune voix ni piste ajoutée ; l'espagnol et les autres activités langagières de 5e sont écrits. Les deux exemples musicaux réemploient le lecteur de notes et disposent d'un repère accessible sans son.
+Les quatre phrases de la leçon d'écoute anglaise réutilisent des enregistrements Emma déjà distribués avec le jeu (« I get up at seven o'clock. », « I have breakfast at half past seven. », « He goes to school by bus. », « It's windy today. »). La transcription est accessible dans la leçon et utilisée au contrôle blanc. Aucune voix ni piste ajoutée ; l'espagnol et les autres activités langagières de 5e sont écrits. Les cinq exemples musicaux sont des séquences originales jouées via Web Audio, avec repères utilisables sans sortie sonore. La régie et la réponse rythmique écrite ne sont pas des épreuves d’écoute.
 
 Le service worker de publication est produit par `scripts/pwa-tree.sh` : le hash de l'arbre Git versionne le cache et tous les fichiers de contenu 5e et fichiers audio existants figurent dans son inventaire. Le dépôt de développement reste jouable sans cache de publication ; `node tests/pwa.test.mjs HEAD` vérifie localement l'inventaire et les réponses hors ligne du worker généré, sans publication.

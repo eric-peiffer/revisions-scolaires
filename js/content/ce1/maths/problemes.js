@@ -1,4 +1,4 @@
-import { chapter, dots, num, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, dots, num, quiz, range, svg, text } from './outils.js';
 
 const ADD = 'Problèmes additifs';
 const SUB = 'Problèmes soustractifs';
@@ -88,10 +88,27 @@ const twoSteps = range(18).map(i => {
     c * 5 + a, `Dans les sacs : ${c} × 5 = ${c * 5}. Avec la table : ${c * 5} + ${a} = ${c * 5 + a}.`, undefined, 'billes');
 });
 
+const sharingRounds = [2, 3, 4].flatMap(groups => range(5, 2).map(perGroup => {
+  const total = groups * perGroup;
+  return {
+    prompt: `Partage ${total} billes à parts égales.`,
+    total, equal: true, unit: 'billes', singular: 'bille',
+    rows: range(groups, 1).map(i => ({ label: `Boîte ${i}` })),
+    review: {
+      prompt: `${total} billes dans ${groups} boîtes. Combien par boîte pour un partage égal ?`,
+      answer: perGroup, unit: 'billes',
+      explain: `${groups} × ${perGroup} = ${total}. Mets ${perGroup} billes dans chaque boîte.`,
+    },
+  };
+}));
+
 export default chapter('problemes', 'Résoudre des problèmes', 'Problèmes', 'book', [
   quiz('problemes-reunir', 'Réunis ou ajoute', 'calculator', ADD, additions),
   quiz('problemes-ecart', 'Cherche le reste ou l’écart', 'calculator', SUB, subtractions),
   quiz('problemes-groupes', 'Compte des groupes égaux', 'calculator', MULT, multiplication),
   quiz('problemes-partager', 'Partage ou remplis les boîtes', 'calculator', SHARE, share),
   quiz('problemes-etapes', 'Résous en deux étapes', 'calculator', STEPS, twoSteps),
+  activity('problemes-distribue', 'Distribue les billes', 'calculator', SHARE, 'build-amount', {
+    rounds: sharingRounds, count: 3,
+  }),
 ]);

@@ -1,6 +1,25 @@
-import { chapter, document, order, question, quiz, words } from './outils.js';
+import { chapter, document, lesson, order, question, quiz, sort, words } from './outils.js';
 
 const S = 'pc';
+
+// Original schematic of a sonar record; the horizontal positions represent elapsed time.
+const sonar = {
+  title: 'Légende l’enregistrement d’un sonar. Le même appareil émet une impulsion puis capte son retour.',
+  viewBox: '0 0 360 200',
+  svg: `<title>Enregistrement fictif d’un sonar</title>
+    <desc>Le temps augmente vers la droite. Le repère 1 est près du premier pic (à 0 s) ; le 2, près du second (à 0,40 s) ; le 3, entre les deux sur la barre qui mesure leur écart.</desc>
+    <path d="M37 24V156H338m-8-5 8 5-8 5" fill="none" stroke="#354052" stroke-width="2"/>
+    <path d="M44 120H68l5-54 5 54H263l5-31 5 31h52" fill="none" stroke="#185184" stroke-width="3"/>
+    <path d="M73 122v28m195-28v28M73 142h195m-195-5v10m195-10v10" fill="none" stroke="#354052" stroke-width="2"/>
+    <g fill="#283448" font-size="16"><text x="10" y="20">Amplitude</text><text x="63" y="181">0</text>
+    <text x="250" y="181">0,40</text><text x="293" y="150">t (s)</text></g>`,
+  spots: [
+    { x: 97, y: 58, answer: 'Impulsion émise' },
+    { x: 292, y: 82, answer: 'Écho reçu' },
+    { x: 170, y: 132, answer: 'Durée de l’aller-retour' },
+  ],
+  explain: 'Le retard de 0,40 s couvre l’aller jusqu’au fond puis le retour. À 1 500 m/s, le signal parcourt 600 m ; la profondeur est donc de 300 m.',
+};
 
 const matter = chapter(S, 'pc-matiere', 'Atomes, ions et transformations chimiques', 'Ch. 1',
   'Organisation et transformations de la matière : constitution de l’atome, ions, pH, équation de réaction et conservation de la masse.', [
@@ -75,6 +94,16 @@ const matter = chapter(S, 'pc-matiere', 'Atomes, ions et transformations chimiqu
       ['Où est concentrée la masse d’un atome ?', 'La masse de l’atome est concentrée dans le noyau.',
         'Les électrons sont environ 2 000 fois plus légers qu’un proton : leur masse est presque négligeable.'],
     ]),
+  ], [
+    sort('pc-matiere-equilibrer', 'Trier des bilans de réaction', 'Vérifie si chaque élément possède le même nombre d’atomes de part et d’autre de la flèche.',
+      [['ok', 'Atomes conservés'], ['non', 'Atomes non conservés']], [
+        ['2 H₂ + O₂ → 2 H₂O', 'ok', 'Chaque côté compte 4 H et 2 O. Le coefficient 2 multiplie toute la formule H₂O.'],
+        ['H₂ + O₂ → H₂O', 'non', 'À gauche : 2 O ; à droite : 1 O. Le nombre d’atomes d’oxygène ne se conserve pas.'],
+        ['C + O₂ → CO₂', 'ok', 'Chaque côté compte 1 C et 2 O.'],
+        ['CH₄ + O₂ → CO₂ + 2 H₂O', 'non', 'À gauche : 2 O ; à droite : 2 + 2 = 4 O. Il faut 2 O₂ parmi les réactifs.'],
+        ['2 CO + O₂ → 2 CO₂', 'ok', 'Chaque côté compte 2 C et 4 O.'],
+        ['2 Mg + O₂ → MgO', 'non', 'À gauche : 2 Mg et 2 O ; à droite : 1 Mg et 1 O. Il faut 2 MgO à droite.'],
+      ]),
   ]);
 
 const motion = chapter(S, 'pc-mouvements', 'Mouvements, forces et gravitation', 'Ch. 2',
@@ -272,6 +301,8 @@ const signals = chapter(S, 'pc-signaux', 'Signaux lumineux et sonores', 'Ch. 4',
       ['Quelle unité mesure la fréquence ?', 'La fréquence se mesure en hertz.',
         '1 Hz correspond à une vibration par seconde.'],
     ]),
+  ], [
+    lesson('pc-signaux-sonar', 'Légender un écho de sonar', 'chart', 'diagram', sonar),
   ]);
 
 export default [matter, motion, energy, signals];

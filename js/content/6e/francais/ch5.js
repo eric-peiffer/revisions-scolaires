@@ -2,6 +2,7 @@
 // Programme du cycle 3 (BO n°16 du 17 avril 2025) : accords dans le groupe nominal (genre, nombre, pluriels en
 // -s / -x, -al / -aux), accord sujet-verbe, accord de l'attribut, terminaisons proches à l'oral (é / er / ez / ait),
 // homophones grammaticaux (a/à, et/est, son/sont, on/ont, ou/où, ce/se, ces/ses, leur/leurs).
+import { classification } from '../classify.js';
 
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
 const D = (text, hint, wrong, explain) => ({ text, hint, wrong, explain });
@@ -145,7 +146,7 @@ const HOMO_DICTEE = [
   D('Les enfants rangent [leurs] jouets.', '', ['leur', 'leures'], "Devant un nom pluriel (jouets), le déterminant possessif prend un -s : <b>leurs</b>."),
 ];
 
-const HOMO_CATCH = [
+const HOMOPHONE_CARDS = [
   { label: 'Il a peur.', good: true, explain: "« Il avait peur » : verbe avoir → <b>a</b>. Bien écrit !" },
   { label: 'Elle à froid.', good: false, explain: "On peut dire « elle avait froid » : il faut <b>a</b> sans accent." },
   { label: 'Il est malade.', good: true, explain: "« Il était malade » : verbe être → <b>est</b>." },
@@ -191,7 +192,7 @@ export default {
       id: '6e-fr5-homophones', title: 'Les homophones', icon: 'sound', engine: 'mix', topic: 'Homophones grammaticaux',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Écris le bon homophone', items: HOMO_DICTEE, count: 8 } },
-        { engine: 'catch', params: { goal: 'Attrape uniquement les phrases <b>bien écrites</b> !', items: HOMO_CATCH, count: 12, yes: 'Bien écrit', no: "Faute d'homophone" } },
+        { engine: 'sort', params: classification('Relis et classe les phrases : contiennent-elles une faute d’homophone ?', HOMOPHONE_CARDS, 12, 'Bien écrit', 'Faute d’homophone') },
       ] },
     },
     {

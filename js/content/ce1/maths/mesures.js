@@ -1,4 +1,4 @@
-import { chapter, choice, num, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, choice, num, quiz, range, svg, text } from './outils.js';
 
 const LENGTH = 'Mesurer une longueur';
 const UNITS = 'Unités de longueur';
@@ -76,8 +76,24 @@ const masses = range(18).map(i => {
   num(MASS, 'Combien de grammes font 1 kg ?', 1000, '1 kilogramme vaut 1 000 grammes.', undefined, 'g'),
 ]);
 
+function placeEnd() {
+  const start = Math.floor(Math.random() * 5);
+  const length = 2 + Math.floor(Math.random() * 5);
+  const target = start + length;
+  return {
+    prompt: `Départ à ${start} cm. Place le bout du ruban de ${length} cm.`,
+    ticks: 10, labels: Object.fromEntries(range(11).map(i => [i, i])),
+    target, answerText: `${target} cm`, wrongTexts: [`${target - 1} cm`, `${target + 1} cm`],
+    reviewPrompt: `Un ruban de ${length} cm part de la graduation ${start}. Où arrive-t-il ?`,
+    explain: `Avance de ${length} graduations à partir de ${start} : le bout est à ${target} cm.`,
+  };
+}
+
 export default chapter('mesures', 'Longueurs et masses', 'Mesures', 'ruler', [
   quiz('mesures-regle', 'Lis une règle', 'ruler', LENGTH, lengths),
   quiz('mesures-longueurs', 'Choisis cm, m ou km', 'ruler', UNITS, units),
   quiz('mesures-masses', 'Pèse et compare', 'calculator', MASS, masses),
+  activity('mesures-ruban', 'Place le bout du ruban', 'ruler', LENGTH, 'numberline', {
+    generate: placeEnd, count: 4,
+  }),
 ]);

@@ -1,6 +1,30 @@
-import { chapter, document, order, question, quiz, words } from './outils.js';
+import { chapter, document, lesson, order, question, quiz, words } from './outils.js';
 
 const S = 'technologie';
+
+const watering = {
+  title: 'Le robot doit arroser seulement quand le sol est sec. Identifie les éléments du montage.',
+  viewBox: '0 0 360 192',
+  svg: `<title>Montage simplifié d’un arrosage automatique</title>
+    <desc>Le repère 1 désigne la sonde enfoncée dans la terre. Sa mesure arrive par une flèche au repère 2, un boîtier qui décide. Une flèche de commande relie le boîtier au repère 3, qui propulse l’eau du réservoir par le tuyau.</desc>
+    <path d="M22 135h78l-8 39H30Z" fill="#ddb697" stroke="#483625" stroke-width="2"/>
+    <path d="M52 136v20m15-20v20" stroke="#354052" stroke-width="3"/>
+    <path d="M56 126V82h67m-8-5 8 5-8 5M204 82h58m-8-5 8 5-8 5" fill="none" stroke="#354052" stroke-width="2"/>
+    <rect x="123" y="51" width="81" height="62" rx="8" fill="#bfdcec" stroke="#354052" stroke-width="2"/>
+    <path d="M281 104v37M301 82h27V15H78v94" fill="none" stroke="#185184" stroke-width="4"/>
+    <path d="M72 115v6m6-6v8m6-8v6" stroke="#185184" stroke-width="2"/>
+    <rect x="251" y="135" width="62" height="39" rx="4" fill="#b9ddfa" stroke="#354052" stroke-width="2"/>
+    <circle cx="281" cy="82" r="20" fill="#f3ddb7" stroke="#354052" stroke-width="2"/>
+    <path d="m275 72 13 10-13 10Z" fill="#483625"/>
+    <text x="260" y="162" fill="#283448" font-size="12">Réservoir</text>`,
+  spots: [
+    { x: 48, y: 121, answer: 'Capteur d’humidité' },
+    { x: 162, y: 82, answer: 'Carte programmable' },
+    { x: 281, y: 49, answer: 'Pompe (actionneur)' },
+  ],
+  extraLabels: ['Capteur de luminosité'],
+  explain: 'Le capteur acquiert l’information, la carte la traite et envoie un ordre. La pompe convertit l’énergie électrique en mouvement de l’eau.',
+};
 
 const uses = chapter(S, 'technologie-usages', 'Usages, réseaux et impacts des objets connectés', 'Ch. 1',
   'Usages et interactions : objets et services connectés, réseaux et Internet, données personnelles, cycle de vie et impacts environnementaux et sociétaux.', [
@@ -145,6 +169,8 @@ const systems = chapter(S, 'technologie-systemes', 'Structure, fonctionnement et
       ['À quoi sert une boucle ?', 'Une boucle répète une suite d’instructions.',
         'Elle évite de recopier les mêmes instructions et permet une surveillance continue.'],
     ]),
+  ], [
+    lesson('technologie-systemes-arrosage', 'Légender un arrosage automatique', 'bolt', 'diagram', watering),
   ]);
 
 const design = chapter(S, 'technologie-projet', 'Concevoir et innover en projet', 'Ch. 3',

@@ -1,6 +1,7 @@
 // Géographie 1 – Habiter une métropole (cycle 3, programme 2020 : les métropoles et leurs habitants ; la ville de demain).
 // Hand-written banks. Explanations are what Loupio says after an answer.
 import { WORLD_SVG, WORLD_VIEWBOX, worldXY } from './cartes.js';
+import { classification } from '../classify.js';
 
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
 const W = (name, lon, lat, explain) => ({ name, ...worldXY(lon, lat), explain });
@@ -282,7 +283,7 @@ export default {
     {
       id: '6e-g1-demain', title: 'La ville de demain', icon: 'leaf', engine: 'mix', topic: 'La ville durable',
       params: { parts: [
-        { engine: 'catch', params: { goal: 'Attrape ce qui rend la ville plus durable 🌱', basket: 'basket', items: GREEN_ITEMS, count: 10, yes: 'Ville durable', no: 'Pas durable' } },
+        { engine: 'sort', params: classification('Classe les projets selon leur effet sur la ville.', GREEN_ITEMS, 10, 'Rend la ville plus durable', 'Rend la ville moins durable') },
         { engine: 'doc', params: { docs: FUTURE_DOCS, count: 1 } },
         { engine: 'quiz', params: { questions: FUTURE_QUIZ, count: 3 } },
       ] },

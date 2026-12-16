@@ -1,5 +1,7 @@
 // EMC 6e – Séquence 3 : Le droit à la vie privée
 // (programme d'EMC, arrêté du 29 mai 2024, BO n°24 du 13 juin 2024).
+import { classification } from '../classify.js';
+
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
 /** Situation: a short scenario, then the question. */
 const S = (scene, ask, choices, explain) => Q(`<div class="scenario">${scene}</div>${ask}`, choices, explain);
@@ -106,7 +108,7 @@ const IMAGE_QUIZ = [
     "Le <b>droit à l'image</b> protège aussi le professeur : on ne diffuse pas cette vidéo sans son accord."),
 ];
 
-const IMAGE_CATCH = [
+const IMAGE_CARDS = [
   { label: '🙋 Demander l\'accord avant de publier', good: true, explain: "Demander l'<b>accord</b>, c'est respecter le droit à l'image." },
   { label: '🔒 Mettre son compte en privé', good: true, explain: "Un compte <b>privé</b> limite qui voit tes photos." },
   { label: '🎭 Utiliser un pseudonyme', good: true, explain: "Un <b>pseudonyme</b> protège ta vraie identité." },
@@ -186,7 +188,7 @@ const CYBER_QUIZ = [
 
 // ---------- 4. Vrai ou fake news ? ----------
 
-const INFO_CATCH = [
+const INFO_CARDS = [
   { label: '🔎 Vérifier qui a écrit l\'info', good: true, explain: "Connaître la <b>source</b> aide à savoir si on peut lui faire confiance." },
   { label: '📰 Comparer avec d\'autres médias', good: true, explain: "<b>Croiser les sources</b> : si plusieurs médias sérieux le disent, c'est plus fiable." },
   { label: '📅 Regarder la date de l\'info', good: true, explain: "Une vieille info partagée comme nouvelle peut <b>tromper</b>." },
@@ -248,7 +250,7 @@ export default {
       id: '6e-emc3-image', title: "Le droit à l'image", icon: 'file', engine: 'mix', topic: "Le droit à l'image",
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Attrape uniquement les <b>bons réflexes</b> pour protéger ton image et ta vie privée !', basket: 'shield', items: IMAGE_CATCH, count: 8, yes: 'Un bon réflexe', no: 'Un mauvais réflexe' } },
+          { engine: 'sort', params: classification('Classe les décisions : protègent-elles l’image et la vie privée des personnes ?', IMAGE_CARDS, 8, 'Protège l’image ou la vie privée', 'Met en danger l’image ou la vie privée') },
           { engine: 'doc', params: { docs: IMAGE_DOC, count: 1 } },
           { engine: 'quiz', params: { questions: IMAGE_QUIZ, count: 4 } },
         ],
@@ -268,7 +270,7 @@ export default {
       id: '6e-emc3-infos', title: 'Vrai ou fake news ?', icon: 'file', engine: 'mix', topic: 'Vérifier une information',
       params: {
         parts: [
-          { engine: 'catch', params: { goal: 'Attrape uniquement les <b>bons réflexes</b> face à une information !', basket: 'eye', items: INFO_CATCH, count: 8, yes: 'Un bon réflexe', no: 'Un mauvais réflexe' } },
+          { engine: 'sort', params: classification('Classe les démarches face à une information : permettent-elles de la vérifier ?', INFO_CARDS, 8, 'Aide à vérifier', 'N’aide pas à vérifier') },
           { engine: 'quiz', params: { questions: INFO_QUIZ, count: 5 } },
         ],
       },

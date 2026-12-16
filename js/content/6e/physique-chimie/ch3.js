@@ -168,8 +168,8 @@ export default {
       params: { pairs: MEMORY_PAIRS, perGame: 6, prompt: 'Associe chaque pictogramme à son nom !' },
     },
     {
-      id: 'pc3-picto', title: 'Que dit ce pictogramme ?', icon: 'shield', engine: 'shooter', topic: 'Pictogrammes de danger',
-      params: { generate: pictoQuestion, count: 8, seconds: 15 },
+      id: 'pc3-picto', title: 'Que dit ce pictogramme ?', icon: 'shield', engine: 'quiz', topic: 'Pictogrammes de danger',
+      params: { generate: pictoQuestion, count: 8 },
     },
     {
       id: 'pc3-hunt', title: 'L\'inspecteur sécurité', icon: 'eye', engine: 'hunt', topic: 'Dangers des produits ménagers',

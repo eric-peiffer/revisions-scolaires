@@ -1,6 +1,37 @@
-import { chapter, document, order, question, quiz } from './outils.js';
+import { chapter, document, order, question, quiz, sort } from './outils.js';
 
 const subject = 'eps';
+
+// Original schematic, not to scale. The bridge is the only authorised crossing.
+const courseMap = `<svg viewBox="0 0 360 200" role="img"
+    aria-label="Chemins entre le départ et la balise 4. Le départ est à gauche. Un chemin plein mène au carrefour, puis remonte jusqu’au pont et traverse la rivière. Sur l’autre rive, le chemin redescend jusqu’à la lisière et continue vers la balise 4. Un raccourci en pointillés part du carrefour, traverse la rivière sans pont et rejoint la balise."
+    style="display:block;width:100%;max-width:28rem;height:auto;margin:.5rem auto">
+  <rect width="360" height="200" rx="10" fill="#ecf1df"/>
+  <path d="M235 6v186h119V6Z" fill="#c0d8a4"/>
+  <path d="M181 0q-20 54 0 103t0 97" fill="none" stroke="#487ca4" stroke-width="20"/>
+  <path d="M30 133h83V58h122v75h88" fill="none" stroke="#43321e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M113 133h210" stroke="#43321e" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M153 54h40v8h-40Z" fill="#e1c592" stroke="#43321e" stroke-width="2"/>
+  <g fill="#263323" font-size="16" text-anchor="middle">
+    <text x="35" y="156">Départ</text><text x="112" y="156">Carrefour</text><text x="173" y="42">Pont</text>
+    <text x="240" y="117">Lisière</text><text x="322" y="156">Balise 4</text>
+  </g>
+  <circle cx="30" cy="133" r="7" fill="#fff" stroke="#43321e" stroke-width="2"/>
+  <circle cx="323" cy="133" r="7" fill="#fff" stroke="#43321e" stroke-width="2"/>
+</svg>`;
+
+const route = [
+  {
+    title: `Départ → balise 4. Recompose l’itinéraire en restant sur le chemin plein : la rivière se franchit uniquement sur le pont.${courseMap}`,
+    steps: ['Départ', 'Carrefour', 'Pont', 'Lisière', 'Balise 4'],
+    explain: 'Au carrefour, remonte vers le pont. Sur l’autre rive, redescends vers la lisière avant de rejoindre la balise. Le pointillé franchit la rivière hors du passage autorisé.',
+  },
+  {
+    title: `Balise 4 → départ. Reprends le chemin plein dans le sens du retour, toujours par le pont.${courseMap}`,
+    steps: ['Balise 4', 'Lisière', 'Pont', 'Carrefour', 'Départ'],
+    explain: 'Au retour tu rencontres la lisière avant le pont, puis le carrefour sur l’autre rive. Le trajet est le même, les repères se succèdent dans l’ordre inverse.',
+  },
+];
 
 const performance = [
   question('En relais, ton camarade arrive vite et la transmission échoue souvent. Quel repère peut aider le receveur ?',
@@ -138,6 +169,8 @@ export default [
     'Champ « adapter ses déplacements à des environnements variés » : lecture de carte, choix d’itinéraire, vérifications et alerte. Hors contrôle, ces situations préparent les séances encadrées.', [
       quiz('eps-environnement-securite', 'Choisir et se sécuriser', environnement),
       document('eps-environnement-itineraire', 'Analyser un choix d’itinéraire', [balise]),
+    ], [
+      order('eps-environnement-parcours', 'Tracer un itinéraire par ses repères', route),
     ]),
   chapter(subject, 'eps-artistique', 'S’exprimer devant les autres', 'EPS 3',
     'Champ « s’exprimer devant les autres par une prestation artistique et/ou acrobatique » : sécurité, composition et regard du spectateur. Hors contrôle : les figures se pratiquent uniquement en classe, avec parade.', [
@@ -148,5 +181,15 @@ export default [
     'Champ « conduire et maîtriser un affrontement collectif ou interindividuel » : choix tactiques, arbitrage et respect des signaux. Hors contrôle : révise les rôles et la lecture du jeu.', [
       quiz('eps-affrontement-choix', 'Lire le jeu et arbitrer', affrontement),
       document('eps-affrontement-coach', 'Conseiller son équipe à partir d’observations', [coach]),
+    ], [
+      sort('eps-affrontement-coacher', 'Établir le diagnostic du coach', 'Au basket en classe, trie les observations du match fictif par problème à travailler.',
+        [['placement', 'Se rendre disponible'], ['passe', 'Choisir une passe sûre'], ['tir', 'Choisir une position de tir']], [
+          ['Deux partenaires se cachent derrière le même défenseur, sans proposer d’autre appui.', 'placement', 'Décaler les appuis crée plusieurs lignes de passe pour le porteur.'],
+          ['Après avoir passé, les partenaires restent immobiles et aucun ne se démarque.', 'placement', 'Se déplacer après la passe permet de proposer un nouvel appui.'],
+          ['Trois passes traversent la zone la plus encombrée alors qu’un appui proche est libre.', 'passe', 'L’appui est déjà disponible : le porteur peut choisir une passe courte vers lui.'],
+          ['Le porteur passe à un partenaire tourné dos au ballon alors qu’un autre le regarde et lève les mains.', 'passe', 'Avant de transmettre, repère un partenaire prêt à recevoir.'],
+          ['Quatre tirs sont pris derrière un défenseur, alors qu’un pas de côté ouvre l’angle.', 'tir', 'Se décaler avant le tir dégage la trajectoire vers le panier.'],
+          ['L’équipe tire de loin sans opposition, même quand elle peut avancer jusqu’à une zone plus favorable.', 'tir', 'Si la défense laisse avancer le porteur, il peut se rapprocher avant de tenter le tir.'],
+        ]),
     ]),
 ];

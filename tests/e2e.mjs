@@ -89,6 +89,12 @@ async function act(page, profile) {
   if (await vis(choice)) { const n = await choice.count(); await T(choice.nth(rand(n))); used('choice'); return; }
   const target = page.locator('.target:not([disabled])');
   if (await vis(target)) { const n = await target.count(); await T(target.nth(rand(n))); used('shooter'); return; }
+  const amountCheck = page.locator('.amount-check:not([disabled])');
+  if (await vis(amountCheck)) {
+    await T(page.locator('.amount-change[data-delta="1"]').first());
+    await T(amountCheck);
+    used('build-amount'); return;
+  }
   // posed multiplication: fill digit cells with the keypad
   const dcell = page.locator('.posed input.d:not(.carry):not([disabled])');
   if (await vis(dcell)) {

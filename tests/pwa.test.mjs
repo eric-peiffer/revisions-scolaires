@@ -18,10 +18,15 @@ const version = ref ? git('rev-parse', `${ref}^{tree}`) : 'under-test';
 const ce2Assets = ['index', 'format', 'francais', 'maths', 'qlm', 'emc', 'anglais'].map((file) => `js/content/ce2/${file}.js`);
 const entryPoints = ['js/content/ce1/index.js', 'js/content/6e/index.js', 'js/content/5e/index.js'];
 const thirdEntry = 'js/content/3e/index.js';
+const thirdActivities = [
+  'js/content/3e/cartes-geo.js', 'js/content/3e/geographie.js', 'js/content/3e/maths-interactif.js',
+  'js/content/6e/hgemc/cartes.js', 'js/engines/trace.js',
+];
 const mascotAssets = ['js/core.js', 'js/mascots.js', 'js/navigation.js', 'js/progress.js', 'css/ux.css'];
 const assetPaths = ref
   ? git('ls-tree', '-r', '--name-only', ref, '--', 'index.html', 'manifest.webmanifest', 'manifest.test.webmanifest', 'favicon.svg', 'icons', 'css', 'js').split('\n')
-  : ['index.html', 'js/app.js', 'js/read-aloud.js', ...mascotAssets, ...entryPoints, ...ce2Assets, thirdEntry, 'manifest.test.webmanifest', 'js/audio/emma/sample.mp3'];
+  : ['index.html', 'js/app.js', 'js/read-aloud.js', ...mascotAssets, ...entryPoints, ...ce2Assets,
+    thirdEntry, ...thirdActivities, 'manifest.test.webmanifest', 'js/audio/emma/sample.mp3'];
 const clip = assetPaths.find((path) => path.startsWith('js/audio/emma/') && path.endsWith('.mp3'));
 const fifthAssets = assetPaths.filter((path) => path.startsWith('js/content/5e/'));
 assert.ok(fifthAssets.includes('js/content/5e/index.js'));
@@ -91,7 +96,7 @@ const get = (path, mode, method = 'GET') => dispatch('fetch', { request: { url: 
 assert.equal(await get('?test=1', 'navigate'), `cached ${scope}index.html`);
 assert.equal(await get('index.html?test=1', 'navigate'), `cached ${scope}index.html`);
 assert.equal(await get('js/app.js', 'same-origin'), `cached ${scope}js/app.js`);
-for (const path of new Set([...mascotAssets, ...entryPoints, ...ce2Assets, ...fifthAssets, ...thirdAssets])) {
+for (const path of new Set([...mascotAssets, ...entryPoints, ...ce2Assets, ...fifthAssets, ...thirdAssets, ...thirdActivities])) {
   assert.equal(await get(path, 'same-origin'), `cached ${scope}${path}`);
 }
 const getClip = (range) => dispatch('fetch', { request: new Request(scope + clip, { headers: { Range: range } }) });

@@ -1,4 +1,5 @@
 import { chapter, lesson, question } from '../outils.js';
+import { cadrages, traces, galerie } from './ateliers.js';
 
 const subject = 'arts-plastiques';
 
@@ -102,13 +103,19 @@ export default [
   chapter(subject, 'arts-representation', 'Représentation : du réel à la fiction', 'Arts 1', [
     lesson('arts-representation-images', 'Inventer à partir du réel', 'shapes', 'quiz', { questions: representation, count: 4 }),
     lesson('arts-representation-portrait', 'Lire un portrait à double sens', 'eye', 'doc', { docs: [portrait], count: 1 }),
-  ], 'En atelier, compare un dessin d’observation avec une version transformée et explique un choix de cadrage ou d’échelle. Les exercices préparent l’analyse ; l’enseignant accompagne la réalisation.'),
+  ], 'En atelier, compare un dessin d’observation avec une version transformée et explique un choix de cadrage ou d’échelle. Les exercices préparent l’analyse ; l’enseignant accompagne la réalisation.', [
+    lesson('arts-representation-cadrages', 'Associer une image à son cadrage', 'eye', 'memory', cadrages),
+  ]),
   chapter(subject, 'arts-matiere', 'Matière, gestes et objets détournés', 'Arts 2', [
     lesson('arts-matiere-traces', 'Choisir un support et un geste', 'shapes', 'quiz', { questions: matiere, count: 4 }),
     lesson('arts-matiere-assemblage', 'Comprendre un assemblage', 'file', 'doc', { docs: [assemblage], count: 1 }),
-  ], 'En atelier, compare des traces sur plusieurs supports ou assemble des objets autorisés par l’enseignant. Le jeu explique des effets : il ne montre pas la résistance réelle des matériaux.'),
+  ], 'En atelier, compare des traces sur plusieurs supports ou assemble des objets autorisés par l’enseignant. Le jeu explique des effets : il ne montre pas la résistance réelle des matériaux.', [
+    lesson('arts-matiere-echantillons', 'Trier les traces d’un atelier', 'shapes', 'sort', traces),
+  ]),
   chapter(subject, 'arts-espace', 'L’œuvre, le lieu et le spectateur', 'Arts 3', [
     lesson('arts-espace-parcours', 'Choisir comment présenter une œuvre', 'eye', 'quiz', { questions: espace, count: 4 }),
     lesson('arts-espace-ambassadeurs', 'Portrait et regard à la Renaissance', 'file', 'doc', { docs: [ambassadeurs], count: 1 }),
-  ], 'Repère d’histoire des arts : Le sacre de l’artiste (XIVe–début du XVIIe siècle), à partir de portraits de la Renaissance. En classe, compare les descriptions avec des reproductions et teste deux présentations d’une même production.'),
+  ], 'Repère d’histoire des arts : Le sacre de l’artiste (XIVe–début du XVIIe siècle), à partir de portraits de la Renaissance. En classe, compare les descriptions avec des reproductions et teste deux présentations d’une même production.', [
+    lesson('arts-espace-galerie', 'Préparer un parcours d’exposition', 'eye', 'diagram', galerie),
+  ]),
 ];

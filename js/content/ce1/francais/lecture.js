@@ -40,7 +40,7 @@ const tricky = [
   question(`Regarde le mot à lire : ${silent(`« ${word} »`)}. Choisis l’autre mot où les lettres en gras font le même son.`,
     silent(right), [silent(first), silent(second)], explain));
 
-const phrasing = [
+const phrasingRows = [
   ['Le petit lapin dort près du mur.', ['Le petit lapin', 'dort près du mur.'], ['Le petit', 'lapin dort près du mur.'], ['Le', 'petit lapin dort près du mur.'], 'Garde « le petit lapin » ensemble.'],
   ['Ma grande sœur lit dans la cour.', ['Ma grande sœur', 'lit dans la cour.'], ['Ma grande', 'sœur lit dans la cour.'], ['Ma', 'grande sœur lit dans la cour.'], 'Garde « ma grande sœur » ensemble.'],
   ['Les deux enfants jouent au ballon.', ['Les deux enfants', 'jouent au ballon.'], ['Les deux', 'enfants jouent au ballon.'], ['Les', 'deux enfants jouent au ballon.'], 'Ne coupe pas le groupe « les deux enfants ».'],
@@ -56,7 +56,9 @@ const phrasing = [
   ['Le renard roux traverse le chemin.', ['Le renard roux', 'traverse le chemin.'], ['Le', 'renard roux traverse le chemin.'], ['Le renard', 'roux traverse le chemin.'], '« Roux » décrit le renard : garde-le dans le même groupe.'],
   ['Sami prend son vélo. Il sort.', ['Sami prend son vélo.', 'Il sort.'], ['Sami prend son', 'vélo. Il sort.'], ['Sami', 'prend son vélo. Il sort.'], 'Le point finit la première phrase. Arrête-toi avant « Il sort ».'],
   ['Le chat bondit. La souris file.', ['Le chat bondit.', 'La souris file.'], ['Le', 'chat bondit. La souris file.'], ['Le chat bondit. La', 'souris file.'], 'Fais une vraie pause au point, entre les deux phrases.'],
-].map(([text, right, first, second, explain]) =>
+];
+
+const phrasing = phrasingRows.map(([text, right, first, second, explain]) =>
   question(`Lis à voix haute : ${silent(`« ${text} »`)}<br>Où peux-tu couper ? Le signe / sépare les groupes.`,
     silent(right.join(' / ')), [silent(first.join(' / ')), silent(second.join(' / '))], explain));
 
@@ -102,10 +104,20 @@ const rereading = [
   question(`Entraîne-toi à lire à voix haute. Relis le texte à ton rythme, en gardant les groupes de mots ensemble. Puis réponds à la question sur le texte.<br>${silent(`« ${text} »`)}<br>${ask}`,
     right, [first, second], explain));
 
+const phrasingTags = phrasingRows.map(([text, [group], , , explain]) => ({
+  sentence: `[${group}]${text.slice(group.length)}`,
+  ask: group.endsWith(',') ? 'Touche les mots avant la virgule.'
+    : group.endsWith('.') ? 'Touche les mots avant le premier point.'
+      : 'Touche tous les mots du sujet.',
+  explain,
+}));
+
 export default chapter('lecture', 1, 'Décoder et lire à voix haute', 'book', [
   lesson('lecture-sons', 'Lettres et sons', 'sound', 'quiz', { questions: sounds, count: 6 }),
   lesson('lecture-lettres', 'Les lettres qui changent de son', 'eye', 'quiz', { questions: tricky, count: 6 }),
   lesson('lecture-groupes', 'Lire par groupes de mots', 'book', 'quiz', { questions: phrasing, count: 6 }),
   lesson('lecture-ton', 'Lire avec le bon ton', 'chat', 'quiz', { questions: punctuation, count: 6 }),
   lesson('lecture-relire', 'S’entraîner à relire à voix haute', 'review', 'quiz', { questions: rereading, count: 5 }),
+], [
+  lesson('lecture-groupes-jeu', 'Garde les mots ensemble', 'book', 'tagger', { items: phrasingTags, count: 5 }),
 ]);

@@ -1,5 +1,6 @@
 // Physique-chimie – Chapitre 2 : mélanges, séparation des constituants, dissolution et transformation chimique.
 // Hand-written question bank.
+import { classification } from '../classify.js';
 
 const BINS = [
   { id: 'pur', label: 'Corps pur', icon: '💎', desc: 'une seule espèce chimique' },
@@ -144,7 +145,7 @@ const LAB = [
     explain: 'La <b>combustion</b> de la cire avec le dioxygène de l\'air produit de nouvelles espèces (dioxyde de carbone et eau) : c\'est une transformation chimique. (La cire qui fond autour de la mèche, elle, est un changement d\'état.)' },
 ];
 
-const CATCH_ITEMS = [
+const TRANSFORMATION_CARDS = [
   { label: '🔥 Du bois qui brûle', good: true, explain: 'Combustion : de nouvelles espèces se forment (dioxyde de carbone, eau, cendres).' },
   { label: '🔩 Un clou qui rouille', good: true, explain: 'Le fer réagit en présence de dioxygène et d\'eau : il se forme de nouvelles substances qui constituent la rouille.' },
   { label: '🫧 Vinaigre + bicarbonate', good: true, explain: 'Effervescence : un nouveau gaz (dioxyde de carbone) se forme.' },
@@ -248,8 +249,8 @@ export default {
       params: { experiments: LAB, count: 5 },
     },
     {
-      id: 'pc2-catch', title: 'Pluie de transformations', icon: 'basket', engine: 'catch', topic: 'Transformation chimique ou non ?',
-      params: { goal: 'Attrape uniquement les <b>transformations chimiques</b> (de nouvelles espèces se forment) !', items: CATCH_ITEMS, count: 14, yes: 'Transformation chimique', no: 'Pas de nouvelle espèce (dissolution, mélange, changement d\'état…)' },
+      id: 'pc2-catch', title: 'Trier les transformations', icon: 'basket', engine: 'sort', topic: 'Transformation chimique ou non ?',
+      params: classification('Range chaque situation : de nouvelles espèces chimiques se forment-elles ?', TRANSFORMATION_CARDS, 14, 'Transformation chimique', 'Pas de nouvelle espèce (dissolution, mélange, changement d’état…)'),
     },
     {
       id: 'pc2-dissol', title: 'Le dico de la dissolution', icon: 'flask', engine: 'quiz', topic: 'Dissolution',

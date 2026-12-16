@@ -1,6 +1,35 @@
-import { chapter, document, order, question, quiz, words } from './outils.js';
+import { chapter, document, order, pairs, question, quiz, words } from './outils.js';
 
 const subject = 'arts-plastiques';
+
+// Original drawings; the same scene is reused so that cropping really removes part of the image.
+const sky = `<rect width="180" height="120" fill="#d9edfb"/>
+  <circle cx="142" cy="24" r="13" fill="#f2bc4c"/>
+  <path d="M0 85Q60 64 115 83T180 78V120H0Z" fill="#91b482"/>`;
+const house = `<rect x="37" y="62" width="50" height="35" fill="#f9e4b7" stroke="#483625" stroke-width="2"/>
+  <path d="m31 62 31-23 31 23Z" fill="#b34f3b" stroke="#483625" stroke-width="2"/>
+  <rect x="56" y="77" width="12" height="20" fill="#765343"/>`;
+const tree = `<path d="M126 94V67" stroke="#765343" stroke-width="6"/>
+  <circle cx="126" cy="57" r="19" fill="#327156"/>`;
+const landscape = sky + house + tree;
+
+const picture = (viewBox, description, drawing) => `<svg viewBox="${viewBox}" role="img" aria-label="${description}" xmlns="http://www.w3.org/2000/svg">${drawing}</svg>`;
+
+const imageWorkshop = pairs('arts-representation-atelier', 'Retrouver les gestes de transformation',
+  `Voici l’image de départ : une maison, un arbre et le soleil. Associe chaque variante au geste qui l’a produite.
+   <div style="max-width:9rem;margin:.5rem auto">${picture('0 0 180 120', 'Image de départ : une maison et un arbre dans un paysage ensoleillé.', landscape)}</div>`, [
+    ['La maison seule, avec son toit et sa porte', 'Recadrage', 'On découpe une portion de l’image de départ ; le dessin de la maison reste le même.',
+      picture('25 33 73 73', 'La maison seule, avec son toit et sa porte.', landscape)],
+    ['Maison, arbre et soleil réduits à des contours simples', 'Stylisation', 'La scène reste reconnaissable malgré la suppression des détails et des couleurs.',
+      picture('0 0 180 120', 'Maison, arbre et soleil réduits à des contours simples.', `
+        <rect width="180" height="120" fill="#fff"/>
+        <g fill="none" stroke="#26364a" stroke-width="4">
+          <path d="M37 97V62l25-21 25 21v35Zm89 0V73"/>
+          <circle cx="126" cy="58" r="15"/><circle cx="142" cy="24" r="9"/>
+        </g>`)],
+    ['La même maison flotte au-dessus du paysage', 'Fiction', 'Le déplacement de la maison fait surgir un événement impossible dans cette scène réaliste.',
+      picture('0 0 180 120', 'La même maison flotte au-dessus du paysage.', `${sky}<g transform="translate(0 -32)">${house}</g>${tree}`)],
+  ]);
 
 const representation = [
   question('Une photographie de rue est recadrée pour ne garder qu’un passant sous un parapluie. Qu’est-ce que ce cadrage modifie ?',
@@ -110,6 +139,8 @@ export default [
     'Questionnement « la représentation ; images, réalité et fiction » : cadrage, interprétation et transposition d’un fait réel. Les œuvres citées sont des exemples ; observe-les en classe ou dans un musée.', [
       quiz('arts-representation-images', 'Interroger le rapport de l’image au réel', representation),
       document('arts-representation-guernica', 'Analyser Guernica de Picasso', [guernica]),
+    ], [
+      imageWorkshop,
     ]),
   chapter(subject, 'arts-materialite', 'La matérialité de l’œuvre', 'Arts 2',
     'Questionnement « la matérialité de l’œuvre ; l’objet et l’œuvre » : matériaux, objets détournés et démarche de projet. Les étapes proposées sont des pistes, non une méthode unique.', [

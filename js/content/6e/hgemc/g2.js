@@ -2,6 +2,7 @@
 // ou de grande biodiversité ; espace de faible densité à vocation agricole).
 // Hand-written banks. Explanations are what Loupio says after an answer.
 import { WORLD_SVG, WORLD_VIEWBOX, worldXY } from './cartes.js';
+import { classification } from '../classify.js';
 
 const Q = (prompt, choices, explain) => ({ kind: 'mcq', prompt, choices, answer: 0, explain });
 const W = (name, lon, lat, explain) => ({ name, ...worldXY(lon, lat), explain });
@@ -250,7 +251,7 @@ export default {
       id: '6e-g2-amazonie', title: 'L\'Amazonie menacée', icon: 'leaf', engine: 'mix', topic: 'L\'Amazonie, un espace de grande biodiversité',
       params: { parts: [
         { engine: 'doc', params: { docs: AMAZON_DOCS, count: 1 } },
-        { engine: 'catch', params: { goal: 'Attrape ce qui protège la forêt amazonienne 🌳', basket: 'basket', items: AMAZON_ITEMS, count: 10, yes: 'Protège la forêt', no: 'Menace la forêt' } },
+        { engine: 'sort', params: classification('Classe les activités selon leur effet sur la forêt amazonienne.', AMAZON_ITEMS, 10, 'Protège la forêt', 'Menace la forêt') },
         { engine: 'quiz', params: { questions: AMAZON_QUIZ, count: 3 } },
       ] },
     },

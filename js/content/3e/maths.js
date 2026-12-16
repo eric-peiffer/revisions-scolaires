@@ -1,4 +1,5 @@
 import { chapter, document, order, question as q, quiz } from './outils.js';
+import { algorithmesLessons, fonctionsLessons, geometrieLessons } from './maths-interactif.js';
 
 const maths = (id, title, short, detail, activities) => chapter('maths', `maths-${id}`, title, short, detail, activities);
 const num = (prompt, answer, explain) => ({ kind: 'num', prompt, answer, explain });
@@ -86,6 +87,7 @@ export default [
             'Une situation proportionnelle est représentée par une droite passant par (0 ; 0). Ici, f(0) = −1.'),
         ],
       }]),
+      ...fonctionsLessons,
     ]),
   maths('geometrie', 'Thalès, trigonométrie et agrandissements', 'Géométrie',
     'Avant de calculer, écris les hypothèses : triangle rectangle pour les rapports trigonométriques, alignements et parallélisme pour le théorème de Thalès.', [
@@ -106,6 +108,7 @@ export default [
           q('Si OD vaut 8 cm, peut-on conclure que (AB) et (CD) sont parallèles ?', 'Non, ces droites ne sont pas parallèles', ['Oui, par la réciproque de Thalès', 'Oui, car les droites sont sécantes en O', 'On ne peut rien déterminer'], '4/6 ≠ 5/8. Si les droites étaient parallèles, Thalès imposerait l’égalité : elles ne le sont donc pas. C’est la contraposée du théorème.'),
         ],
       }]),
+      ...geometrieLessons,
     ]),
   maths('donnees', 'Statistiques et probabilités', 'Données',
     'Trie la série pour trouver la médiane. Pour une moyenne, utilise toutes les valeurs. En probabilités, modélise les issues et précise si on remet ou non le jeton avant un second tirage.', [
@@ -144,5 +147,6 @@ export default [
         steps: ['Saisir les heures et les minutes', 'Multiplier les heures par 60', 'Ajouter les minutes restantes au résultat', 'Afficher le total en minutes'],
         explain: 'La conversion des heures est nécessaire pour additionner deux valeurs exprimées dans la même unité.',
       }]),
+      ...algorithmesLessons,
     ]),
 ];

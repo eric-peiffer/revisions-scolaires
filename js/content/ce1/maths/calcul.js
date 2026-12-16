@@ -1,4 +1,4 @@
-import { chapter, choice, dots, num, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, choice, dots, num, quiz, range, svg, text } from './outils.js';
 
 const FACTS = 'Sommes, différences et compléments';
 const STRATEGIES = 'Calcul mental';
@@ -82,10 +82,21 @@ const inverse = range(16).map(i => {
     `On retire la partie ${b} du total ${a + b}. Il reste l’autre partie : ${a}.`);
 });
 
+const totals = [10, 20, 30];
+const sums = totals.flatMap(total => [2, 4, 5, 6, 9].map(a => ({
+  label: `${a} + ${total - a}`, bin: `total-${total}`,
+  explain: `${a} + ${total - a} = ${total}.`,
+})));
+
 export default chapter('calcul', 'Les calculs et les opérations', 'Calcul', 'calculator', [
   quiz('calcul-faits', 'Retrouve les petits résultats', 'calculator', FACTS, facts),
   quiz('calcul-mental', 'Calcule de tête', 'calculator', STRATEGIES, mental.concat(inverse)),
   quiz('calcul-tables', 'Entraîne-toi aux tables', 'calculator', TABLES, tables),
   quiz('calcul-addition', 'Pose une addition sur ton cahier', 'calculator', ADD, additions),
   quiz('calcul-soustraction', 'Pose une soustraction sur ton cahier', 'calculator', SUB, subtractions),
+  activity('calcul-boites', 'Range les calculs', 'calculator', FACTS, 'sort', {
+    prompt: 'Range chaque calcul sous son résultat.',
+    bins: totals.map(total => ({ id: `total-${total}`, label: String(total) })),
+    items: sums, perRound: 5,
+  }),
 ]);

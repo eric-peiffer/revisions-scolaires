@@ -14,6 +14,29 @@ export function order(id, title, sequences) {
   return lesson(id, title, 'chapters', 'order', { sequences });
 }
 
+export function sort(id, title, prompt, bins, cards) {
+  return lesson(id, title, 'shapes', 'sort', {
+    prompt,
+    bins: bins.map(([id, label]) => ({ id, label })),
+    items: cards.map(([label, bin, explain]) => ({ label, bin, explain })),
+  });
+}
+
+export function pairs(id, title, prompt, cards) {
+  return lesson(id, title, 'spark', 'memory', {
+    prompt,
+    pairs: cards.map(([aText, bText, explain, image]) => ({
+      a: image || aText, b: bText, aText, bText, explain,
+    })),
+  });
+}
+
+export function tag(id, title, excerpts) {
+  return lesson(id, title, 'pen', 'tagger', {
+    items: excerpts.map(([sentence, ask, explain, wrong]) => ({ sentence, ask, explain, wrong })),
+  });
+}
+
 export function words(id, title, items) {
   return lesson(id, title, 'chat', 'builder', {
     items: items.map(([prompt, answer, explain]) => ({ prompt, answer, explain })),
@@ -25,16 +48,19 @@ export function lesson(id, title, icon, engine, params) {
   return { id: `3e-${id}`, title, icon, engine, params };
 }
 
-export function chapter(subject, id, title, short, detail, activities) {
+export function chapter(subject, id, title, short, detail, activities, practice = []) {
   const exam = subject !== 'eps';
-  const lessons = activities.map((activity) => ({ ...activity, exam, topic: `${title} — ${activity.title}` }));
-  const parts = lessons.map(({ engine, params, topic }) => ({
+  const withTopic = (activity) => ({ ...activity, exam, topic: `${title} — ${activity.title}` });
+  const coreLessons = activities.map(withTopic);
+  // Extra practice joins the chapter without increasing the existing challenge's length.
+  const parts = coreLessons.map(({ engine, params, topic }) => ({
     engine, params: { ...params, topic, count: engine === 'doc' ? 1 : 2 },
   }));
   return {
     id: `3e-${id}`, subject, title, short, detail,
     lessons: [
-      ...lessons,
+      ...coreLessons,
+      ...practice.map(withTopic),
       { ...lesson(`${id}-defi`, 'Défi du chapitre', 'trophy', 'mix', { parts }), topic: title, boss: true },
     ],
   };

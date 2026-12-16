@@ -1,4 +1,4 @@
-import { chapter, choice, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, choice, quiz, range, svg, text } from './outils.js';
 
 const READ = 'Lire une fraction';
 const IMAGE = 'Représenter une fraction';
@@ -89,9 +89,21 @@ const calculate = divisors.flatMap(d => range(d - 1, 1).flatMap(a => {
     `On réunit ${a} et ${b} parts : ${a} + ${b} = ${total}. Cela fait ${total} parts sur ${d}.`, addends(a, b, d));
 }));
 
+const halves = [4, 6, 8, 10].flatMap(d => range(d - 1, 1).map(n => ({
+  label: bar(n, d),
+  bin: n * 2 < d ? 'moins' : n * 2 > d ? 'plus' : 'moitie',
+  explain: `La moitié de la bande, c’est ${d / 2} parts sur ${d}. Ici, ${n} ${n === 1 ? 'part est coloriée' : 'parts sont coloriées'}.`,
+})));
+
 export default chapter('fractions', 'Les fractions d’un tout', 'Fractions', 'calculator', [
   quiz('fractions-lire', 'Lis les fractions', 'book', READ, read),
   quiz('fractions-bandes', 'Compte les parts coloriées', 'calculator', IMAGE, images),
   quiz('fractions-comparer', 'Compare les fractions', 'ruler', COMPARE, compare),
   quiz('fractions-calculer', 'Ajoute et retire des parts', 'calculator', CALC, calculate),
+  activity('fractions-demi', 'Trouve les moitiés', 'ruler', COMPARE, 'sort', {
+    prompt: 'Range les bandes selon la partie coloriée.',
+    bins: [{ id: 'moins', label: 'Moins que la moitié' }, { id: 'moitie', label: 'La moitié' },
+      { id: 'plus', label: 'Plus que la moitié' }],
+    items: halves, perRound: 5,
+  }),
 ]);

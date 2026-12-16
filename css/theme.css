@@ -131,10 +131,12 @@
   opacity: 1;
 }
 
-:is(.stage, .lesson-end, .feedback, .keypad) :is(button, input:not([type='hidden']), select, summary):focus-visible {
+:is(.stage, .lesson-end, .feedback, .keypad) :is(button, input:not([type='hidden']), select, summary, [role='button'][tabindex]):focus-visible {
   outline: 2px solid var(--game-accent);
   outline-offset: 3px;
 }
+
+.stage .amount-change[aria-disabled='true'] { opacity: .5; }
 
 .choice, .dcard, .tg-word, .bd-tok {
   background: var(--game-surface);

@@ -1,4 +1,4 @@
-import { chapter, document, lesson, order, question, quiz, words } from './outils.js';
+import { chapter, document, lesson, order, question, quiz, sort, tag, words } from './outils.js';
 
 const subject = 'francais';
 
@@ -57,6 +57,12 @@ export default [
         ['Reconstitue une phrase d’analyse sur le regard porté sur l’enfance.', 'Le narrateur adulte commente l’enfant qu’il était.', 'L’autobiographie fait entendre deux voix : celle de l’enfant qui vit les événements et celle de l’adulte qui les juge.'],
         ['Reconstitue la phrase sur les mémoires.', 'Les mémoires témoignent d’une époque historique.', 'Le mémorialiste raconte sa vie en la reliant aux grands événements dont il a été témoin.'],
         ['Reconstitue une phrase de rédaction autobiographique.', 'Je me souviens encore de ce premier jour.', 'Un verbe de souvenir et un indicateur de temps installent le récit de soi.'],
+      ]),
+    ], [
+      tag('fr-se-raconter-indices', 'Repérer les indices du récit de soi', [
+        ['[Aujourd’hui], je souris en repensant à ma première rentrée.', 'Touche l’indicateur du moment où le narrateur écrit.', '« Aujourd’hui » situe le commentaire au présent, par opposition au souvenir.'],
+        ['Enfant, [je] prenais le grenier pour un château.', 'Touche le pronom qui désigne à la fois le narrateur et l’enfant.', 'Le même « je » désigne la personne qui raconte et le personnage dont elle raconte l’enfance.'],
+        ['Il me semble que la lettre est arrivée en mars, [mais je n’en suis plus certaine].', 'Touche la proposition finale qui reconnaît explicitement un doute.', 'L’autrice indique la limite de sa mémoire au lieu de présenter la date comme certaine.'],
       ]),
     ]),
 
@@ -164,6 +170,12 @@ export default [
         ['Reconstitue une phrase d’analyse sur la forme.', 'L’absence de ponctuation libère le rythme.', 'Sans ponctuation, le lecteur choisit les pauses : le poème coule comme l’eau qu’il évoque.'],
         ['Reconstitue une phrase sur le rôle de la poésie.', 'La poésie renouvelle notre regard sur le monde.', 'C’est l’enjeu de l’entrée « Visions poétiques du monde » : le poète fait voir autrement ce qui nous entoure.'],
       ]),
+    ], [
+      tag('fr-poesie-reperer', 'Surligner le procédé poétique', [
+        ['Le Poète [est semblable au] prince des nuées', 'Dans ce vers de Baudelaire (« L’Albatros »), touche les trois mots qui introduisent le comparant.', '« Est semblable au » introduit « prince des nuées », qui désigne l’albatros.'],
+        ['Cette [obscure clarté] qui tombe des étoiles', 'Dans ce vers de Corneille (Le Cid), touche les deux mots dont les sens s’opposent.', 'L’obscurité est associée à la clarté dans le même groupe : c’est un oxymore.'],
+        ['Les jours [s’en vont] je [demeure]', 'Chez Apollinaire (« Le Pont Mirabeau »), touche les mots qui expriment le départ et le fait de rester.', '« S’en vont » exprime la fuite des jours ; « demeure » marque l’immobilité du locuteur.', ['Les jours … je', 'vont … je', 'Les jours … demeure']],
+      ]),
     ]),
 
   chapter(subject, 'fr-agir-cite', 'Agir dans la cité : individu et pouvoir', 'Individu et pouvoir',
@@ -256,6 +268,16 @@ export default [
         ['Reconstitue une phrase d’analyse sur la dystopie.', 'La dystopie alerte le lecteur sur les dangers du futur.', 'En imaginant le pire, le récit dystopique pousse à réfléchir au présent.'],
         ['Reconstitue une phrase sur Jules Verne.', 'Jules Verne imagine des machines à partir des sciences de son temps.', 'L’anticipation part de connaissances réelles pour imaginer l’avenir.'],
       ]),
+    ], [
+      sort('fr-progres-trier', 'Monter un dossier sur le progrès', 'Classe ces extraits fictifs selon le rôle de l’invention dans chaque scène.',
+        [['avantage', 'Un avantage mis en avant'], ['risque', 'Un risque mis en avant'], ['ambivalence', 'Les deux dans la même scène']], [
+          ['La serre autonome nourrit le village après trois années de sécheresse.', 'avantage', 'L’invention résout ici un problème vital. Aucun coût n’est évoqué.'],
+          ['Le radar guide enfin les chalutiers jusqu’au port dans le brouillard.', 'avantage', 'La technique est présentée comme une aide à la navigation.'],
+          ['Depuis que le bracelet enregistre les conversations, les élèves n’osent plus se parler.', 'risque', 'Le récit critique la surveillance en montrant ses effets sur la liberté de parole.'],
+          ['Personne ne sait arrêter les machines quand leurs ordres deviennent incohérents.', 'risque', 'La perte de contrôle est au centre de la scène.'],
+          ['La ville reçoit du courant sans interruption, mais le barrage engloutit les maisons de la vallée.', 'ambivalence', 'Le bénéfice pour la ville et le coût pour la vallée sont donnés dans la même phrase.'],
+          ['La machine traduit aussitôt toutes les langues, mais efface les jeux de mots.', 'ambivalence', 'La communication devient plus facile au prix d’une perte expressive.'],
+        ]),
     ]),
 
   chapter(subject, 'fr-grammaire', 'Grammaire et langue pour le brevet', 'Grammaire',
@@ -289,6 +311,13 @@ export default [
         ['Relie par une relative : « J’ai lu un roman. Ce roman parle de l’exil. »', 'J’ai lu un roman qui parle de l’exil.', 'Le pronom relatif sujet « qui » évite la répétition de « ce roman ».'],
         ['Relie en exprimant la cause : « Il est resté chez lui. Il était malade. »', 'Il est resté chez lui parce qu’il était malade.', '« Parce que » introduit une subordonnée circonstancielle de cause.'],
         ['Relie en exprimant la concession : « Il pleut. Nous sortons. »', 'Bien qu’il pleuve, nous sortons.', '« Bien que » est suivi du subjonctif : « il pleuve ».'],
+      ]),
+    ], [
+      tag('fr-grammaire-delimiter', 'Délimiter les subordonnées', [
+        ['Le récit [que tu m’as prêté] se termine en mer.', 'Touche tous les mots de la proposition subordonnée relative.', 'Le pronom relatif « que » reprend « récit ». Le verbe « se termine » appartient à la principale.'],
+        ['Nous pensons [que le bateau entrera au port ce soir].', 'Touche tous les mots de la proposition subordonnée complétive.', 'Toute la proposition à partir de « que » est COD de « pensons ».', ['Nous pensons', 'le bateau', 'au port ce soir']],
+        ['[Quand les lumières s’éteignent], la salle se tait.', 'Touche tous les mots de la proposition subordonnée de temps.', '« Quand » relie la première proposition à la principale « la salle se tait ».', ['les lumières', 'la salle se tait', 's’éteignent']],
+        ['Il allume une lampe [pour que les passants voient le panneau].', 'Touche tous les mots de la proposition subordonnée de but.', '« Pour que » introduit l’objectif recherché, distinct de l’action principale.', ['Il allume une lampe', 'les passants', 'voient le panneau']],
       ]),
     ]),
 

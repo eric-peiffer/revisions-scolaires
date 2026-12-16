@@ -1,4 +1,4 @@
-import { chapter, choice, num, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, choice, num, quiz, range, svg, text } from './outils.js';
 
 const TABLE = 'Tableaux simples';
 const CROSS = 'Tableaux à double entrée';
@@ -84,8 +84,23 @@ const charts = range(24).map(i => {
     `Lis ${c} pour « Lecture » et ${b} pour « Jeu ». L’écart est ${c} − ${b} = ${c - b}.`, visual, 'votes');
 });
 
+const votes = range(18).map(i => {
+  const labels = ['Balade', 'Jeu', 'Lecture'];
+  const smallest = 1 + Math.floor(i / 3);
+  const ordered = range(3).map(rank => (i + rank) % 3);
+  const values = labels.map((_, j) => smallest + 2 * ordered.indexOf(j));
+  return {
+    title: `Range du moins au plus de votes.<br>${diagram(labels, values)}`,
+    steps: ordered.map(j => labels[j]),
+    explain: `Lis la hauteur des barres : ${ordered.map(j => `${labels[j]} (${values[j]})`).join(', ')}.`,
+  };
+});
+
 export default chapter('donnees', 'Tableaux et diagrammes', 'Données', 'chart', [
   quiz('donnees-tableau', 'Lis un tableau', 'chart', TABLE, tables),
   quiz('donnees-double', 'Croise ligne et colonne', 'chart', CROSS, cross),
   quiz('donnees-barres', 'Lis les barres', 'chart', CHART, charts),
+  activity('donnees-classement', 'Classe les activités', 'chart', CHART, 'order', {
+    sequences: votes, count: 4,
+  }),
 ]);

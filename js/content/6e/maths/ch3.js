@@ -92,13 +92,28 @@ const ppBank = PP_BANK.map(([prompt, r, w, e]) => ({ kind: 'mcq', topic: T_PP, p
 const genPPMix = () => (Math.random() < 0.6 ? genPP() : pick(ppBank));
 
 /* ---------- cercle ---------- */
-const CIRCLE = svg(`<rect width="320" height="220" fill="#fff"/>
+const CIRCLE_DRAWING = `<rect width="320" height="220" fill="#fff"/>
   <circle cx="160" cy="110" r="90" fill="none" stroke="#2d3436" stroke-width="2.5"/>
-  <line x1="74" y1="83" x2="246" y2="137" stroke="#0984e3" stroke-width="3"/>
+  <line x1="88" y1="56" x2="232" y2="164" stroke="#0984e3" stroke-width="3"/>
   <line x1="160" y1="110" x2="160" y2="20" stroke="#e17055" stroke-width="3"/>
-  <line x1="98" y1="175" x2="222" y2="175" stroke="#00b894" stroke-width="3"/>
-  ${ptMark(160, 110, 'O', 6, 18)}${ptMark(74, 83, 'B', -22, -6)}${ptMark(246, 137, 'C', 8, 16)}${ptMark(160, 20, 'A', 8, -2)}${ptMark(98, 175, 'D', -22, 10)}${ptMark(222, 175, 'E', 8, 12)}
-  <circle cx="275" cy="40" r="4" fill="#2d3436"/><text x="283" y="45" font-size="15" font-weight="bold">F</text>`, '0 0 320 220');
+  <line x1="106" y1="182" x2="214" y2="182" stroke="#008264" stroke-width="3"/>
+  ${ptMark(160, 110, 'O', -20, 16)}${ptMark(88, 56, 'B', -22, -6)}${ptMark(232, 164, 'C', 8, 12)}${ptMark(160, 20, 'A', 8, -2)}${ptMark(106, 182, 'D', -22, 10)}${ptMark(214, 182, 'E', 8, 16)}
+  <circle cx="275" cy="40" r="4" fill="#2d3436"/><text x="283" y="45" font-size="15" font-weight="bold">F</text>`;
+const CIRCLE_VIEW = '0 0 320 220';
+const CIRCLE = svg(CIRCLE_DRAWING, CIRCLE_VIEW);
+// Place the numbers beside the geometry so the markers do not hide the lines.
+const CIRCLE_LABELS = {
+  title: 'Légende le cercle : 1 près de O, 2 près de [OA], 3 près de [BC], 4 sous [DE].',
+  svg: CIRCLE_DRAWING,
+  viewBox: CIRCLE_VIEW,
+  spots: [
+    { x: 190, y: 98, answer: 'Centre' },
+    { x: 132, y: 65, answer: 'Rayon' },
+    { x: 183, y: 160, answer: 'Diamètre' },
+    { x: 160, y: 204, answer: 'Corde hors du centre' },
+  ],
+  explain: 'O est le centre. [OA] va du centre au cercle. [BC] joint deux points du cercle en passant par O : c’est un diamètre. [DE] joint aussi deux points du cercle, mais sans passer par O.',
+};
 const CIRCLE_BANK = [
   ['Sur la figure, comment appelle-t-on le point O ?', 'Le centre du cercle', ['Un rayon', 'Une corde', 'Le diamètre']],
   ['Sur la figure, que représente le segment [OA] ?', 'Un rayon', ['Un diamètre', 'Une corde', 'Le centre']],
@@ -153,12 +168,16 @@ export default {
   short: 'Ch. 3',
   lessons: [
     { id: 'm3-notations', title: 'Droite, segment, demi-droite', icon: 'pen', engine: 'quiz', topic: T_NOT, params: { generate: genNotationMix, count: 8 } },
-    { id: 'm3-paraperp', title: 'Parallèles ou perpendiculaires ?', icon: 'ruler', engine: 'shooter', topic: T_PP, params: { generate: genPPMix, count: 8, seconds: 15 } },
-    { id: 'm3-cercle', title: 'Le cercle', icon: 'shapes', engine: 'quiz', topic: T_CER, params: { generate: genCercle, count: 8 } },
+    { id: 'm3-paraperp', title: 'Parallèles ou perpendiculaires ?', icon: 'ruler', engine: 'quiz', topic: T_PP, params: { generate: genPPMix, count: 8 } },
+    { id: 'm3-cercle', title: 'Le cercle', icon: 'shapes', engine: 'mix', topic: T_CER,
+      params: { parts: [
+        { engine: 'diagram', params: CIRCLE_LABELS },
+        { engine: 'quiz', params: { generate: genCercle, count: 4 } },
+      ] } },
     { id: 'm3-mediatrice', title: 'Milieu et médiatrice', icon: 'ruler', engine: 'quiz', topic: T_MED, params: { generate: genMed, count: 8 } },
     { id: 'm3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Droites, cercles et médiatrice (révision du chapitre 3)', boss: true,
       params: { parts: [
-        { engine: 'shooter', params: { generate: genPPMix, count: 3, seconds: 12 } },
+        { engine: 'quiz', params: { generate: genPPMix, count: 3 } },
         { engine: 'quiz', params: { generate: () => pick([genNotationMix, genCercle, genMed])(), count: 6 } },
       ] } },
   ],

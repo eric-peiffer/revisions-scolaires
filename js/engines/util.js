@@ -27,4 +27,15 @@ export function mcq(topic, prompt, correct, distractors, explain, extra = {}) {
   return { kind: 'mcq', topic, prompt, choices, answer: 0, explain, ...extra };
 }
 
+/** Give a pointer target the standard keyboard activation of a button. */
+export function keyboardAction(element, action) {
+  element.setAttribute('role', 'button');
+  element.setAttribute('tabindex', '0');
+  element.addEventListener('keydown', (event) => {
+    if (event.target !== element || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    if (!event.repeat && element.getAttribute('aria-disabled') !== 'true') action();
+  });
+}
+
 export { pick, shuffle };

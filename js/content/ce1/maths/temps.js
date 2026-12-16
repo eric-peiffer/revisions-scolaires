@@ -1,4 +1,4 @@
-import { chapter, choice, num, quiz, range, svg, text } from './outils.js';
+import { activity, chapter, choice, num, quiz, range, svg, text } from './outils.js';
 
 const CLOCK = 'Lire l’heure';
 const DAY = 'Repères de temps';
@@ -111,8 +111,22 @@ const durations = range(24).map(i => {
     `${explain} Il se termine à ${end}.`, timeDiagram(start, '?', `${elapsed} min`));
 }));
 
+const calendarOrder = MONTHS.map((month, i) => ({
+  title: `Départ en ${month} : range les mois.`,
+  steps: range(4, i).map(j => MONTHS[j % 12]),
+  explain: 'Après décembre, le calendrier recommence en janvier.',
+}));
+const dayOrder = DAYS.map((day, i) => ({
+  title: `Départ ${day} : range les jours.`,
+  steps: range(4, i).map(j => DAYS[j % 7]),
+  explain: 'Le lendemain de dimanche, c’est lundi.',
+}));
+
 export default chapter('temps', 'Heures, dates et durées', 'Temps', 'clock', [
   quiz('temps-horloge', 'Lis les aiguilles', 'clock', CLOCK, clocks),
   quiz('temps-calendrier', 'Jours, mois et repères', 'clock', DAY, dates),
   quiz('temps-durees', 'Calcule une durée', 'clock', DURATION, durations),
+  activity('temps-calendrier-cartes', 'Remets le calendrier en ordre', 'calendar', DAY, 'order', {
+    sequences: [...dayOrder, ...calendarOrder], count: 4,
+  }),
 ]);

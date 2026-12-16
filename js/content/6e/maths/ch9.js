@@ -213,12 +213,12 @@ export default {
   lessons: [
     { id: 'm9-donnees', title: 'Tableaux et graphiques', icon: 'chart', engine: 'quiz', topic: T_DON, params: { generate: genDonnees, count: 8 } },
     { id: 'm9-enquete', title: 'Enquête, tri et filtres', icon: 'chart', engine: 'quiz', topic: T_ENQUETE, params: { generate: genEnquete, count: 6 } },
-    { id: 'm9-proba', title: 'Probabilités', icon: 'shapes', engine: 'shooter', topic: T_PRO, params: { generate: genProba, count: 8, seconds: 18 } },
+    { id: 'm9-proba', title: 'Probabilités', icon: 'shapes', engine: 'quiz', topic: T_PRO, params: { generate: genProba, count: 8 } },
     { id: 'm9-robot', title: 'Programmer le robot', icon: 'bolt', engine: 'quiz', topic: T_ALG, params: { generate: genRobotMix, count: 7 } },
     { id: 'm9-blocs', title: 'Blocs dans l\'ordre', icon: 'grid', engine: 'order', topic: T_ALG, params: { sequences: ORDER_PROGS, count: 3 } },
     { id: 'm9-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Données, probabilités et programmation (révision du chapitre 9)', boss: true,
       params: { parts: [
-        { engine: 'shooter', params: { generate: genProba, count: 3, seconds: 14 } },
+        { engine: 'quiz', params: { generate: genProba, count: 3 } },
         { engine: 'order', params: { sequences: ORDER_PROGS, count: 1 } },
         { engine: 'quiz', params: { generate: () => pick([genDonnees, genEnquete, genRobot])(), count: 5 } },
       ] } },
