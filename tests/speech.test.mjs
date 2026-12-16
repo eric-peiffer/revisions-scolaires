@@ -17,7 +17,7 @@ const french = { lang: 'fr-FR', name: 'French' };
 const american = { lang: 'en-US', name: 'American' };
 const british = { lang: 'en_GB', name: 'British' };
 
-test('Emma covers every scripted sixth-grade English phrase', () => {
+test('Emma covers every scripted English phrase in sixth grade and CE1', () => {
   const collector = fileURLToPath(new URL('../scripts/english-audio-texts.mjs', import.meta.url));
   assert.deepEqual([...emmaClips.keys()], JSON.parse(execFileSync(process.execPath, [collector], { encoding: 'utf8' })));
   for (const file of emmaClips.values()) {

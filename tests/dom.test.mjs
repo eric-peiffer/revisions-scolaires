@@ -278,13 +278,16 @@ await sleep(50);
   const english = $('.voice-test button[data-lang="en-GB"]');
   const french = $('.voice-test button[data-lang="fr-FR"]');
   const emma = $('.voice-test button[data-say="Good morning!"]');
+  const emmaCe1 = $('.voice-test button[data-say="Hello, Sam!"]');
   const fr = { name: 'Thomas', lang: 'fr-FR', localService: true };
   const en = { name: 'Daniel (Premium)', lang: 'en-GB', localService: true };
   if (english) tap(english);
   const silent = playback.length === 0;
   if (emma) tap(emma);
-  const recorded = playback.length === 0 && recordedPlayback.length === 1
-    && /^js\/audio\/emma\/[a-f0-9]+\.mp3$/.test(recordedPlayback[0]);
+  if (emmaCe1) tap(emmaCe1);
+  const recorded = playback.length === 0 && recordedPlayback.length === 2
+    && new Set(recordedPlayback).size === 2
+    && recordedPlayback.every((url) => /^js\/audio\/emma\/[a-f0-9]+\.mp3$/.test(url));
   voices.push(fr, en);
   w.speechSynthesis.dispatchEvent(new w.Event('voiceschanged'));
   await sleep(30);
@@ -360,10 +363,11 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   const en = { lang: 'en-GB' };
   const fr = { lang: 'fr-FR' };
   voices = [en]; // iOS can initially enumerate only some installed voices.
+  const recordingsBeforeLesson = recordedPlayback.length;
   await go(`#/lesson/${lesson.id}`);
   const read = $('.question [data-lang="fr-FR"]');
   const listen = $('.question [data-lang="en-GB"]');
-  const manual = playback.length === 0;
+  const manual = playback.length === 0 && recordedPlayback.length === recordingsBeforeLesson;
   tap(read);
   const noWrongVoice = playback.length === 0 && !!$('.speech-status');
   voices.push(fr);
@@ -371,7 +375,8 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   const ready = /prête/.test($('.speech-status')?.textContent || '');
   tap(read);
   tap(listen);
-  const spoke = playback.length === 2 && playback[0].voice === fr && playback[1].voice === en
+  const spoke = playback.length === 1 && playback[0].voice === fr
+    && recordedPlayback.length === recordingsBeforeLesson + 1
     && !playback[0].text.includes(listen.dataset.say);
   tap($$('.choice')[1]); // A response ensures the feedback offers French read-aloud.
   await sleep(45);
@@ -395,7 +400,7 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   voices = [];
   await go('#/');
   const ok = picked && isolated && manual && noWrongVoice && ready && spoke && correction && untimed && examOk && legacyKept;
-  results.push(`${ok ? '✅' : '❌'} CE1 : choix de classe, lecture FR/EN sur geste, voix tardive, correction lue, défi sans chrono, révisions et contrôle par classe`);
+  results.push(`${ok ? '✅' : '❌'} CE1 : consigne en français et audio Emma au toucher, voix tardive, correction lue, défi sans chrono, révisions et contrôle par classe`);
   if (!ok) failed++;
 }
 {

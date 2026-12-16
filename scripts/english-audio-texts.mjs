@@ -17,7 +17,7 @@ function collect(engine, params) {
   }
 }
 
-for (const lesson of allLessons('6e')) {
+for (const lesson of allLessons()) {
   if (lesson.chapter.subjectInfo.id === 'anglais') collect(lesson.engine, lesson.params);
 }
 

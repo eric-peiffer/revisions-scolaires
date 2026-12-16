@@ -21,7 +21,7 @@ Ajouter `?test=1` à l'adresse (`http://192.168.1.20:8642/?test=1#/exam`) : un b
 Le [banc d’essai des vibrations](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/haptique)
 est réservé à ce profil. L’installer depuis cette page ajoute une app **Révisions test**, distincte de l’app habituelle.
 Le [banc d’essai des voix](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/voix)
-liste les voix détectées et permet de comparer l’anglais et le français.
+permet d’écouter Emma en CE1 et en 6e, et de comparer les voix anglaises et françaises proposées par l’appareil.
 
 ### Installer et jouer hors ligne
 

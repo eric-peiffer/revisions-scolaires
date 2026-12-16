@@ -35,10 +35,9 @@ ses propres échantillons audio ne dépend pas de ce choix système.
 
 ## Choix pour Révisions scolaires
 
-Les phrases sont déjà connues : 168 textes distincts (environ 790 mots) pour l’écoute,
-les dictées et la lecture des réponses en anglais, après dédoublonnage des listes de
-`js/content/6e/anglais/`. Les **MP3 prégénérés** avec Emma sont dans `js/audio/emma/`
-et pèsent environ 2 Mo. Le cache PWA les inclut ; l’app lit le même audio sur tous les
+Les phrases sont déjà connues : 168 textes en 6e (écoute, dictées et corrections) et
+201 en CE1 (écoute), dont 7 communs. Les 362 **MP3 prégénérés** avec Emma sont dans
+`js/audio/emma/`. Le cache PWA les inclut ; l’app lit le même audio sur tous les
 appareils sans télécharger le modèle. Pour les textes non enregistrés, `js/speech.js`
 continue d’utiliser la voix système correspondant à la langue.
 
@@ -53,12 +52,13 @@ Un moteur embarqué serait surtout utile pour du texte inédit à lire à la vol
 
 ## Préparation des clips Emma
 
-`scripts/english-audio-texts.mjs` extrait le texte à prononcer depuis les leçons de 6e.
+`scripts/english-audio-texts.mjs` extrait le texte à prononcer depuis les leçons de CE1 et de 6e.
 `scripts/generate-emma-audio.py` utilise Kokoro 1.0, les phonèmes britanniques
 (`en-gb`), la voix `bf_emma` et un débit de 0,9. Il prend un dossier local contenant
 `config.json`, `kokoro-v1_0.pth` et `bf_emma.pt` de la
 [révision épinglée du modèle](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987),
-puis écrit les MP3 et leur index `clips.js` dans le dossier de sortie demandé.
+puis écrit les MP3 et leur index `clips.js` dans le dossier de sortie demandé. Ajouter
+`--reuse-from js/audio/emma` pour conserver les fichiers existants lors d’un ajout de phrases.
 La génération nécessite Node.js, Python avec Kokoro (paquet Nix `python313Packages.kokoro`)
 et FFmpeg avec `libmp3lame`. Le script vérifie les empreintes des poids et de la voix ;
 il ne télécharge rien.
