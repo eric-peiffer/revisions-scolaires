@@ -1,4 +1,4 @@
-const RELEASE = { version: "e2b2edb2571d7c1db7258d92d81d9cba18ca4726", assets: [
+const RELEASE = { version: "54d3c347b28a352fa45570136522c3d64a1db9a5", assets: [
   "css/style.css",
   "css/theme.css",
   "css/ux.css",

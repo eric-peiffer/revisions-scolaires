@@ -387,9 +387,17 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   await go('#/exam');
   const ce1Chapters = w.__rev6.LEVELS.find((level) => level.id === 'ce1').subjects.flatMap((s) => s.chapters);
   const examBank = w.__rev6.buildExam(ce1Chapters);
-  tap($('.start'));
-  const examOk = examBank.length === 20 && examBank.every((q) => q.lessonId.startsWith('ce1-'))
-    && !!$('.stage [data-lang="fr-FR"]');
+  const ce1Subjects = $$('.subject-pick input').map((input) => input.value).join('/');
+  const english = $('.subject-pick input[value="anglais"]');
+  let examOk = false;
+  if (english) {
+    tap($('.toggle-picks'));
+    tap(english.closest('label'));
+    tap($('.start'));
+    examOk = ce1Subjects === 'francais/maths/qlm/emc/anglais'
+      && examBank.length === 20 && examBank.every((q) => q.lessonId.startsWith('ce1-'))
+      && !!$('.stage [data-lang="fr-FR"]') && $('.exam-subject')?.textContent === 'Anglais';
+  }
   await go('#/niveau');
   tap($('.level-tile[data-level="6e"]'));
   await sleep(45);
@@ -528,6 +536,57 @@ tap($('.start'));
 const ex = await until(() => $('.score20'), 400);
 results.push(`${ex >= 0 && currentChapters ? '✅' : '❌'} contrôle blanc sans technologie → ${$('.score20')?.textContent} ; points à revoir : ${$$('.revise-list li').length}`);
 if (ex < 0 || !currentChapters) failed++;
+{
+  await go('#/');
+  await go('#/exam');
+  const maths = $('.subject-pick input[value="maths"]');
+  const svt = $('.subject-pick input[value="svt"]');
+  let ok = Boolean(maths?.checked && svt?.checked);
+  if (ok) {
+    tap($('.toggle-picks'));
+    tap(maths.closest('label'));
+    const mathsChapters = '.chapter-group:has(.subject-pick input[value="maths"]) .chapter-pick';
+    const svtGroup = '.chapter-group:has(.subject-pick input[value="svt"])';
+    ok = maths.checked && !svt.checked && $$(mathsChapters).every((input) => input.checked)
+      && $$('.subject-pick input:checked').length === 1;
+    const examsBefore = w.__rev6.state.stats.exams.length;
+    tap($('.start'));
+    ok = ok && $('.exam-subject')?.textContent.trim() === 'Mathématiques';
+    tap($('.quit'));
+    ok = ok && $$('.subject-pick input').every((input) => input.checked)
+      && w.__rev6.state.stats.exams.length === examsBefore;
+
+    tap($('.toggle-picks'));
+    tap($('.subject-pick input[value="maths"]').closest('label'));
+    tap($(`${svtGroup} summary`));
+    tap($(`${svtGroup} input[value="svt-ch1"]`).closest('label'));
+    const mixed = $(`${svtGroup} .subject-pick input`);
+    ok = ok && mixed.indeterminate && !mixed.checked
+      && /Sélection partielle/.test($(`${svtGroup} .group-count`).textContent);
+    tap(mixed.closest('label'));
+    ok = ok && mixed.checked && !mixed.indeterminate
+      && $$(`${svtGroup} .chapter-pick`).every((input) => input.checked);
+    tap(mixed.closest('label'));
+    ok = ok && !mixed.checked && !mixed.indeterminate
+      && $$(`${svtGroup} .chapter-pick`).every((input) => !input.checked);
+    tap($(`${svtGroup} input[value="svt-ch1"]`).closest('label'));
+    tap($('.start'));
+    const subjects = new Map();
+    const finished = await until(() => {
+      if ($('.qn')) subjects.set($('.qn').textContent, $('.exam-subject')?.textContent.trim());
+      return $('.score20');
+    }, 400);
+    const asked = [...subjects.values()];
+    const blocks = asked.filter((subject, i) => subject !== asked[i - 1]);
+    const firstChapterTopics = ['Caractéristiques du vivant', 'La cellule', 'Classer les êtres vivants', 'Biodiversité'];
+    const correction = $$('.corr summary');
+    ok = ok && finished >= 0 && asked.length === 20 && blocks.join('/') === 'Mathématiques/SVT'
+      && correction.length === 20 && correction.every((summary, i) =>
+        firstChapterTopics.some((topic) => summary.textContent.includes(` — ${topic}`)) === (asked[i] === 'SVT'));
+  }
+  results.push(`${ok ? '✅' : '❌'} contrôle blanc : matière entière, retour au programme, sélection partielle et blocs contigus en sélection mixte`);
+  if (!ok) failed++;
+}
 await go('#/');
 const st = w.__rev6.state;
 results.push(`ℹ️ état : ${st.xp} XP, série ${st.streak.count ?? JSON.stringify(st.streak)}, ${Object.keys(st.stars).length} leçons étoilées, ${st.badges.length} badges`);
@@ -592,7 +651,12 @@ else console.log('✅ mode test : progression réelle intacte');
   oldWindow.location.hash = '#/badges';
   await sleep(45);
   ok &&= oldDocument.querySelectorAll('.achievement:not(.locked)').length === 2 && errors.length === before;
-  console.log(`${ok ? '✅' : '❌'} ancienne progression Technologie : reprise sur une leçon disponible, une question de maths et badges conservés`);
+  oldWindow.location.hash = '#/exam';
+  await sleep(45);
+  ok &&= oldDocument.querySelectorAll('.subject-pick input:checked').length === 8
+    && !oldDocument.querySelector('.subject-pick input[value="technologie"]')
+    && oldDocument.getElementById('xp-text').textContent === '361 XP' && errors.length === before;
+  console.log(`${ok ? '✅' : '❌'} ancienne progression Technologie : reprise sur une leçon disponible, question de maths et badges conservés, contrôle prêt`);
   if (!ok) failed++;
   oldWindow.close();
 }

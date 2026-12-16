@@ -111,87 +111,126 @@ async function review() {
 }
 
 /* ======================= mock test (contrôle blanc) ======================= */
+const examLessons = (chapter) => chapter.lessons.filter((l) => !l.boss && l.exam !== false && ENGINES[l.engine].sample);
+
 function examSetup() {
   app.innerHTML = '';
   updateTabs('/exam');
-  const chapters = allChapters(state.level).filter((c) => c.lessons.some((l) => !l.boss && ENGINES[l.engine].sample));
+  const chapters = allChapters(state.level).filter((c) => examLessons(c).length);
   const box = el(`<div>
     ${pageTitle('Entraînement', 'Contrôle blanc', 'Jusqu’à 20 questions sans aide. Retrouve ta note sur 20 et la correction à la fin.')}
     <section class="panel exam-panel">
-      <h2>Chapitres au programme</h2>
+      <h2>Matières et chapitres au programme</h2>
+      <p>Coche une matière entière ou choisis ses chapitres.</p>
       <p class="muted exam-count" aria-live="polite"></p>
       <div class="row exam-actions"><button class="btn start">${icon('play')} Lancer le contrôle</button>
         <button class="btn secondary toggle-picks" type="button">Tout désélectionner</button></div>
       <div class="chapter-groups">${subjectsOf(state.level).map((subject) => {
     const group = chapters.filter((c) => c.subjectInfo === subject);
     if (!group.length) return '';
-    return `<details class="chapter-group"><summary>${icon(subject.icon)} ${subject.name} <span class="group-count"></span></summary>
-      ${group.map((c) => `<label class="pick"><input type="checkbox" value="${c.id}" checked><span>${c.title}</span></label>`).join('')}</details>`;
+    const nameId = `exam-subject-${subject.id}`;
+    const countId = `exam-count-${subject.id}`;
+    return `<div class="chapter-group">
+      <label class="pick subject-pick">
+        <input type="checkbox" value="${subject.id}" aria-labelledby="${nameId}" aria-describedby="${countId}" checked>
+        <span><span id="${nameId}">${icon(subject.icon)} ${subject.name}</span>
+          <span class="group-count" id="${countId}"></span></span>
+      </label>
+      <details>
+        <summary aria-describedby="${nameId}">Choisir les chapitres</summary>
+        ${group.map((c) => `<label class="pick"><input class="chapter-pick" type="checkbox" value="${c.id}" checked><span>${c.title}</span></label>`).join('')}
+      </details>
+    </div>`;
   }).join('')}</div></section></div>`);
   app.appendChild(box);
   const start = box.querySelector('.start');
   const toggle = box.querySelector('.toggle-picks');
+  const chapterPicks = box.querySelectorAll('.chapter-pick');
+  const selectedChapters = () => box.querySelectorAll('.chapter-pick:checked');
   const updateSelection = () => {
-    const count = box.querySelectorAll('input:checked').length;
+    const count = selectedChapters().length;
     box.querySelector('.exam-count').textContent = count ? `${count} chapitre${count > 1 ? 's' : ''} sur ${chapters.length} sélectionné${count > 1 ? 's' : ''}.` : 'Sélectionne au moins un chapitre.';
     start.disabled = !count;
     toggle.textContent = count === chapters.length ? 'Tout désélectionner' : 'Tout sélectionner';
     box.querySelectorAll('.chapter-group').forEach((group) => {
-      group.querySelector('.group-count').textContent = `${group.querySelectorAll('input:checked').length}/${group.querySelectorAll('input').length}`;
+      const subject = group.querySelector('.subject-pick input');
+      const picked = group.querySelectorAll('.chapter-pick:checked').length;
+      const total = group.querySelectorAll('.chapter-pick').length;
+      subject.checked = picked === total;
+      subject.indeterminate = picked > 0 && !subject.checked;
+      group.querySelector('.group-count').textContent = `${picked}/${total} chapitre${total > 1 ? 's' : ''}${subject.indeterminate ? ' · Sélection partielle' : ''}`;
     });
   };
-  box.onchange = updateSelection;
+  box.onchange = ({ target }) => {
+    if (target.matches('.subject-pick input')) {
+      target.closest('.chapter-group').querySelectorAll('.chapter-pick').forEach((input) => { input.checked = target.checked; });
+    }
+    updateSelection();
+  };
   toggle.onclick = () => {
-    const select = box.querySelectorAll('input:checked').length !== chapters.length;
-    box.querySelectorAll('input').forEach((input) => { input.checked = select; });
+    const select = selectedChapters().length !== chapters.length;
+    chapterPicks.forEach((input) => { input.checked = select; });
     updateSelection();
   };
   updateSelection();
   start.onclick = () => {
-    const ids = [...box.querySelectorAll('input:checked')].map((i) => i.value);
+    const ids = [...selectedChapters()].map((i) => i.value);
     if (!ids.length) return;
     exam(chapters.filter((c) => ids.includes(c.id)));
   };
 }
 
 export function buildExam(chapters, n = 20) {
-  const lessons = shuffle(chapters.flatMap((c) => c.lessons.filter((l) => !l.boss && l.exam !== false && ENGINES[l.engine].sample)));
+  const lessons = shuffle(chapters.flatMap((c) => examLessons(c).map((lesson) => ({ lesson, subject: c.subjectInfo }))));
   if (!lessons.length) return [];
-  const out = [];
+  // Give each selected subject a question when possible, then fill from the same shuffled pool.
+  const pending = new Set(lessons.map(({ subject }) => subject));
+  const first = [];
+  const more = [];
   const seen = new Set();
-  for (let guard = 0; out.length < n && guard < n * 20; guard++) {
-    const l = lessons[guard % lessons.length];
+  for (let guard = 0; guard < n * 20 && first.length < n && (pending.size || first.length + more.length < n); guard++) {
+    const { lesson: l, subject } = lessons[guard % lessons.length];
     const q = ENGINES[l.engine].sample({ topic: l.topic, ...l.params });
     if (!q) continue;
     const key = `${q.prompt}|${q.visual || ''}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ ...q, topic: q.topic || l.topic, lessonId: l.id });
+    const question = { ...q, topic: q.topic || l.topic, lessonId: l.id };
+    if (pending.delete(subject)) first.push(question);
+    else if (more.length < n - first.length) more.push(question);
   }
-  return out;
+  return first.concat(more).slice(0, n);
 }
 
 async function exam(chapters) {
   const level = state.level;
   const profile = levelById(level)?.profile;
-  const qs = buildExam(chapters);
+  const subjectByLesson = new Map(chapters.flatMap((c) => c.lessons.map((l) => [l.id, c.subjectInfo])));
+  const subjectOrder = subjectsOf(level);
+  const qs = buildExam(chapters).map((q) => ({ q, subject: subjectByLesson.get(q.lessonId) }))
+    .sort((a, b) => subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject));
   if (!qs.length) return;
   updateTabs();
   app.innerHTML = '';
   const head = el(`<div class="game-head"><button class="icon-btn quit" aria-label="Quitter le contrôle">${icon('back')}</button><div class="progress"><div></div></div><span class="pill qn">1/${qs.length}</span></div>`);
+  const subjectLabel = el('<p class="exam-subject" role="status"></p>');
+  const title = el(`<div class="lesson-title exam-title"><h1 class="game-title">${icon('clipboard')} Contrôle blanc</h1></div>`);
+  title.appendChild(subjectLabel);
   const stage = el('<div class="stage"></div>');
-  app.append(head, el(`<div class="lesson-title"><h1 class="game-title">${icon('clipboard')} Contrôle blanc</h1></div>`), stage);
-  window.scrollTo(0, 0);
+  app.append(head, title, stage);
   app.focus({ preventScroll: true });
   head.querySelector('.quit').onclick = () => go('#/exam');
   const results = [];
   for (let i = 0; i < qs.length; i++) {
+    const { q, subject } = qs[i];
+    if (subjectLabel.textContent !== subject.name) subjectLabel.textContent = subject.name;
     head.querySelector('.qn').textContent = `${i + 1}/${qs.length}`;
     head.querySelector('.progress > div').style.width = (i / qs.length) * 100 + '%';
-    const r = await renderQ(stage, qs[i], { reveal: false, readAloud: profile?.readAloud });
+    window.scrollTo(0, 0);
+    const r = await renderQ(stage, q, { reveal: false, readAloud: profile?.readAloud });
     if (!stage.isConnected) return;
     if (profile?.readAloud) stopSpeech();
-    results.push({ q: qs[i], ...r });
+    results.push({ q, ...r });
     sfx.click();
     await new Promise((res) => setTimeout(res, 350));
     if (!stage.isConnected) return;
