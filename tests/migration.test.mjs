@@ -101,5 +101,17 @@ const OLD = {
     'audit maths : questions hors programme écartées, priorités simples et autre niveau conservés');
 }
 
+{
+  const resume = { '6e': 'm6-mult', ce1: 'ce1-f-lecture-sons', ce2: 'ce2-maths-nombres-entiers' };
+  const stars = Object.fromEntries(Object.values(resume).map((id) => [id, 2]));
+  const raw = JSON.stringify({ ...OLD, level: 'ce2', resume, stars });
+  const s = fakeStorage({ [KEYS.test]: raw });
+  const result = migrateStorage(s, true);
+  const state = normalizeState(JSON.parse(s.getItem(KEYS.test)));
+  check(result.migratedFrom === null && s.getItem(KEYS.test) === raw && state.level === 'ce2'
+    && JSON.stringify(state.resume) === JSON.stringify(resume) && JSON.stringify(state.stars) === JSON.stringify(stars),
+  'profil multiclasse : reprises et étoiles de 6e, CE1 et CE2 conservées');
+}
+
 console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Migration OK');
 process.exit(failed ? 1 : 0);

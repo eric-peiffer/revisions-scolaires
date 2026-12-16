@@ -1,7 +1,7 @@
 # Révisions scolaires 🐺
 
 Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
-Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Les parcours **CE1** et **6e** sont disponibles ; les autres classes sont affichées « bientôt ».
+Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Les parcours **CE1**, **CE2**, **6e** et **5e** sont disponibles ; les autres classes sont affichées « bientôt ».
 100 % statique (HTML, CSS, JavaScript), **utilisable hors ligne** après la première visite. Les liens optionnels vers certaines œuvres s’ouvrent en ligne. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
@@ -21,7 +21,7 @@ Ajouter `?test=1` à l'adresse (`http://192.168.1.20:8642/?test=1#/exam`) : un b
 Le [banc d’essai des vibrations](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/haptique)
 est réservé à ce profil. L’installer depuis cette page ajoute une app **Révisions test**, distincte de l’app habituelle.
 Le [banc d’essai des voix](https://eric-peiffer.github.io/revisions-scolaires/?test=1#/voix)
-permet d’écouter Emma en CE1 et en 6e, et de comparer les voix anglaises et françaises proposées par l’appareil.
+permet d’écouter des extraits de la voix Emma et de comparer les voix anglaises et françaises proposées par l’appareil.
 
 ### Installer et jouer hors ligne
 
@@ -41,6 +41,8 @@ et corrections peuvent être lues en français avec la voix de l’appareil, via
 Le texte et les cibles sont agrandis ; les défis se jouent sans chrono ni perte de cœurs.
 Sources officielles et plan des chapitres : [programme CE1 2026–2027](docs/programme-ce1.md).
 
+En **CE2**, les mêmes cinq matières et le profil jeune lecteur : [programme, leçons et limites de couverture 2026–2027](docs/programme-ce2.md).
+
 En **6e**, le [programme officiel 2026–2027](docs/programme-6e.md) se décline ainsi :
 
 - **Mathématiques (9 chapitres)** : nombres entiers et décimaux (droite graduée interactive) ; fractions ; droites, cercle et médiatrice ; angles (rapporteur à double graduation : lire et construire) ; triangles, quadrilatères et symétrie axiale (quadrillage à colorier) ; calculs posés et priorités (ch. 6) ; longueurs, périmètres, aires, volumes, durées ; proportionnalité et pourcentages ; données, probabilités et programmation par blocs (robot). Questions générées au hasard.
@@ -54,7 +56,9 @@ En **6e**, le [programme officiel 2026–2027](docs/programme-6e.md) se décline
 
 Chaque chapitre se termine par un **Défi du chapitre**, et chaque réponse est expliquée par Loupio.
 
-Depuis **Matières**, ouvre un chapitre ou reprends avec « Continuer où j’en étais ». Une question ratée revient en fin de leçon jusqu’à être réussie ; en 6e, les cœurs ne comptent que dans le « Défi du chapitre ». La barre du bas donne aussi accès aux **Révisions** (questions ratées de la classe), au **contrôle blanc noté sur 20** et au **Profil** (XP, étoiles, série, badges et réglages).
+En **5e**, les [sources et le périmètre 2026–2027](docs/programme-5e.md) détaillent le parcours : technologie du cycle 4, anglais LVA et espagnol LVB, et repères pour réviser aussi les matières pratiques.
+
+Depuis **Matières**, ouvre un chapitre ou reprends avec « Continuer où j’en étais ». Une question ratée revient en fin de leçon jusqu’à être réussie ; en 6e et en 5e, les cœurs ne comptent que dans le « Défi du chapitre ». La barre du bas donne aussi accès aux **Révisions** (questions ratées de la classe), au **contrôle blanc noté sur 20** et au **Profil** (XP, étoiles, série, badges et réglages).
 
 Les réglages proposent le thème **Auto**, **Clair** ou **Sombre** et permettent de couper le son. Les vibrations sont toujours actives sur les téléphones compatibles.
 
@@ -80,6 +84,7 @@ node tests/migration.test.mjs # reprise de la progression de « Révisions 6e »
 node tests/haptics.test.mjs  # vibrations (faux navigateurs Android, iOS, sans support)
 node tests/speech.test.mjs   # sélection des voix et chargement différé
 node tests/pwa.test.mjs      # installation et mise à jour du cache, navigation hors ligne simulée
+node tests/pwa.test.mjs HEAD # même test sur le cache complet généré pour ce commit, sans publier
 ./tests/run-dom.sh            # joue chaque leçon au toucher dans un DOM simulé (jsdom), 0 erreur attendue
 ./tests/run-e2e.sh            # idem dans un vrai Chromium (Playwright), téléphone/tablette/ordinateur
 ```

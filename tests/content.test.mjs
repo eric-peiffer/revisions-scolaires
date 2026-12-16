@@ -228,33 +228,48 @@ for (const id of ADDED_SUBJECTS) {
   if (!subjectIds.has(id)) fail(`6e: missing subject ${id}`);
 }
 if (subjectIds.has('technologie')) fail('6e: retired subject technologie still registered');
-const ce1Subjects = new Set(allChapters('ce1').map((c) => c.subjectInfo.id));
-for (const id of ['francais', 'maths', 'qlm', 'emc', 'anglais']) {
-  if (!ce1Subjects.has(id)) fail(`CE1: missing subject ${id}`);
+for (const level of ['ce1', 'ce2']) {
+  const subjects = new Set(allChapters(level).map((c) => c.subjectInfo.id));
+  for (const id of ['francais', 'maths', 'qlm', 'emc', 'anglais']) {
+    if (!subjects.has(id)) fail(`${level}: missing subject ${id}`);
+  }
+}
+const fifthSubjects = new Set(allChapters('5e').map((c) => c.subjectInfo.id));
+for (const id of ['francais', 'maths', 'histoire-geographie', 'emc', 'anglais', 'espagnol', 'pc', 'svt',
+  'technologie', 'arts-plastiques', 'education-musicale', 'eps']) {
+  if (!fifthSubjects.has(id)) fail(`5e: missing subject ${id}`);
 }
 for (const l of allLessons()) {
   const n = checkBank(l.id, l.params || {}, l.engine);
-  const ce1 = l.chapter.levelInfo.id === 'ce1';
-  const handWritten = HAND_WRITTEN_SUBJECTS.includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id) && !l.params?.generate;
+  const level = l.chapter.levelInfo.id;
+  const elementary = ['ce1', 'ce2'].includes(level);
+  const fifth = level === '5e';
+  const handWritten = !fifth && HAND_WRITTEN_SUBJECTS.includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id) && !l.params?.generate;
   const checkMinimum = handWritten && (!l.boss || ADDED_SUBJECTS.includes(l.chapter.subjectInfo.id));
-  if (ce1 && n < 15 && ENGINES[l.engine].sample) {
+  if (elementary && n < 15 && ENGINES[l.engine].sample) {
     const prompts = new Set();
     for (let i = 0; i < 400 && prompts.size < 15; i++) {
       const q = ENGINES[l.engine].sample({ topic: l.topic, ...l.params });
       prompts.add(`${strip(q.prompt)}|${q.visual || ''}`);
     }
     if (prompts.size < 15) fail(`${l.id}: only ${prompts.size} distinct items drawn (≥ 15 expected)`);
-  } else if ((checkMinimum || ce1) && n < 15) {
+  } else if ((checkMinimum || elementary) && n < 15) {
     fail(`${l.id}: only ${n} hand-written items (≥ 15 expected)`);
   }
-  if (ce1 && !l.id.startsWith('ce1-')) fail(`${l.id}: CE1 prefix missing`);
+  if ((elementary || fifth) && !l.id.startsWith(`${level}-`)) fail(`${l.id}: ${level} prefix missing`);
   if (!l.topic) fail(`${l.id}: lesson without topic`);
 }
 // every chapter ends with a boss "Défi du chapitre"
 for (const c of allChapters()) {
   const last = c.lessons.at(-1);
   if (!last?.boss) fail(`${c.id}: last lesson is not a « Défi du chapitre »`);
-  if (c.levelInfo.id === 'ce1' || ADDED_SUBJECTS.includes(c.subjectInfo.id)) {
+  if (c.levelInfo.id === '5e') {
+    const regular = c.lessons.slice(0, -1);
+    if (!c.id.startsWith('5e-') || regular.some((l) => l.boss) || new Set(regular.map((l) => l.engine)).size < 2) {
+      fail(`${c.id}: expected a 5e chapter with varied lessons before its challenge`);
+    }
+    if (!regular.some((l) => l.exam !== false && ENGINES[l.engine].sample)) fail(`${c.id}: no mock exam questions`);
+  } else if (['ce1', 'ce2'].includes(c.levelInfo.id) || ADDED_SUBJECTS.includes(c.subjectInfo.id)) {
     const regular = c.lessons.filter((l) => !l.boss).length;
     if (regular < 3 || regular > 6 || regular !== c.lessons.length - 1) {
       fail(`${c.id}: expected 3–6 regular lessons and one challenge`);

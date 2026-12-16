@@ -412,6 +412,78 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   if (!ok) failed++;
 }
 {
+  await go('#/niveau');
+  tap($('.level-tile[data-level="ce2"]'));
+  await sleep(45);
+  const subjects = w.__rev6.LEVELS.find((level) => level.id === 'ce2').subjects;
+  const all = w.__rev6.allLessons('ce2');
+  const stored = JSON.parse(w.localStorage.getItem('revisions-scolaires.test.v1'));
+  const picked = stored.level === 'ce2' && $$('.subject-card').length === 5
+    && d.body.classList.contains('large-reading') && d.body.classList.contains('gentle-feedback');
+  results.push(`${picked ? '✅' : '❌'} CE2 sélectionnable : cinq matières, profil jeune lecteur mémorisé`);
+  if (!picked) failed++;
+
+  voices = [{ lang: 'fr-FR' }];
+  const english = all.find((lesson) => lesson.engine === 'listen');
+  const recordedBefore = recordedPlayback.length;
+  const spokenBefore = playback.length;
+  await go(`#/lesson/${english.id}`);
+  const read = $('.question [data-lang="fr-FR"]');
+  const listen = $('.question [data-lang="en-GB"]');
+  tap(read);
+  tap(listen);
+  const audio = playback.length === spokenBefore + 1 && /^Que dit la personne/.test(playback.at(-1)?.text || '')
+    && recordedPlayback.length === recordedBefore + 1;
+  tap($('.choice'));
+  await sleep(45);
+  const correction = Boolean($('.feedback .explain [data-lang="fr-FR"]'));
+  results.push(`${audio && correction ? '✅' : '❌'} CE2 : voix française sur la consigne et la correction, Emma sur la phrase anglaise`);
+  if (!(audio && correction)) failed++;
+
+  for (const subject of subjects) {
+    const before = errors.length;
+    w.__REV6_TEST_HEARTS = 999;
+    await go('#/');
+    tap($(`.subject-card[href="#/matiere/${subject.id}"]`));
+    await sleep(30);
+    tap($('.list-card'));
+    await sleep(30);
+    const regular = $('.lesson-link:not(.challenge)');
+    const challenge = $('.lesson-link.challenge');
+    const prefix = `#/lesson/ce2-${subject.id}-`;
+    const routes = regular?.hash.startsWith(prefix) && challenge?.hash.startsWith(prefix)
+      && challenge.hash.endsWith('-defi');
+    const chapter = w.location.hash;
+    tap(regular);
+    const lessonEnded = await until(() => $('.lesson-end'), 600);
+    await go(chapter);
+    tap($('.lesson-link.challenge'));
+    const challengeEnded = await until(() => $('.lesson-end'), 600);
+    const untimed = !$('.stat-card.time');
+
+    await go('#/exam');
+    tap($('.toggle-picks'));
+    tap($(`.subject-pick input[value="${subject.id}"]`)?.closest('label'));
+    const uniqueSubject = $$('.subject-pick input:checked').length === 1;
+    const chapters = subject.chapters.map((chapter) => ({ ...chapter, subjectInfo: subject }));
+    const ids = new Set(chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.id)));
+    const exam = w.__rev6.buildExam(chapters);
+    tap($('.start'));
+    const started = $('.exam-subject')?.textContent === subject.name && !!$('.stage [data-lang="fr-FR"]');
+    const complete = await until(() => $('.score20'), 400);
+    const ok = routes && lessonEnded >= 0 && challengeEnded >= 0 && untimed && uniqueSubject
+      && exam.length === 20 && exam.every((question) => ids.has(question.lessonId))
+      && started && complete >= 0 && $$('.corr').length === 20 && errors.length === before;
+    results.push(`${ok ? '✅' : '❌'} CE2 ${subject.name} : leçon (${lessonEnded}), défi (${challengeEnded}), contrôle (${$$('.corr').length}/20)`);
+    if (!ok) failed++;
+  }
+  w.__REV6_TEST_HEARTS = 0;
+  voices = [];
+  await go('#/niveau');
+  tap($('.level-tile[data-level="6e"]'));
+  await sleep(45);
+}
+{
   tap($('.subject-card'));
   await sleep(45);
   tap($('.list-card'));
@@ -471,7 +543,7 @@ for (const id of lessons) {
     if (!ok) failed++;
   }
   const steps = await until(() => $('.lesson-end'), 600);
-  const ok = steps >= 0 && errors.length === before && (!id.startsWith('ce1-') || !$('.stat-card.time'));
+  const ok = steps >= 0 && errors.length === before && (!/^ce[12]-/.test(id) || !$('.stat-card.time'));
   if (!ok) { failed++; if (process.env.DEBUG) console.log(d.querySelector('.lesson')?.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, '').slice(0, 3000)); }
   results.push(`${ok ? '✅' : '❌'} ${id}${steps >= 0 ? ` (${steps} actions, ${$('.end-title')?.textContent.trim()})` : ' BLOQUÉ'}`);
 }
@@ -586,6 +658,73 @@ if (ex < 0 || !currentChapters) failed++;
   }
   results.push(`${ok ? '✅' : '❌'} contrôle blanc : matière entière, retour au programme, sélection partielle et blocs contigus en sélection mixte`);
   if (!ok) failed++;
+}
+{
+  await go('#/niveau');
+  const state = w.__rev6.state;
+  const oldStars = { ...state.stars };
+  tap($('.level-tile[data-level="5e"]'));
+  await sleep(45);
+  const subjects = w.__rev6.LEVELS.find((level) => level.id === '5e').subjects;
+  const picked = state.level === '5e' && $$('.subject-card').length === 12
+    && $('.level-chip')?.textContent === '5e' && !d.body.classList.contains('large-reading');
+  results.push(`${picked ? '✅' : '❌'} 5e sélectionnée : douze parcours`);
+  if (!picked) failed++;
+  w.__REV6_TEST_HEARTS = 999;
+  for (const subject of subjects) {
+    const before = errors.length;
+    await go('#/');
+    tap($(`.subject-card[href="#/matiere/${subject.id}"]`));
+    await sleep(30);
+    tap($('.list-card'));
+    await sleep(30);
+    const regular = $('.lesson-link:not(.challenge)');
+    const regularHash = regular.hash;
+    tap(regular);
+    const lessonEnded = await until(() => $('.lesson-end'), 600);
+    await go(`#/chapitre/${subject.chapters[0].id}`);
+    const challenge = $('.lesson-link.challenge');
+    const challengeHash = challenge.hash;
+    tap(challenge);
+    const challengeEnded = await until(() => $('.lesson-end'), 600);
+    await go('#/exam');
+    tap($('.toggle-picks'));
+    tap($(`.subject-pick input[value="${subject.id}"]`).closest('label'));
+    const counts = $$('.chapter-pick:checked');
+    const onlyThisSubject = counts.length === subject.chapters.length
+      && counts.every((input) => subject.chapters.some((chapter) => chapter.id === input.value));
+    tap($('.start'));
+    const examSubjects = new Set();
+    const examEnded = await until(() => {
+      if ($('.exam-subject')) examSubjects.add($('.exam-subject').textContent.trim());
+      return $('.score20');
+    }, 140);
+    const ok = regularHash.startsWith('#/lesson/5e-') && lessonEnded >= 0
+      && challengeHash.startsWith('#/lesson/5e-') && challengeEnded >= 0
+      && onlyThisSubject && examEnded >= 0 && examSubjects.size === 1 && examSubjects.has(subject.name)
+      && $$('.corr').length === 20 && $$('.corr .explain').every((e) => e.textContent.trim())
+      && errors.length === before;
+    results.push(`${ok ? '✅' : '❌'} 5e ${subject.name} : leçon (${lessonEnded}), défi (${challengeEnded}), contrôle (${$$('.corr').length}/20)`);
+    if (!ok) failed++;
+  }
+  const preserved = Object.entries(oldStars).every(([id, stars]) => id.startsWith('5e-') || state.stars[id] === stars)
+    && JSON.parse(w.localStorage.getItem('revisions-scolaires.test.v1')).level === '5e';
+  results.push(`${preserved ? '✅' : '❌'} 5e enregistrée dans le profil test ; étoiles des autres classes conservées`);
+  if (!preserved) failed++;
+  w.__REV6_TEST_HEARTS = 0;
+  voices = [];
+  const spokenBefore = playback.length;
+  const recordedBefore = recordedPlayback.length;
+  await go('#/lesson/5e-en-quotidien-reperes');
+  const audio = $('.listen-box .say-btn');
+  const transcript = $('.listen-box .show-text');
+  if (audio) tap(audio);
+  if (transcript) tap(transcript);
+  const fifthAudio = audio?.dataset.lang === 'en-GB' && recordedPlayback.length === recordedBefore + 1
+    && /^js\/audio\/emma\/[a-f0-9]{24}\.mp3$/.test(recordedPlayback.at(-1))
+    && playback.length === spokenBefore && $('.listen-box .said')?.textContent === audio.dataset.say;
+  results.push(`${fifthAudio ? '✅' : '❌'} anglais 5e : Emma au toucher sans voix système ; transcription accessible`);
+  if (!fifthAudio) failed++;
 }
 await go('#/');
 const st = w.__rev6.state;

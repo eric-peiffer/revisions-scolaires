@@ -1,0 +1,119 @@
+import { soundExample } from '../../../sound-example.js';
+import { chapter, lesson, question } from '../outils.js';
+
+const subject = 'education-musicale';
+
+const ecoute = [
+  question('Dans quelle direction évolue le motif de trois notes ?',
+    'Il monte', ['Il descend', 'Il répète la même hauteur'],
+    'Les notes deviennent progressivement plus aiguës : le contour du motif monte.',
+    soundExample([[262, 0.3], [330, 0.3], [392, 0.3]], 'De gauche à droite : do, mi, sol. Sur une portée, chaque note serait placée plus haut que la précédente.')),
+  question('Ce motif répète la même note. Où tombe la note tenue plus longtemps que les autres ?',
+    'À la deuxième attaque', ['À la première attaque', 'À la troisième attaque'],
+    'La deuxième note dure le double des autres. Une seule attaque suffit pour tenir un son plus longtemps.',
+    soundExample([[330, 0.2], [330, 0.4], [330, 0.2]], 'Chaque ● marque une attaque et chaque ▬ représente la même durée : ●▬ | ●▬▬ | ●▬.')),
+  question('Dans deux versions d’une chanson, la même mélodie est jouée au même tempo : d’abord par une flûte, puis par un violoncelle. Quel critère permet de comparer la couleur des sons ?',
+    'Le timbre', ['La durée totale', 'La vitesse de la pulsation'],
+    'Le <b>timbre</b> est la couleur du son. Même quand la mélodie se reconnaît, la flûte et le violoncelle ne font pas entendre la même couleur.'),
+  question('On entend un motif qui revient régulièrement à la basse, pendant que la mélodie change. Que faut-il suivre pour repérer l’ostinato ?',
+    'La partie de basse qui se répète', ['Seulement la dernière note de la mélodie', 'Les moments où tous accélèrent'],
+    'L’<b>ostinato</b> est le motif répété. Il peut rester stable sous une autre partie qui évolue.'),
+];
+
+const bolero = {
+  title: 'Boléro : ce qui revient, ce qui change',
+  source: 'Maurice Ravel, Boléro (1928). Guide d’écoute pédagogique.',
+  text: 'Ravel compose le <i>Boléro</i> en 1928 pour un ballet. La caisse claire reprend le même rythme. Deux mélodies reviennent et circulent entre des instruments différents : la flûte expose la première, puis la clarinette la reprend. Au fil de l’œuvre, l’orchestre joue de plus en plus fort sans que ce crescendo repose sur une accélération.',
+  questions: [
+    question('Quel instrument permet de suivre le rythme répété dès le début du Boléro ?',
+      'La caisse claire', ['La flûte', 'La clarinette'],
+      'La caisse claire fait entendre le motif rythmique répété. Les instruments qui jouent la mélodie peuvent changer pendant qu’il continue.'),
+    question('Que change le passage de la flûte à la clarinette quand la première mélodie revient ?',
+      'Le timbre de la mélodie', ['L’ordre des notes de la mélodie', 'La mélodie devient un solo de caisse claire'],
+      'La mélodie se reconnaît, mais sa couleur change avec l’instrument. C’est un choix d’<b>orchestration</b>.'),
+    question('Quel commentaire d’écoute distingue correctement volume et vitesse ?',
+      'Le volume augmente, sans accélération nécessaire de la pulsation', ['Le volume baisse à mesure que la pulsation accélère', 'Ravel ajoute une pulsation à chaque reprise pour jouer plus fort'],
+      'Un <b>crescendo</b> concerne l’intensité sonore. Une accélération concerne le tempo : les deux peuvent varier indépendamment.'),
+  ],
+};
+
+const interpretation = [
+  question('Quatre chanteurs doivent reprendre ensemble après deux temps silencieux. Quel repère les aide ?',
+    'Compter les deux temps intérieurement et suivre le geste de reprise', ['Faire chacun une pause de la durée qui lui convient', 'Attendre la première note sans garder la pulsation'],
+    'Le silence fait partie du temps musical. La pulsation intérieure et un geste commun permettent une reprise ensemble.'),
+  question('Dans un canon, le premier groupe commence seul et le second entre plus tard. Quelle partie le second chante-t-il ?',
+    'La même mélodie, en partant de son début', ['La note que chante le premier groupe au moment de l’entrée', 'Une mélodie entièrement différente'],
+    'Dans un <b>canon</b>, on imite une mélodie avec un décalage. Les mêmes phrases se superposent à des moments différents.'),
+  question('Tu veux faire ressortir la fin d’une phrase chantée sans modifier les notes. Que peux-tu essayer avec le groupe ?',
+    'Choisir une nuance et comparer le résultat à une version uniforme', ['Réécrire la mélodie avec d’autres notes', 'Garder uniquement l’accompagnement'],
+    'Modifier la <b>nuance</b> est un choix d’interprétation : une même mélodie peut recevoir un relief différent.'),
+  question('Pour une création de quatre temps, un groupe répète « frappe, frappe, pause, frappe ». Comment inventer une réponse distincte qui garde la même pulsation ?',
+    'Déplacer la pause au deuxième temps et garder quatre temps', ['Ajouter une pause sans compter les temps', 'Donner un autre titre en gardant exactement les mêmes sons'],
+    'On change la disposition des sons et des silences dans le même nombre de temps : le rythme varie sans déplacer les battements.'),
+];
+
+const atelier = {
+  title: 'Préparer un refrain avec deux groupes',
+  source: 'Situation de création collective.',
+  text: 'Le groupe A chante un refrain. Le groupe B l’accompagne avec un court motif de frappements. À la première répétition, les syllabes du refrain sont couvertes. À la deuxième, B frappe moins fort ; le refrain s’entend. Les groupes veulent aussi une fin nette, tous ensemble.',
+  questions: [
+    question('Quel indice précis justifie de préférer la deuxième version si le but est de comprendre le texte ?',
+      'Les syllabes du refrain sont mieux audibles', ['Il y a encore deux groupes', 'La mélodie du refrain est toujours la même'],
+      'Un avis s’appuie sur ce que l’on entend et sur l’intention annoncée. Ici, l’équilibre des intensités rend la voix plus lisible.'),
+    question('Quel retour sera le plus utile pour améliorer l’accompagnement ?',
+      '« Sur le premier vers, les frappes masquent les mots : essayons plus doux. »',
+      ['« On pourrait changer la chanson. »', '« Le motif de frappements est court. »'],
+      'Le retour situe un passage, décrit l’effet entendu et propose un essai que le groupe peut comparer à la version précédente.'),
+    question('Comment préparer une fin commune lors de la répétition ?',
+      'Convenir d’un dernier temps et d’un signal de fin, puis les essayer ensemble', ['Laisser chaque groupe choisir son dernier temps en jouant', 'Attendre que la salle devienne silencieuse pour donner le signal'],
+      'Un repère partagé permet de coordonner l’arrêt. Tester la fin seule aide à entendre si les deux groupes s’arrêtent ensemble.'),
+  ],
+};
+
+const scene = [
+  question('Deux interprètes chantent le même texte : l’un appuie certains mots et laisse des silences, l’autre chante tout au même niveau. Quel indice permet de discuter de leur effet dramatique ?',
+    'La façon dont les accents et les pauses mettent certains mots en relief', ['La longueur du titre de la scène', 'Le nombre de spectateurs dans la salle'],
+    'Les choix d’accentuation et de silence changent ce que l’oreille remarque. Ce sont des indices précis pour argumenter.'),
+  question('Dans une scène chantée, la partie instrumentale continue pendant le silence de la voix. Quelle proposition d’écoute est la plus utile pour décrire ce passage ?',
+    'Repérer ce que les instruments font entendre quand la voix s’interrompt', ['Ne relever que le nombre de chanteurs', 'Considérer tout le passage comme un silence'],
+    'Une partie peut se taire dès que d’autres restent audibles. Séparer les parties aide à expliquer leurs rôles dans la scène.'),
+  question('Une scène est racontée au public quelques instants avant d’être jouée en musique. Quelle question permet de comparer les deux versions ?',
+    'Comment les voix et les instruments font-ils ressortir les moments du récit ?', ['Les deux versions ont-elles exactement le même titre ?', 'La salle contient-elle autant de sièges que de pages ?'],
+    'Une comparaison utile relie un choix perceptible (voix, rythme, instruments…) à ce qu’il fait comprendre ou ressentir.'),
+  question('Lors d’un essai de mise en musique, tu veux transformer une réplique en un appel inquiet. Quel choix peux-tu mettre à l’épreuve puis discuter ?',
+    'Accentuer un mot et marquer une pause juste après', ['Changer seulement le titre sur la feuille', 'Noter le nombre de pupitres dans la salle'],
+    'En variant l’accent et la pause, on modifie le relief du texte. Deux versions permettent de discuter de l’effet produit.'),
+];
+
+const orfeo = {
+  title: 'L’Orfeo : une scène chantée à la cour de Mantoue',
+  source: 'Claudio Monteverdi et Alessandro Striggio, L’Orfeo (1607). Repère d’histoire des arts.',
+  text: '<i>L’Orfeo</i> est présenté en 1607 à Mantoue, dans le milieu de la cour des Gonzague. Monteverdi compose la musique sur un texte de Striggio. Dans « Possente spirto », Orphée chante pour convaincre Charon de le laisser franchir le fleuve des Enfers. Sa voix est ornée et des interventions instrumentales ponctuent le chant.',
+  questions: [
+    question('Quel rôle joue le chant d’Orphée dans cette scène ?',
+      'Il cherche à persuader Charon', ['Il annonce le retour d’Orphée à Mantoue', 'Il explique le nom de chaque instrument au public'],
+      'Le chant est une action dans le récit : Orphée tente de convaincre Charon pour poursuivre sa quête.'),
+    question('Quelles contributions la fiche distingue-t-elle dans la création de L’Orfeo ?',
+      'Le texte de Striggio et la musique de Monteverdi', ['Deux mélodies composées séparément par Charon', 'Le texte de Monteverdi et la musique de Striggio'],
+      'Le texte chanté est un <b>livret</b>. Striggio l’écrit et Monteverdi le met en musique : spectacle, poésie et musique se rencontrent.'),
+    question('Quel indice rattache cet opéra à la vie artistique des cours au début du XVIIe siècle ?',
+      'Sa présentation dans le milieu de la cour des Gonzague à Mantoue',
+      ['La présence d’un fleuve dans l’histoire', 'Le fait qu’Orphée soit un personnage de la mythologie'],
+      'Le récit vient d’un mythe antique ; sa mise en musique et sa représentation à Mantoue témoignent de la vie artistique des cours au début du XVIIe siècle.'),
+  ],
+};
+
+export default [
+  chapter(subject, 'musique-ecoute', 'Entendre les motifs et comparer les sons', 'Musique 1', [
+    lesson('musique-ecoute-motifs', 'Comparer hauteur, durée et timbre', 'sound', 'quiz', { questions: ecoute, count: 4 }),
+    lesson('musique-ecoute-bolero', 'Suivre une répétition chez Ravel', 'file', 'doc', { docs: [bolero], count: 1 }),
+  ], 'Les deux motifs sonores sont des exemples originaux avec repère écrit. La fiche de Ravel prépare l’écoute d’un enregistrement en classe : elle ne contient pas l’œuvre.'),
+  chapter(subject, 'musique-creation', 'Interpréter et créer en groupe', 'Musique 2', [
+    lesson('musique-creation-pulsation', 'Entrer, varier et répondre', 'clock', 'quiz', { questions: interpretation, count: 4 }),
+    lesson('musique-creation-refrain', 'Améliorer une interprétation collective', 'file', 'doc', { docs: [atelier], count: 1 }),
+  ], 'En classe, chante ou joue deux versions d’un refrain, puis justifie le choix du groupe à partir de ce qui s’entend. Le jeu prépare la répétition ; il ne valide ni le chant ni le jeu collectif.'),
+  chapter(subject, 'musique-scene', 'Raconter et argumenter par le son', 'Musique 3', [
+    lesson('musique-scene-intentions', 'Relier des choix sonores à un récit', 'sound', 'quiz', { questions: scene, count: 4 }),
+    lesson('musique-scene-orfeo', 'Découvrir L’Orfeo à la cour de Mantoue', 'file', 'doc', { docs: [orfeo], count: 1 }),
+  ], 'Repère d’histoire des arts : Le sacre de l’artiste (XIVe–début du XVIIe siècle). En classe, compare des interprétations de la scène et argumente à partir d’un passage écouté. Les œuvres proposées sont des exemples.'),
+];

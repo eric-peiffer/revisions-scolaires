@@ -2,7 +2,9 @@
 // Each level with content has a folder js/content/<level>/ whose index.js exports its subjects.
 // To add a level or a subject, see docs/AJOUTER-UN-CHAPITRE.md. No engine code to change.
 import sixieme from './6e/index.js';
+import cinquieme from './5e/index.js';
 import ce1 from './ce1/index.js';
+import ce2 from './ce2/index.js';
 import { hasIcon } from '../icons.js';
 
 /**
@@ -14,11 +16,12 @@ export const LEVELS = [
   { id: 'cp', name: 'CP', long: 'Cours préparatoire', cycle: 'Primaire', subjects: [] },
   { id: 'ce1', name: 'CE1', long: 'Cours élémentaire 1', cycle: 'Primaire', subjects: ce1,
     profile: { largeText: true, readAloud: 'fr-FR', untimed: true, gentleFeedback: true } },
-  { id: 'ce2', name: 'CE2', long: 'Cours élémentaire 2', cycle: 'Primaire', subjects: [] },
+  { id: 'ce2', name: 'CE2', long: 'Cours élémentaire 2', cycle: 'Primaire', subjects: ce2,
+    profile: { largeText: true, readAloud: 'fr-FR', untimed: true, gentleFeedback: true } },
   { id: 'cm1', name: 'CM1', long: 'Cours moyen 1', cycle: 'Primaire', subjects: [] },
   { id: 'cm2', name: 'CM2', long: 'Cours moyen 2', cycle: 'Primaire', subjects: [] },
   { id: '6e', name: '6e', long: 'Sixième', cycle: 'Collège', subjects: sixieme },
-  { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: [] },
+  { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: cinquieme },
   { id: '4e', name: '4e', long: 'Quatrième', cycle: 'Collège', subjects: [] },
   { id: '3e', name: '3e', long: 'Troisième', cycle: 'Collège', subjects: [] },
   { id: '2de', name: '2de', long: 'Seconde', cycle: 'Lycée', subjects: [] },

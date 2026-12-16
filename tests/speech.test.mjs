@@ -17,12 +17,30 @@ const french = { lang: 'fr-FR', name: 'French' };
 const american = { lang: 'en-US', name: 'American' };
 const british = { lang: 'en_GB', name: 'British' };
 
-test('Emma covers every scripted English phrase in sixth grade and CE1', () => {
+test('Emma covers every scripted English phrase across all four grades', () => {
   const collector = fileURLToPath(new URL('../scripts/english-audio-texts.mjs', import.meta.url));
   assert.deepEqual([...emmaClips.keys()], JSON.parse(execFileSync(process.execPath, [collector], { encoding: 'utf8' })));
   for (const file of emmaClips.values()) {
     assert.match(file, /^[a-f0-9]{24}\.mp3$/);
     assert.ok(statSync(new URL(`../js/audio/emma/${file}`, import.meta.url)).size > 0);
+  }
+});
+
+test('The fifth-grade listening activity uses the four bundled Emma recordings', async () => {
+  globalThis.window = { Audio: class {} };
+  let chapters;
+  try {
+    ({ default: chapters } = await import('../js/content/5e/anglais/index.js'));
+  } finally {
+    delete globalThis.window;
+  }
+  const routine = chapters.flatMap((chapter) => chapter.lessons).find((lesson) => lesson.id === '5e-en-quotidien-reperes');
+  assert.equal(routine.engine, 'listen');
+  assert.equal(routine.params.lang, 'en-GB');
+  assert.equal(routine.params.items.length, 4);
+  for (const { say, written } of routine.params.items) {
+    assert.ok(emmaClips.has(say), say);
+    assert.ok(written.prompt.includes(say), say);
   }
 });
 
