@@ -17,7 +17,7 @@ const french = { lang: 'fr-FR', name: 'French' };
 const american = { lang: 'en-US', name: 'American' };
 const british = { lang: 'en_GB', name: 'British' };
 
-test('Emma covers every scripted English phrase across all four grades', () => {
+test('Emma covers every scripted English phrase across all playable grades', () => {
   const collector = fileURLToPath(new URL('../scripts/english-audio-texts.mjs', import.meta.url));
   assert.deepEqual([...emmaClips.keys()], JSON.parse(execFileSync(process.execPath, [collector], { encoding: 'utf8' })));
   for (const file of emmaClips.values()) {
@@ -41,6 +41,30 @@ test('The fifth-grade listening activity uses the four bundled Emma recordings',
   for (const { say, written } of routine.params.items) {
     assert.ok(emmaClips.has(say), say);
     assert.ok(written.prompt.includes(say), say);
+  }
+});
+
+test('Third-grade listening reuses Emma and gives the written prompt to the mock exam', async () => {
+  const { default: writtenChapters } = await import('../js/content/3e/anglais.js?no-audio');
+  globalThis.window = { Audio: class {} };
+  let recordedChapters;
+  try {
+    ({ default: recordedChapters } = await import('../js/content/3e/anglais.js'));
+  } finally {
+    delete globalThis.window;
+  }
+  const directions = (chapters) => chapters.flatMap((c) => c.lessons).find((l) => l.id === '3e-en-voyages-orientation');
+  const { engine, params } = directions(recordedChapters);
+  assert.equal(engine, 'listen');
+  assert.equal(params.lang, 'en-GB');
+  assert.equal(params.items.length, 5);
+  const fallback = directions(writtenChapters);
+  assert.equal(fallback.engine, 'quiz');
+  for (const [i, { say, written }] of params.items.entries()) {
+    assert.ok(emmaClips.has(say), say);
+    assert.ok(written.prompt.includes(say), say);
+    assert.ok(!written.prompt.includes('data-say'));
+    assert.equal(fallback.params.questions[i].prompt, written.prompt);
   }
 });
 

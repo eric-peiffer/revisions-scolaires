@@ -650,6 +650,89 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   await sleep(45);
 }
 {
+  const savedState = structuredClone(w.__rev6.state);
+  const testKey = 'revisions-scolaires.test.v1';
+  await go('#/niveau');
+  tap($('.level-tile[data-level="3e"]'));
+  await sleep(45);
+  const subjects = w.__rev6.LEVELS.find((level) => level.id === '3e').subjects;
+  const picked = JSON.parse(w.localStorage.getItem(testKey)).level === '3e'
+    && $$('.subject-card').length === 12 && !d.body.classList.contains('large-reading')
+    && !!$('.subject-card[href="#/matiere/eps"]');
+
+  tap($('.subject-card[href="#/matiere/maths"]'));
+  await sleep(30);
+  tap($('.list-card'));
+  await sleep(30);
+  const chapter = w.location.hash;
+  const regular = $('.lesson-link:not(.challenge)');
+  const regularId = regular.hash.split('/').at(-1);
+  tap(regular);
+  const completed = await until(() => /Leçon terminée/.test($('.end-title')?.textContent || ''), 400);
+  const progressed = JSON.parse(w.localStorage.getItem(testKey)).plays[regularId] === 1;
+  await go(chapter);
+  w.__REV6_TEST_HEARTS = 999;
+  tap($('.lesson-link.challenge'));
+  const challenged = await until(() => /Défi réussi/.test($('.end-title')?.textContent || ''), 400);
+  w.__REV6_TEST_HEARTS = 0;
+  const routeOk = picked && regularId.startsWith('3e-') && completed >= 0 && challenged >= 0 && progressed;
+  results.push(`${routeOk ? '✅' : '❌'} 3e : douze matières, leçon de maths terminée, progression mémorisée et défi réussi`);
+  if (!routeOk) failed++;
+
+  const listening = w.__rev6.allLessons('3e').find((l) => l.engine === 'listen');
+  voices = [{ name: 'Thomas', lang: 'fr-FR' }];
+  const recordedBefore = recordedPlayback.length;
+  const spokenBefore = playback.length;
+  if (listening) await go(`#/lesson/${listening.id}`);
+  const audio = $('.listen-box .say-btn');
+  const transcript = $('.listen-box .show-text');
+  if (audio) tap(audio);
+  if (transcript) tap(transcript);
+  const audioOk = listening && recordedPlayback.length === recordedBefore + 1
+    && playback.length === spokenBefore && $('.said')?.textContent.includes(audio.dataset.say);
+  results.push(`${audioOk ? '✅' : '❌'} 3e : enregistrement Emma au toucher et transcription, sans voix système française`);
+  if (!audioOk) failed++;
+  voices = [];
+
+  for (const subject of subjects) {
+    await go('#/');
+    await go('#/exam');
+    const pick = $(`.subject-pick input[value="${subject.id}"]`);
+    const chapters = subject.chapters.map((chapter) => ({ ...chapter, subjectInfo: subject }));
+    const bank = w.__rev6.buildExam(chapters);
+    if (subject.id === 'eps') {
+      const noGrade = !pick && !bank.length && !$('.chapter-pick[value^="3e-eps-"]')
+        && /ne reproduit pas les épreuves du brevet/.test($('#app')?.textContent || '');
+      results.push(`${noGrade ? '✅' : '❌'} 3e : aide EPS disponible et exclue du contrôle ; avertissement brevet`);
+      if (!noGrade) failed++;
+      continue;
+    }
+    tap($('.toggle-picks'));
+    if (pick) tap(pick.closest('label'));
+    const ids = new Set(chapters.flatMap((c) => c.lessons.map((l) => l.id)));
+    const selection = $$('.subject-pick input:checked').length === 1;
+    tap($('.start'));
+    const started = $('.exam-subject')?.textContent === subject.name;
+    const complete = await until(() => $('.score20'), 400);
+    const ok = selection && started && bank.length === 20 && bank.every((q) => ids.has(q.lessonId))
+      && complete >= 0 && $$('.corr').length === 20;
+    results.push(`${ok ? '✅' : '❌'} 3e ${subject.name} : contrôle par matière (${$$('.corr').length}/20, ${bank.length} questions distinctes tirées)`);
+    if (!ok) failed++;
+  }
+
+  await go('#/niveau');
+  tap($('.level-tile[data-level="5e"]'));
+  await sleep(45);
+  await go('#/exam');
+  const otherLevel = !!$('.subject-pick input[value="eps"]')
+    && !$('.chapter-pick[value^="3e-"]') && !/ne reproduit pas les épreuves du brevet/.test($('#app')?.textContent || '');
+  results.push(`${otherLevel ? '✅' : '❌'} coexistence : retour en 5e, contrôle et EPS de 5e retrouvés`);
+  if (!otherLevel) failed++;
+  Object.assign(w.__rev6.state, savedState);
+  w.localStorage.setItem(testKey, JSON.stringify(savedState));
+  await go('#/');
+}
+{
   tap($('.subject-card'));
   await sleep(45);
   tap($('.list-card'));

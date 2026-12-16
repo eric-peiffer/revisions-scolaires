@@ -1,7 +1,7 @@
 # Révisions scolaires 🐺
 
 Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
-Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Les parcours **CE1**, **CE2**, **6e** et **5e** sont disponibles ; les autres classes sont affichées « bientôt ».
+Au premier lancement, l’élève choisit sa classe (modifiable dans **Profil → Réglages**). Les parcours **CE1**, **CE2**, **6e**, **5e** et **3e** sont disponibles ; les autres classes sont affichées « bientôt ».
 100 % statique (HTML, CSS, JavaScript), **utilisable hors ligne** après la première visite. Les liens optionnels vers certaines œuvres s’ouvrent en ligne. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
@@ -58,7 +58,9 @@ Chaque chapitre se termine par un **Défi du chapitre**, et chaque réponse est 
 
 En **5e**, les [sources et le périmètre 2026–2027](docs/programme-5e.md) détaillent le parcours : technologie du cycle 4, anglais LVA et espagnol LVB, et repères pour réviser aussi les matières pratiques.
 
-Depuis **Matières**, ouvre un chapitre ou reprends avec « Continuer où j’en étais ». Une question ratée revient en fin de leçon jusqu’à être réussie ; en 6e et en 5e, les cœurs ne comptent que dans le « Défi du chapitre ». La barre du bas donne aussi accès aux **Révisions** (questions ratées de la classe), au **contrôle blanc noté sur 20** et au **Profil** (XP, étoiles, série, badges et réglages).
+En **3e**, les [sources, le périmètre 2026–2027 et les repères du DNB](docs/programme-3e.md) détaillent les douze matières. L'EPS est une aide à la révision, hors contrôle blanc.
+
+Depuis **Matières**, ouvre un chapitre ou reprends avec « Continuer où j’en étais ». Une question ratée revient en fin de leçon jusqu’à être réussie ; au collège, les cœurs ne comptent que dans le « Défi du chapitre ». La barre du bas donne aussi accès aux **Révisions** (questions ratées de la classe), au **contrôle blanc noté sur 20** et au **Profil** (XP, étoiles, série, badges et réglages).
 
 Les réglages proposent le thème **Auto**, **Clair** ou **Sombre** et permettent de couper le son. Les vibrations sont toujours actives sur les téléphones compatibles.
 

@@ -119,10 +119,12 @@ function examSetup() {
   app.innerHTML = '';
   updateTabs('/exam');
   const chapters = allChapters(state.level).filter((c) => examLessons(c).length);
+  const description = 'Jusqu’à 20 questions sans aide. Retrouve ta note sur 20 et la correction à la fin.';
+  const thirdGrade = state.level === '3e';
   const box = el(`<div>
-    ${pageTitle('Entraînement', 'Contrôle blanc', 'Jusqu’à 20 questions sans aide. Retrouve ta note sur 20 et la correction à la fin.')}
+    ${pageTitle('Entraînement', 'Contrôle blanc', thirdGrade ? `${description} Ce contrôle de révision ne reproduit pas les épreuves du brevet.` : description)}
     <section class="panel exam-panel">
-      <h2>Matières et chapitres au programme</h2>
+      <h2>${thirdGrade ? 'Matières et chapitres disponibles' : 'Matières et chapitres au programme'}</h2>
       <p>Coche une matière entière ou choisis ses chapitres.</p>
       <p class="muted exam-count" aria-live="polite"></p>
       <div class="row exam-actions"><button class="btn start">${icon('play')} Lancer le contrôle</button>

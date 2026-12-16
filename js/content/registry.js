@@ -3,6 +3,7 @@
 // To add a level or a subject, see docs/AJOUTER-UN-CHAPITRE.md. No engine code to change.
 import sixieme from './6e/index.js';
 import cinquieme from './5e/index.js';
+import troisieme from './3e/index.js';
 import ce1 from './ce1/index.js';
 import ce2 from './ce2/index.js';
 import { hasIcon } from '../icons.js';
@@ -23,7 +24,7 @@ export const LEVELS = [
   { id: '6e', name: '6e', long: 'Sixième', cycle: 'Collège', subjects: sixieme },
   { id: '5e', name: '5e', long: 'Cinquième', cycle: 'Collège', subjects: cinquieme },
   { id: '4e', name: '4e', long: 'Quatrième', cycle: 'Collège', subjects: [] },
-  { id: '3e', name: '3e', long: 'Troisième', cycle: 'Collège', subjects: [] },
+  { id: '3e', name: '3e', long: 'Troisième', cycle: 'Collège', subjects: troisieme },
   { id: '2de', name: '2de', long: 'Seconde', cycle: 'Lycée', subjects: [] },
   { id: '1re', name: '1re', long: 'Première', cycle: 'Lycée', subjects: [] },
   { id: 'tle', name: 'Tle', long: 'Terminale', cycle: 'Lycée', subjects: [] },
