@@ -1,5 +1,6 @@
 // Core utilities: state persistence, sound, confetti, mascot, helpers.
 import { migrateStorage } from './storage.js';
+import { haptic } from './haptics.js';
 
 // Test profile: any URL with ?test (e.g. http://host:8642/?test=1#/exam) reads and writes its own
 // storage key and never touches the child's real progress. Hash routing keeps the query string.
@@ -20,17 +21,23 @@ const DEFAULT_STATE = {
   plays: {},          // levelId -> number of rounds played
   badges: [],         // badge ids
   muted: false,
+  haptics: true,      // vibrations on correct/wrong answers and button presses (where supported)
   review: [],         // generic review items (see runner.js renderQ)
   streak: { count: 0, last: null }, // daily streak
   stats: { answered: 0, correct: 0, bestCombo: 0, exams: [], reviewDone: 0 },
 };
 
+/** Saved progress of any former version + defaults for fields added since (e.g. haptics). */
+export function normalizeState(s) {
+  s = s && typeof s === 'object' ? s : {};
+  return { ...structuredClone(DEFAULT_STATE), ...s, stats: { ...DEFAULT_STATE.stats, ...(s.stats || {}) } };
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
-    const s = JSON.parse(raw);
-    return { ...structuredClone(DEFAULT_STATE), ...s, stats: { ...DEFAULT_STATE.stats, ...(s.stats || {}) } };
+    return normalizeState(JSON.parse(raw));
   } catch {
     return structuredClone(DEFAULT_STATE);
   }
@@ -117,9 +124,12 @@ function tone(freq, start, dur, type = 'sine', vol = 0.18) {
   o.stop(c.currentTime + start + dur + 0.05);
 }
 
+// every sound that answers a child's action also gives its haptic (own on/off setting, see haptics.js)
+const buzz = (kind) => { if (state.haptics) haptic(kind); };
 export const sfx = {
-  click() { if (!state.muted) tone(660, 0, 0.06, 'triangle', 0.08); },
+  click() { buzz('tap'); if (!state.muted) tone(660, 0, 0.06, 'triangle', 0.08); },
   good(combo = 0) {
+    buzz('good');
     if (state.muted) return;
     const base = 523 * Math.pow(1.06, Math.min(combo, 12));
     tone(base, 0, 0.12, 'triangle');
@@ -127,16 +137,19 @@ export const sfx = {
     tone(base * 1.5, 0.18, 0.2, 'triangle');
   },
   bad() {
+    buzz('bad');
     if (state.muted) return;
     tone(220, 0, 0.18, 'sawtooth', 0.08);
     tone(165, 0.15, 0.3, 'sawtooth', 0.08);
   },
   pop() { if (!state.muted) tone(880 + Math.random() * 300, 0, 0.08, 'sine', 0.12); },
   win() {
+    buzz('win');
     if (state.muted) return;
     [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, i * 0.11, 0.22, 'square', 0.07));
   },
   badge() {
+    buzz('win');
     if (state.muted) return;
     [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.08, 0.25, 'triangle', 0.12));
   },
@@ -182,7 +195,7 @@ export const MASCOT_NAME = 'Loupio';
 /**
  * Loupio, a wolf cub drawn by hand in SVG (original design).
  * mood: 'neutral' | 'happy' (correct) | 'sad' (wrong, encouraging) | 'think' (hint)
- *       | 'party' (end of lesson) | 'sleep' (no hearts left)
+ *       | 'party' (end of lesson) | 'sleep' (défi lost: no hearts left)
  */
 /**
  * Loupio, the wolf cub. Moods: neutral, happy, sad, think, party (celebration: crouch-and-hop),

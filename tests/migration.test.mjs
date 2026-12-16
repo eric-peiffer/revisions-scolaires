@@ -45,5 +45,13 @@ const OLD = {
   check(migrateStorage(bad, false).migratedFrom === null && !bad.map.has(KEYS.real), 'données illisibles : laissées telles quelles');
 }
 
+{ // progress saved before the haptics setting existed: still valid, vibrations default to on
+  const { normalizeState } = await import('../js/core.js');
+  const st = normalizeState(JSON.parse(JSON.stringify({ ...OLD, level: '6e' })));
+  check(st.haptics === true && st.muted === true && st.xp === 361 && st.stars['m6-mult'] === 3 && st.stats.reviewDone === 3, 'ancienne progression sans réglage « vibrations » : tout est gardé, vibrations activées par défaut');
+  check(normalizeState({ ...OLD, haptics: false }).haptics === false, 'réglage « vibrations » désactivé : conservé');
+  check(normalizeState(null).haptics === true && normalizeState(null).xp === 0, 'données vides : état par défaut');
+}
+
 console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Migration OK');
 process.exit(failed ? 1 : 0);

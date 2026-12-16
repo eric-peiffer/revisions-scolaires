@@ -71,7 +71,7 @@ Un onglet apparaît sur l'accueil de cette classe.
 | `engine` | le mini-jeu utilisé (liste ci-dessous) |
 | `topic` | la notion : affichée dans les « points à revoir » du contrôle blanc |
 | `params` | les données du jeu |
-| `boss: true` | (facultatif) gros rond « défi » en fin de chapitre |
+| `boss: true` | (facultatif) gros rond « défi » en fin de chapitre ; seul type de leçon avec des cœurs (5 erreurs = défi perdu, à retenter). Dans les autres leçons, chaque question ratée revient en fin de leçon jusqu'à être réussie : la question de révision du moteur (`mcq` ou `num`) doit donc être jouable seule. |
 
 ## Format d'une question
 

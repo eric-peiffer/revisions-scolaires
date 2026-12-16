@@ -33,7 +33,7 @@ Programme officiel de 6e en vigueur en 2026-2027 (sources et plan détaillé : [
 
 Chaque chapitre se termine par un **Défi du chapitre**, et chaque réponse est expliquée par Loupio.
 
-Autour : parcours de leçons, cœurs, XP et niveaux, étoiles, série de jours 🔥, combos, badges, sons (coupables 🔊), confettis, **contrôle blanc noté sur 20** avec points à revoir, et **Révisions 🔁** qui reprend les questions ratées.
+Autour : parcours de leçons (une question ratée revient en fin de leçon jusqu'à être réussie ; les cœurs ne comptent que dans le « Défi du chapitre »), XP et niveaux, étoiles, série de jours 🔥, combos, badges, sons (coupables 🔊), vibrations sur les téléphones compatibles (coupables 📳), confettis, **contrôle blanc noté sur 20** avec points à revoir, et **Révisions 🔁** qui reprend les questions ratées.
 
 Tout se joue au doigt : glisser-déposer tactile, gros boutons, pavé numérique intégré (avec la virgule), portrait et paysage.
 
@@ -53,6 +53,7 @@ et l'ancienne clé est conservée en sauvegarde. Voir `js/storage.js` et `tests/
 ```bash
 node tests/content.test.mjs   # contenu : réponses, générateurs, divisions, priorités…
 node tests/migration.test.mjs # reprise de la progression de « Révisions 6e »
+node tests/haptics.test.mjs  # vibrations (faux navigateurs Android, iOS, sans support)
 ./tests/run-dom.sh            # joue chaque leçon au toucher dans un DOM simulé (jsdom), 0 erreur attendue
 ./tests/run-e2e.sh            # idem dans un vrai Chromium (Playwright), téléphone/tablette/ordinateur
 ```
@@ -76,7 +77,8 @@ git commit ...                      # travailler et commiter normalement sur mas
 ```
 index.html, css/style.css
 js/app.js          accueil (parcours), contrôle blanc, révisions, badges
-js/runner.js       déroulé d'une leçon : cœurs, combo, mascotte, écran de fin
+js/runner.js       déroulé d'une leçon : reprise des erreurs, cœurs (défis), combo, mascotte, écran de fin
+js/haptics.js      vibrations (navigator.vibrate ; astuce du switch natif sur iOS 18+)
 js/core.js         sons, confettis, mascotte Loupio (SVG, 6 humeurs), glisser-déposer, profil de test
 js/progress.js     XP, étoiles, série, badges (localStorage)
 js/keypad.js       pavé numérique à l'écran

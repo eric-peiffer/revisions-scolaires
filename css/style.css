@@ -855,3 +855,16 @@ body.card-open #app { padding-bottom: 340px; }
 .loupio-gallery .lg-live, .loupio-gallery .lg-frozen { flex: 1 1 0; min-width: 0; }
 .loupio-gallery .lg-live { background: #f3f0ff; border-radius: 10px; }
 .lg-frozen .mascot, .lg-frozen .mascot * { animation-play-state: paused !important; animation-delay: calc(var(--t) * -1) !important; }
+
+/* haptics: hidden native switch clicked to get the iOS system haptic (see js/haptics.js) */
+.haptic-switch { position: fixed; left: -200px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+/* narrow phones: room for the sound AND vibration toggles in the top bar */
+@media (max-width: 420px) {
+  #topbar { gap: .35rem; padding-left: calc(.5rem + env(safe-area-inset-left)); padding-right: calc(.5rem + env(safe-area-inset-right)); }
+  #topbar .icon-btn { width: 40px; height: 44px; font-size: 1.15rem; }
+  #topbar .pill { padding: .2rem .4rem; font-size: .9rem; }
+  #level-badge { padding: .2rem .45rem; font-size: .9rem; }
+}
+/* regular lessons: missed questions waiting for the mastery loop (replaces hearts outside défis) */
+.retry-pill { white-space: nowrap; font-weight: bold; background: #fff; border-radius: 999px; padding: .15rem .55rem; box-shadow: 0 2px 0 rgba(0,0,0,.12); font-size: .95rem; }
+.mastery-banner { background: #fff3cd; color: #7a5a00; border-radius: 14px; padding: .6rem .8rem; margin-bottom: .6rem; font-weight: bold; text-align: center; }

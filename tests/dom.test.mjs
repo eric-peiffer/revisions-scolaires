@@ -74,6 +74,16 @@ async function act() {
   let x;
   if ((x = $('.feedback button'))) { tap(x); return use('continuer'); }
   if ((x = $('.go:not([disabled])'))) { tap(x); return use('lab'); }
+  // mastery loop (missed questions again at the end): the random player answers right half the time,
+  // reading the answer the test profile exposes, so every lesson can finish
+  const m = $('.mastery[data-test-answer]');
+  if (m && Math.random() < 0.5) {
+    const ans = m.dataset.testAnswer;
+    const c = m.querySelector(`.choice[data-i="${ans}"]:not([disabled])`);
+    const inp = m.querySelector('input.num:not([disabled])');
+    if (c) { tap(c); return use('mastery'); }
+    if (inp) { keypadType(inp, ans.replace(/[\s\u202f\u00a0]/g, '').replace('−', '')); tap(d.querySelector('#keypad .kp-ok')); return use('mastery'); }
+  }
   if ((x = $$('.choice:not([disabled])')).length) { tap(x[rand(x.length)]); return use('choice'); }
   if ((x = $$('.target:not([disabled])')).length) { tap(x[rand(x.length)]); return use('shooter'); }
   if ((x = $$('.posed input.d:not(.carry):not([disabled])')).length) {
@@ -202,13 +212,33 @@ for (const id of lessons) {
   if (stays !== 2) failed++;
   await go('#/');
 }
-// normal hearts: a random player must run out of lives and see the interruption screen
-w.__REV6_TEST_HEARTS = 0;
-await go('#/lesson/pc2-sep');
-let hz = -1;
-for (let k = 0; k < 5 && hz < 0; k++) { await go('#/'); await go('#/lesson/m6-ordre'); hz = await until(() => /interrompue/.test($('.end-title')?.textContent || ''), 300); }
-results.push(`${hz >= 0 ? '✅' : '❌'} plus de cœurs → écran « Leçon interrompue »`);
-if (hz < 0) failed++;
+// regular lesson: no hearts; missed questions come back until answered right, then the lesson ends
+w.__REV6_TEST_HEARTS = 0; // normal (5) hearts
+{
+  let sawMastery = false, noHearts = true, end = -1;
+  await go('#/'); await go('#/lesson/m6-ordre');
+  end = await until(() => {
+    if ($('.hearts')) noHearts = false;
+    if ($('.mastery-banner')) sawMastery = true;
+    return /Leçon terminée/.test($('.end-title')?.textContent || '');
+  }, 900);
+  const ok = end >= 0 && noHearts && sawMastery;
+  results.push(`${ok ? '✅' : '❌'} leçon normale : pas de cœurs, questions ratées reprises en fin de leçon (${sawMastery ? 'vu' : 'pas vu'}) puis « Leçon terminée »`);
+  if (!ok) failed++;
+}
+// défi du chapitre: hearts kept; a random player loses them → « Défi perdu », can retry
+{
+  let hz = -1, hadHearts = false;
+  for (let k = 0; k < 5 && hz < 0; k++) {
+    await go('#/'); await go('#/lesson/m6-boss');
+    hadHearts = hadHearts || !!$('.hearts');
+    hz = await until(() => /Défi perdu/.test($('.end-title')?.textContent || ''), 400);
+  }
+  const retryBtn = /Retenter/.test($('.lesson-end .again')?.textContent || '');
+  const ok = hz >= 0 && hadHearts && retryBtn;
+  results.push(`${ok ? '✅' : '❌'} défi : cœurs affichés, plus de cœurs → « Défi perdu » + « Retenter le défi »`);
+  if (!ok) failed++;
+}
 await go('#/');
 await go('#/review');
 const reviewCount = w.__rev6.state.review.length;
