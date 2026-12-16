@@ -25,13 +25,6 @@ export function refreshTopbar() {
   fl.textContent = `🔥 ${n}`;
   fl.classList.toggle('cold', !(state.streak.last === dayKey()));
   document.getElementById('mute-btn').textContent = state.muted ? '🔇' : '🔊';
-  const vib = document.getElementById('vib-btn');
-  if (vib) {
-    vib.textContent = state.haptics ? '📳' : '📴';
-    vib.setAttribute('aria-pressed', String(state.haptics));
-    vib.title = `Vibrations : ${state.haptics ? 'activées' : 'désactivées'}`;
-    vib.setAttribute('aria-label', vib.title);
-  }
 }
 
 export function addXP(n) {

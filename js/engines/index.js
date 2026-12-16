@@ -18,6 +18,14 @@ import nest from './nest.js';
 import numberline from './numberline.js';
 import protractor from './protractor.js';
 import grid from './grid.js';
+import frise from './frise.js';
+import map from './map.js';
+import doc from './doc.js';
+import tagger from './tagger.js';
+import conjug from './conjug.js';
+import dictee from './dictee.js';
+import builder from './builder.js';
+import listen from './listen.js';
 
 export const ENGINES = {
   quiz,          // QCM / numeric answer with explanation
@@ -39,4 +47,12 @@ export const ENGINES = {
   numberline,    // place a number on a graduated line
   protractor,    // build an angle with a protractor
   grid,          // axial symmetry on a square grid
+  frise,         // place an event on a timeline
+  map,           // find places on a schematic map
+  doc,           // analyse a short document through questions
+  tagger,        // tap the asked word(s) of a sentence (grammar)
+  conjug,        // type a conjugation table (accent bar)
+  dictee,        // type the missing word of a sentence (optionally read aloud)
+  builder,       // build a sentence by tapping word tiles
+  listen,        // listening comprehension (speechSynthesis, text fallback)
 };

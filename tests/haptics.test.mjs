@@ -46,7 +46,7 @@ const { haptic, hapticsSupported } = await import(`../js/haptics.js?android`);
   globalThis.document = fakeDocument(false);
   let threw = false;
   try { m.haptic('bad'); } catch { threw = true; }
-  check(!m.hapticsSupported() && !threw, 'sans support : bouton masqué, appel sans effet ni erreur');
+  check(!m.hapticsSupported() && !threw, 'sans support : appel sans effet ni erreur');
 }
 
 console.log(failed ? `\n❌ ${failed} échec(s)` : '\n✅ Vibrations OK');

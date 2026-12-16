@@ -1,6 +1,6 @@
 # Programme officiel de 6e (année 2026-2027) et plan des chapitres
 
-Recherche faite le 15 décembre 2026. Technologie hors périmètre.
+Recherche faite le 15 décembre 2026 (sciences, mathématiques) et le 16 décembre 2026 (histoire-géographie, EMC, français, anglais : voir la seconde partie). Technologie hors périmètre.
 
 ## Quels textes s'appliquent en 6e en 2026-2027 ?
 
@@ -140,3 +140,114 @@ Récapitulatif secondaire : https://mathlvl.fr/programme-maths-sixieme-2025
 | 3 | Nutrition des végétaux et chaînes alimentaires | besoins des plantes vertes, producteurs/consommateurs/décomposeurs, chaînes et réseaux alimentaires, Défi |
 | 4 | Développement et reproduction | cycles de vie et métamorphoses, reproduction des plantes à fleurs, reproduction sexuée et asexuée, puberté, Défi |
 | 5 | La planète Terre et l'environnement | la Terre dans le système solaire, météo et climat, séismes et volcans, peuplement des milieux et impacts humains, Défi |
+
+---
+
+# Histoire-géographie, EMC, français et anglais (ajout de décembre 2026)
+
+Recherche faite le 16 décembre 2026 sur les pages officielles du Bulletin officiel et d'Éduscol.
+
+> ⚠️ **Limite :** comme pour les sciences, les annexes PDF officielles n'ont pas pu être lues avec les outils
+> utilisés (PDF refusés). Les **textes applicables et leurs dates** sont lus à la source (pages du BO, Éduscol) ;
+> le **détail des contenus** de 6e vient d'Éduscol, de sites académiques et de récapitulatifs d'enseignants,
+> recoupés entre eux. Points marqués « non vérifié » à relire sur l'annexe si un point est contesté.
+
+## Quels textes s'appliquent en 6e en 2026-2027 ?
+
+| Matière | Programme applicable en 6e en 2026-2027 | Référence |
+|---|---|---|
+| Histoire-géographie | **ancien** programme du cycle 3 (2015, modifié en 2020) | BO n° 31 du 30 juillet 2020 |
+| EMC | **nouveau** programme, 1re année en 6e | arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024 |
+| Français | **nouveau** programme du cycle 3, 2e année en 6e | arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025 |
+| Anglais | **nouveau** programme de langues vivantes du collège, 2e année en 6e | arrêté du 5 mai 2025, BO n° 22 du 29 mai 2025 |
+
+### Histoire-géographie : programme de 2020, toujours en vigueur en 6e
+
+- **Texte :** programme du cycle 3 modifié, BO n° 31 du 30 juillet 2020 : https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm
+- **Le nouveau programme ne s'applique pas encore à la 6e :** arrêté du 22 avril 2026, BO n° 22 du 28 mai 2026,
+  https://www.education.gouv.fr/bo/2026/Hebdo22/MENE2608631A — CM1 en 2026-2027, CM2 et 6e en **2027-2028** (article 3).
+  Éduscol : « L'ancien programme de cycle 3 reste en vigueur pour 2026-2027 pour les classes de CM2 et 6e. »
+  https://eduscol.education.gouv.fr/4791/ressources-d-accompagnement-du-programme-d-histoire-et-geographie-au-cycle-3
+- **Thèmes de 6e** (Éduscol, académie de Créteil https://hgc.ac-creteil.fr/programmes-et-ressources-en-histoire-geographie-et-emc-pour-le-cycle-3) :
+  - Histoire 1 – La longue histoire de l'humanité et des migrations : les débuts de l'humanité ; la « révolution » néolithique ; premiers États, premières écritures.
+  - Histoire 2 – Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire av. J.-C. : le monde des cités grecques ; Rome du mythe à l'histoire ; la naissance du monothéisme juif dans un monde polythéiste.
+  - Histoire 3 – L'empire romain dans le monde antique : conquêtes, paix romaine et romanisation ; des chrétiens dans l'empire ; les relations de l'empire romain avec les autres mondes anciens (route de la soie, Chine des Han).
+  - Géographie 1 – Habiter une métropole ; 2 – Habiter un espace de faible densité ; 3 – Habiter les littoraux ; 4 – Le monde habité.
+  - Repères (récapitulatif d'enseignants, non vérifié sur l'annexe) : Préhistoire de plus de 3 millions d'années ; Néolithique vers −10 000 ; premières écritures vers −3 500 ; VIIIe s. av. J.-C. (Homère, fondation de Rome) ; Ve s. av. J.-C. (Athènes de Périclès) ; Ier-IIe s. (paix romaine) ; Ier-IVe s. (débuts du christianisme) ; IIe s. av. J.-C. – IIe s. ap. J.-C. (Chine des Han) ; localiser une dizaine de métropoles, les grands foyers de peuplement et « vides » humains, les grandes chaînes de montagnes, déserts, forêts équatoriales, façades maritimes.
+
+### EMC : nouveau programme de 2024
+
+- **Texte :** arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024 : https://education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+- **Calendrier (article 3) :** 2024 CP, CM1, 5e ; 2025 CE1, CM2, 4e ; **2026 CE2, 6e, 3e, terminale**.
+- **6e – « Apprendre à vivre dans une société démocratique »**, trois séquences (résumé secondaire, non vérifié sur l'annexe) :
+  1. Représenter les autres et servir l'intérêt général (du délégué de classe au Parlement européen ; intérêt général et générations futures, développement durable) ;
+  2. Comprendre la laïcité à l'école (liberté de conscience, neutralité de l'État ; principe juridique distinct de l'athéisme) ;
+  3. Le droit à la vie privée (intimité, droit à l'image, majorité numérique à 15 ans, cyberharcèlement, désinformation, données personnelles, traces numériques).
+- Symboles de la République, DDHC, harcèlement (CM2), égalité filles-garçons (5e) ne sont **pas** des contenus de 6e : ils n'apparaissent qu'en appui.
+
+### Français : programme du cycle 3 de 2025
+
+- **Texte :** arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025 (même arrêté que les mathématiques) : https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A — en 6e depuis la rentrée 2025. Les anciennes entrées (« Le monstre, aux limites de l'humain »…) sont obsolètes.
+- **Cinq entrées littéraires de 6e :** Créer, recréer le monde : récits des origines ; Chanter, enchanter le monde : mots et merveilles (poésie) ; Se masquer, jouer, déjouer : ruses en action (théâtre) ; Partir à l'aventure ! ; Rencontrer des monstres : expérience de l'autre, expérience de soi. Exemples d'œuvres (Éduscol) : Odyssée, contes de Perrault et Grimm, La Belle et la Bête, Chantefables de Desnos : https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-francaispdf-111534.pdf
+- **Grammaire et orthographe** (diaporamas académiques, non vérifié sur l'annexe) : classes de mots ; sujet, COD, COI, attribut du sujet, compléments circonstanciels ; épithète, complément du nom ; pronoms et antécédent ; phrase simple et complexe (juxtaposition, coordination, subordination) ; accords dans le GN, sujet-verbe, attribut, participe passé ; conjugaison : passé composé, plus-que-parfait, impératif présent et conditionnel présent (être, avoir, 1er et 2e groupes, faire, aller, dire, venir, pouvoir, voir, vouloir, prendre), variations de radical du 1er groupe ; présent, imparfait, futur, passé simple (vus au CM) réinvestis.
+
+### Anglais : programme de langues vivantes du collège de 2025
+
+- **Texte :** arrêté du 5 mai 2025, BO n° 22 du 29 mai 2025 : https://education.gouv.fr/bo/2025/Hebdo22/MENE2504621A ; annexe 3 (anglais) : https://education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf
+- **Niveau visé en fin de 6e :** A1+ (CECRL) en LVA.
+- **Cinq axes culturels obligatoires :** Personnes et personnages ; Le quotidien : vivre, jouer, apprendre ; Pays et paysages ; Imaginaire, contes et légendes ; Arts et expression des sentiments.
+- **Grammaire A1/A1+ :** présent simple (be, have, 3e personne), can/can't, must/mustn't, impératif, be + -ing, quelques prétérits courants reconnus (was/were, went, played…), I want to / I would like to, articles, this/that ; there is/are, possessifs, prépositions, mots interrogatifs (récapitulatif tiers, non vérifié).
+
+## Organisation choisie
+
+- **Histoire, géographie et EMC = une seule matière « Histoire-Géo-EMC »** (identifiant `hgemc`, un seul onglet),
+  car c'est une seule discipline au collège (un professeur, un bulletin). Les chapitres sont étiquetés « Hist. 1 »,
+  « Géo. 1 », « EMC 1 » : trois sous-parties lisibles sans multiplier les onglets sur téléphone (6 matières au total).
+- **Nouveaux mini-jeux génériques** (aucun n'est propre à une matière) : `frise` (placer un événement sur une frise),
+  `map` (retrouver un lieu sur une carte schématique), `doc` (analyser un court document), `tagger` (toucher les mots
+  demandés dans une phrase : nature, fonction), `conjug` (tableau de conjugaison à taper, barre de lettres accentuées),
+  `dictee` (mot manquant à taper, phrase lue à voix haute si l'appareil a une voix), `builder` (construire une phrase en
+  touchant les mots), `listen` (compréhension orale avec la synthèse vocale anglaise ; sans voix anglaise, le texte s'affiche).
+- **Conjugaison générée** (`js/content/6e/francais/conjugaison.js`) : les 8 temps du programme, pour être, avoir,
+  les 1er et 2e groupes (dont manger, commencer, appeler, acheter) et les dix verbes irréguliers du programme ; formes
+  vérifiées par `tests/content.test.mjs`.
+
+## Plan des chapitres (nouvelles matières)
+
+### Histoire-Géo-EMC (10 chapitres)
+
+| Ch. | Titre |
+|---|---|
+| Hist. 1 | La longue histoire de l'humanité et des migrations |
+| Hist. 2 | Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique |
+| Hist. 3 | L'Empire romain dans le monde antique |
+| Géo. 1 | Habiter une métropole |
+| Géo. 2 | Habiter un espace de faible densité |
+| Géo. 3 | Habiter les littoraux |
+| Géo. 4 | Le monde habité |
+| EMC 1 | Représenter les autres et servir l'intérêt général |
+| EMC 2 | Comprendre la laïcité à l'école |
+| EMC 3 | Le droit à la vie privée |
+
+### Français (6 chapitres)
+
+| Ch. | Titre |
+|---|---|
+| 1 | Les classes de mots |
+| 2 | Les fonctions dans la phrase |
+| 3 | Conjuguer : présent, imparfait, futur, passé simple |
+| 4 | Conjuguer : temps composés, impératif, conditionnel |
+| 5 | Accords et orthographe |
+| 6 | Lire : récits, poésie, théâtre (les cinq entrées littéraires) |
+
+### Anglais (5 unités, une par axe culturel)
+
+| Unité | Titre | Axe |
+|---|---|---|
+| 1 | Hello! Me, my family and my friends | Personnes et personnages |
+| 2 | My daily life at home and at school | Le quotidien : vivre, jouer, apprendre |
+| 3 | Countries and landscapes | Pays et paysages |
+| 4 | Tales and legends | Imaginaire, contes et légendes |
+| 5 | Arts, likes and feelings | Arts et expression des sentiments |
+
+Chaque chapitre : 3 à 5 leçons (au moins 15 questions écrites à la main par leçon, sauf les tableaux de conjugaison générés) et un « Défi du chapitre ». Le détail des leçons est dans les fichiers de chapitre.

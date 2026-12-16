@@ -84,8 +84,38 @@ async function act() {
     if (c) { tap(c); return use('mastery'); }
     if (inp) { keypadType(inp, ans.replace(/[\s\u202f\u00a0]/g, '').replace('−', '')); tap(d.querySelector('#keypad .kp-ok')); return use('mastery'); }
   }
+  if (Math.random() < 0.15 && (x = $('.show-text, .listen-box .say-btn'))) { tap(x); use('listen-tools'); }
   if ((x = $$('.choice:not([disabled])')).length) { tap(x[rand(x.length)]); return use('choice'); }
   if ((x = $$('.target:not([disabled])')).length) { tap(x[rand(x.length)]); return use('shooter'); }
+  // new engines (Histoire-Géo-EMC, Français, Anglais)
+  if ((x = $$('.fr-mark')).length && !$('.feedback')) { tap(x[rand(x.length)]); return use('frise'); }
+  if ((x = $$('.map-spot')).length && !$('.feedback')) { tap(x[rand(x.length)]); return use('map'); }
+  if ((x = $$('.tg-word:not([disabled])')).length) {
+    for (let i = 0; i < 1 + rand(2); i++) tap(x[rand(x.length)]);
+    const c = $('.tg-check:not([disabled])');
+    if (c) tap(c);
+    return use('tagger');
+  }
+  if ((x = $$('input.txt:not([disabled])')).length) {
+    const words = ['chante', 'finissons', 'été', 'allés', 'mangeait', 'are', 'is', 'et', 'a'];
+    for (const i of x) {
+      i.focus();
+      i.value = words[rand(words.length)];
+      if (Math.random() < 0.4 && (x = $$('.accent-bar .acc')).length) tap(x[rand(x.length)]);
+      i.dispatchEvent(new w.Event('input', { bubbles: true }));
+    }
+    if (Math.random() < 0.3 && $('.say-btn')) tap($('.say-btn'));
+    tap($('.txt-check:not([disabled])'));
+    return use('typed');
+  }
+  if ((x = $$('.bd-pool .bd-tok:not([disabled])')).length) {
+    for (let i = 0; i < 1 + rand(3) && x.length; i++) tap(x.splice(rand(x.length), 1)[0]);
+    if (Math.random() < 0.2 && $('.bd-line .bd-tok')) tap($('.bd-line .bd-tok'));
+    const c = $('.bd-check:not([disabled])');
+    if (c && Math.random() < 0.5) tap(c);
+    return use('builder');
+  }
+  if ((x = $('.bd-check:not([disabled])'))) { tap(x); return use('builder'); }
   if ((x = $$('.posed input.d:not(.carry):not([disabled])')).length) {
     for (const i of x.slice(-3)) keypadType(i, String(rand(10)));
     const fin = $('input.final:not([disabled])');
@@ -184,6 +214,12 @@ await sleep(50);
 }
 if (!$('.node')) { console.error('❌ la page d\'accueil ne s\'affiche pas'); process.exit(1); }
 results.push(`✅ accueil : ${$$('.node').length} nœuds sur le parcours, ${$$('.subject-tabs button').length} matières`);
+{ // vibrations are always on: no on/off toggle in the top bar, no stored setting
+  const ok = !d.getElementById('vib-btn') && !d.querySelector('[aria-label="Vibrations"]') && !('haptics' in w.__rev6.state)
+    && !('haptics' in JSON.parse(w.localStorage.getItem('revisions-scolaires.test.v1') || '{}'));
+  results.push(`${ok ? '✅' : '❌'} vibrations toujours actives : pas de bouton 📳, pas de réglage enregistré`);
+  if (!ok) failed++;
+}
 
 const lessons = w.__rev6.allLessons().map((l) => l.id);
 for (const id of lessons) {

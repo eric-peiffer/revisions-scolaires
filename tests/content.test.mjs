@@ -12,6 +12,8 @@ import { genCalc, genBuild } from '../js/content/6e/maths/ch4.js';
 import { genSym } from '../js/content/6e/maths/ch5.js';
 import { genConv } from '../js/content/6e/maths/ch7.js';
 import { imageOf } from '../js/engines/grid.js';
+import { tokenize } from '../js/engines/tagger.js';
+import { conjugate, genTable, genConjQuestion, VERBS, TENSES } from '../js/content/6e/francais/conjugaison.js';
 
 let failures = 0;
 const fail = (msg) => { failures++; console.error('❌', msg); };
@@ -31,6 +33,7 @@ for (const l of allLessons()) {
       if (!(q.answer >= 0 && q.answer < q.choices.length)) fail(`${l.id}: bad answer index`);
       const texts = q.choices.map((c) => strip(c) || c);
       if (new Set(texts).size !== texts.length) { fail(`${l.id}: duplicate choices in "${strip(q.prompt)}": ${texts.join(' | ')}`); break; }
+      if (q.choices.length < 2) { fail(`${l.id}: fewer than 2 choices in "${strip(q.prompt)}"`); break; }
       // fractions written differently but equal (2/6 and 1/3) would be two right answers
       const fv = texts.map((t) => { const m = t.match(/^(\d+)\s*\/\s*(\d+)$/) || t.match(/^(\d+)$/); return m ? Number(m[1]) / Number(m[2] || 1) : null; });
       if (fv.every((v) => v !== null) && new Set(fv).size !== fv.length) { fail(`${l.id}: equal fractions among choices in "${strip(q.prompt)}": ${texts.join(' | ')}`); break; }
@@ -113,8 +116,11 @@ for (let i = 0; i < 2000; i++) {
 // 8. hand-written banks: every item explained, MCQ valid without duplicates; ≥ 15 items per lesson
 //    in the new physique-chimie / SVT chapters (the boss "Défi" mixes are exempt).
 const LEGACY = new Set(['pc-ch2', 'pc-ch3']);
-function checkBank(id, p) {
+const SORTLIKE = new Set(['sort', 'catch', 'nest', 'shooter', 'quiz', undefined]);
+function checkBank(id, p, engine) {
   let n = 0;
+  const prompts = new Set();
+  for (const q of p.questions || []) { const k = strip(q.prompt) + (q.visual || ""); if (prompts.has(k)) fail(`${id}: question asked twice: "${strip(q.prompt)}"`); prompts.add(k); }
   for (const q of p.questions || []) {
     n++;
     if (!q.prompt || !q.explain) fail(`${id}: question without prompt/explain`);
@@ -127,7 +133,8 @@ function checkBank(id, p) {
       if (!Number.isFinite(q.answer)) fail(`${id}: bad numeric answer in "${strip(q.prompt)}"`);
     } else fail(`${id}: unknown kind ${q.kind}`);
   }
-  for (const it of p.items || []) {
+  if (!SORTLIKE.has(engine)) n += checkTextItems(id, p, engine);
+  else for (const it of p.items || []) {
     n++;
     if (!it.label || !it.explain) fail(`${id}: item without label/explain (${it.label})`);
     if (p.bins && !p.bins.some((b) => b.id === it.bin)) fail(`${id}: unknown bin ${it.bin} for ${it.label}`);
@@ -146,12 +153,65 @@ function checkBank(id, p) {
   }
   for (const sc of p.scenes || []) for (const o of sc.objects) { n++; if (!o.explain) fail(`${id}: hunt object without explain`); }
   if (p.spots) { n += p.spots.length; if (new Set(p.spots.map((x) => x.answer)).size !== p.spots.length) fail(`${id}: duplicate diagram labels`); }
-  for (const part of p.parts || []) n += checkBank(id, part.params);
+  for (const ev of p.events || []) {
+    n++;
+    if (!ev.label || !ev.explain || !Number.isFinite(ev.year)) fail(`${id}: frise event incomplete (${ev.label})`);
+    else if (ev.year < p.from || ev.year > p.to) fail(`${id}: frise event outside the frise (${ev.label}, ${ev.year})`);
+    if (ev.year === 0) fail(`${id}: there is no year 0 (${ev.label})`);
+  }
+  if (p.events && new Set(p.events.map((e) => e.date || e.year)).size < 4) fail(`${id}: frise needs ≥ 4 different dates`);
+  if (p.places) {
+    const [, , W, H] = p.viewBox.split(/\s+/).map(Number);
+    for (const pl of p.places) {
+      n++;
+      if (!pl.name || !pl.explain) fail(`${id}: map place incomplete (${pl.name})`);
+      if (!(pl.x >= 0 && pl.x <= W && pl.y >= 0 && pl.y <= H)) fail(`${id}: map place outside the map (${pl.name})`);
+    }
+    if (new Set(p.places.map((x) => x.name)).size !== p.places.length) fail(`${id}: duplicate map places`);
+    if (p.places.length < 4) fail(`${id}: map needs ≥ 4 places`);
+  }
+  for (const d of p.docs || []) {
+    if (!d.title || !d.text || !d.questions?.length) fail(`${id}: document incomplete (${d.title})`);
+    n += checkBank(id, { questions: d.questions }, 'quiz');
+  }
+  for (const part of p.parts || []) n += checkBank(id, part.params, part.engine);
   return n;
 }
+/** Typed / tapped answers (tagger, dictee, builder, listen). */
+function checkTextItems(id, p, engine) {
+  let n = 0;
+  const seen = new Set();
+  for (const it of p.items || []) {
+    n++;
+    if (!it.explain) fail(`${id}: item without explanation (${JSON.stringify(it).slice(0, 60)})`);
+    const key = it.sentence || it.text || it.answer || it.say;
+    if (seen.has(key + (it.ask || '') + (it.prompt || ''))) fail(`${id}: item twice: ${key}`);
+    seen.add(key + (it.ask || '') + (it.prompt || ''));
+    if (engine === 'tagger') {
+      if (!it.ask || !/\[[^\]]+\]/.test(it.sentence) || (it.sentence.match(/\[/g) || []).length !== (it.sentence.match(/\]/g) || []).length) fail(`${id}: tagger item malformed: ${it.sentence}`);
+      const toks = tokenize(it.sentence);
+      if (!toks.some((k) => k.target)) fail(`${id}: tagger item without target word: ${it.sentence}`);
+      if (toks.filter((k) => k.word).every((k) => k.target)) fail(`${id}: every word is a target: ${it.sentence}`);
+    } else if (engine === 'dictee') {
+      const m = (it.text || '').match(/\[(.+?)\]/g) || [];
+      if (m.length !== 1) fail(`${id}: dictee needs exactly one [gap]: ${it.text}`);
+      const ans = m[0]?.slice(1, -1);
+      if (!it.wrong?.length) fail(`${id}: dictee without wrong forms: ${it.text}`);
+      if ((it.wrong || []).some((w) => w.trim().toLowerCase() === (ans || '').toLowerCase())) fail(`${id}: dictee wrong form equals the answer: ${it.text}`);
+    } else if (engine === 'builder') {
+      if (!it.prompt || !it.answer || it.answer.split(/\s+/).length < 2) fail(`${id}: builder item incomplete: ${it.answer}`);
+      if ((it.extra || []).some((w) => it.answer.split(/\s+/).includes(w))) fail(`${id}: builder decoy already in the answer: ${it.answer}`);
+    } else if (engine === 'listen') {
+      if (!it.say || !Array.isArray(it.choices) || !(it.answer >= 0 && it.answer < it.choices.length)) fail(`${id}: listen item incomplete: ${it.say}`);
+      else if (new Set(it.choices.map(strip)).size !== it.choices.length) fail(`${id}: listen duplicate choices: ${it.say}`);
+    }
+  }
+  return n;
+}
+const NEW_SUBJECTS = ['pc', 'svt', 'hgemc', 'francais', 'anglais'];
 for (const l of allLessons()) {
-  const n = checkBank(l.id, l.params || {});
-  const newSci = ['pc', 'svt'].includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id);
+  const n = checkBank(l.id, l.params || {}, l.engine);
+  const newSci = NEW_SUBJECTS.includes(l.chapter.subjectInfo.id) && !LEGACY.has(l.chapter.id) && !l.params?.generate;
   if (newSci && !l.boss && n < 15) fail(`${l.id}: only ${n} hand-written items (≥ 15 expected)`);
   if (!l.topic) fail(`${l.id}: lesson without topic`);
 }
@@ -213,6 +273,46 @@ for (const c of allChapters()) {
     if (!(angle > 0 && angle < 180)) fail(`genBuild ${angle}`);
   }
 }
+// 11. French conjugation: reference forms, and every generated table / question is consistent
+{
+  const REF = [
+    ['chanter', 'present', 2, 'chante'], ['manger', 'present', 3, 'mangeons'], ['commencer', 'present', 3, 'commençons'], ['appeler', 'present', 0, 'appelle'],
+    ['appeler', 'present', 3, 'appelons'], ['acheter', 'present', 5, 'achètent'], ['finir', 'present', 5, 'finissent'], ['être', 'present', 4, 'êtes'],
+    ['avoir', 'present', 5, 'ont'], ['aller', 'present', 0, 'vais'], ['faire', 'present', 4, 'faites'], ['dire', 'present', 4, 'dites'], ['venir', 'present', 5, 'viennent'],
+    ['pouvoir', 'present', 0, 'peux'], ['voir', 'present', 3, 'voyons'], ['vouloir', 'present', 5, 'veulent'], ['prendre', 'present', 5, 'prennent'],
+    ['manger', 'imparfait', 0, 'mangeais'], ['manger', 'imparfait', 3, 'mangions'], ['commencer', 'imparfait', 2, 'commençait'], ['finir', 'imparfait', 2, 'finissait'],
+    ['être', 'imparfait', 3, 'étions'], ['faire', 'imparfait', 0, 'faisais'], ['voir', 'imparfait', 4, 'voyiez'], ['prendre', 'imparfait', 5, 'prenaient'],
+    ['chanter', 'futur', 0, 'chanterai'], ['appeler', 'futur', 2, 'appellera'], ['acheter', 'futur', 3, 'achèterons'], ['finir', 'futur', 5, 'finiront'], ['être', 'futur', 2, 'sera'],
+    ['avoir', 'futur', 0, 'aurai'], ['aller', 'futur', 3, 'irons'], ['faire', 'futur', 1, 'feras'], ['venir', 'futur', 2, 'viendra'], ['pouvoir', 'futur', 2, 'pourra'],
+    ['voir', 'futur', 0, 'verrai'], ['vouloir', 'futur', 5, 'voudront'], ['prendre', 'futur', 4, 'prendrez'], ['dire', 'futur', 3, 'dirons'],
+    ['chanter', 'passe-simple', 2, 'chanta'], ['chanter', 'passe-simple', 5, 'chantèrent'], ['manger', 'passe-simple', 2, 'mangea'], ['commencer', 'passe-simple', 2, 'commença'],
+    ['finir', 'passe-simple', 2, 'finit'], ['finir', 'passe-simple', 5, 'finirent'], ['être', 'passe-simple', 2, 'fut'], ['avoir', 'passe-simple', 5, 'eurent'], ['aller', 'passe-simple', 2, 'alla'],
+    ['faire', 'passe-simple', 5, 'firent'], ['dire', 'passe-simple', 2, 'dit'], ['venir', 'passe-simple', 2, 'vint'], ['venir', 'passe-simple', 5, 'vinrent'], ['pouvoir', 'passe-simple', 2, 'put'],
+    ['voir', 'passe-simple', 5, 'virent'], ['vouloir', 'passe-simple', 2, 'voulut'], ['prendre', 'passe-simple', 2, 'prit'],
+    ['chanter', 'passe-compose', 0, 'ai chanté'], ['aller', 'passe-compose', 2, 'est allé'], ['aller', 'passe-compose', 5, 'sont allés'], ['venir', 'passe-compose', 3, 'sommes venus'],
+    ['tomber', 'passe-compose', 1, 'es tombé'], ['finir', 'passe-compose', 4, 'avez fini'], ['prendre', 'passe-compose', 2, 'a pris'], ['être', 'passe-compose', 0, 'ai été'], ['avoir', 'passe-compose', 5, 'ont eu'],
+    ['faire', 'plus-que-parfait', 0, 'avais fait'], ['arriver', 'plus-que-parfait', 5, 'étaient arrivés'], ['voir', 'plus-que-parfait', 3, 'avions vu'],
+    ['chanter', 'imperatif', 1, 'chante'], ['finir', 'imperatif', 3, 'finissons'], ['être', 'imperatif', 1, 'sois'], ['avoir', 'imperatif', 4, 'ayez'], ['aller', 'imperatif', 1, 'va'],
+    ['faire', 'imperatif', 4, 'faites'], ['dire', 'imperatif', 4, 'dites'], ['venir', 'imperatif', 1, 'viens'], ['prendre', 'imperatif', 3, 'prenons'], ['manger', 'imperatif', 3, 'mangeons'],
+    ['chanter', 'conditionnel', 0, 'chanterais'], ['être', 'conditionnel', 2, 'serait'], ['avoir', 'conditionnel', 3, 'aurions'], ['aller', 'conditionnel', 5, 'iraient'], ['faire', 'conditionnel', 4, 'feriez'],
+    ['venir', 'conditionnel', 0, 'viendrais'], ['pouvoir', 'conditionnel', 2, 'pourrait'], ['vouloir', 'conditionnel', 0, 'voudrais'], ['voir', 'conditionnel', 5, 'verraient'], ['finir', 'conditionnel', 1, 'finirais'],
+  ];
+  for (const [v, t, p, f] of REF) if (conjugate(v, t, p) !== f) fail(`conjugate(${v}, ${t}, ${p}) = ${conjugate(v, t, p)}, expected ${f}`);
+  if (conjugate('pouvoir', 'imperatif', 1) !== null || conjugate('chanter', 'imperatif', 0) !== null) fail('impératif: only tu/nous/vous, none for pouvoir');
+  for (let i = 0; i < 3000; i++) {
+    const tenses = [Object.keys(TENSES)[i % 8]];
+    const t = genTable({ tenses });
+    if (!t.rows.length || t.rows.some((r) => !r.answer || r.wrong.includes(r.answer) || (r.alts || []).includes(r.answer) || r.wrong.length < 2)) fail(`genTable ${t.title}: ${JSON.stringify(t.rows)}`);
+    const q = genConjQuestion({ tenses });
+    if (new Set(q.choices).size !== q.choices.length || q.choices.length < 3) fail(`genConjQuestion choices ${q.prompt}: ${q.choices}`);
+  }
+  for (let i = 0; i < 500; i++) {
+    const t = genTable({ tenses: ['passe-simple'], persons: [2, 5] });
+    if (t.rows.some((r) => !['il', 'ils'].includes(r.label))) fail(`genTable persons option: ${t.rows.map((r) => r.label)}`);
+  }
+  if (VERBS.all.length < 30) fail('conjugation: verb list too short');
+}
+
 // 10. timed engines (shooter, catch) only take MCQ questions
 {
   const timed = [];

@@ -1,7 +1,7 @@
 # Révisions scolaires 🐺
 
 Application de révision ludique, du CP à la Terminale, avec Loupio, le louveteau qui explique chaque correction.
-Au premier lancement, l'élève choisit sa classe (modifiable ensuite depuis l'accueil, bouton « 🎒 Changer de classe »). Contenu disponible aujourd'hui : **6e**, programme complet de mathématiques, physique-chimie et SVT ; les autres classes sont affichées « bientôt ».
+Au premier lancement, l'élève choisit sa classe (modifiable ensuite depuis l'accueil, bouton « 🎒 Changer de classe »). Contenu disponible aujourd'hui : **6e**, mathématiques, physique-chimie, SVT, histoire-géographie-EMC, français et anglais ; les autres classes sont affichées « bientôt ».
 100 % statique (HTML, CSS, JavaScript), **sans Internet** : rien n'est chargé depuis l'extérieur. La progression est enregistrée dans le navigateur (localStorage).
 
 **En ligne :** https://eric-peiffer.github.io/revisions-scolaires/ (profil de test : https://eric-peiffer.github.io/revisions-scolaires/?test=1)
@@ -30,10 +30,13 @@ Programme officiel de 6e en vigueur en 2026-2027 (sources et plan détaillé : [
 - **Mathématiques (9 chapitres)** : nombres entiers et décimaux (droite graduée interactive) ; fractions ; droites, cercle et médiatrice ; angles (rapporteur à double graduation : lire et construire) ; triangles, quadrilatères et symétrie axiale (quadrillage à colorier) ; calculs posés et priorités (ch. 6) ; longueurs, périmètres, aires, volumes, durées ; proportionnalité et pourcentages ; données, probabilités et programmation par blocs (robot). Questions générées au hasard.
 - **Physique-chimie (6 chapitres)** : états de la matière, masse et volume ; mélanges et séparations (ch. 2) ; sécurité et liquides non miscibles (ch. 3) ; mouvements et vitesse ; énergie ; signaux, lumière, ombres et circuit électrique.
 - **SVT (5 chapitres)** : le vivant et sa classification en groupes emboîtés ; se nourrir ; nutrition des végétaux et chaînes alimentaires ; développement et reproduction ; la planète Terre et l'environnement.
+- **Histoire-Géo-EMC (10 chapitres)** : Hist. 1-3 (débuts de l'humanité, Néolithique, premières écritures ; cités grecques, Rome, monothéisme juif ; Empire romain, chrétiens, Chine des Han) ; Géo. 1-4 (métropoles, espaces de faible densité, littoraux, monde habité) ; EMC 1-3 (représenter les autres, laïcité à l'école, vie privée). Frises, cartes schématiques, documents.
+- **Français (6 chapitres)** : classes de mots ; fonctions ; conjugaison (deux chapitres, tableaux générés) ; accords et homophones ; lecture des cinq entrées littéraires de 6e.
+- **Anglais (5 unités, une par axe culturel)** : écoute avec la voix anglaise de l'appareil (texte affiché sinon), phrases à construire, mots à taper ; consignes en français.
 
 Chaque chapitre se termine par un **Défi du chapitre**, et chaque réponse est expliquée par Loupio.
 
-Autour : parcours de leçons (une question ratée revient en fin de leçon jusqu'à être réussie ; les cœurs ne comptent que dans le « Défi du chapitre »), XP et niveaux, étoiles, série de jours 🔥, combos, badges, sons (coupables 🔊), vibrations sur les téléphones compatibles (coupables 📳), confettis, **contrôle blanc noté sur 20** avec points à revoir, et **Révisions 🔁** qui reprend les questions ratées.
+Autour : parcours de leçons (une question ratée revient en fin de leçon jusqu'à être réussie ; les cœurs ne comptent que dans le « Défi du chapitre »), XP et niveaux, étoiles, série de jours 🔥, combos, badges, sons (coupables 🔊), vibrations sur les téléphones compatibles (toujours actives, sans réglage), confettis, **contrôle blanc noté sur 20** avec points à revoir, et **Révisions 🔁** qui reprend les questions ratées.
 
 Tout se joue au doigt : glisser-déposer tactile, gros boutons, pavé numérique intégré (avec la virgule), portrait et paysage.
 

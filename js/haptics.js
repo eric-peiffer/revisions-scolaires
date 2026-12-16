@@ -4,7 +4,7 @@
 //     (<input type="checkbox" switch>) through its <label> plays the system haptic; we click a
 //     hidden label. Only one tick per user gesture is reliable there, so patterns are reduced.
 // Haptics only fire during a user gesture (navigator.userActivation.isActive): browsers ignore or
-// warn about vibrations without one. No imports: core.js decides whether haptics are enabled.
+// warn about vibrations without one. No imports, no setting: haptics are always on (core.js calls haptic() with every sound).
 
 /** kind -> Vibration API pattern (ms) and number of iOS ticks. */
 const PATTERNS = {
@@ -38,7 +38,7 @@ function iosLabel() {
   return iosSwitch;
 }
 
-/** True when this device can give some haptic feedback (to show the on/off toggle). */
+/** True when this device can give some haptic feedback (informational: haptics are always on, no setting). */
 export function hapticsSupported() {
   if (canVibrate()) return true;
   try { const p = document.createElement('input'); p.setAttribute('switch', ''); return p.switch === true; } catch { return false; }

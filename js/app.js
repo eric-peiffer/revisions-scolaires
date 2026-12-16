@@ -1,5 +1,4 @@
 // App shell: lesson path (home), lesson launch, mock test, review queue, badges.
-import { hapticsSupported } from './haptics.js';
 import { state, save, sfx, el, mascotSVG, confetti, shuffle, resetProgress, dayKey, MASCOT_NAME, TEST_MODE } from './core.js';
 import { refreshTopbar, registerChapters, BADGES, checkBadges, addXP, removeFromReview, addToReview, liveStreak, levelInfo } from './progress.js';
 import { runLesson, renderQ, showFeedback } from './runner.js';
@@ -345,11 +344,6 @@ if (problems.length) console.error('Problèmes dans le contenu :', problems);
 registerChapters(allChapters().map((c) => c.lessons.map((l) => l.id)));
 document.getElementById('home-btn').onclick = () => { sfx.click(); go('#/'); };
 document.getElementById('mute-btn').onclick = () => { state.muted = !state.muted; save(); refreshTopbar(); sfx.click(); };
-{
-  const vib = document.getElementById('vib-btn');
-  vib.hidden = !hapticsSupported(); // no vibration hardware/API: no useless button
-  vib.onclick = () => { state.haptics = !state.haptics; save(); refreshTopbar(); sfx.click(); };
-}
 initKeypad();
 if (TEST_MODE) {
   document.body.classList.add('test-mode');

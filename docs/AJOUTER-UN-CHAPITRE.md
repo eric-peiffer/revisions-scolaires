@@ -84,6 +84,8 @@ Un onglet apparaît sur l'accueil de cette classe.
 - Les nombres décimaux s'écrivent avec un point dans le code (`12.5`) ; l'élève tape une virgule (`12,5`) sur le pavé numérique.
 - **Toujours** une explication `explain` : c'est ce que dit Loupio, la mascotte, après une erreur (il reste affiché jusqu'au bouton « Continuer »).
 - `visual` (facultatif) : un dessin SVG affiché au-dessus de la question.
+- Mise en scène d'une situation (EMC) : `prompt: '<div class="scenario">🧒 Léa…</div>Que doit-elle faire ?'`.
+- Bouton « écouter » dans n'importe quelle question : `sayButton('a red apple', 'en-GB')` (`js/speech.js`).
 
 ## Les mini-jeux disponibles
 
@@ -106,6 +108,14 @@ Un onglet apparaît sur l'accueil de cette classe.
 | `numberline` | placer un nombre sur une droite graduée | `generate: () => ({prompt, ticks, labels, target, answerText, wrongTexts, explain})` |
 | `protractor` | construire un angle au rapporteur | `generate: () => ({angle, base: 'right'\|'left'})` |
 | `grid` | symétrie axiale sur quadrillage | `generate: () => ({cols, rows, axis: {type: 'v'\|'h'\|'d', at}, given})` |
+| `frise` | placer un événement sur une frise chronologique (années négatives = av. J.-C.) | `from`, `to`, `step`, `events: [{label, year, date?, explain}]`, `count` |
+| `map` | retrouver un lieu sur une carte SVG schématique | `title`, `svg`, `viewBox`, `places: [{name, x, y, explain}]`, `count` |
+| `doc` | analyser un court document (texte, chiffres…) par des QCM | `docs: [{title, source, text, questions}]`, `count` |
+| `tagger` | toucher le ou les mots demandés dans une phrase (nature, fonction) | `items: [{sentence: 'Le [chat] dort.', ask, explain, wrong?}]`, `count` |
+| `conjug` | taper un tableau de conjugaison (barre de lettres accentuées) | `generate: () => genTable({tenses, verbs})` (voir `js/content/6e/francais/conjugaison.js`), `count` |
+| `dictee` | taper le mot manquant d'une phrase (lue à voix haute si possible) | `items: [{text: 'Ils [jouaient].', hint?, wrong, explain}]`, `lang`, `accents`, `count` |
+| `builder` | construire une phrase en touchant les mots dans l'ordre | `items: [{prompt, answer, alts?, extra?, explain}]`, `lang`, `count` |
+| `listen` | compréhension orale (synthèse vocale ; texte affiché si l'appareil n'a pas de voix) | `items: [{say, choices, answer, explain}]`, `lang: 'en-GB'`, `count` |
 | `mix` | enchaîner plusieurs jeux (défi) | `parts: [{engine, params}]` |
 
 Le format exact de chaque jeu est décrit en commentaire en haut de `js/engines/<jeu>.js`, et les chapitres existants (`js/content/6e/maths/ch6.js`, `js/content/6e/physique-chimie/ch2.js`, `ch3.js`) servent d'exemples complets.

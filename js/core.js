@@ -21,15 +21,19 @@ const DEFAULT_STATE = {
   plays: {},          // levelId -> number of rounds played
   badges: [],         // badge ids
   muted: false,
-  haptics: true,      // vibrations on correct/wrong answers and button presses (where supported)
   review: [],         // generic review items (see runner.js renderQ)
   streak: { count: 0, last: null }, // daily streak
   stats: { answered: 0, correct: 0, bestCombo: 0, exams: [], reviewDone: 0 },
 };
 
-/** Saved progress of any former version + defaults for fields added since (e.g. haptics). */
+/**
+ * Saved progress of any former version + defaults for fields added since. Settings that no longer
+ * exist are dropped: `haptics` (vibrations used to have an on/off toggle; they are now always on).
+ */
+const DROPPED_KEYS = ['haptics'];
 export function normalizeState(s) {
-  s = s && typeof s === 'object' ? s : {};
+  s = s && typeof s === 'object' ? { ...s } : {};
+  DROPPED_KEYS.forEach((k) => delete s[k]);
   return { ...structuredClone(DEFAULT_STATE), ...s, stats: { ...DEFAULT_STATE.stats, ...(s.stats || {}) } };
 }
 
@@ -124,8 +128,9 @@ function tone(freq, start, dur, type = 'sine', vol = 0.18) {
   o.stop(c.currentTime + start + dur + 0.05);
 }
 
-// every sound that answers a child's action also gives its haptic (own on/off setting, see haptics.js)
-const buzz = (kind) => { if (state.haptics) haptic(kind); };
+// every sound that answers a child's action also gives its haptic: always on, even when the sound
+// is muted (no setting; haptics.js does nothing on devices without support)
+const buzz = (kind) => haptic(kind);
 export const sfx = {
   click() { buzz('tap'); if (!state.muted) tone(660, 0, 0.06, 'triangle', 0.08); },
   good(combo = 0) {

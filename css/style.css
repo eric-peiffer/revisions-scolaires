@@ -383,9 +383,9 @@ html { touch-action: manipulation; }
 .qa-ico { font-size: 1.8rem; }
 .qa-badge { position: absolute; top: -8px; right: -4px; background: #e17055; color: #fff; border-radius: 999px; padding: 0 .45rem; font-size: .8rem; min-width: 1.5rem; }
 
-.subject-tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.subject-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; margin-bottom: 1rem; }
 .subject-tabs button {
-  flex: 1; border: none; border-radius: 16px; min-height: 52px; font-weight: bold; background: rgba(255,255,255,.7); color: var(--ink);
+  padding: .3rem .5rem; line-height: 1.15; border: none; border-radius: 16px; min-height: 52px; font-weight: bold; background: rgba(255,255,255,.7); color: var(--ink);
   box-shadow: 0 4px 0 rgba(0,0,0,.12);
 }
 .subject-tabs button.on { background: var(--c); color: #fff; box-shadow: 0 4px 0 var(--cd); }
@@ -858,7 +858,7 @@ body.card-open #app { padding-bottom: 340px; }
 
 /* haptics: hidden native switch clicked to get the iOS system haptic (see js/haptics.js) */
 .haptic-switch { position: fixed; left: -200px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-/* narrow phones: room for the sound AND vibration toggles in the top bar */
+/* narrow phones: room for the sound toggle and the counters in the top bar */
 @media (max-width: 420px) {
   #topbar { gap: .35rem; padding-left: calc(.5rem + env(safe-area-inset-left)); padding-right: calc(.5rem + env(safe-area-inset-right)); }
   #topbar .icon-btn { width: 40px; height: 44px; font-size: 1.15rem; }
@@ -868,3 +868,62 @@ body.card-open #app { padding-bottom: 340px; }
 /* regular lessons: missed questions waiting for the mastery loop (replaces hearts outside défis) */
 .retry-pill { white-space: nowrap; font-weight: bold; background: #fff; border-radius: 999px; padding: .15rem .55rem; box-shadow: 0 2px 0 rgba(0,0,0,.12); font-size: .95rem; }
 .mastery-banner { background: #fff3cd; color: #7a5a00; border-radius: 14px; padding: .6rem .8rem; margin-bottom: .6rem; font-weight: bold; text-align: center; }
+
+/* ---------- frise, map, document (Histoire-Géo-EMC) ---------- */
+.fr-event { font-size: 1.15rem; font-weight: bold; background: #f3f0ff; border-radius: 14px; padding: .6rem .8rem; margin-bottom: .4rem; }
+.visual svg.frise { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 14px; touch-action: manipulation; }
+.frise .fr-mark { cursor: pointer; }
+.frise .fr-mark .dot { fill: #6c5ce7; stroke: #fff; stroke-width: 3; }
+.frise .fr-mark.right .dot { fill: var(--ok); }
+.frise .fr-mark.wrong .dot { fill: var(--bad); }
+.frise .lt, .map .star { fill: #fff; font-weight: bold; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.visual svg.map { width: 100%; max-width: 640px; height: auto; border-radius: 14px; touch-action: manipulation; }
+.map .map-spot { cursor: pointer; }
+.map .map-spot .dot { fill: #fdcb6e; stroke: #2d3436; stroke-width: 2.5; }
+.map .map-spot.found .dot { fill: #b2bec3; }
+.map .map-spot.active .dot { fill: #e17055; }
+.map .map-spot.right .dot { fill: var(--ok); }
+.map .map-spot.wrong .dot { fill: var(--bad); }
+.map .map-name { font-size: 15px; font-weight: bold; text-anchor: middle; fill: #2d3436; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+.doc { background: #fffaf0; border: 2px solid #e1c699; border-radius: 14px; padding: .7rem .9rem; margin-bottom: .7rem; font-weight: normal; font-size: 1rem; text-align: left; }
+.doc-title { font-weight: bold; margin-bottom: .3rem; }
+.doc-text { line-height: 1.45; }
+.doc-source { font-size: .8rem; color: var(--muted); margin-top: .4rem; font-style: italic; }
+.doc-q { margin-top: .4rem; }
+.scenario { background: #eef7ff; border-left: 6px solid #0984e3; border-radius: 12px; padding: .6rem .8rem; margin-bottom: .6rem; font-weight: normal; font-size: 1.05rem; }
+
+/* ---------- grammar, conjugation, dictation (Français) ---------- */
+.tg-sentence { font-size: 1.35rem; line-height: 2.4; text-align: center; }
+.tg-word { border: 2px solid #dfe6e9; background: #fff; border-radius: 10px; padding: .15rem .45rem; font-size: 1.25rem; min-height: 44px; box-shadow: 0 3px 0 #dfe6e9; color: var(--ink); }
+.tg-word.on { background: #ffeaa7; border-color: #e17055; }
+.tg-word.right { background: var(--ok-l); border-color: var(--ok); }
+.tg-word.wrong { background: var(--bad-l); border-color: var(--bad); }
+.tg-word.missed { border-color: var(--ok); border-style: dashed; }
+.tg-punct { font-size: 1.3rem; }
+.conj-table { display: grid; gap: .5rem; max-width: 460px; margin: 0 auto; }
+.conj-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .5rem; }
+.conj-label { font-weight: bold; text-align: right; }
+.conj-fix { grid-column: 2; color: var(--ok); font-weight: bold; min-height: 0; }
+.conj-fix:empty { display: none; }
+input.txt { font-size: 1.2rem; padding: .5rem .7rem; border: 3px solid #dfe6e9; border-radius: 12px; min-height: 48px; width: 100%; font-family: inherit; color: var(--ink); background: #fff; }
+input.txt:focus { outline: none; border-color: var(--primary); }
+input.txt.right { border-color: var(--ok); background: var(--ok-l); }
+input.txt.wrong { border-color: var(--bad); background: var(--bad-l); }
+input.txt.gap { width: 9.5em; display: inline-block; margin: 0 .2rem; }
+.dictee-line { font-size: 1.3rem; line-height: 2.2; text-align: center; }
+.accent-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-top: .7rem; }
+.accent-bar .acc { min-width: 44px; min-height: 44px; border: none; border-radius: 10px; background: #dfe6e9; font-size: 1.2rem; font-weight: bold; box-shadow: 0 3px 0 #b2bec3; color: var(--ink); }
+.accent-bar .acc:active { transform: translateY(2px); box-shadow: none; }
+
+/* ---------- sentence builder, listening (Anglais) ---------- */
+.bd-line { min-height: 64px; border: 3px dashed #b2bec3; border-radius: 14px; padding: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: center; margin-bottom: .8rem; }
+.bd-line.right { border-color: var(--ok); background: var(--ok-l); border-style: solid; }
+.bd-line.wrong { border-color: var(--bad); background: var(--bad-l); border-style: solid; }
+.bd-pool { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; min-height: 50px; }
+.bd-tok { border: 2px solid #dfe6e9; background: #fff; border-radius: 12px; padding: .35rem .7rem; font-size: 1.2rem; min-height: 46px; box-shadow: 0 3px 0 #dfe6e9; color: var(--ink); }
+.bd-line .bd-tok { background: #f3f0ff; border-color: var(--primary); }
+.listen-box { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; margin-top: .7rem; }
+.listen-box .said { font-size: 1.4rem; background: #f3f0ff; border-radius: 12px; padding: .3rem .8rem; }
+.listen-box .no-voice { width: 100%; text-align: center; font-size: .85rem; font-weight: normal; }
+.say-btn { background: #0984e3; box-shadow: 0 5px 0 #0761a8; }
+.emoji-big { font-size: 3rem; display: block; text-align: center; line-height: 1.2; }
