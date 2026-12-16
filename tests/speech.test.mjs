@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { statSync } from 'node:fs';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import emmaClips from '../js/audio/emma/clips.js';
 
 const listeners = {};
 globalThis.document = {
@@ -7,11 +11,41 @@ globalThis.document = {
   createElement() { return { setAttribute() {} }; },
 };
 
-const { hasVoice, speak, voiceFor, voiceHint, voiceStatus, waitForVoices } = await import('../js/speech.js');
+const { hasVoice, speak, speechStatus, stopSpeech, voiceFor, voiceHint, voiceStatus, waitForVoices } = await import('../js/speech.js');
 const { default: listen } = await import('../js/engines/listen.js');
 const french = { lang: 'fr-FR', name: 'French' };
 const american = { lang: 'en-US', name: 'American' };
 const british = { lang: 'en_GB', name: 'British' };
+
+test('Emma covers every scripted sixth-grade English phrase', () => {
+  const collector = fileURLToPath(new URL('../scripts/english-audio-texts.mjs', import.meta.url));
+  assert.deepEqual([...emmaClips.keys()], JSON.parse(execFileSync(process.execPath, [collector], { encoding: 'utf8' })));
+  for (const file of emmaClips.values()) {
+    assert.match(file, /^[a-f0-9]{24}\.mp3$/);
+    assert.ok(statSync(new URL(`../js/audio/emma/${file}`, import.meta.url)).size > 0);
+  }
+});
+
+test('a known British English phrase plays Emma without an installed voice', async () => {
+  const clips = [];
+  let failed = false;
+  globalThis.window = {
+    Audio: class {
+      play() { clips.push(this); return Promise.reject(new Error('Missing recording')); }
+      pause() { this.paused = true; }
+    },
+  };
+  assert.equal(speechStatus('Good morning!', 'en-GB'), 'available');
+  assert.equal(speechStatus('Good morning!', 'en-US'), 'unsupported');
+  assert.equal(speak('Good morning!', { lang: 'en-GB', onError: () => { failed = true; } }), true);
+  assert.equal(clips[0].src, `js/audio/emma/${emmaClips.get('Good morning!')}`);
+  assert.equal(clips[0].crossOrigin, 'anonymous');
+  await Promise.resolve();
+  assert.equal(failed, true);
+  assert.equal(speak('Good morning!'), true);
+  stopSpeech();
+  assert.equal(clips[1].paused, true);
+});
 
 function installSynth(voices) {
   const calls = [];
@@ -77,6 +111,7 @@ test('a late voice can play on the next tap, never when voiceschanged fires', as
   const calls = installSynth(voices);
   const button = {
     dataset: { say: 'Hello', lang: 'en-GB' },
+    isConnected: true,
     nextElementSibling: null,
     after(message) {
       this.nextElementSibling = message;

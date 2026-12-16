@@ -6,7 +6,7 @@
 import { el, sfx, sample } from '../core.js';
 import { mcq } from './util.js';
 import { accentBar, sameAnswer, txtInput } from '../textinput.js';
-import { sayButton, voiceStatus } from '../speech.js';
+import { sayButton, speechStatus } from '../speech.js';
 
 const parse = (text) => {
   const m = text.match(/^(.*?)\[(.+?)\](.*)$/);
@@ -27,7 +27,7 @@ export default {
     for (const it of sample(params.items, Math.min(params.count || 6, params.items.length))) {
       api.check();
       const { before, answer, after, full } = parse(it.text);
-      const status = voiceStatus(lang);
+      const status = speechStatus(full, lang);
       const voice = status === 'available';
       const young = Boolean(api.profile?.readAloud);
       stage.innerHTML = '';

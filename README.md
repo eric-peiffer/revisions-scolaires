@@ -48,7 +48,7 @@ En **6e**, le [programme officiel 2026–2027](docs/programme-6e.md) se décline
 - **SVT (5 chapitres)** : le vivant et sa classification en groupes emboîtés ; se nourrir ; nutrition des végétaux et chaînes alimentaires ; développement et reproduction ; la planète Terre et l'environnement.
 - **Histoire-Géo-EMC (10 chapitres)** : Hist. 1-3 (débuts de l'humanité, Néolithique, premières écritures ; cités grecques, Rome, monothéisme juif ; Empire romain, chrétiens, Chine des Han) ; Géo. 1-4 (métropoles, espaces de faible densité, littoraux, monde habité) ; EMC 1-3 (représenter les autres, laïcité à l'école, vie privée). Frises, cartes schématiques, documents.
 - **Français (6 chapitres)** : classes de mots ; fonctions ; conjugaison (deux chapitres, tableaux générés) ; accords et homophones ; lecture des cinq entrées littéraires de 6e.
-- **Anglais (5 unités, une par axe culturel)** : écoute avec la voix anglaise de l'appareil (texte affiché sinon), phrases à construire, mots à taper ; consignes en français.
+- **Anglais (5 unités, une par axe culturel)** : écoute, dictées et corrections avec la voix britannique Emma, disponible hors ligne ; phrases à construire, mots à taper et consignes en français.
 - **Éducation musicale** : décrire des sons, écouter des extraits de synthèse hors ligne avec repères accessibles, réviser les notions du chant et lire des fiches d'œuvres.
 - **Arts plastiques** : représentation, fabrication, matériaux, espace et œuvres ; repères d'histoire des arts dans les deux disciplines artistiques.
 

@@ -1,12 +1,17 @@
 // Text-to-speech with window.speechSynthesis (English listening, French dictations).
 // Any element with data-say="text" [data-lang="en-GB"] can speak on tap.
 import { icon } from './icons.js';
+import emmaClips from './audio/emma/clips.js';
 
 const synth = () => (typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null);
 export const canSpeak = () => Boolean(synth());
 let waiting;
+let playingClip;
 export function stopSpeech() {
   waiting = null;
+  const clip = playingClip;
+  playingClip = null;
+  clip?.pause();
   synth()?.cancel();
 }
 
@@ -46,6 +51,16 @@ export function waitForVoices(timeout = 1200) {
 const normalize = (lang) => lang.replaceAll('_', '-').toLowerCase();
 const language = (lang) => normalize(lang).split('-')[0];
 const matchesLanguage = (tag, prefix) => tag === prefix || tag.startsWith(`${prefix}-`);
+
+export function hasRecording(text, lang = 'en-GB') {
+  const tag = normalize(lang);
+  return typeof globalThis.window?.Audio === 'function'
+    && (tag === 'en' || matchesLanguage(tag, 'en-gb')) && emmaClips.has(text);
+}
+
+export function speechStatus(text, lang = 'en-GB') {
+  return hasRecording(text, lang) ? 'available' : voiceStatus(lang);
+}
 
 function voiceQuality(voice) {
   const name = voice.name || '';
@@ -107,6 +122,21 @@ export function voiceHint(lang, status = voiceStatus(lang)) {
 /** Read `text` aloud (cancels what was being read). Returns false when it cannot. */
 export function speak(text, options = 'en-GB', rate = 0.9) {
   const lang = typeof options === 'string' ? options : options.lang ?? 'en-GB';
+  if (hasRecording(text, lang)) {
+    try {
+      stopSpeech();
+      const clip = new window.Audio();
+      clip.crossOrigin = 'anonymous';
+      clip.src = `js/audio/emma/${emmaClips.get(text)}`;
+      playingClip = clip;
+      clip.play().catch(() => {
+        if (playingClip !== clip) return;
+        playingClip = null;
+        options.onError?.();
+      });
+      return true;
+    } catch { return false; }
+  }
   const s = synth();
   if (!s) return false;
   const voice = voiceFor(lang);
@@ -155,20 +185,27 @@ if (typeof document !== 'undefined') {
     const message = b.nextElementSibling;
     const existing = message?.classList.contains('speech-status');
     const box = b.closest?.('.listen-box');
-    if (speak(b.dataset.say, lang)) {
+    const text = b.dataset.say;
+    const recorded = hasRecording(text, lang);
+    const showError = () => {
+      if (!b.isConnected) return;
+      revealSpeechText(box?.querySelector('.show-text[data-text]'));
+      box?.querySelector('.no-voice')?.remove();
+      let hint = b.nextElementSibling;
+      if (!hint?.classList.contains('speech-status')) {
+        hint = document.createElement('span');
+        hint.className = 'muted speech-status';
+        hint.setAttribute('role', 'status');
+        b.after(hint);
+      }
+      hint.textContent = recorded ? 'Le fichier audio d’Emma ne peut pas être lu. Réessaie en touchant le bouton.' : voiceHint(lang);
+      if (!recorded) waiting = { hint, lang };
+    };
+    if (speak(text, { lang, rate: 0.9, onError: showError })) {
       if (existing) message.remove();
       box?.querySelector('.no-voice')?.remove();
       return;
     }
-    revealSpeechText(box?.querySelector('.show-text[data-text]'));
-    box?.querySelector('.no-voice')?.remove();
-    const hint = existing ? message : document.createElement('span');
-    if (!existing) {
-      hint.className = 'muted speech-status';
-      hint.setAttribute('role', 'status');
-      b.after(hint);
-    }
-    hint.textContent = voiceHint(lang);
-    waiting = { hint, lang };
+    showError();
   });
 }

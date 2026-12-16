@@ -14,11 +14,12 @@ export function renderVoiceTest() {
     <h1>Test des voix</h1>
     <p class="muted">Mode : ${standalone ? 'application installée' : 'navigateur'}.</p>
     <p><a href="#/haptique">Tester les vibrations</a></p>
-    <p>Touche les boutons pour comparer les langues et les accents. Les exercices d’anglais privilégient l’anglais britannique.</p>
+    <p>Emma est la voix britannique enregistrée des exercices de 6e. Les autres boutons utilisent les voix de ton appareil.</p>
     ${examples.map(({ lang, label, text }) => `<div class="listen-box">
       ${sayButton(text, lang, label)}
       <p class="muted" data-voice="${lang}"></p>
     </div>`).join('')}
+    <div class="listen-box">${sayButton('Good morning!', 'en-GB', 'Écouter Emma (6e)')}</div>
     <h2>Voix détectées</h2>
     <p class="muted voice-count" role="status"></p>
     <ul class="voice-list"></ul>

@@ -41,6 +41,11 @@ if (process.env.HAPTICS_IOS) {
   Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 });
 }
 const playback = [];
+const recordedPlayback = [];
+w.Audio = class {
+  play() { recordedPlayback.push(this.src); return Promise.resolve(); }
+  pause() {}
+};
 const speech = new w.EventTarget();
 let voices = [];
 speech.getVoices = () => voices;
@@ -272,19 +277,23 @@ await sleep(50);
   await routed;
   const english = $('.voice-test button[data-lang="en-GB"]');
   const french = $('.voice-test button[data-lang="fr-FR"]');
+  const emma = $('.voice-test button[data-say="Good morning!"]');
   const fr = { name: 'Thomas', lang: 'fr-FR', localService: true };
   const en = { name: 'Daniel (Premium)', lang: 'en-GB', localService: true };
   if (english) tap(english);
   const silent = playback.length === 0;
+  if (emma) tap(emma);
+  const recorded = playback.length === 0 && recordedPlayback.length === 1
+    && /^js\/audio\/emma\/[a-f0-9]+\.mp3$/.test(recordedPlayback[0]);
   voices.push(fr, en);
   w.speechSynthesis.dispatchEvent(new w.Event('voiceschanged'));
   await sleep(30);
   const loaded = playback.length === 0 && $$('.voice-list li').length === 2;
   if (english) tap(english);
   if (french) tap(french);
-  const ok = silent && loaded && playback.length === 2
+  const ok = silent && recorded && loaded && playback.length === 2
     && playback[0].voice === en && playback[0].lang === 'en-GB' && playback[1].voice === fr;
-  results.push(`${ok ? '✅' : '❌'} banc des voix : liste mise à jour, lecture en anglais et en français uniquement au toucher`);
+  results.push(`${ok ? '✅' : '❌'} banc des voix : Emma sans voix système, anglais et français au toucher`);
   if (!ok) failed++;
   voices = [];
   playback.length = 0;

@@ -4,7 +4,7 @@
 //   Tiles = the words of `answer` (punctuation stays on its word) + the `extra` decoy words.
 import { el, sfx, sample, shuffle } from '../core.js';
 import { mcq } from './util.js';
-import { sayButton, voiceStatus } from '../speech.js';
+import { sayButton, speechStatus } from '../speech.js';
 
 const norm = (s) => s.trim().replace(/\s+/g, ' ').replace(/[’]/g, "'");
 const same = (s, it) => [it.answer, ...(it.alts || [])].some((a) => norm(a) === norm(s));
@@ -53,7 +53,7 @@ export default {
       const ok = same(built, it);
       box.querySelectorAll('.bd-tok').forEach((b) => (b.disabled = true));
       line.classList.add(ok ? 'right' : 'wrong', 'reveal');
-      const status = params.lang && voiceStatus(params.lang);
+      const status = params.lang && speechStatus(it.answer, params.lang);
       const audio = status === 'available' || status === 'pending'
         ? `<div class="row">${sayButton(it.answer, params.lang, 'Écouter la phrase')}</div>` : '';
       await api.answer(ok, `${ok ? '' : `La bonne phrase : <b>${it.answer}</b><br>`}${it.explain}${audio}`, question(it, topic), { keep: !ok });

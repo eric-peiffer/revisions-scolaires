@@ -5,7 +5,8 @@ import { runInNewContext } from 'node:vm';
 const source = readFileSync(new URL('../service-worker.js', import.meta.url), 'utf8');
 const scope = 'https://example.test/revisions-scolaires/';
 const prefix = `revisions-scolaires:${scope}:`;
-const assetPaths = ['index.html', 'js/app.js', 'js/read-aloud.js', 'js/content/ce1/index.js', 'manifest.test.webmanifest'];
+const clip = 'js/audio/emma/sample.mp3';
+const assetPaths = ['index.html', 'js/app.js', 'js/read-aloud.js', 'js/content/ce1/index.js', 'manifest.test.webmanifest', clip];
 const current = new Map();
 const old = `${prefix}previous`;
 const other = 'revisions-scolaires:https://example.test/other-app/:previous';
@@ -24,9 +25,14 @@ const caches = {
         assert.deepEqual(Array.from(requests, (r) => r.url), assetPaths.map((path) => scope + path));
         assert.ok(requests.every((r) => r.cache === 'reload'));
         if (brokenInstall) throw new Error('one resource failed');
-        for (const { url } of requests) current.set(url, `cached ${url}`);
+        for (const { url } of requests) current.set(url, url === scope + clip
+          ? new Response(new Uint8Array([0, 1, 2, 3]), { headers: { 'Content-Type': 'audio/mpeg' } })
+          : `cached ${url}`);
       },
-      async match(url) { return current.get(url); },
+      async match(url) {
+        const asset = current.get(url);
+        return asset instanceof Response ? asset.clone() : asset;
+      },
     };
   },
   async keys() { return [...stores.keys()]; },
@@ -39,7 +45,7 @@ const self = {
   addEventListener(type, handler) { listeners.set(type, handler); },
 };
 runInNewContext(source, {
-  self, caches, URL, Request,
+  self, caches, URL, Request, Response,
   RELEASE: { version: 'under-test', assets: assetPaths },
   fetch: async () => { throw new Error('network unavailable'); },
 });
@@ -66,6 +72,15 @@ assert.equal(await get('?test=1', 'navigate'), `cached ${scope}index.html`);
 assert.equal(await get('index.html?test=1', 'navigate'), `cached ${scope}index.html`);
 assert.equal(await get('js/app.js', 'same-origin'), `cached ${scope}js/app.js`);
 assert.equal(await get('js/content/ce1/index.js', 'same-origin'), `cached ${scope}js/content/ce1/index.js`);
+const getClip = (range) => dispatch('fetch', { request: new Request(scope + clip, { headers: { Range: range } }) });
+const firstBytes = await getClip('bytes=0-1');
+assert.equal(firstBytes.status, 206);
+assert.equal(firstBytes.headers.get('Content-Range'), 'bytes 0-1/4');
+assert.equal(firstBytes.headers.get('Content-Type'), 'audio/mpeg');
+assert.deepEqual([...new Uint8Array(await firstBytes.arrayBuffer())], [0, 1]);
+assert.equal((await getClip('bytes=2-')).headers.get('Content-Range'), 'bytes 2-3/4');
+assert.equal((await getClip('bytes=-1')).headers.get('Content-Range'), 'bytes 3-3/4');
+assert.equal((await getClip('bytes=4-')).status, 416);
 assert.equal(get('docs/haptique-ios.md', 'navigate'), undefined);
 assert.equal(get('index.html', 'navigate', 'POST'), undefined);
 console.log('✅ PWA : cache complet, mise à jour explicite, navigation hors ligne et isolation du périmètre');

@@ -1,10 +1,9 @@
-// Engine "listen": listening comprehension. Loupio reads a word or a sentence aloud (speechSynthesis,
-// using the requested language); the child picks the matching answer.
+// Engine "listen": listening comprehension. Play a recording or read in the requested language.
 // Fallback: without a matching voice the text is on screen (reading comprehension instead).
 // params: { items: [{ say: 'a red apple', choices: ['🍎 une pomme rouge', …], answer: 0, explain, ask?, group? }], count?, lang?: 'en-GB', prompt?, topic? }
 import { icon } from '../icons.js';
 import { shuffle } from '../core.js';
-import { canSpeak, revealSpeechText, sayButton, voiceHint, voiceStatus, waitForVoices } from '../speech.js';
+import { canSpeak, hasRecording, revealSpeechText, sayButton, speechStatus, voiceHint, waitForVoices } from '../speech.js';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -28,7 +27,7 @@ const written = (it, topic, lang) => {
   const phrase = `<span lang="${lang}" data-no-read>« <b>${esc(it.say)}</b> »</span>`;
   const prompt = `Lis le texte.<br>${it.ask || 'Que veut dire cette phrase ?'}<br>${phrase}`;
   return { kind: 'mcq', topic,
-    prompt: `${prompt}${canSpeak() ? `<div class="listen-box">${sayButton(it.say, lang, 'Écouter la phrase')}</div>` : ''}`,
+    prompt: `${prompt}${hasRecording(it.say, lang) || canSpeak() ? `<div class="listen-box">${sayButton(it.say, lang, 'Écouter la phrase')}</div>` : ''}`,
     choices: it.choices, answer: it.answer, explain: it.explain };
 };
 
@@ -38,7 +37,7 @@ export default {
     const topic = params.topic || api.lesson.topic;
     const lang = params.lang || 'en-GB';
     for (const it of drawItems(params.items, params.count || 6)) {
-      const status = voiceStatus(lang);
+      const status = speechStatus(it.say, lang);
       if (it.written && (status === 'unsupported' || status === 'missing')) {
         await api.ask(written(it, topic, lang));
         continue;
@@ -55,7 +54,7 @@ export default {
       const waiting = stage?.querySelector('[data-voice-wait]');
       if (waiting) waitForVoices().then(() => {
         if (!waiting.isConnected) return;
-        const status = voiceStatus(lang);
+        const status = speechStatus(it.say, lang);
         const box = waiting.parentElement;
         if (status === 'available' || box.querySelector('.speech-status')) waiting.remove();
         else {
