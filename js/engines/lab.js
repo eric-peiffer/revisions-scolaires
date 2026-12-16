@@ -50,7 +50,7 @@ export default {
       qz.appendChild(grid);
       const ok = await new Promise((resolve) => {
         q.choices.forEach((c, i) => {
-          const b = el(`<button class="choice">${c}</button>`);
+          const b = el(`<button class="choice" data-haptic-touch>${c}</button>`);
           b.onclick = () => {
             grid.querySelectorAll('button').forEach((x) => (x.disabled = true));
             b.classList.add(i === q.answer ? 'right' : 'wrong');

@@ -728,7 +728,7 @@ body.kp-open #app { padding-bottom: 180px; }
 .haptic-label { position: absolute; inset: 0; border-radius: inherit; touch-action: manipulation; }
 button:disabled > .haptic-label { pointer-events: none; }
 .haptic-test-buttons { display: grid; gap: .75rem; }
-.haptic-test-buttons .btn { min-height: 56px; }
+.haptic-test-buttons .btn, .haptic-test-compare .btn { min-height: 56px; }
 .haptic-test-reference { display: flex; align-items: center; gap: .75rem; min-height: 48px; }
 .pwa-update {
   position: fixed; z-index: 45; top: calc(64px + env(safe-area-inset-top));

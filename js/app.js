@@ -5,7 +5,7 @@ import { dismissFeedback, runLesson, renderQ, showFeedback } from './runner.js';
 import { ENGINES } from './engines/index.js';
 import { LEVELS, CYCLES, levelById, hasContent, subjectsOf, allChapters, allLessons, findLesson, validateContent } from './content/registry.js';
 import { initKeypad } from './keypad.js';
-import { haptic, initHapticButtons } from './haptics.js';
+import { canPlayHapticPatterns, haptic, hapticsSupported, initHapticButtons } from './haptics.js';
 import { registerPwa } from './pwa.js';
 import { icon, iconSprite } from './icons.js';
 import { applyTheme, badges, breadcrumbs, chapterPage, chapterURL, home, pageTitle, profile, settings, subjectPage, updateTabs } from './navigation.js';
@@ -266,18 +266,29 @@ function route() {
 /** Test mode only (?test=1#/haptique): compare the app buttons with a native switch. */
 function hapticTest() {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const timed = canPlayHapticPatterns();
+  const nativeTick = !timed && hapticsSupported();
+  const details = timed ? 'La durée et le rythme des vibrations varient selon le bouton.'
+    : nativeTick ? 'Sur iPhone, le toucher est silencieux ; les trois autres boutons donnent chacun un tic système. Il faut deux touchers pour les comparer.'
+    : 'Ce navigateur ne signale pas de support des vibrations.';
   const patterns = [
     ['tap', 'Toucher'],
     ['good', 'Bonne réponse'],
-    ['bad', 'Erreur'],
-    ['win', 'Fin de leçon'],
+    ['bad', 'Mauvaise réponse'],
+    ['win', 'Fin de leçon / Défi gagné'],
   ];
+  const patternButton = ([kind, name]) => `<button type="button" class="btn big" data-haptic-pattern="${kind}"${kind === 'tap' ? '' : ' data-haptic-touch'}>${name}</button>`;
   const panel = el(`<section class="panel haptic-test"><h1>Test des vibrations</h1>
     <p class="muted">Mode : ${standalone ? 'application installée' : 'navigateur'}.</p>
-    <p>Sur iPhone, les quatre boutons donnent la même petite impulsion. Sur Android, les motifs peuvent différer.</p>
+    <p>${details}</p>
     <div class="haptic-test-buttons">
-      ${patterns.map(([kind, name]) => `<button type="button" class="btn big" data-haptic-pattern="${kind}">${name}</button>`).join('')}
+      ${patterns.map(patternButton).join('')}
     </div>
+    ${timed || nativeTick ? `<h2>Comparer</h2>
+    <div class="row haptic-test-compare">
+      ${timed ? patternButton(['compare', 'Bonne puis mauvaise réponse'])
+        : [patternButton(['good', '1. Bonne réponse']), patternButton(['bad', '2. Mauvaise réponse'])].join('')}
+    </div>` : ''}
     <p role="status">Touche un bouton pour essayer.</p>
     <label class="haptic-test-reference"><input type="checkbox" switch> Interrupteur natif (témoin iPhone)</label>
   </section>`);

@@ -62,7 +62,7 @@ export default {
         <div class="glisseur"></div>
         <div class="big-arrows"><button class="btn warn la" aria-label="Glisser à gauche">${icon('back')}</button><button class="btn warn ra" aria-label="Glisser à droite">${icon('arrow')}</button></div>
         <div class="live" style="font-size:1.5rem;font-weight:bold;margin:.6rem 0"></div>
-        <button class="btn big check">Valider</button>
+        <button class="btn big check" data-haptic-touch>Valider</button>
       </div>`);
       stage.appendChild(box);
       const tableZone = box.querySelector('.glisseur');

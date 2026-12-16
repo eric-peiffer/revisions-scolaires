@@ -17,12 +17,12 @@ const { haptic, hapticsSupported } = await import(`../js/haptics.js?android`);
   setNav({ vibrate: (p) => { calls.push(p); return true; }, userActivation: ua });
   globalThis.document = fakeDocument(false);
   check(hapticsSupported(), 'Android : vibrations disponibles');
-  haptic('tap'); haptic('good'); haptic('bad'); haptic('win');
-  check(JSON.stringify(calls) === JSON.stringify([8, 18, [45, 70, 45], [25, 60, 25, 60, 90]]), `motifs : tap très léger, bonne réponse léger, erreur double, fin de leçon motif (${JSON.stringify(calls)})`);
+  haptic('tap'); haptic('good'); haptic('bad'); haptic('win'); haptic('compare');
+  check(JSON.stringify(calls) === JSON.stringify([8, 18, [24, 65, 24], [22, 50, 22, 110, 40], [18, 350, 24, 65, 24]]), `motifs : toucher, réponse, erreur, victoire, comparaison (${JSON.stringify(calls)})`);
   ua.isActive = false; haptic('good');
-  check(calls.length === 4, 'hors geste utilisateur : rien');
+  check(calls.length === 5, 'hors geste utilisateur : rien');
   ua.isActive = true; haptic('nope');
-  check(calls.length === 4, 'type inconnu : rien');
+  check(calls.length === 5, 'type inconnu : rien');
 }
 { // iOS: available switch, but no programmatic haptic path
   setNav({ userActivation: { isActive: true }, maxTouchPoints: 5 });

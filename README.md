@@ -27,7 +27,7 @@ Sur iPhone ou iPad : dans Safari, **Partager → Sur l’écran d’accueil**, p
 activé si proposé. Lancer l’app une première fois avec Internet pour télécharger les leçons, puis les jouer hors ligne.
 Si une mise à jour est prête pendant que l’app est ouverte, **Nouvelle version — Actualiser** permet
 de l’appliquer après la leçon. Si toutes les fenêtres de l’app sont fermées, le navigateur peut l’appliquer au prochain lancement.
-Sur iPhone, un toucher sur un bouton peut donner une petite impulsion système ; voir
+Sur iPhone, toucher une réponse ou « Vérifier » peut donner une petite impulsion système ; voir
 [la recherche et le protocole de vérification](docs/haptique-ios.md).
 
 ## Contenu

@@ -3,12 +3,14 @@
 const PATTERNS = {
   tap: 8,
   good: 18,
-  bad: [45, 70, 45],
-  win: [25, 60, 25, 60, 90],
+  bad: [24, 65, 24],
+  win: [22, 50, 22, 110, 40],
 };
+PATTERNS.compare = [PATTERNS.good, 350, ...PATTERNS.bad];
 
-const canVibrate = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+export const canPlayHapticPatterns = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 const hasTouch = () => typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
+const hapticButton = 'button[data-haptic-touch]';
 
 function supportsSwitch(input) {
   input.type = 'checkbox';
@@ -18,12 +20,12 @@ function supportsSwitch(input) {
 
 /** Detection is informational: neither API exposes whether a pulse was felt. */
 export function hapticsSupported() {
-  return canVibrate() || (hasTouch() && typeof document !== 'undefined' && supportsSwitch(document.createElement('input')));
+  return canPlayHapticPatterns() || (hasTouch() && typeof document !== 'undefined' && supportsSwitch(document.createElement('input')));
 }
 
 /** Play a Vibration API pattern while user activation is active. */
 export function haptic(kind) {
-  if (!Object.hasOwn(PATTERNS, kind) || !canVibrate() || !navigator.userActivation?.isActive) return;
+  if (!Object.hasOwn(PATTERNS, kind) || !canPlayHapticPatterns() || !navigator.userActivation?.isActive) return;
   try { navigator.vibrate(PATTERNS[kind]); } catch { /* feedback must not interrupt the game */ }
 }
 
@@ -31,7 +33,7 @@ export function haptic(kind) {
  * finger (that would interfere with scrolling). Keep normal buttons for focus,
  * the keyboard, and assistive technology. See docs/haptique-ios.md. */
 export function initHapticButtons() {
-  if (canVibrate() || !hasTouch()) return;
+  if (canPlayHapticPatterns() || !hasTouch()) return;
   const input = document.createElement('input');
   if (!supportsSwitch(input)) return;
   input.id = 'app-haptic-switch';
@@ -73,14 +75,15 @@ export function initHapticButtons() {
     button.appendChild(label);
   }
 
-  // Lessons and the floating keypad create and replace their buttons at runtime.
-  document.querySelectorAll('button').forEach(cover);
+  // Only cover controls that commit an answer or demonstrate the native tick.
+  // Lessons and the floating keypad create and replace them at runtime.
+  document.querySelectorAll(hapticButton).forEach(cover);
   new MutationObserver((records) => {
     for (const { target, addedNodes } of records) {
-      if (target.matches?.('button')) cover(target);
+      if (target.matches?.(hapticButton)) cover(target);
       for (const node of addedNodes) {
-        if (node.matches?.('button')) cover(node);
-        node.querySelectorAll?.('button').forEach(cover);
+        if (node.matches?.(hapticButton)) cover(node);
+        node.querySelectorAll?.(hapticButton).forEach(cover);
       }
     }
   }).observe(document.body, { childList: true, subtree: true });

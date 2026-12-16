@@ -44,7 +44,7 @@ export default {
         <div class="nl-wrap"></div>
         <div class="row center" style="margin-top:.6rem">
           <button class="btn secondary nl-move" data-d="-1" aria-label="Graduation précédente">${icon('back')}</button>
-          <button class="btn big nl-check" disabled>Vérifier</button>
+          <button class="btn big nl-check" data-haptic-touch disabled>Vérifier</button>
           <button class="btn secondary nl-move" data-d="1" aria-label="Graduation suivante">${icon('arrow')}</button>
         </div></div>`);
       stage.appendChild(box);

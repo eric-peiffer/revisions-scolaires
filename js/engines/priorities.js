@@ -115,7 +115,7 @@ export default {
         const valid = validOps(toks);
         const chosen = await new Promise((resolve) => {
           toks.forEach((tk, i) => {
-            const span = el(tk.t === 'op' ? `<button class="tok op">${tk.v}</button>` : `<span class="tok ${tk.t === 'n' ? 'num' : 'paren'}">${tk.t === 'n' ? fmt(tk.v) : tk.t}</span>`);
+            const span = el(tk.t === 'op' ? `<button class="tok op" data-haptic-touch>${tk.v}</button>` : `<span class="tok ${tk.t === 'n' ? 'num' : 'paren'}">${tk.t === 'n' ? fmt(tk.v) : tk.t}</span>`);
             if (tk.t === 'op') span.onclick = () => resolve(i);
             exprEl.appendChild(span);
           });
@@ -137,7 +137,7 @@ export default {
         const a = toks[chosen - 1].v, op = toks[chosen].v, b = toks[chosen + 1].v;
         const expected = compute(a, op, b);
         zone.innerHTML = `<div class="step-box row center"><b>${fmt(a)} ${op} ${fmt(b)} =</b>
-          <input class="num" inputmode="decimal" autocomplete="off"><button class="btn ok">OK</button></div>`;
+          <input class="num" inputmode="decimal" autocomplete="off"><button class="btn ok" data-haptic-touch>OK</button></div>`;
         const inp = zone.querySelector('input');
         setTimeout(() => inp.focus({ preventScroll: true }), 30);
         await new Promise((resolve) => {

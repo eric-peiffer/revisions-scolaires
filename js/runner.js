@@ -32,7 +32,7 @@ export function renderQ(area, q, { reveal = true } = {}) {
       const order = q.keepOrder ? q.choices.map((c, i) => i) : shuffle(q.choices.map((c, i) => i));
       const grid = el(`<div class="choices"></div>`);
       order.forEach((i) => {
-        const b = el(`<button class="choice">${q.choices[i]}</button>`);
+        const b = el(`<button class="choice" data-haptic-touch>${q.choices[i]}</button>`);
         b.dataset.i = i;
         b.onclick = () => {
           sfx.click();
@@ -51,7 +51,7 @@ export function renderQ(area, q, { reveal = true } = {}) {
       const row = el(`<div class="row center">
         <input class="num" inputmode="decimal" autocomplete="off" aria-label="Ta réponse" placeholder="?">
         ${q.unit ? `<span style="font-size:1.3rem;font-weight:bold">${q.unit}</span>` : ''}
-        <button class="btn">Valider</button></div>`);
+        <button class="btn" data-haptic-touch>Valider</button></div>`);
       const inp = row.querySelector('input');
       const go = () => {
         const v = parseNum(inp.value);

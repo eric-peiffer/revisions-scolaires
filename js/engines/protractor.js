@@ -63,7 +63,7 @@ export default {
           <button class="btn secondary pr-btn" data-d="10">⟲ 10°</button><button class="btn secondary pr-btn" data-d="1">⟲ 1°</button>
           <button class="btn secondary pr-btn" data-d="-1">⟳ 1°</button><button class="btn secondary pr-btn" data-d="-10">⟳ 10°</button>
         </div>
-        <div class="row center" style="margin-top:.6rem"><button class="btn big pr-check">Vérifier</button></div></div>`);
+        <div class="row center" style="margin-top:.6rem"><button class="btn big pr-check" data-haptic-touch>Vérifier</button></div></div>`);
       stage.appendChild(box);
       const wrap = box.querySelector('.pr-wrap');
       const set = (t) => { theta = Math.max(0, Math.min(180, Math.round(t))); wrap.innerHTML = protractorSVG(theta, base); };

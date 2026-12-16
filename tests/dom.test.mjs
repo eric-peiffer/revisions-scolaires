@@ -194,15 +194,21 @@ let failed = 0;
 await sleep(50);
 {
   await go('#/haptique');
-  const buttons = $$('[data-haptic-pattern]');
+  const buttons = $$('.haptic-test-buttons [data-haptic-pattern]');
+  const compare = $$('.haptic-test-compare [data-haptic-pattern]');
   const expected = 'tap,good,bad,win';
   let ok = buttons.map((b) => b.dataset.hapticPattern).join() === expected && w.__rev6.state.level === null
     && d.querySelector('link[rel="manifest"]').getAttribute('href') === 'manifest.test.webmanifest';
   if (process.env.HAPTICS_IOS) {
     const sw = $('.haptic-switch');
     let actions = 0;
-    buttons.forEach((b) => b.addEventListener('click', () => actions++));
-    for (const [i, button] of buttons.entries()) {
+    const nativeButtons = [...buttons.slice(1), ...compare];
+    ok = ok && compare.map((b) => b.dataset.hapticPattern).join() === 'good,bad';
+    const beforeTap = sw?.checked;
+    tap(buttons[0]);
+    ok = ok && !buttons[0].querySelector('.haptic-label') && sw?.checked === beforeTap;
+    nativeButtons.forEach((b) => b.addEventListener('click', () => actions++));
+    for (const [i, button] of nativeButtons.entries()) {
       const label = button.querySelector('.haptic-label');
       ok = ok && label?.control === sw;
       const before = sw?.checked;
@@ -210,15 +216,17 @@ await sleep(50);
       ok = ok && sw?.checked !== before && actions === i + 1;
     }
     const before = sw?.checked;
-    buttons[0]?.click(); // keyboard / programmatic button path: no switch
-    ok = ok && sw?.checked === before && actions === buttons.length + 1;
-    if (buttons[0]) {
-      buttons[0].disabled = true;
-      buttons[0].querySelector('.haptic-label')?.click();
-      ok = ok && sw?.checked === before && actions === buttons.length + 1;
+    buttons[1]?.click(); // keyboard / programmatic button path: no switch
+    ok = ok && sw?.checked === before && actions === nativeButtons.length + 1;
+    if (buttons[1]) {
+      buttons[1].disabled = true;
+      buttons[1].querySelector('.haptic-label')?.click();
+      ok = ok && sw?.checked === before && actions === nativeButtons.length + 1;
     }
+  } else {
+    ok = ok && !compare.length && !$('.haptic-switch');
   }
-  results.push(`${ok ? '✅' : '❌'} banc haptique : quatre boutons accessibles sans choisir de classe${process.env.HAPTICS_IOS ? ', switch activé une fois par bouton, aucune duplication' : ''}`);
+  results.push(`${ok ? '✅' : '❌'} banc haptique : quatre boutons accessibles sans choisir de classe${process.env.HAPTICS_IOS ? ', toucher silencieux et deux touchers pour comparer, aucune duplication' : ''}`);
   if (!ok) failed++;
   await go('#/');
 }
@@ -292,6 +300,22 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   const ok = !d.getElementById('vib-btn') && !d.querySelector('[aria-label="Vibrations"]') && !('haptics' in w.__rev6.state)
     && !('haptics' in JSON.parse(w.localStorage.getItem('revisions-scolaires.test.v1') || '{}'));
   results.push(`${ok ? '✅' : '❌'} vibrations toujours actives : pas de bouton 📳, pas de réglage enregistré`);
+  if (!ok) failed++;
+}
+
+if (process.env.HAPTICS_IOS) {
+  await go('#/lesson/m4-construire');
+  const button = $('.pr-check');
+  const sw = $('.haptic-switch');
+  const before = sw?.checked;
+  const answered = w.__rev6.state.stats.answered;
+  const label = button?.querySelector('.haptic-label');
+  const usesSwitch = label?.control === sw;
+  if (button) tap(button); // the initial angle is always wrong
+  await sleep(30);
+  const ok = usesSwitch && sw?.checked !== before && !!$('.feedback.bad')
+    && w.__rev6.state.stats.answered === answered + 1;
+  results.push(`${ok ? '✅' : '❌'} mauvaise réponse via « Vérifier » : switch activé, une seule correction`);
   if (!ok) failed++;
 }
 

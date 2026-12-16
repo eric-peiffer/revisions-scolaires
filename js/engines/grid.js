@@ -53,7 +53,7 @@ export default {
         <div class="question">Colorie le symétrique de la figure bleue par rapport à la droite rouge.</div>
         <p class="muted" style="margin-top:-.4rem">Touche un carreau pour le colorier (touche-le encore pour l'effacer).</p>
         <div class="grid-wrap"></div>
-        <div class="row center" style="margin-top:.6rem"><button class="btn big grid-check">Vérifier</button></div></div>`);
+        <div class="row center" style="margin-top:.6rem"><button class="btn big grid-check" data-haptic-touch>Vérifier</button></div></div>`);
       stage.appendChild(box);
       const wrap = box.querySelector('.grid-wrap');
       const draw = (cells, clickable) => {

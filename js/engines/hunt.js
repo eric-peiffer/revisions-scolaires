@@ -28,7 +28,7 @@ export default {
       let finish;
       const all = new Promise((r) => (finish = r));
       shuffle(scene.objects).forEach((o) => {
-        const b = el(`<button class="hot" style="left:${o.x}%;top:${o.y}%">${o.icon}<small>${o.label}</small></button>`);
+        const b = el(`<button class="hot" data-haptic-touch style="left:${o.x}%;top:${o.y}%">${o.icon}<small>${o.label}</small></button>`);
         b.onclick = async () => {
           if (busy || b.disabled) return;
           busy = true;

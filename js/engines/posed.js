@@ -70,7 +70,7 @@ async function playMult(stage, api, a, b) {
   html += '</div>';
   if (nd) html += `<div class="step-box">${icon('eye')} Combien de chiffres après la virgule dans le résultat ? Écris le résultat final :
      <div class="row center" style="margin-top:.4rem"><b>${fmt(a)} × ${fmt(b)} =</b> <input class="num final" inputmode="decimal" autocomplete="off"></div></div>`;
-  html += `<div class="row center" style="margin-top:.8rem"><button class="btn big check">Vérifier</button></div></div>`;
+  html += `<div class="row center" style="margin-top:.8rem"><button class="btn big check" data-haptic-touch>Vérifier</button></div></div>`;
   stage.innerHTML = '';
   const box = el(html);
   stage.appendChild(box);
@@ -242,7 +242,7 @@ async function playDiv(stage, api, a, d, mode) {
       <div class="row center" style="margin-top:.5rem">
         <label>Chiffre du quotient <input class="num qd" style="width:5rem" inputmode="numeric" autocomplete="off"></label>
         <label>Reste <input class="num rm" style="width:6rem" inputmode="numeric" autocomplete="off"></label>
-        <button class="btn ok">OK</button>
+        <button class="btn ok" data-haptic-touch>OK</button>
       </div><div class="hint" style="margin-top:.4rem"></div></div>`);
     zone.appendChild(sb);
     const qi = sb.querySelector('.qd'), ri = sb.querySelector('.rm');

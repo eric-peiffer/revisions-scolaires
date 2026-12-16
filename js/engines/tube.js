@@ -36,7 +36,7 @@ export default {
           <div class="cards liquids" style="flex-direction:column;align-items:stretch;max-width:300px"></div>
           <div class="tube-zone"><div class="tube">${set.map((_, i) => `<div class="layer empty" data-drop="${i}">${i === 0 ? `${icon('up')} haut` : i === set.length - 1 ? `${icon('down')} bas` : '…'}</div>`).join('')}</div></div>
         </div>
-        <div class="row center" style="margin-top:.8rem"><button class="btn big check" disabled>Verser et observer ${icon('flask')}</button></div>
+        <div class="row center" style="margin-top:.8rem"><button class="btn big check" data-haptic-touch disabled>Verser et observer ${icon('flask')}</button></div>
       </div>`);
       stage.appendChild(box);
       const pool = box.querySelector('.liquids');

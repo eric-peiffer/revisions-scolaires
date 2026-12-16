@@ -24,7 +24,7 @@ export default {
       const W = sky.clientWidth || 600;
       const cols = order.length;
       order.forEach((i, k) => {
-        const b = el(`<button class="target">${q.choices[i]}</button>`);
+        const b = el(`<button class="target" data-haptic-touch>${q.choices[i]}</button>`);
         const bw = W < 500 ? 92 : 110;
         const left = ((k + 0.5) / cols) * W - bw / 2;
         b.style.left = Math.max(4, Math.min(W - bw - 4, left)) + 'px';

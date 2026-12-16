@@ -14,7 +14,7 @@ function build() {
     <div class="kp-grid">
       ${['7', '8', '9'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}
       <button type="button" data-k="back" class="kp-back" aria-label="Effacer">${icon('backspace')}</button>
-      <button type="button" data-k="ok" class="kp-ok">Valider</button>
+      <button type="button" data-k="ok" class="kp-ok" data-haptic-touch>Valider</button>
       ${['4', '5', '6'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}
       <button type="button" data-k="," class="kp-comma" aria-label="virgule">,</button>
       ${['1', '2', '3', '0'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}

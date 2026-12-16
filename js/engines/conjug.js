@@ -23,7 +23,7 @@ export default {
       const box = el(`<div class="panel pop-in">
         <div class="question">${icon('pen')} Conjugue : ${table.title}</div>
         <div class="conj-table">${table.rows.map((r, i) => `<label class="conj-row"><span class="conj-label">${r.label}</span>${txtInput(`data-i="${i}"`)}<span class="conj-fix"></span></label>`).join('')}</div>
-        <div class="row center" style="margin-top:.8rem"><button class="btn big txt-check">Vérifier</button></div>
+        <div class="row center" style="margin-top:.8rem"><button class="btn big txt-check" data-haptic-touch>Vérifier</button></div>
       </div>`);
       stage.appendChild(box);
       box.querySelector('.conj-table').after(accentBar(box));
