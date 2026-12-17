@@ -56,6 +56,7 @@ export default chapter('maths', 'maths-nombres', 'Nombres et calculs', 'Nombres'
   lesson('maths-nombres-calculs', 'Relatifs, fractions et expressions', 'calculator', 'quiz', { questions, count: 8 }),
   lesson('maths-nombres-signes', 'Quel signe a le résultat ?', 'chapters', 'sort', {
     prompt: 'Classe chaque calcul selon le signe de son résultat.',
+    recallPrompt: 'Quel est le signe du résultat de ce calcul ?',
     bins,
     items,
     perRound: 7,

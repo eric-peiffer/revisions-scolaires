@@ -76,7 +76,8 @@ export function genTableau() {
       `Linéarité : ${a * m} = ${m} × ${a}, donc le nombre du bas est aussi multiplié par ${m} : ${m} × ${fmt(clean(k * a))} = <b>${fmt(clean(k * a * m))}</b>.`,
       { visual: tableHTML([a, a * m], [fmt(clean(k * a)), '?'], h1, h2) });
   }
-  const n = rnd(3, 8), p = pick([0.5, 1.2, 1.5, 2, 2.5, 3, 4]), m = rnd(2, 12);
+  const n = rnd(3, 8), p = pick([0.5, 1.2, 1.5, 2, 2.5, 3, 4]);
+  const m = pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((quantity) => quantity !== n));
   return num(T_TAB, `${n} cahiers identiques coûtent ${fmt(clean(n * p))} €. Combien coûtent ${m} de ces cahiers ?`, p * m,
     `<b>Retour à l'unité</b> : 1 cahier coûte ${fmt(clean(n * p))} ÷ ${n} = ${fmt(p)} €. Donc ${m} coûtent ${m} × ${fmt(p)} = <b>${fmt(clean(p * m))} €</b>.`, { unit: '€' });
 }

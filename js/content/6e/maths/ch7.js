@@ -145,7 +145,7 @@ const SOLIDS = [
   ['Les faces d\'un pavé droit sont des…', 'rectangles', ['triangles', 'cercles', 'losanges'], 'Toutes les faces d\'un pavé droit sont des <b>rectangles</b> (parfois des carrés).'],
   ['Quel solide a une base en forme de disque et un sommet ?', 'le cône', ['le cylindre', 'la pyramide', 'le cube'], 'Le <b>cône</b> a une base en disque et un sommet. Le cylindre a deux bases en disque.'],
   ['Quel solide a deux bases en forme de disque ?', 'le cylindre', ['le cône', 'la sphère', 'la pyramide'], 'Une boîte de conserve est un <b>cylindre</b> : deux disques reliés par une surface courbe.'],
-  ['Un ballon de foot a la forme…', 'd\'une boule (sphère)', ['d\'un cylindre', 'd\'un cône', 'd\'un pavé'], 'Un ballon a la forme d\'une <b>boule</b> ; sa surface s\'appelle une sphère.'],
+  ['Si on modélise un ballon rond, comment nomme-t-on sa surface, puis tout l’espace qu’elle délimite ?', 'Une sphère, puis une boule', ['Une boule, puis une sphère', 'Un cercle, puis un disque'], 'La <b>sphère</b> est la surface seule ; la <b>boule</b> comprend la surface et l’intérieur. Le cercle et le disque sont des figures planes.'],
   ['Une pyramide à base carrée a combien de faces ?', '5', ['4', '6', '8'], 'La base carrée + 4 faces triangulaires = <b>5 faces</b>.'],
   ['Un cube d\'1 cm d\'arête a un volume de…', '1 cm³', ['1 cm²', '6 cm²', '1 cm'], 'Le <b>cm³</b> est le volume d\'un cube de 1 cm d\'arête : c\'est l\'unité de volume.'],
 ].map(([prompt, r, w, e]) => ({ kind: 'mcq', topic: T_VOL, prompt, choices: [r, ...w], answer: 0, explain: e }));
@@ -186,8 +186,7 @@ function genTimeLine() {
   };
 }
 
-export function genDuree() {
-  const kind = pick(['end', 'len', 'len', 'convH', 'convMin', 'bis', 'bank']);
+export function genDuree(kind = pick(['end', 'len', 'len', 'convH', 'convMin', 'bis', 'bank'])) {
   if (kind === 'end') {
     const s = rnd(7 * 60, 15 * 60), d = rnd(20, 200);
     return mcqOf(T_DUR, `${prenom()} part à <b>${hm(s)}</b> pour un trajet de <b>${d} min</b>. À quelle heure arrive-t-on ?`, hm(s + d),
@@ -232,7 +231,9 @@ export default {
       ] } },
     { id: 'm7-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Grandeurs et mesures (révision du chapitre 7)', boss: true,
       params: { parts: [
-        { engine: 'quiz', params: { questions: CONV_BANK, count: 3 } },
+        { engine: 'quiz', params: { questions: CONV_BANK, count: 1 } },
+        { engine: 'quiz', params: { generate: genConv, count: 1 } },
+        { engine: 'quiz', params: { generate: () => genDuree('len'), count: 1 } },
         { engine: 'quiz', params: { generate: () => pick([genPerim, genAire, genVol, genDuree])(), count: 6 } },
       ] } },
   ],

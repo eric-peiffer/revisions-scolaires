@@ -59,8 +59,8 @@ const multiplication = range(24).map(i => {
       `${groups} groupes de ${amount} : ${groups} × ${amount} = ${total}.`,
       dots(groups, amount, `${groups} rangées de ${amount} biscuits`), 'biscuits');
   }
-  return num(MULT, `Eli a ${amount} images. Aya en a ${groups} fois autant. Combien d’images a Aya ?`,
-    total, `${groups} fois ${amount} : ${groups} × ${amount} = ${total}.`, undefined, 'images');
+  return num(MULT, `Eli a ${amount} images. Aya en a ${groups} fois autant qu’Eli. Combien d’images a Aya ?`,
+    total, `Aya a l’équivalent de ${groups} collections comme celle d’Eli : ${groups} × ${amount} = ${total}.`, undefined, 'images');
 });
 
 const share = range(24).map(i => {
@@ -72,8 +72,9 @@ const share = range(24).map(i => {
     return num(SHARE, `On partage ${total} perles entre ${groups} enfants. Chacun en reçoit autant. Combien par enfant ?`,
       amount, `${groups} parts de ${amount} font ${total} : chaque enfant reçoit ${amount} perles.`, undefined, 'perles');
   }
-  return num(SHARE, `On met ${total} œufs dans des boîtes de ${amount}. Combien de boîtes peut-on remplir ?`,
-    groups, `${groups} × ${amount} = ${groups * amount}. ${left ? 'Il reste 1 œuf.' : 'Il ne reste aucun œuf.'}`, undefined, 'boîtes');
+  return num(SHARE, `On met ${total} œufs dans des boîtes de ${amount}. Combien de boîtes peut-on remplir entièrement ?`,
+    groups, `${groups} boîtes de ${amount} utilisent ${groups * amount} œufs. ${left ? 'Il reste 1 œuf, trop peu pour remplir une autre boîte.'
+      : 'Tous les œufs sont rangés.'}`, undefined, 'boîtes');
 });
 
 const twoSteps = range(18).map(i => {
@@ -91,13 +92,13 @@ const twoSteps = range(18).map(i => {
 const sharingRounds = [2, 3, 4].flatMap(groups => range(5, 2).map(perGroup => {
   const total = groups * perGroup;
   return {
-    prompt: `Partage ${total} billes à parts égales.`,
+    prompt: `Partage ${total} billes à parts égales dans ${groups} boîtes.`,
     total, equal: true, unit: 'billes', singular: 'bille',
     rows: range(groups, 1).map(i => ({ label: `Boîte ${i}` })),
     review: {
       prompt: `${total} billes dans ${groups} boîtes. Combien par boîte pour un partage égal ?`,
       answer: perGroup, unit: 'billes',
-      explain: `${groups} × ${perGroup} = ${total}. Mets ${perGroup} billes dans chaque boîte.`,
+      explain: `Distribue une bille par boîte à chaque tour. Après ${perGroup} tours, les ${groups} boîtes ont chacune ${perGroup} billes : ${groups} × ${perGroup} = ${total}.`,
     },
   };
 }));

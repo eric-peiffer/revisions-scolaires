@@ -120,7 +120,7 @@ const CIRCLE_BANK = [
   ['Sur la figure, que représente le segment [BC] ?', 'Un diamètre', ['Un rayon', 'Le centre', 'Une demi-droite']],
   ['Sur la figure, que représente le segment [DE] ?', 'Une corde (qui ne passe pas par le centre)', ['Un diamètre', 'Un rayon', 'Le centre']],
   ['Le point F est-il sur le cercle ?', 'Non : OF est plus grand que le rayon', ['Oui', 'Oui, car il est près du cercle', 'On ne peut pas savoir']],
-  ['Sur la figure, quelle égalité est vraie ?', 'OA = OB = OC', ['OA = BC', 'OB = DE', 'OA = OF']],
+  ['A, B et C sont sur le cercle de centre O. F est à l’extérieur. Quelles longueurs sont forcément égales ?', 'OA = OB = OC', ['OA = BC', 'OA = OF', 'OB = BC']],
 ].map(([prompt, r, w]) => ({ kind: 'mcq', topic: T_CER, prompt, visual: CIRCLE, choices: [r, ...w], answer: 0,
   explain: 'Le <b>centre</b> O est à la même distance de tous les points du cercle : cette distance est le <b>rayon</b> (OA = OB = OC). Un <b>diamètre</b> est une corde qui passe par le centre ([BC]) : il mesure 2 rayons. Une <b>corde</b> relie deux points du cercle ([DE]).' }));
 export function genCercle() {

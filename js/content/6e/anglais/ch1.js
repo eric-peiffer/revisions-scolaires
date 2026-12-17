@@ -288,7 +288,7 @@ export default {
       id: '6e-en1-hello', title: 'Hello! Se présenter', icon: 'chat', engine: 'mix', topic: 'Saluer et se présenter',
       params: {
         parts: [
-          { engine: 'listen', params: { items: HELLO_LISTEN, count: 6, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: HELLO_LISTEN, count: 6, lang: 'en-GB', audioFirst: true } },
           { engine: 'quiz', params: { questions: HELLO_QUIZ, count: 5 } },
         ],
       },
@@ -297,7 +297,7 @@ export default {
       id: '6e-en1-numbers', title: 'Numbers, letters & colours', icon: 'calculator', engine: 'mix', topic: 'Nombres, alphabet et couleurs',
       params: {
         parts: [
-          { engine: 'listen', params: { items: NUM_LISTEN, count: 5, lang: 'en-GB', prompt: 'Écoute le nombre et choisis-le.' } },
+          { engine: 'listen', params: { items: NUM_LISTEN, count: 5, lang: 'en-GB', audioFirst: true, prompt: 'Écoute le nombre et choisis-le.' } },
           { engine: 'memory', params: { pairs: COLOUR_PAIRS, perGame: 6, prompt: 'Associe chaque couleur à son nom anglais !' } },
           { engine: 'quiz', params: { questions: ALPHA_QUIZ, count: 5 } },
         ],
@@ -326,13 +326,13 @@ export default {
     },
     {
       id: '6e-en1-sons', title: 'Sounds: ship or sheep? Hat or at?', icon: 'sound', engine: 'listen', topic: 'Sons /ɪ/, /iː/ et /h/',
-      params: { items: SOUND_ITEMS, count: 7, lang: 'en-GB', prompt: 'Quel mot entends-tu ? Après la correction, dis les deux mots en accentuant la différence.' },
+      params: { items: SOUND_ITEMS, count: 7, lang: 'en-GB', writtenAlternative: true, prompt: 'Quel mot entends-tu ? Après la correction, dis les deux mots en accentuant la différence.' },
     },
     {
       id: '6e-en1-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Me, my family and my friends (révision)', boss: true,
       params: {
         parts: [
-          { engine: 'listen', params: { items: [...HELLO_LISTEN, ...NUM_LISTEN], count: 4, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: [...HELLO_LISTEN, ...NUM_LISTEN], count: 4, lang: 'en-GB', audioFirst: true } },
           { engine: 'builder', params: { items: DESCRIBE_BUILDER, count: 3, lang: 'en-GB' } },
           { engine: 'quiz', params: { questions: [...HELLO_QUIZ, ...FAMILY_QUIZ, ...DESCRIBE_QUIZ], count: 6 } },
         ],

@@ -163,22 +163,22 @@ const FOOD_ITEMS = [
   { label: 'I love pizza!', icon: '🍕', bin: 'like', explain: "<b>I love</b> = j'adore : c'est encore plus fort que I like." },
   { label: 'I like apples.', icon: '🍎', bin: 'like', explain: "<b>I like</b> = j'aime. Pour parler de pommes en général, on dit <b>apples</b> au pluriel. Avec un nom qu'on ne compte pas comme « rice », on dit « I like rice »." },
   { label: "I'm crazy about chocolate!", icon: '🍫', bin: 'like', explain: "<b>I'm crazy about</b> = je suis fou / folle de : j'adore !" },
-  { label: 'Yummy!', icon: '😋', bin: 'like', explain: "<b>Yummy!</b> = miam, c'est bon !" },
+  { label: 'Yummy!', bin: 'like', explain: "<b>Yummy!</b> = miam, c'est bon !" },
   { label: 'I really like fish.', icon: '🐟', bin: 'like', explain: "<b>I really like</b> = j'aime vraiment." },
   { label: 'Chips are my favourite food.', icon: '🍟', bin: 'like', explain: "<b>my favourite</b> = mon préféré." },
   { label: 'I hate carrots.', icon: '🥕', bin: 'hate', explain: "<b>I hate</b> = je déteste." },
   { label: "I don't like milk.", icon: '🥛', bin: 'hate', explain: "<b>I don't like</b> = je n'aime pas." },
-  { label: 'Yuck!', icon: '🤢', bin: 'hate', explain: "<b>Yuck!</b> = beurk !" },
+  { label: 'Yuck!', bin: 'hate', explain: "<b>Yuck!</b> = beurk !" },
   { label: "I can't stand broccoli.", icon: '🥦', bin: 'hate', explain: "<b>I can't stand</b> = je ne supporte pas." },
   { label: "I don't like cheese.", icon: '🧀', bin: 'hate', explain: "<b>I don't like cheese</b> = je n'aime pas le fromage." },
   { label: "I'm not keen on eggs.", icon: '🥚', bin: 'hate', explain: "<b>I'm not keen on</b> = je n'aime pas trop (très britannique !)." },
 ];
 
 const FOOD_QUIZ = [
-  Q("Complète : « I'd like … apple, please. »", ["an", "a", "any", "some"],
-    "Devant un son voyelle : <b>an</b> apple, an egg, an orange. Devant une consonne : a banana."),
-  Q("Complète : « … banana, please. »", ["A", "An", "Some", "Two"],
-    "<b>banana</b> commence par une consonne : <b>a</b> banana."),
+  Q("Commande une pomme entière : « I'd like … apple, please. »", ["an", "a", "a slice of", "two"],
+    "Devant un son voyelle, on dit <b>an</b> pour demander un seul fruit entier. « A slice of apple » demande une tranche."),
+  Q("Tu demandes une seule banane entière au vendeur : « … banana, please. »", ["A", "An", "A piece of", "Two"],
+    "Le mot <b>banana</b> commence par un son consonne : <b>a</b> banana, une banane."),
   Q("Au restaurant, pour commander poliment, tu dis…", ["I'd like a sandwich, please.", "I want sandwich.", "Give me a sandwich!", "I'm a sandwich, please."],
     "<b>I'd like</b> (= I would like) = je voudrais : c'est la forme polie."),
   Q("Quel mot désigne le déjeuner dans « We have lunch at noon » ?", ["lunch", "have", "at", "noon"],
@@ -260,7 +260,7 @@ export default {
       id: '6e-en2-routine', title: 'My day & the time', icon: 'clock', engine: 'mix', topic: 'Routine, heure, présent simple',
       params: {
         parts: [
-          { engine: 'listen', params: { items: TIME_LISTEN, count: 5, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: TIME_LISTEN, count: 5, lang: 'en-GB', audioFirst: true } },
           { engine: 'builder', params: { items: ROUTINE_BUILDER, count: 4, lang: 'en-GB' } },
           { engine: 'quiz', params: { questions: ROUTINE_QUIZ, count: 5 } },
         ],
@@ -290,7 +290,7 @@ export default {
       id: '6e-en2-hobbies', title: 'Hobbies & can', icon: 'target', engine: 'mix', topic: 'Loisirs, sports, can / can\'t',
       params: {
         parts: [
-          { engine: 'listen', params: { items: HOBBY_LISTEN, count: 4, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: HOBBY_LISTEN, count: 4, lang: 'en-GB', audioFirst: true } },
           { engine: 'dictee', params: { items: HOBBY_DICTEE, count: 4, lang: 'en-GB', accents: false } },
           { engine: 'quiz', params: { questions: HOBBY_QUIZ, count: 4 } },
         ],
@@ -300,7 +300,7 @@ export default {
       id: '6e-en2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'My daily life (révision)', boss: true,
       params: {
         parts: [
-          { engine: 'listen', params: { items: [...TIME_LISTEN, ...HOBBY_LISTEN], count: 4, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: [...TIME_LISTEN, ...HOBBY_LISTEN], count: 4, lang: 'en-GB', audioFirst: true } },
           { engine: 'builder', params: { items: ROUTINE_BUILDER, count: 3, lang: 'en-GB' } },
           { engine: 'quiz', params: { questions: [...ROUTINE_QUIZ, ...SCHOOL_QUIZ, ...FOOD_QUIZ, ...HOBBY_QUIZ], count: 6 } },
         ],

@@ -4,21 +4,27 @@ import { pick, fmt } from '../../../core.js';
 
 /* ---------- chronophotograph drawings ---------- */
 
-/** Positions (x, y in a 300 × 70 box) drawn as numbered dots: the photo is taken at equal time intervals. */
-function chrono(points, title = 'Positions d\'une balle photographiée à intervalles de temps égaux') {
+/** Positions photographed at equal time intervals, with the first point marked 1. */
+function chrono(points, title) {
   return `<svg viewBox="0 0 300 80" width="300" height="80" style="max-width:100%" role="img" aria-label="${title}">
     <rect x="1" y="1" width="298" height="78" rx="8" fill="#f5f6fa" stroke="#dfe6e9"/>
     ${points.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="5" fill="${i === 0 ? '#e17055' : '#0984e3'}"/>`).join('')}
-    <text x="292" y="13" font-size="11" text-anchor="end" fill="#636e72">départ en rouge</text>
+    <text x="${points[0][0]}" y="${Math.min(points[0][1] + 17, 77)}" font-size="12" text-anchor="middle" fill="#2d3436">1</text>
+    <text x="292" y="13" font-size="11" text-anchor="end" fill="#636e72">1 : départ</text>
   </svg>`;
 }
 
-const line = (xs) => chrono(xs.map((x) => [x, 38]));
+const line = (xs) => {
+  const gaps = xs.slice(1).map((x, i) => x - xs[i]).join(', ');
+  return chrono(xs.map((x) => [x, 38]), `Positions alignées, prises à intervalles de temps égaux. Depuis le départ, les distances entre deux positions successives sont : ${gaps} unités du dessin.`);
+};
 const UNIFORM = line([20, 60, 100, 140, 180, 220, 260]);
 const SPEEDUP = line([12, 22, 36, 54, 78, 108, 146, 192, 246]);
 const SLOWDOWN = line([20, 82, 136, 180, 216, 244, 264, 278, 288]);
-const CIRCLE = chrono(Array.from({ length: 10 }, (_, i) => [150 + 30 * Math.cos((i * Math.PI) / 5), 38 + 30 * Math.sin((i * Math.PI) / 5)]));
-const CURVE = chrono(Array.from({ length: 9 }, (_, i) => { const x = 20 + i * 32; return [x, 66 - 50 * (1 - ((x - 148) / 128) ** 2)]; }));
+const CIRCLE = chrono(Array.from({ length: 10 }, (_, i) => [150 + 30 * Math.cos((i * Math.PI) / 5), 38 + 30 * Math.sin((i * Math.PI) / 5)]),
+  'Dix positions successives forment une boucle fermée. Chaque position est à la même distance du centre de la boucle.');
+const CURVE = chrono(Array.from({ length: 9 }, (_, i) => { const x = 20 + i * 32; return [x, 66 - 50 * (1 - ((x - 148) / 128) ** 2)]; }),
+  'Les positions vont de gauche à droite. Elles montent de moins en moins vite, puis redescendent de plus en plus vite. Le tracé ne se referme pas.');
 
 /* ---------- 1. Trajectoires ---------- */
 const TRAJ_BINS = [

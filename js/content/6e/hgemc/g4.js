@@ -171,10 +171,10 @@ const DENSITY_QUIZ = [
     "5 000 ÷ 50 = <b>100 hab./km²</b>, un peu moins que la moyenne de la France métropolitaine."),
   N('Une commune de montagne compte <b>200</b> habitants sur <b>100 km²</b>. Quelle est sa densité ?', 2,
     "200 ÷ 100 = <b>2 hab./km²</b> : une densité très faible, comme dans beaucoup d'espaces de montagne."),
-  Q('Une densité de <b>2 hab./km²</b>, c\'est…', ['très faible', 'très forte', 'moyenne', 'impossible'],
-    "Seulement 2 habitants pour un carré de 1 km de côté : c'est une densité <b>très faible</b>."),
-  Q('Une forte densité signifie…', ['beaucoup d\'habitants sur une petite surface', 'peu d\'habitants sur une grande surface', 'une grande superficie', 'beaucoup de forêts'],
-    "Forte densité = les habitants sont <b>nombreux et serrés</b>, comme dans les villes et les grands foyers."),
+  Q('Une commune a une densité moyenne de <b>2 hab./km²</b>. Que permet de dire ce chiffre ?', ['Les habitants pourraient être regroupés dans un village', 'Chaque kilomètre carré abrite exactement deux personnes', 'La commune compte deux habitants en tout', 'La commune est inhabitée'],
+    "La densité est un rapport entre population et superficie. Une moyenne faible n’empêche pas les habitants d’être regroupés sur une petite partie du territoire."),
+  Q('Deux régions de même superficie ont des densités de 100 et 250 hab./km². Que peut-on affirmer ?', ['La seconde compte plus d’habitants au total', 'Toutes ses communes sont plus denses que celles de la première', 'Les deux régions ont le même nombre d’habitants'],
+    "À surface égale, une densité moyenne plus élevée correspond à plus d’habitants. Cela ne permet pas de dire où ils vivent à l’intérieur de chaque région."),
 ];
 
 // ---------- 4. Un monde de plus en plus peuplé et urbain ----------
@@ -187,7 +187,7 @@ const GROWTH_DOCS = [
     questions: [
       Q('D\'après le document, en quelle année la Terre a-t-elle atteint 8 milliards d\'humains ?', ['En 2022', 'En 1800', 'En 1950', 'En 2050'],
         "Le cap des <b>8 milliards</b> a été franchi en 2022."),
-      Q('D\'après le document, comment évolue la population mondiale depuis 1950 ?', ['Elle a été multipliée par plus de 3', 'Elle a baissé', 'Elle n\'a pas changé', 'Elle a été divisée par 2'],
+      Q('D’après le document, comment évolue la population mondiale entre 1950 et 2022 ?', ['Elle a été multipliée par plus de 3', 'Elle a à peu près doublé', 'Elle a exactement triplé', 'Elle a été multipliée par plus de 4'],
         "De 2,5 à 8 milliards en 70 ans : la population a été <b>multipliée par plus de 3</b>. C'est la croissance démographique."),
       Q('Aujourd\'hui, sur quel continent la population augmente-t-elle le plus vite ?', ['L\'Afrique', 'L\'Europe', 'L\'Antarctique', 'L\'Amérique du Nord'],
         "Les familles y ont encore beaucoup d'enfants : l'<b>Afrique</b> a la croissance démographique la plus rapide."),

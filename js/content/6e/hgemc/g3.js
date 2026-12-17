@@ -13,13 +13,13 @@ const PORTS_MAP = {
   title: '⚓ Grands ports et passages maritimes',
   svg: WORLD_SVG, viewBox: WORLD_VIEWBOX, r: 9, count: 5,
   places: [
-    W('Shanghai', 121.5, 31.2, "en <b>Chine</b> : le premier port à conteneurs du monde."),
+    W('Shanghai', 121.5, 31.2, "en <b>Chine</b>, sur le delta du Yangzi : un grand port à conteneurs."),
     W('Singapour', 103.8, 1.3, "petit État d'Asie du Sud-Est, au carrefour des routes maritimes : un des plus grands ports du monde."),
-    W('Rotterdam', 4.3, 51.9, "aux <b>Pays-Bas</b>, sur la mer du Nord : le premier port d'Europe."),
+    W('Rotterdam', 4.3, 51.9, "aux <b>Pays-Bas</b>, sur la mer du Nord : un grand port relié au Rhin."),
     W('Los Angeles', -118.2, 33.7, "sur la côte <b>pacifique</b> des États-Unis : le grand port de commerce avec l'Asie."),
     W('New York', -74.0, 40.7, "sur la côte <b>atlantique</b> des États-Unis : un grand port tourné vers l'Europe."),
     W('Dubaï', 55.3, 25.2, "aux Émirats arabes unis, sur le <b>golfe Persique</b> : un immense port entre l'Asie, l'Europe et l'Afrique."),
-    W('Santos', -46.3, -24.0, "le port de São Paulo, au <b>Brésil</b> : le plus grand port d'Amérique du Sud."),
+    W('Santos', -46.3, -24.0, "le port de São Paulo, au <b>Brésil</b> : l’un des principaux ports d’Amérique du Sud."),
     W('Canal de Suez', 32.5, 30.5, "en <b>Égypte</b> : il relie la Méditerranée à la mer Rouge et évite aux navires le tour de l'Afrique."),
     W('Canal de Panama', -79.7, 9.0, "en Amérique centrale : il relie l'<b>Atlantique</b> au <b>Pacifique</b>."),
   ],
@@ -40,10 +40,10 @@ const FACADES_MAP = {
 const WORLD_PORT_QUIZ = [
   Q('Qu\'est-ce qu\'une <b>façade maritime</b> ?', ['Une côte avec plusieurs grands ports proches', 'Le devant d\'un immeuble', 'Une plage touristique', 'Un phare'],
     "Une <b>façade maritime</b> est un littoral où se suivent de grands ports reliés au monde entier."),
-  Q('Quel est le premier port à conteneurs du monde ?', ['Shanghai', 'Le Havre', 'New York', 'Marseille'],
-    "<b>Shanghai</b>, en Chine, voit passer plus de conteneurs que tout autre port : la Chine exporte énormément."),
-  Q('Quel est le premier port d\'Europe ?', ['Rotterdam', 'Marseille', 'Londres', 'Venise'],
-    "<b>Rotterdam</b>, aux Pays-Bas, sur la mer du Nord, est le plus grand port européen."),
+  Q('Pour comparer les ports d’après leur trafic de conteneurs en une année, quelle donnée faut-il relever ?', ['Le nombre de conteneurs traités, dans la même unité pour chaque port', 'Le poids de toutes les marchandises, même transportées sans conteneur', 'Le nombre de navires qui font escale, quelle que soit leur cargaison'],
+    "Un classement de conteneurs ne se lit pas en tonnes de toutes marchandises : il faut comparer le même indicateur sur la même période."),
+  Q('Des marchandises arrivent par mer à Rotterdam puis remontent le Rhin. Quel rôle joue le port ?', ['Il permet de transférer des marchandises de la mer vers l’intérieur de l’Europe', 'Il sert surtout à faire passer des marchandises entre deux navires de haute mer', 'Il éloigne les marchandises des voies fluviales pour les distribuer par avion'],
+    "Le port relie les routes maritimes aux routes fluviales. Le Rhin permet de poursuivre vers des villes à l’intérieur de l’Europe."),
   Q('Comment voyage la grande majorité des marchandises échangées dans le monde ?', ['Par bateau', 'Par avion', 'Par camion', 'Par la poste'],
     "Plus de 80 % du <b>volume du commerce international de marchandises</b> est transporté par la mer, selon la CNUCED."),
   Q('Quelle façade maritime est la plus active du monde ?', ['La façade est-asiatique', 'La façade arctique', 'La façade de l\'Antarctique', 'La façade africaine'],
@@ -122,8 +122,8 @@ const PORT_QUIZ = [
     "Pétrole, minerai, charbon arrivent <b>par la mer</b> : en s'installant au port, l'usine évite des transports coûteux."),
   Q('À quoi sert un <b>portique</b> dans un port ?', ['À charger et décharger les conteneurs', 'À guider les avions', 'À abriter les touristes', 'À pêcher'],
     "Le <b>portique</b> est une grue géante qui soulève les conteneurs entre le navire et le quai."),
-  Q('Quel est le premier port français pour l\'ensemble des marchandises ?', ['Marseille-Fos', 'Dunkerque', 'Bordeaux', 'Brest'],
-    "<b>Marseille-Fos</b>, sur la Méditerranée, est le premier port de France ; Le Havre est premier pour les conteneurs."),
+  Q('Dans un exemple de trafic, Marseille-Fos dépasse Le Havre en tonnes, mais Le Havre traite plus de conteneurs. Les deux classements sont-ils compatibles ?', ['Oui, ils mesurent deux choses différentes', 'Non, un port doit avoir le même rang pour toutes les mesures', 'Non, un conteneur compte toujours comme une tonne'],
+    "Le tonnage inclut aussi du pétrole, des céréales ou du minerai hors conteneurs. Un port peut être mieux classé selon le tonnage et moins bien selon les conteneurs."),
   Q('Avec la mondialisation, les ports sont…', ['de plus en plus grands', 'abandonnés', 'transformés en plages', 'interdits'],
     "Le commerce mondial augmente et les navires grandissent : les ports s'<b>agrandissent</b> en gagnant sur la mer."),
 ];
@@ -131,9 +131,10 @@ const PORT_QUIZ = [
 // ---------- 3. Un littoral touristique ----------
 
 const COAST_BINS = [
-  { id: 'tourisme', label: 'Littoral touristique', icon: '🏖️' },
-  { id: 'port', label: 'Littoral industrialo-portuaire', icon: '🏗️' },
+  { id: 'tourisme', label: 'Loisirs et tourisme', icon: '🏖️' },
+  { id: 'port', label: 'Commerce maritime et industrie', icon: '🏗️' },
 ];
+const coastQuestion = 'De quelle activité du littoral cet exemple est-il surtout un indice ?';
 const COAST_ITEMS = [
   { label: 'Plage et parasols', icon: '⛱️', bin: 'tourisme', explain: "Les plages attirent les vacanciers : c'est le cœur du <b>littoral touristique</b>." },
   { label: 'Hôtels en front de mer', icon: '🏨', bin: 'tourisme', explain: "Les <b>hôtels</b> se construisent au plus près de la plage pour accueillir les touristes." },
@@ -275,7 +276,7 @@ export default {
     {
       id: '6e-g3-tourisme', title: 'Un littoral touristique', icon: 'globe', engine: 'mix', topic: 'Le littoral touristique',
       params: { parts: [
-        { engine: 'sort', params: { bins: COAST_BINS, items: COAST_ITEMS, perRound: 6, prompt: 'Sur quel type de littoral trouve-t-on cela ?' } },
+        { engine: 'sort', params: { bins: COAST_BINS, items: COAST_ITEMS, perRound: 6, prompt: coastQuestion, questionPrompt: coastQuestion } },
         { engine: 'doc', params: { docs: TOURISM_DOCS, count: 1 } },
         { engine: 'quiz', params: { questions: TOURISM_QUIZ, count: 3 } },
       ] },
@@ -292,7 +293,7 @@ export default {
       id: '6e-g3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Habiter les littoraux (révision)',
       params: { parts: [
         { engine: 'map', params: { ...PORTS_MAP, count: 4 } },
-        { engine: 'sort', params: { bins: COAST_BINS, items: COAST_ITEMS, perRound: 4, prompt: 'Sur quel type de littoral trouve-t-on cela ?' } },
+        { engine: 'sort', params: { bins: COAST_BINS, items: COAST_ITEMS, perRound: 4, prompt: coastQuestion, questionPrompt: coastQuestion } },
         { engine: 'quiz', params: { questions: [...WORLD_PORT_QUIZ, ...PORT_QUIZ, ...TOURISM_QUIZ, ...THREAT_QUIZ], count: 5 } },
       ] },
     },

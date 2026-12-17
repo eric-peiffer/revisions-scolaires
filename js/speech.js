@@ -189,6 +189,8 @@ if (typeof document !== 'undefined') {
     const recorded = hasRecording(text, lang);
     const showError = () => {
       if (!b.isConnected) return;
+      const alternative = box?.querySelector('[data-listen-alternative]');
+      if (alternative) { alternative.click(); return; }
       revealSpeechText(box?.querySelector('.show-text[data-text]'));
       box?.querySelector('.no-voice')?.remove();
       let hint = b.nextElementSibling;

@@ -34,7 +34,7 @@ const questions = [
   question('Sur ce graphique, quel prix correspond à une masse de 3 kg ?', '6 €', ['3 €', '4 €', '8 €'],
     'Depuis 3 sur l’axe horizontal, monte jusqu’au point de la droite, puis lis 6 sur l’axe vertical.', graphique),
   question('Quel indice graphique montre que le prix est proportionnel à la masse ?', 'C’est une droite qui passe par l’origine.', ['Le prix augmente.', 'La masse et le prix ont des unités différentes.', 'Le point pour 4 kg est le plus haut.'],
-    'Une droite passant par l’origine indique ici un même prix par kilogramme : le prix vaut 2 € pour chaque kilogramme acheté.', graphique),
+    'La droite passe par l’origine. Ici, on retrouve le même rapport pour toute masse non nulle : 2 ÷ 1 = 4 ÷ 2 = 6 ÷ 3 = 8 ÷ 4, soit 2 € par kilogramme.', graphique),
   question('Un casque à 50 € est soldé à −20 %. Quel est son nouveau prix ?', '40 €', ['10 €', '30 €', '48 €'],
     'La remise est de 20/100 × 50 € = 10 €. Le prix payé vaut 50 € − 10 € = 40 €.'),
   question('Sur 80 votants, 12 choisissent le projet A. Quel pourcentage des votants cela représente-t-il ?', '15 %', ['12 %', '8 %', '20 %'],
@@ -45,8 +45,8 @@ const questions = [
     '1 cm sur le plan représente 5 000 cm, soit 50 m en réalité. 300 ÷ 50 = 6 : la distance sur le plan vaut 6 cm.'),
   question('Un club demande 4 € d’inscription puis 3 € par séance. Quelle expression donne le prix à payer en fonction du nombre n de séances ?', '4 + 3n', ['7n', '3 + 4n', '3n'],
     'La part fixe est 4 € et la part qui dépend du nombre n de séances est 3n € : on additionne les deux.'),
-  question('On exprime le périmètre d’un carré en fonction de la longueur de son côté. Quelle est la donnée de départ ?', 'La longueur du côté', ['Le périmètre', 'Le nombre de sommets', 'L’aire'],
-    'On part de la longueur du côté et on la multiplie par 4 pour obtenir le périmètre.'),
+  question('Un carré a un côté de longueur c cm. Quel calcul donne son périmètre en centimètres ?', '4 × c', ['c × c', '2 × c', 'c + 4'],
+    'Le contour du carré comporte quatre côtés de longueur c : c + c + c + c = 4 × c. Le produit c × c donne son aire en cm².'),
   question('Une cuve contient 10 L au départ. On y ajoute 5 L chaque minute. Combien contient-elle au bout de 3 minutes ?', '25 L', ['15 L', '30 L', '45 L'],
     'Le volume dépend du temps : après t minutes, il vaut 10 + 5t litres. Ici : 10 + 5 × 3 = 25.'),
 ];
@@ -73,6 +73,7 @@ export default chapter('maths', 'maths-proportionnalite', 'Proportionnalité et 
   lesson('maths-proportionnalite-representations', 'Tableaux, graphiques et problèmes', 'chart', 'quiz', { questions, count: 8 }),
   lesson('maths-proportionnalite-reconnaitre', 'Est-ce proportionnel ?', 'chapters', 'sort', {
     prompt: 'Les deux grandeurs de chaque carte sont-elles proportionnelles ?',
+    recallPrompt: 'Les deux grandeurs de cette situation sont-elles proportionnelles ?',
     bins,
     items,
     perRound: 7,

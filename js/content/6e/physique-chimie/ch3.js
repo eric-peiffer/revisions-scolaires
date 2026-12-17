@@ -22,8 +22,20 @@ const SYMBOLS = {
     <path d="M48 66 q10 -8 20 0 q-10 8 -20 0 z M68 66 l7 -5 v10 z"/><circle cx="53" cy="65" r="1.5" fill="#fff"/><path d="M51 62 l3 3 M51 68 l3 -3" stroke="#fff"/>`,
 };
 
+const SYMBOL_DESCRIPTIONS = {
+  explosif: 'Des fragments projetés dans plusieurs directions',
+  flamme: 'Une flamme seule',
+  comburant: 'Une flamme au-dessus d’un cercle',
+  gaz: 'Une bouteille cylindrique inclinée',
+  corrosif: 'Deux tubes versent des gouttes sur une main et une plaque',
+  toxique: 'Un crâne au-dessus de deux os croisés',
+  exclamation: 'Un point d’exclamation',
+  sante: 'Une silhouette humaine avec une étoile sur la poitrine',
+  environnement: 'Un arbre sans feuilles et un poisson',
+};
+
 export function picto(id, cls = 'picto') {
-  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="pictogramme ${PICTOS.find((p) => p.id === id)?.name || id}">
+  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${SYMBOL_DESCRIPTIONS[id]}">
     <polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#e30613" stroke-width="7" stroke-linejoin="round"/>
     <g fill="#000">${SYMBOLS[id]}</g></svg>`;
 }
@@ -40,15 +52,17 @@ export const PICTOS = [
   { id: 'environnement', name: 'Dangereux pour l\'environnement', danger: 'pollue et est toxique pour les êtres vivants, surtout dans l\'eau (poissons, plantes…)', precaution: 'Ne pas jeter dans l\'évier, les toilettes ou la nature : apporter à la déchetterie.', example: 'certaines eaux de Javel concentrées, certains pesticides' },
 ];
 
-// Wrong practices used as distractors: never correct, whatever the pictogram.
-const BAD_HABITS = [
-  'Le verser dans une bouteille d\'eau pour l\'utiliser plus facilement.',
-  'Le mélanger avec de l\'eau de Javel pour qu\'il nettoie mieux.',
-  'Le sentir de près pour savoir ce que c\'est.',
-  'Jeter les restes dans l\'évier.',
-  'Le ranger à côté des aliments.',
-  'Le goûter du bout de la langue pour le reconnaître.',
-];
+const PRECAUTION_CASES = {
+  explosif: 'Ne pas faire tomber l’emballage : le choc peut déclencher une explosion.',
+  flamme: 'Éloigner le produit d’une flamme : il peut prendre feu facilement.',
+  comburant: 'Écarter les matériaux combustibles : le produit peut alimenter leur incendie.',
+  gaz: 'Garder le récipient au frais : à la chaleur, le gaz sous pression peut faire éclater son contenant.',
+  corrosif: 'Se protéger des projections : elles peuvent brûler gravement la peau ou les yeux.',
+  toxique: 'Éviter toute exposition : une petite quantité peut provoquer une intoxication mortelle.',
+  exclamation: 'Éviter les projections : des gouttes peuvent irriter la peau ou les yeux.',
+  sante: 'Suivre les protections indiquées : une exposition peut entraîner une atteinte grave des organes.',
+  environnement: 'Porter les restes au point de collecte : ils risquent d’empoisonner les organismes aquatiques.',
+};
 
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -60,7 +74,7 @@ function pictoQuestion() {
   const full = `Le pictogramme « ${p.name} » signifie que le produit ${p.danger}. Précaution : ${lower(p.precaution)} Exemple : ${p.example}.`;
   if (kind === 0) return { ...base, visual: picto(p.id, 'picto-lg'), prompt: 'Que signifie ce pictogramme ?', choices: [p.name, ...others.map((o) => o.name)], explain: full };
   if (kind === 1) return { ...base, visual: picto(p.id, 'picto-lg'), prompt: 'Quel danger annonce ce pictogramme ?', choices: [`Le produit ${p.danger}.`, ...others.map((o) => `Le produit ${o.danger}.`)], explain: full };
-  if (kind === 2) return { ...base, visual: picto(p.id, 'picto-lg'), prompt: 'Quelle est la <b>bonne</b> précaution avec un produit qui porte ce pictogramme ?', choices: [p.precaution, ...[...BAD_HABITS].sort(() => Math.random() - 0.5).slice(0, 3)], explain: full + ' Les autres propositions sont de mauvaises habitudes, dangereuses avec tous les produits.' };
+  if (kind === 2) return { ...base, visual: picto(p.id, 'picto-lg'), prompt: 'Quel conseil à un adulte répond précisément au danger signalé par ce pictogramme ?', choices: [PRECAUTION_CASES[p.id], ...others.map((o) => PRECAUTION_CASES[o.id])], explain: full + ' Les autres conseils répondent à d’autres dangers. Pour utiliser le produit, il faut lire toute son étiquette.' };
   return { ...base, prompt: `Quel pictogramme trouve-t-on sur un produit « <b>${p.name.toLowerCase()}</b> » ?`, choices: [picto(p.id), ...others.map((o) => picto(o.id))], explain: full };
 }
 
@@ -87,8 +101,8 @@ const SAFETY_QUIZ = [
     explain: 'Versé dans l\'évier ou la nature, il pollue l\'eau et tue les êtres vivants. On l\'apporte à la <b>déchetterie</b> (point de collecte).' },
   { kind: 'mcq', prompt: 'Quelle est la différence entre un <b>danger</b> et un <b>risque</b> ?', choices: ['Le danger est ce que le produit peut faire ; le risque dépend de la façon dont on l\'utilise', 'C\'est exactement la même chose', 'Le risque est toujours plus grave que le danger', 'Le danger n\'existe que si on se blesse'], answer: 0,
     explain: 'Le <b>danger</b> est une propriété du produit (il est corrosif, inflammable…). Le <b>risque</b>, c\'est la possibilité d\'être blessé : il dépend de l\'exposition. Un produit corrosif bien fermé dans un placard présente peu de risque ; le manipuler sans gants en présente beaucoup.' },
-  { kind: 'mcq', prompt: 'Pour utiliser un déboucheur de canalisations (corrosif), il faut…', choices: ['porter des gants et des lunettes de protection', 'le toucher à mains nues', 'le chauffer avant', 'le mélanger avec de l\'eau de Javel'], answer: 0,
-    explain: 'Un produit <b>corrosif</b> brûle la peau et les yeux : gants et lunettes obligatoires, et jamais de mélange.' },
+  { kind: 'mcq', prompt: 'Tu vois un déboucheur signalé « corrosif » près de l’évier bouché. Comment réagir ?', choices: ['Laisser le produit fermé et prévenir un adulte', 'Ouvrir le produit pour vérifier de quel liquide il s’agit', 'Commencer le débouchage dès que tu as trouvé des gants'], answer: 0,
+    explain: 'Le produit peut brûler gravement la peau ou les yeux. L’adulte décide comment intervenir d’après l’étiquette ; la présence de gants ne suffit pas.' },
   { kind: 'mcq', prompt: 'À quoi sert le bouchon « sécurité enfant » de certains produits ?', choices: ['À rendre l\'ouverture plus difficile pour les jeunes enfants', 'À rendre le produit moins dangereux', 'À éviter qu\'il sèche', 'À le rendre plus joli'], answer: 0,
     explain: 'Ce bouchon est difficile à ouvrir pour un jeune enfant : il réduit le <b>risque</b> d\'intoxication. Le produit, lui, reste aussi dangereux.' },
   { kind: 'mcq', prompt: 'Sur une étiquette, que signifie le mot « <b>Danger</b> » à côté des pictogrammes ?', choices: ['Le produit présente des dangers graves', 'Le produit n\'est pas dangereux', 'Le produit est périmé', 'Le produit est bio'], answer: 0,
@@ -103,7 +117,7 @@ const SCENES = [
       { x: 45, y: 55, icon: '🥤', label: 'Détartrant dans une bouteille de soda', danger: true, explain: 'On pourrait le boire par erreur ! Un produit reste dans son emballage d\'origine.' },
       { x: 75, y: 76, icon: '👶', label: 'Placard à produits ouvert près du bébé', danger: true, explain: 'Les produits doivent être hors de portée des enfants : en hauteur ou dans un placard fermé à clé.' },
       { x: 85, y: 46, icon: '🧴', label: 'Aérosol posé sur la plaque chaude', danger: true, explain: 'Un aérosol contient un gaz sous pression (souvent inflammable) : la chaleur peut le faire exploser.' },
-      { x: 25, y: 20, icon: '🧤', label: 'Gants pour nettoyer le four', danger: false, explain: 'Porter des gants est une bonne précaution avec un produit corrosif.' },
+      { x: 25, y: 20, icon: '🧤', label: 'Gants propres et produit fermé, rangé hors de portée', danger: false, explain: 'Dans cette situation personne ne manipule le produit : il est fermé et inaccessible. Des gants seuls ne rendent pas son utilisation sans risque.' },
       { x: 60, y: 20, icon: '🪟', label: 'Fenêtre ouverte pendant le ménage', danger: false, explain: 'Aérer est une bonne habitude pour ne pas respirer les vapeurs.' },
       { x: 40, y: 22, icon: '🧽', label: 'Liquide vaisselle bien fermé en hauteur', danger: false, explain: 'Rangé, fermé, hors de portée : c\'est parfait.' },
       { x: 55, y: 82, icon: '🍎', label: 'Pommes dans un saladier', danger: false, explain: 'Des fruits sur la table, aucun danger.' },

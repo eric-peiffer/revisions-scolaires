@@ -1,6 +1,8 @@
+import { question } from '../outils.js';
+
 export const conduiteDanse = [
   {
-    title: 'Recompose la danse « Le vent ». Après le geste commun, le premier duo traverse. Le second duo attend que la diagonale soit libre. Le public doit voir la pose finale.',
+    title: 'Recompose la danse « Le vent » : une entrée commune, deux traversées sans croisement et une fin lisible.',
     steps: [
       'Les quatre danseurs ouvrent les bras ensemble, sur place.',
       'Le premier duo traverse la diagonale ; le second reste au départ.',
@@ -8,6 +10,9 @@ export const conduiteDanse = [
       'Les quatre danseurs tiennent la pose finale.',
     ],
     explain: 'L’unisson ouvre la danse. Le départ décalé évite le croisement des duos ; l’arrêt commun rend la fin lisible.',
+    recall: question('Les deux traversées doivent se suivre sans croisement. Dans quel cas le deuxième duo peut-il partir ?',
+      'Quand le premier a entièrement libéré la diagonale.', ['Quand le premier atteint le milieu de la diagonale.', 'Au même signal que le premier duo.'],
+      'Le deuxième duo emprunte la même diagonale. Attendre qu’elle soit libre évite le croisement.'),
   },
   {
     title: 'Recompose la danse « L’écho ». A lance le geste, B et C se le transmettent. Une reprise à l’unisson clôt cette composition.',
@@ -18,6 +23,9 @@ export const conduiteDanse = [
       'Au signal convenu, A, B et C dessinent ensemble un dernier cercle.',
     ],
     explain: 'Le geste passe de l’un à l’autre avec un décalage. À la fin, les trois le reprennent au même moment : c’est l’unisson.',
+    recall: question('A fait un cercle du bras, puis B reproduit le même cercle. C commence avant que B ait fini. Comment rendre la transmission du geste plus lisible ?',
+      'Faire attendre C jusqu’à la fin du cercle de B.', ['Faire partir C en même temps que B.', 'Faire que C tourne le dos à B et démarre sans signal.'],
+      'Les gestes doivent se répondre l’un après l’autre. C doit attendre la fin du geste de B pour que le public perçoive le relais.'),
   },
 ];
 
@@ -43,9 +51,9 @@ export const couloirs = {
       <text x="304" y="126">Défenseur</text><text x="264" y="228">Défenseur</text>
     </g>`,
   spots: [
-    { x: 204, y: 109, answer: 'Passe dégagée vers Lina' },
-    { x: 190, y: 177, answer: 'Passe vers Sami interceptable' },
-    { x: 220, y: 150, answer: 'Tir direct barré' },
+    { x: 204, y: 109, cue: 'porteur → Lina', answer: 'Trajet direct dégagé' },
+    { x: 190, y: 177, cue: 'porteur → Sami', answer: 'Passe interceptable' },
+    { x: 220, y: 150, cue: 'porteur → cible', answer: 'Tir direct barré' },
   ],
   explain: 'Le porteur peut passer à Lina. Un défenseur est sur le trajet vers Sami ; un autre barre le tir. Se démarquer, c’est ouvrir un trajet de passe que le porteur peut utiliser.',
 };

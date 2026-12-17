@@ -60,7 +60,7 @@ export function genOrdre() {
     const est = clean(r1(x) * r1(y));
     if (kind === 'mul') {
       return {
-        kind: 'mcq', topic: 'Ordre de grandeur', prompt: `Un ordre de grandeur de <b>${fmt(x)} × ${fmt(y)}</b> ?`,
+        kind: 'mcq', topic: 'Ordre de grandeur', prompt: `Sans poser le calcul <b>${fmt(x)} × ${fmt(y)}</b>, quel résultat est le plus proche parmi ces choix ?`,
         choices: [fmt(est), fmt(clean(est / 10)), fmt(clean(est * 10)), fmt(clean(est * 100))], answer: 0,
         explain: `On arrondit chaque nombre à un nombre simple : ${fmt(x)} ≈ ${fmt(r1(x))} et ${fmt(y)} ≈ ${fmt(r1(y))}. Puis ${fmt(r1(x))} × ${fmt(r1(y))} = <b>${fmt(est)}</b>. (Le calcul exact donne ${fmt(clean(x * y))}, c'est bien proche !)`,
       };
@@ -77,7 +77,7 @@ export function genOrdre() {
     const rx = Math.round(x / 100) * 100, ry = Math.round(y / 100) * 100;
     const est = rx + ry;
     return {
-      kind: 'mcq', topic: 'Ordre de grandeur', prompt: `Un ordre de grandeur de <b>${fmt(x)} + ${fmt(y)}</b> ?`,
+      kind: 'mcq', topic: 'Ordre de grandeur', prompt: `Arrondis chaque terme de <b>${fmt(x)} + ${fmt(y)}</b> à la centaine la plus proche. Quelle somme obtiens-tu ?`,
       choices: [fmt(est), fmt(est * 10), fmt(Math.round(est / 10)), fmt(rx * ry)], answer: 0,
       explain: `On arrondit à la centaine : ${fmt(x)} ≈ ${fmt(rx)} et ${fmt(y)} ≈ ${fmt(ry)}, donc ${fmt(rx)} + ${fmt(ry)} = <b>${fmt(est)}</b>.`,
     };
@@ -87,7 +87,7 @@ export function genOrdre() {
   const d = d0 + rnd(-2, 2) || d0 + 1;
   const a = d0 * q0 + rnd(-(d0 * q0) / 50, (d0 * q0) / 50) | 0;
   return {
-    kind: 'mcq', topic: 'Ordre de grandeur', prompt: `Un ordre de grandeur de <b>${fmt(a)} ÷ ${d}</b> ?`,
+    kind: 'mcq', topic: 'Ordre de grandeur', prompt: `Sans poser la division <b>${fmt(a)} ÷ ${d}</b>, quel quotient est le plus proche parmi ces choix ?`,
     choices: [fmt(q0), fmt(q0 / 10), fmt(q0 * 10), fmt(q0 * 100)], answer: 0,
     explain: `On choisit des nombres simples qui « vont bien ensemble » : ${fmt(a)} ≈ ${fmt(d0 * q0)} et ${d} ≈ ${d0}. Or ${fmt(d0 * q0)} ÷ ${d0} = <b>${fmt(q0)}</b>.`,
   };
@@ -187,15 +187,16 @@ const PROBLEMS = [
   },
   () => {
     const n = pick([8, 5, 4]), unit = pick([0.85, 0.95, 1.2, 1.5]), total = clean(n * unit), m = pick([3, 6, 7]);
-    return { kind: 'mcq', prompt: `${n} croissants coûtent ${fmt(total)} €. Pour calculer le prix de ${m} croissants, tu cherches d'abord le <b>prix d'un seul croissant</b>. Quelle opération donne ce prix ?`,
-      choices: [`${fmt(total)} ÷ ${n}`, `${fmt(total)} × ${n}`, `${fmt(total)} × ${m}`, `${fmt(total)} − ${n}`], answer: 0,
-      explain: `On cherche d'abord le prix d'<b>un</b> croissant : on partage, donc ${fmt(total)} ÷ ${n} = ${fmt(clean(total / n))} €. Ensuite seulement on multiplie par ${m}.` };
+    const answer = clean(m * unit);
+    return { kind: 'num', unit: '€', prompt: `${n} croissants coûtent ${fmt(total)} €. Quel prix paies-tu pour ${m} croissants au même tarif ?`, answer,
+      explain: `Un croissant coûte ${fmt(total)} ÷ ${n} = ${fmt(unit)} €. Pour ${m} croissants, on paie donc ${m} × ${fmt(unit)} = <b>${fmt(answer)} €</b>.` };
   },
   () => {
     const a = rnd(25, 60), b = rnd(3, 9);
-    return { kind: 'mcq', prompt: `Un fleuriste a ${a} roses. Il fait des bouquets de ${b} roses. Pour savoir combien de bouquets il peut faire, quelle opération utilise-t-il ?`,
-      choices: ['Une division euclidienne', 'Une multiplication', 'Une addition', 'Une soustraction'], answer: 0,
-      explain: `On cherche « combien de fois ${b} dans ${a} » : c'est une <b>division euclidienne</b>. ${a} = ${b} × ${Math.floor(a / b)} + ${a % b} → ${Math.floor(a / b)} bouquets (et ${a % b} roses restantes).` };
+    const bouquets = Math.floor(a / b);
+    const remaining = a % b;
+    return { kind: 'num', unit: 'bouquets', prompt: `Un fleuriste a ${a} roses. Combien de bouquets complets de ${b} roses peut-il faire au maximum ?`, answer: bouquets,
+      explain: `${a} = ${b} × ${bouquets} + ${remaining}. Les ${remaining} roses restantes ne suffisent pas pour un bouquet de plus : on peut faire <b>${bouquets} bouquets</b>.` };
   },
   () => {
     const mass = rnd(2, 9), extra = rnd(1, 4);

@@ -620,6 +620,70 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   const mapOk = !!marker?.getAttribute('aria-label') && readTarget && !!$('.feedback.ok');
   results.push(`${mapOk ? '✅' : '❌'} CE1 : plan du quartier, repère activé au clavier, consigne et lieu lisibles en français`);
   if (!mapOk) failed++;
+
+  await go('#/lesson/ce1-e2-biens');
+  const goodsLesson = w.__rev6.allLessons('ce1').find((l) => l.id === 'ce1-e2-biens');
+  const card = $('.dcard');
+  const good = goodsLesson.params.items.find(({ label }) => label === card.textContent.trim());
+  tap(card);
+  tap($(`.bin:not([data-drop="${good.bin}"])`));
+  await sleep(45);
+  const goodsReview = w.__rev6.state.review[0];
+  const sortFeedback = $('.feedback.bad .explain')?.textContent.includes(good.explain)
+    && goodsReview.lessonId === goodsLesson.id && goodsReview.prompt === good.review.prompt;
+  await go('#/review');
+  tap($('.review-start'));
+  const appliedReview = $('.question').textContent.includes('Que dois-tu faire ?')
+    && $('.question').textContent.includes(good.label);
+  tap($(`.choice[data-i="${good.review.answer}"]`));
+  await sleep(45);
+  const masteredReview = $('.feedback.ok .explain')?.textContent.includes(good.explain)
+    && !w.__rev6.state.review.includes(goodsReview);
+  await go('#/exam');
+  tap($('.toggle-picks'));
+  tap($(`.chapter-pick[value="${goodsLesson.chapter.id}"]`).closest('label'));
+  const nativeRandom = w.Math.random;
+  w.Math.random = () => 0;
+  tap($('.start'));
+  w.Math.random = nativeRandom;
+  const firstGoodsQuestion = goodsLesson.params.items[0].review;
+  const examChoice = $(`.choice[data-i="${firstGoodsQuestion.answer}"]`);
+  const appliedExam = $('.question').textContent.includes(goodsLesson.params.items[0].label)
+    && examChoice?.textContent === firstGoodsQuestion.choices[firstGoodsQuestion.answer];
+  const examWrongChoice = $(`.choice:not([data-i="${firstGoodsQuestion.answer}"])`);
+  if (examWrongChoice) tap(examWrongChoice);
+  const examHidesFeedback = !!$('.choice.chosen') && !$('.feedback');
+  const examFinished = await until(() => $('.score20'), 20);
+  const examCorrection = $('.corr.bad');
+  const examReview = w.__rev6.state.review.find(({ lessonId }) => lessonId === goodsLesson.id);
+  const examExplains = examFinished >= 0
+    && examCorrection?.querySelector('.explain').textContent.includes(firstGoodsQuestion.explain)
+    && examReview?.prompt === firstGoodsQuestion.prompt
+    && examReview.choices[examReview.answer] === firstGoodsQuestion.choices[firstGoodsQuestion.answer];
+  const loopReviews = new Set(goodsLesson.chapter.lessons.map(({ id }) => id));
+  w.__rev6.state.review = w.__rev6.state.review.filter(({ lessonId }) => !loopReviews.has(lessonId));
+  const goodsOk = sortFeedback && appliedReview && masteredReview && appliedExam && examHidesFeedback && examExplains;
+  results.push(`${goodsOk ? '✅' : '❌'} CE1 EMC : tri en leçon, explication, règle à appliquer en révision et en contrôle blanc`);
+  if (!goodsOk) failed++;
+
+  const memoryId = 'ce1-e3-paires';
+  await go(`#/lesson/${memoryId}`);
+  const republicMemory = w.__rev6.allLessons('ce1').find(({ id }) => id === memoryId);
+  const names = new Set(republicMemory.params.pairs.map(({ a }) => a));
+  const fronts = $$('.mcard').filter((button) => names.has(button.querySelector('.front').textContent));
+  const attemptedPair = republicMemory.params.pairs.find(({ a }) => a === fronts[1].querySelector('.front').textContent);
+  for (let i = 0; i < 2; i++) {
+    tap(fronts[0]);
+    tap(fronts[1]);
+    await sleep(45);
+  }
+  const memoryReview = w.__rev6.state.review.find(({ lessonId }) => lessonId === memoryId);
+  const recalled = memoryReview?.prompt === attemptedPair.review.prompt
+    && memoryReview.explain === attemptedPair.review.explain;
+  results.push(`${recalled ? '✅' : '❌'} CE1 EMC : une confusion au jeu des paires prépare un rappel contextualisé`);
+  if (!recalled) failed++;
+  w.__rev6.state.review = w.__rev6.state.review.filter(({ lessonId }) => lessonId !== memoryId);
+
   await go('#/niveau');
   tap($('.level-tile[data-level="6e"]'));
   await sleep(45);
@@ -662,6 +726,30 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   results.push(`${audio && correction ? '✅' : '❌'} CE2 : voix française sur la consigne et la correction, Emma sur la phrase anglaise`);
   if (!(audio && correction)) failed++;
 
+  const savedReviews = w.__rev6.state.review.slice();
+  await go('#/lesson/ce2-maths-calcul-problemes');
+  for (const index of [2, 1, 0]) tap($(`.cards .dcard[data-i="${index}"]`));
+  tap($('.check:not([disabled])'));
+  await sleep(45);
+  const problemReview = w.__rev6.state.review[0];
+  const guided = $('.feedback.bad .explain')?.textContent.includes('Le bon ordre est')
+    && problemReview?.lessonId === 'ce2-maths-calcul-problemes' && problemReview.kind === 'num';
+  await go('#/review');
+  tap($('.review-start'));
+  const numeric = $('.stage input.num');
+  let solved = false;
+  if (guided && numeric) {
+    const prompt = $('.stage .question');
+    numeric.value = String(problemReview.answer);
+    press(numeric, 'Enter');
+    await sleep(45);
+    solved = prompt.textContent.includes(problemReview.prompt) && !!$('.feedback.ok .explain [data-lang="fr-FR"]')
+      && !w.__rev6.state.review.includes(problemReview);
+  }
+  w.__rev6.state.review = savedReviews;
+  results.push(`${solved ? '✅' : '❌'} CE2 : étapes ratées en leçon → calcul autonome en révision → correction et retrait de la file`);
+  if (!solved) failed++;
+
   for (const subject of subjects) {
     const before = errors.length;
     w.__REV6_TEST_HEARTS = 999;
@@ -690,13 +778,40 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
     const chapters = subject.chapters.map((chapter) => ({ ...chapter, subjectInfo: subject }));
     const ids = new Set(chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.id)));
     const exam = w.__rev6.buildExam(chapters);
+    const profile = w.__rev6.state;
+    const priorReviews = profile.review;
+    profile.review = [];
     tap($('.start'));
     const started = $('.exam-subject')?.textContent === subject.name && !!$('.stage [data-lang="fr-FR"]');
     const complete = await until(() => $('.score20'), 400);
+    const corrections = $$('.corr').length;
+    const batch = profile.review.slice(0, 8);
+    let reviewed = 0;
+    await go('#/review');
+    const reviewStart = $('.review-start');
+    if (reviewStart) tap(reviewStart);
+    for (const q of batch) {
+      if (!ids.has(q.lessonId) || !$('.stage .question [data-lang="fr-FR"]')) break;
+      const answer = $(`.stage .choice[data-i="${q.answer}"]`);
+      const numeric = $('.stage input.num');
+      if (q.kind === 'mcq' && answer) tap(answer);
+      else if (numeric) {
+        numeric.value = String(q.answer);
+        press(numeric, 'Enter');
+      } else break;
+      await sleep(30);
+      const feedback = $('.feedback.ok .fb-continue');
+      if (!feedback || profile.review.includes(q)) break;
+      reviewed++;
+      tap(feedback);
+      await sleep(30);
+    }
+    const reviewEnded = reviewed > 0 && reviewed === batch.length && /Révision terminée/.test($('#app h1')?.textContent || '');
+    profile.review = priorReviews;
     const ok = routes && lessonEnded >= 0 && challengeEnded >= 0 && untimed && uniqueSubject
       && exam.length === 20 && exam.every((question) => ids.has(question.lessonId))
-      && started && complete >= 0 && $$('.corr').length === 20 && errors.length === before;
-    results.push(`${ok ? '✅' : '❌'} CE2 ${subject.name} : leçon (${lessonEnded}), défi (${challengeEnded}), contrôle (${$$('.corr').length}/20)`);
+      && started && complete >= 0 && corrections === 20 && reviewEnded && errors.length === before;
+    results.push(`${ok ? '✅' : '❌'} CE2 ${subject.name} : leçon (${lessonEnded}), défi (${challengeEnded}), contrôle (${corrections}/20), révision (${reviewed}/${batch.length})`);
     if (!ok) failed++;
   }
   w.__REV6_TEST_HEARTS = 0;
@@ -1195,6 +1310,43 @@ if (ex < 0 || !currentChapters) failed++;
   results.push(`${fifthAudio ? '✅' : '❌'} anglais 5e : Emma au toucher sans voix système ; transcription accessible`);
   if (!fifthAudio) failed++;
 }
+{
+  const { state, LEVELS } = w.__rev6;
+  const chapter = LEVELS.find(({ id }) => id === '5e').subjects
+    .find(({ id }) => id === 'maths').chapters.find(({ id }) => id === '5e-maths-nombres');
+  const sort = chapter.lessons.find(({ engine }) => engine === 'sort');
+  await go(`#/lesson/${sort.id}`);
+  const card = $('.cards .dcard');
+  const item = sort.params.items.find(({ label }) => label === card?.textContent);
+  let recalled = false;
+  if (item) {
+    tap(card);
+    tap($$('.bin').find((bin) => bin.dataset.drop !== item.bin));
+    await sleep(30);
+    const queued = state.review[0];
+    const explained = $('.feedback.bad .explain')?.innerHTML.includes(item.explain)
+      || $('.feedback.bad .explain')?.textContent.includes(item.explain);
+    await go('#/review');
+    tap($('.review-start'));
+    await sleep(30);
+    const correct = $$('.choice').find((choice) => Number(choice.dataset.i) === queued?.answer);
+    if (correct) tap(correct);
+    await sleep(30);
+    recalled = explained && queued?.lessonId === sort.id
+      && queued.prompt === `${sort.params.recallPrompt}<br>${item.label}`
+      && !state.review.includes(queued) && $('.feedback.ok .explain')?.textContent.includes(item.explain);
+  }
+  await go('#/exam');
+  tap($('.toggle-picks'));
+  tap($(`.chapter-pick[value="${chapter.id}"]`));
+  tap($('.start'));
+  const ended = await until(() => $('.score20'), 140);
+  const exam = ended >= 0 && $$('.corr').length === 20
+    && $$('.corr').some((entry) => entry.textContent.includes(sort.params.recallPrompt))
+    && $$('.corr').every((entry) => !entry.textContent.includes('dans quelle catégorie'));
+  results.push(`${recalled && exam ? '✅' : '❌'} 5e maths : tri, explication, rappel et contrôle avec consigne disciplinaire`);
+  if (!recalled || !exam) failed++;
+}
 await go('#/');
 const st = w.__rev6.state;
 results.push(`ℹ️ état : ${st.xp} XP, série ${st.streak.count ?? JSON.stringify(st.streak)}, ${Object.keys(st.stars).length} leçons étoilées, ${st.badges.length} badges`);
@@ -1229,6 +1381,38 @@ else console.log('✅ mode test : progression réelle intacte');
     && !errs2.length;
   console.log(`${ok ? '✅' : '❌'} migration « Révisions 6e » → ${now.xp} XP, ${Object.keys(now.stars || {}).length} leçons étoilées, classe ${now.level}, accueil direct sans choix de classe, ancienne clé conservée`);
   if (!ok) { failed++; console.log(errs2.join('\n')); }
+}
+// An older CE1 profile replays its saved prompt and choices together.
+{
+  const archived = {
+    level: 'ce1', lessonId: 'ce1-e2-biens', topic: 'Biens personnels et biens collectifs',
+    kind: 'mcq', prompt: '<b>Le banc de la cour</b> : dans quelle catégorie ?',
+    choices: ['Pour une personne', 'Pour le groupe'], answer: 1,
+    explain: 'Le banc sert à tous les élèves. On le laisse propre.',
+  };
+  const reopened = new JSDOM(html, { url: 'http://rev6.local/?test=1#/review', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+  const oldWindow = reopened.window;
+  const oldDocument = oldWindow.document;
+  oldWindow.scrollTo = () => {};
+  oldWindow.matchMedia = w.matchMedia;
+  oldWindow.structuredClone ??= structuredClone;
+  const testKey = 'revisions-scolaires.test.v1';
+  oldWindow.localStorage.setItem(testKey, JSON.stringify({
+    level: 'ce1', xp: 361, stars: { [archived.lessonId]: 3 }, review: [archived],
+  }));
+  oldWindow.eval(bundle);
+  oldDocument.querySelector('.review-start')?.click();
+  const archivedPrompt = oldDocument.querySelector('.question')?.textContent.includes('Le banc de la cour : dans quelle catégorie ?');
+  const rightChoice = oldDocument.querySelector(`.choice[data-i="${archived.answer}"]`);
+  rightChoice?.click();
+  await sleep(45);
+  const saved = JSON.parse(oldWindow.localStorage.getItem(testKey));
+  const ok = archivedPrompt && rightChoice?.textContent === 'Pour le groupe'
+    && oldDocument.querySelector('.feedback.ok .explain')?.textContent.includes(archived.explain)
+    && saved.stars[archived.lessonId] === 3 && saved.xp === 369 && saved.review.length === 0;
+  console.log(`${ok ? '✅' : '❌'} ancien profil CE1 : étoiles conservées et fiche relue avec son propre corrigé`);
+  if (!ok) failed++;
+  oldWindow.close();
 }
 // A returning 6e player can follow an old link without reopening any retired lesson.
 {
@@ -1265,6 +1449,39 @@ else console.log('✅ mode test : progression réelle intacte');
     && !oldDocument.querySelector('.subject-pick input[value="technologie"]')
     && oldDocument.getElementById('xp-text').textContent === '361 XP' && errors.length === before;
   console.log(`${ok ? '✅' : '❌'} ancienne progression Technologie : reprise sur une leçon disponible, question de maths et badges conservés, contrôle prêt`);
+  if (!ok) failed++;
+  oldWindow.close();
+}
+{
+  const old = new JSDOM(html, { url: 'http://rev6.local/?test=1#/review', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+  const oldWindow = old.window;
+  oldWindow.scrollTo = () => {}; oldWindow.matchMedia = w.matchMedia;
+  oldWindow.structuredClone ??= structuredClone;
+  const lessonId = 'ce2-maths-mesures-unites';
+  const real = JSON.stringify({ level: 'ce2', xp: 1000 });
+  oldWindow.localStorage.setItem('revisions-scolaires.v1', real);
+  oldWindow.localStorage.setItem('revisions-scolaires.test.v1', JSON.stringify({
+    level: 'ce2', xp: 120, stars: { [lessonId]: 2 }, resume: { ce2: lessonId },
+    review: [
+      { kind: 'mcq', level: 'ce2', lessonId, prompt: 'Quelle carte va avec : 2 m ?', answer: 0, choices: ['200 cm', '20 mm'] },
+      { kind: 'num', level: 'ce2', lessonId, prompt: 'Complète : 2 m = … cm.', answer: 200, explain: '1 m = 100 cm.' },
+    ],
+  }));
+  const before = errors.length;
+  oldWindow.eval(bundle);
+  await sleep(45);
+  oldWindow.document.querySelector('.review-start')?.click();
+  const { state: profile } = oldWindow.__rev6;
+  const input = oldWindow.document.querySelector('.stage input.num');
+  if (input) {
+    input.value = '200';
+    oldWindow.document.querySelector('.stage button[data-haptic-touch]')?.click();
+  }
+  await sleep(45);
+  const ok = profile.level === 'ce2' && profile.xp === 128 && profile.stars[lessonId] === 2 && profile.resume.ce2 === lessonId
+    && profile.review.length === 0 && oldWindow.document.querySelector('.feedback.ok')?.textContent.includes('1 m = 100 cm.')
+    && oldWindow.localStorage.getItem('revisions-scolaires.v1') === real && errors.length === before;
+  console.log(`${ok ? '✅' : '❌'} ancien profil CE2 sous ?test=1 : progression conservée, conversion conservée, ancien appariement écarté`);
   if (!ok) failed++;
   oldWindow.close();
 }

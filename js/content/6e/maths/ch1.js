@@ -29,7 +29,7 @@ export function genGrands() {
     const [v, name] = pick([[1e3, 'milliers'], [1e6, 'millions'], [100, 'centaines'], [10, 'dizaines']]);
     const n = bigInt(v === 1e6 ? rnd(8, 10) : rnd(5, 7));
     const ans = Math.floor(n / v);
-    return num(T_ENT, `Combien y a-t-il de <b>${name}</b> en tout dans <b>${fmt(n)}</b> ?`, ans,
+    return num(T_ENT, `Combien de groupes complets de ${fmt(v)} peut-on former avec <b>${fmt(n)}</b> unités ?`, ans,
       `Attention : le <b>nombre</b> de ${name}, ce n'est pas le <b>chiffre</b> des ${name} ! On garde tout ce qui est à gauche du chiffre des ${name}, lui compris : <b>${fmt(ans)}</b>.`);
   }
   if (kind === 'words' || kind === 'toWords') {
@@ -139,7 +139,10 @@ export function genCompare() {
     if (Math.random() < 0.15) b = clean(a);
     if (Math.random() < 0.5) [a, b] = [b, a];
     const s = a > b ? '>' : a < b ? '<' : '=';
-    return mcqOf(T_CMP, `Compare : <b>${fmt(a)} … ${fmt(b)}</b>`, s, ['<', '>', '='].filter((x) => x !== s),
+    const [left, right] = a === b && Math.random() < 0.5
+      ? [a.toFixed(2).replace('.', ','), fmt(b)]
+      : [fmt(a), b.toFixed(2).replace('.', ',')];
+    return mcqOf(T_CMP, `Compare : <b>${left} … ${right}</b>`, s, ['<', '>', '='].filter((x) => x !== s),
       `On compare d'abord les parties entières (ici égales), puis les dixièmes, puis les centièmes… Astuce : écrire les deux nombres avec autant de décimales : ${a.toFixed(2).replace('.', ',')} et ${b.toFixed(2).replace('.', ',')}. Donc ${fmt(a)} <b>${s}</b> ${fmt(b)}. Un nombre plus « long » n'est pas forcément plus grand !`);
   }
   const vals = shuffle(decTrap()).slice(0, 4);

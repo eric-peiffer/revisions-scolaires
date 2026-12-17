@@ -81,18 +81,24 @@ export default {
     const img = imageOf(spec.given, spec.axis);
     let shown = img, isImage = true;
     if (Math.random() < 0.5) {
-      // decoy: the figure slid (not flipped) to the other side of the axis
+      // Keep a connected figure of the same size, but place it incorrectly.
       const dc = spec.axis.type === 'v' ? Math.min(...img.map((p) => p[0])) - Math.min(...spec.given.map((p) => p[0])) : 0;
       const dr = spec.axis.type === 'h' ? Math.min(...img.map((p) => p[1])) - Math.min(...spec.given.map((p) => p[1])) : 0;
-      const slid = spec.given.map(([c, r]) => (spec.axis.type === 'd' ? [r, c] : [c + dc, r + dr]));
-      const fits = slid.every(([c, r]) => c >= 0 && r >= 0 && c < spec.cols && r < spec.rows);
-      const same = new Set(slid.map(key)).size === new Set(img.map(key)).size && slid.every((p) => img.some((q) => key(q) === key(p)));
-      if (fits && !same && spec.axis.type !== 'd') { shown = slid; isImage = false; }
+      const slides = spec.axis.type === 'd'
+        ? [[1, 0], [0, -1], [-1, 0], [0, 1]].map(([x, y]) =>
+          img.map(([c, r]) => [c + x, r + y]))
+        : [spec.given.map(([c, r]) => [c + dc, r + dr])];
+      const expected = new Set(img.map(key));
+      const decoy = slides.find((slide) =>
+        slide.every(([c, r], i) => c >= 0 && r >= 0 && c < spec.cols && r < spec.rows
+          && (spec.axis.type !== 'd' || Math.sign(c - r) === Math.sign(img[i][0] - img[i][1])))
+        && slide.some((p) => !expected.has(key(p))));
+      if (decoy) { shown = decoy; isImage = false; }
     }
     const cells = Object.fromEntries([...spec.given.map((g) => [key(g), BLUE]), ...shown.map((c) => [key(c), ORANGE])]);
     const yes = 'Oui, c\'est son symétrique', no = 'Non, ce n\'est pas son symétrique';
     return { kind: 'mcq', topic, prompt: 'La figure orange est-elle le symétrique de la figure bleue par rapport à la droite rouge ?', visual: gridSVG(spec, cells),
-      choices: isImage ? [yes, no] : [no, yes], answer: 0, explain: isImage ? `Oui : en pliant le long de la droite rouge, les deux figures se superposent. ${EXPLAIN}` : `Non : la figure a seulement <b>glissé</b>, elle n'a pas été retournée. En pliant le long de l'axe, elle ne se superpose pas. ${EXPLAIN}` };
+      choices: isImage ? [yes, no] : [no, yes], answer: 0, explain: isImage ? `Oui : en pliant le long de la droite rouge, les deux figures se superposent. ${EXPLAIN}` : `Non : au moins un carreau orange ne tombe pas sur le carreau bleu correspondant quand on plie le long de l'axe. ${EXPLAIN}` };
   },
   sample(params) { return this.question(params.generate(), params.topic); },
 };

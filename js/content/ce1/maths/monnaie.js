@@ -40,18 +40,19 @@ const count = range(24).map(i => {
   const whole = sum(euros) + Math.floor(sum(cents) / 100);
   const rest = sum(cents) % 100;
   const show = (a, b) => `${a} € et ${b} c`;
-  const explain = sum(cents) >= 100 ? 'Échange 100 c contre 1 €.' : 'Compte les euros, puis les centimes.';
   return choice(COUNT, 'Combien y a-t-il dans le porte-monnaie ?', show(whole, rest),
-    [show(whole + 1, rest), show(whole, rest + 1)],
-    `${explain} Tu trouves ${show(whole, rest)}.`, wallet(euros, cents));
+    [show(euros.length === whole ? whole + 1 : euros.length, rest), show(whole, cents.length)],
+    `Additionne la valeur des pièces et des billets, pas leur nombre : ${euros.join(' + ')} en euros et ${cents.join(' + ')} en centimes. Tu trouves ${show(whole, rest)}.`,
+    wallet(euros, cents));
 }).concat(range(16).map(i => {
   const euros = euroSets[i % euroSets.length];
-  const cents = centSets[7].concat(i < 10 ? [] : [10]);
+  const cents = [[50, 50], [50, 50, 5], [50, 20, 20, 10, 2], [50, 20, 20, 20, 5]][i % 4];
   const total = sum(euros) + 1;
   const remainder = sum(cents) - 100;
   return choice(COUNT, 'Échange les centimes par lots de 100. Quelle somme obtiens-tu ?',
-    `${total} € et ${remainder} c`, [`${total - 1} € et ${remainder} c`, `${total} € et ${remainder + 5} c`],
-    `50 c + 50 c = 1 €. Il reste ${remainder} c ; cela fait ${total} € et ${remainder} c.`, wallet(euros, cents));
+    `${total} € et ${remainder} c`, [`${total - 1} € et ${remainder} c`, `${total + 1} € et ${remainder} c`],
+    `${cents.join(' + ')} = ${sum(cents)} centimes. Échange 100 c contre 1 €. Il reste ${remainder} c ; cela fait ${total} € et ${remainder} c.`,
+    wallet(euros, cents));
 }));
 
 const write = range(24).map(i => {
@@ -63,7 +64,8 @@ const write = range(24).map(i => {
       [price(euros, otherCents), price(euros + 1, cents)],
       `Les euros vont avant la virgule. Après, écris les centimes avec deux chiffres : ${price(euros, cents)}.`);
   }
-  return choice(WRITE, `Lis le prix : ${price(euros, cents)}.`, `${euros} € et ${cents} c`,
+  return choice(WRITE, `Lis le prix affiché. Combien d’euros et de centimes ? <span data-no-read>${price(euros, cents)}</span>`,
+    `${euros} € et ${cents} c`,
     [`${euros + 1} € et ${cents} c`, `${euros} € et ${cents - 2} c`],
     `Avant la virgule : ${euros} €. Après : ${cents} c.`);
 });
@@ -79,22 +81,34 @@ const shop = range(24).map(i => {
   const cost = costs * 100 + 10 + i % 5 * 5;
   const paid = costs * 100 + [50, 100, 105][i % 3];
   const changeCents = paid - cost;
+  const toNextEuro = 100 - cost % 100;
+  const afterEuro = paid % 100;
+  const method = paid < costs * 100 + 100 ? `Les euros sont les mêmes : ${paid % 100} − ${cost % 100} = ${changeCents}.`
+    : `Il faut ${toNextEuro} c pour arriver à ${costs + 1} €. Puis ajoute ${afterEuro} c : ${toNextEuro} + ${afterEuro} = ${changeCents}.`;
   return num(SHOP, `Une carte coûte ${spokenAmount(cost)}. Tu donnes ${spokenAmount(paid)}. Combien de centimes te rend-on ?`,
-    changeCents, `Pour passer de ${spokenAmount(cost)} à ${spokenAmount(paid)}, ajoute ${changeCents} centimes.`,
+    changeCents, `Pour passer de ${spokenAmount(cost)} à ${spokenAmount(paid)}, ajoute ${changeCents} centimes. ${method}`,
     undefined, 'c');
 });
 
-const checkout = range(15, 4).map(total => ({
-  prompt: `Paie ${total} euros pile.`,
-  total, unit: 'euros', singular: 'euro',
-  rows: [{ label: 'Pièces de 1 €', value: 1 }, { label: 'Pièces de 2 €', value: 2, token: '◉' },
-    { label: 'Billets de 5 €', value: 5, token: '▰' }],
-  review: {
-    prompt: `Tu dois payer ${total} €. Tu poses une pièce de 2 €. Combien manque-t-il ?`,
-    answer: total - 2, unit: '€',
-    explain: `Il faut ${total} € au total. Par exemple : 2 € + ${total - 2} € = ${total} €.`,
-  },
-}));
+const checkout = range(15, 4).map(total => {
+  const bills = Math.floor((total - 2) / 5);
+  const paid = bills * 5 + 2;
+  const remaining = total - paid;
+  const toStart = bills === 0 ? 'une pièce de 2 €'
+    : `${bills === 1 ? 'un billet' : `${bills} billets`} de 5 € et une pièce de 2 €`;
+  return {
+    prompt: `Paie ${total} euros pile.`,
+    total, unit: 'euros', singular: 'euro',
+    rows: [{ label: 'Pièces de 1 €', value: 1 }, { label: 'Pièces de 2 €', value: 2, token: '◉' },
+      { label: 'Billets de 5 €', value: 5, token: '▰' }],
+    review: {
+      prompt: `Tu dois payer ${total} €. Tu poses ${toStart}. Combien de pièces de 1 € faut-il ajouter ?`,
+      answer: remaining,
+      explain: `Un paiement possible commence avec ${toStart} : ${paid} €. Il faut encore ${total} − ${paid} = ${remaining} €${remaining === 0
+        ? ' : rien à ajouter.' : `, soit ${remaining} ${remaining === 1 ? 'pièce' : 'pièces'} de 1 €.`}`,
+    },
+  };
+});
 
 export default chapter('monnaie', 'Les euros et les centimes', 'Monnaie', 'calculator', [
   quiz('monnaie-compter', 'Compte pièces et billets', 'calculator', COUNT, count),

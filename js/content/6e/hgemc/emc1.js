@@ -135,8 +135,8 @@ const VOTE_DOC = [
         "La souveraineté appartient au <b>peuple</b>, qui l'exerce par ses représentants élus ou par référendum."),
       Q('D\'après l\'article 3 de la Constitution, le suffrage est toujours…', ['universel, égal et secret', 'payant et public', 'réservé aux hommes', 'obligatoire à 12 ans'],
         "<b>Universel</b> (tous les citoyens majeurs), <b>égal</b> (une voix chacun) et <b>secret</b>."),
-      Q('D\'après l\'article 3 de la Constitution, qui sont les électeurs ?', ['Les Français majeurs, femmes et hommes', 'Seulement les hommes', 'Tous les enfants', 'Seulement les élus'],
-        "Les « nationaux français <b>majeurs des deux sexes</b> » : les femmes comme les hommes."),
+      Q('D’après l’article 3, qui remplit les conditions pour voter à l’élection présidentielle ?', ['Maya, Française de 19 ans qui jouit de ses droits civils et politiques', 'Léo, Français de 17 ans qui jouit de ses droits civils et politiques', 'Pablo, Espagnol de 40 ans qui n’a pas la nationalité française'],
+        "L’article 3 demande la nationalité française, la majorité et la jouissance des droits civils et politiques. Léo n’est pas majeur ; Pablo n’a pas la nationalité française."),
     ],
   },
 ];
@@ -172,8 +172,8 @@ const VOTE_QUIZ = [
 // ---------- 4. L'intérêt général ----------
 
 const INTERET_BINS = [
-  { id: 'gen', label: 'Intérêt général', icon: '🤝', desc: 'utile à tous' },
-  { id: 'part', label: 'Intérêt particulier', icon: '🙋', desc: 'utile à une personne' },
+  { id: 'gen', label: 'Intérêt général', icon: '🤝', desc: 'répond à un besoin commun, même sans profiter directement à chacun' },
+  { id: 'part', label: 'Intérêt particulier', icon: '🙋', desc: 'vise d’abord l’avantage d’une personne ou d’un groupe précis' },
 ];
 
 const INTERET_ITEMS = [

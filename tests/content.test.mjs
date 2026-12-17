@@ -6,7 +6,7 @@ import { longDivision, digitsOf } from '../js/engines/posed.js';
 import { evaluate } from '../js/engines/priorities.js';
 import { genPriorities, genShift, genOrdre, genProblem } from '../js/content/6e/maths/ch6.js';
 import { enLettres } from '../js/content/6e/maths/outils.js';
-import { genLine } from '../js/content/6e/maths/ch1.js';
+import { genCompare, genLine } from '../js/content/6e/maths/ch1.js';
 import { genCalcFrac, genFracLine, genCompareFrac } from '../js/content/6e/maths/ch2.js';
 import { genCalc, genBuild } from '../js/content/6e/maths/ch4.js';
 import { genSym } from '../js/content/6e/maths/ch5.js';
@@ -41,6 +41,77 @@ for (const l of allLessons()) {
     } else if (q.kind === 'num') {
       if (!Number.isFinite(q.answer) || q.answer < 0) { fail(`${l.id}: bad numeric answer ${q.answer} for "${strip(q.prompt)}"`); break; }
     } else fail(`${l.id}: unknown kind ${q.kind}`);
+  }
+}
+
+// CE1 hands-on cards and pairs can use a separate, standalone exercise in the mock test.
+for (const lesson of allLessons('ce1')) {
+  const { engine, params } = lesson;
+  const entries = engine === 'sort' ? params.items : engine === 'memory' ? params.pairs : [];
+  entries.forEach((entry, index) => {
+    if (!entry.review) return;
+    const random = Math.random;
+    try {
+      Math.random = () => (index + 0.5) / entries.length;
+      const question = ENGINES[engine].sample({ topic: lesson.topic, ...params });
+      if (question.kind !== entry.review.kind || question.prompt !== entry.review.prompt
+        || question.answer !== entry.review.answer || question.choices !== entry.review.choices
+        || question.unit !== entry.review.unit || question.visual !== entry.review.visual
+        || question.explain !== entry.review.explain) {
+        fail(`${lesson.id}: card ${index + 1} did not use its standalone question`);
+      }
+    } finally { Math.random = random; }
+  });
+}
+
+{
+  const originalRandom = Math.random;
+  try {
+    let rolls = [0.8, 0.1, 0.4, 0.5, 0, 0.75, 0.75];
+    Math.random = () => rolls.shift() ?? 0;
+    const equal = genCompare();
+    const terms = strip(equal.prompt).match(/([\d,]+) … ([\d,]+)/);
+    if (equal.choices[equal.answer] !== '=' || !terms || terms[1] === terms[2]
+      || Number(terms[1].replace(',', '.')) !== Number(terms[2].replace(',', '.'))) {
+      fail('Comparaison de décimaux : l’égalité doit cacher deux écritures différentes du même nombre');
+    }
+
+    for (const [label, draws] of [
+      ['5/5 et 1', [0.3, 0.3, 0.42]],
+      ['3/4 et 6/8', [0.6, 0.5, 0.1, 0.3, 0.34]],
+    ]) {
+      Math.random = () => draws.shift() ?? 0;
+      const fractions = genCompareFrac();
+      if (fractions.choices[fractions.answer] !== '=') fail(`Comparaison de fractions : ${label} doivent être égaux`);
+    }
+
+    const diagonal = { cols: 8, rows: 8, axis: { type: 'd' }, given: [[0, 5], [0, 6], [0, 7], [1, 7]] };
+    Math.random = () => 0.1;
+    const falseImage = ENGINES.grid.question(diagonal, 'Symétrie axiale');
+    Math.random = () => 0.9;
+    const trueImage = ENGINES.grid.question(diagonal, 'Symétrie axiale');
+    if (!falseImage.choices[falseImage.answer].startsWith('Non') || !trueImage.choices[trueImage.answer].startsWith('Oui')
+      || falseImage.visual === trueImage.visual) fail('Symétrie diagonale : le contrôle doit pouvoir montrer un vrai et un faux symétriques');
+  } finally {
+    Math.random = originalRandom;
+  }
+}
+
+{
+  const challenge = allLessons('6e').find(({ id }) => id === 'm7-boss');
+  const [recall, length, duration] = challenge.params.parts;
+  const conversion = length.params.generate();
+  const elapsed = duration.params.generate();
+  if (!recall.params.questions.length || recall.params.count !== 1 || conversion.kind !== 'num'
+    || elapsed.kind !== 'num' || !elapsed.prompt.includes('Un film commence')) {
+    fail('Défi grandeurs : un calcul de conversion et un calcul de durée doivent compléter le rappel');
+  }
+  const littoral = allLessons('6e').find(({ id }) => id === '6e-g3-tourisme');
+  const sort = littoral.params.parts.find(({ engine }) => engine === 'sort');
+  const coastalQuestion = ENGINES.sort.sample({ ...sort.params, items: sort.params.items.filter(({ label }) => label === 'Pétrolier') });
+  if (!coastalQuestion.prompt.includes('Pétrolier') || !coastalQuestion.prompt.includes('indice')
+    || coastalQuestion.choices[coastalQuestion.answer] !== 'Commerce maritime et industrie') {
+    fail('Littoral : un navire doit être évalué comme un indice, pas comme un aménagement');
   }
 }
 

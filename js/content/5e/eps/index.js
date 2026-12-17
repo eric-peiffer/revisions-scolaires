@@ -13,13 +13,14 @@ const performance = [
   question('Deux élèves comparent leurs chronos sur 50 m. Le premier part arrêté ; le second débute déjà lancé. Pourquoi recommencer avec le même type de départ ?',
     'Pour comparer les temps dans des conditions similaires', ['Pour que le chronomètre mesure une distance', 'Pour que les deux courent nécessairement à la même vitesse'],
     'L’élan peut influencer le temps indépendamment des progrès. Un départ identique rend la comparaison plus pertinente.'),
-  question('Au saut en longueur, le protocole de classe mesure les essais valides de la ligne d’appel à la trace la plus proche de cette ligne. Quels points doit utiliser l’observateur ?',
-    'La ligne d’appel et la trace laissée la plus proche', ['Le début de la course d’élan et la trace la plus éloignée', 'La ligne d’appel et la trace la plus éloignée'],
-    'Utiliser les mêmes repères à chaque essai rend les mesures comparables. Une trace laissée derrière les pieds peut être la plus proche de la ligne.'),
+  question('Au saut en longueur, on mesure de la ligne d’appel à la trace la plus proche. Les talons laissent une trace à 2,35 m ; une main touche le sable à 2,10 m. Quelle distance noter ?',
+    '2,10 m', ['2,35 m', '0,25 m'],
+    'La main a laissé la trace la plus proche de la ligne. Ce n’est pas toujours la trace des pieds qui compte.'),
 ];
 
 const mesure = {
   prompt: 'Classe les actions : préparer l’essai, relever une donnée ou analyser le résultat.',
+  recallPrompt: 'Cette action sert-elle à préparer l’essai, à relever une donnée ou à analyser le résultat ?',
   bins: [
     { id: 'preparer', label: 'Préparer l’essai' },
     { id: 'mesurer', label: 'Relever une donnée' },
@@ -41,9 +42,9 @@ const orientation = [
   question('La balise est dessinée près du deuxième carrefour après le départ. Tu arrives à un premier croisement. Quel repère t’aide à poursuivre ?',
     'Repérer ce croisement sur la carte puis compter le prochain', ['Quitter aussitôt le chemin pour fouiller le terrain', 'Suivre la direction prise par un autre groupe'],
     'Les carrefours sont des points de repère : en les identifiant dans l’ordre, tu réduis le risque de chercher au mauvais endroit.'),
-  question('Ton groupe ne reconnaît plus les repères du terrain. Le protocole de la séance prévoit de s’arrêter et de prévenir l’enseignant par le moyen convenu. Que fais-tu ?',
-    'Je reste avec le groupe et j’applique le protocole convenu', ['Je me sépare du groupe pour retrouver le chemin plus vite', 'Je poursuis tout droit pour gagner du temps'],
-    'La priorité est de rester groupés et de suivre les consignes du lieu. Continuer au hasard rend plus difficile le repérage du groupe.'),
+  question('Ton groupe vient de passer une bifurcation. Le chemin continue, mais ni la rivière ni la montée attendues n’apparaissent. Quel constat doit te faire interrompre la recherche et appliquer les consignes de la séance ?',
+    'Deux repères prévus manquent : le groupe ne peut plus confirmer sa position.', ['Le groupe met un peu plus de temps que prévu sur le chemin.', 'La balise n’est pas encore visible depuis la bifurcation.'],
+    'Ne pas voir immédiatement la balise peut être normal. Si plusieurs repères attendus ne correspondent plus, le groupe s’arrête, reste ensemble et suit le protocole convenu.'),
   question('Le chemin autorisé le plus court traverse une pente devenue glissante. Un second chemin est plus long et moins pentu. Que prends-tu en compte pour choisir ?',
     'L’état du terrain et la facilité de progresser, en plus de la distance', ['La distance seule, puisqu’elle ne dépend pas de la météo', 'La position du groupe qui court devant'],
     'S’adapter au milieu consiste à tenir compte des conditions réelles. Un trajet plus long peut être plus sûr et plus facile à suivre.'),
@@ -58,6 +59,9 @@ const parcours = [
       'Tourner la carte pour faire coïncider le sens du tracé avec celui du chemin',
     ],
     explain: 'Une carte orientée met les directions du terrain et celles du dessin en correspondance.',
+    recall: question('Tu as repéré le départ et le chemin qui en part. Sur le terrain, ce chemin part vers ta gauche, alors que le trait monte sur ta carte. Comment orienter la carte ?',
+      'La tourner jusqu’à ce que le trait parte aussi vers la gauche.', ['La garder immobile et partir droit devant.', 'La tourner pour placer le trait vers la droite.'],
+      'À partir du départ, le tracé doit suivre la même direction que le chemin réel.'),
   },
   {
     title: 'Préparer un trajet autorisé jusqu’à une balise',
@@ -67,6 +71,9 @@ const parcours = [
       'Pendant le trajet, vérifier chaque carrefour rencontré',
     ],
     explain: 'Les repères choisis avant le départ servent à vérifier sa position pendant le déplacement.',
+    recall: question('Ton trajet doit tourner au deuxième carrefour. Tu viens d’en passer un et tu vois déjà la balise derrière une zone interdite. Quel repère guide la suite ?',
+      'Le deuxième carrefour sur le chemin autorisé.', ['La ligne droite vers la balise.', 'Le bord le plus proche de la zone interdite.'],
+      'Voir la balise ne change pas le trajet prévu. Le deuxième carrefour donne un point précis pour changer de direction sans couper la zone.'),
   },
 ];
 
@@ -91,11 +98,11 @@ const choregraphie = {
   source: 'Situation de travail en EPS.',
   text: 'Quatre élèves préparent une danse sur le thème du vent. Au début, chacun fait le même geste au même moment. Ensuite, les élèves traversent l’espace en diagonale, deux par deux. Lors du premier essai, le second duo démarre trop tôt et croise le premier. Un élève observateur propose un repère pour les départs.',
   questions: [
-    question('Quel terme décrit les gestes du début, réalisés ensemble ?',
-      'L’unisson', ['Le décalage', 'L’alternance'],
-      'L’unisson associe un même geste à un même moment pour plusieurs interprètes.'),
+    question('Au début, un duo arrive à faire le même geste que l’autre, mais avec un temps de retard. Quel réglage rétablit l’unisson ?',
+      'Les deux duos déclenchent le geste au même signal.', ['Le duo en retard change le geste mais conserve son départ.', 'Le second duo attend la fin du premier pour commencer.'],
+      'L’unisson exige le même geste au même moment. Un signal commun aide à synchroniser le départ.'),
     question('Quel repère peut aider le second duo à démarrer au bon moment ?',
-      'Attendre que le premier ait franchi un repère convenu sur la diagonale',
+      'Attendre que le premier duo ait libéré toute la diagonale',
       ['Démarrer dès que le premier duo se met en mouvement', 'Choisir chacun son moment sans regarder la trajectoire'],
       'Un repère de position en commun rend la transition reproductible et aide à éviter le croisement.'),
     question('Quel changement propose une variation lisible sur le thème du vent tout en gardant la première partie reconnaissable ?',
@@ -131,9 +138,9 @@ const jeuCollectif = {
     question('Si Lina se libère sur un côté et que le tir reste bloqué, quelle décision respecte les règles de ce jeu ?',
       'Passer le ballon à Lina', ['Courir avec le ballon autour du défenseur', 'Sortir du terrain avec le ballon pour contourner la défense'],
       'Dans cette situation aménagée, la passe permet de continuer à jouer sans déplacement du porteur.'),
-    question('Quel relevé aide à vérifier si le nouveau placement facilite la circulation du ballon ?',
-      'Comparer les passes réussies et les pertes avant et après le changement', ['Compter seulement les joueurs présents', 'Mesurer la longueur des lacets de chaque équipe'],
-      'Comparer ces données dans des situations semblables aide à juger si les solutions de passe deviennent plus efficaces.'),
+    question('Avant le changement de placement, 6 passes sur 10 réussissent. Après, 12 sur 20 réussissent. La part des passes réussies a-t-elle augmenté ?',
+      'Non, la part reste la même.', ['Oui, elle double.', 'Non, elle diminue.'],
+      '12 sur 20 se simplifie en 6 sur 10 : la part reste à 60 %. On a réussi plus de passes, mais on en a aussi tenté davantage.'),
   ],
 };
 

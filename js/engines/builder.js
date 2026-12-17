@@ -10,6 +10,8 @@ const norm = (s) => s.trim().replace(/\s+/g, ' ').replace(/[’]/g, "'");
 const same = (s, it) => [it.answer, ...(it.alts || [])].some((a) => norm(a) === norm(s));
 
 function question(it, topic) {
+  const review = it.review ?? it.recall;
+  if (review) return { ...review, topic };
   const words = it.answer.split(/\s+/);
   const wrong = new Set();
   for (let k = 0; k < 60 && wrong.size < 3; k++) {

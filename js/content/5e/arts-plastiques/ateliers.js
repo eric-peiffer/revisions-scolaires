@@ -34,7 +34,8 @@ const frames = [
 ];
 
 export const cadrages = {
-  prompt: 'Même port, trois cadrages. Associe chaque image dessinée à l’effet produit par son cadre.',
+  prompt: 'Même port, trois images. Associe chaque image à ce que le cadre montre ou laisse imaginer.',
+  recallPrompt: 'Qu’est-ce que ce cadre montre ou laisse imaginer ?',
   pairs: frames.map(({ description, image, term, explain }) => ({
     a: image, aText: description, aVisual: image, b: term, bText: term, explain,
   })),
@@ -42,6 +43,7 @@ export const cadrages = {
 
 export const traces = {
   prompt: 'Pour le carnet d’atelier, classe les essais selon ce qui a produit la trace.',
+  recallPrompt: 'Quel geste a produit la trace : déposer, retirer ou déformer ?',
   bins: [
     { id: 'ajout', label: 'Dépôt de matière' },
     { id: 'retrait', label: 'Retrait de matière' },
@@ -49,7 +51,7 @@ export const traces = {
   ],
   items: [
     { label: 'Un pinceau sec dépose de la craie sur du papier noir.', bin: 'ajout', explain: 'Les grains clairs restent sur le papier : de la matière a été déposée.' },
-    { label: 'Une lame enlève un filet de peinture sombre et découvre la couche claire.', bin: 'retrait', explain: 'La ligne claire était sous la couche sombre : elle apparaît là où celle-ci a été retirée.' },
+    { label: 'Une pointe sans encre découvre le jaune qui se trouvait sous une couche bleue.', bin: 'retrait', explain: 'La ligne jaune était sous le bleu. La pointe l’a révélée en retirant de la peinture bleue.' },
     { label: 'Un bouchon pressé sur l’argile souple laisse un creux rond, sans en emporter.', bin: 'empreinte', explain: 'L’argile est déplacée par la pression. Sa surface prend la forme du bouchon.' },
     { label: 'Une gomme enlève une partie du fusain et laisse une traînée pâle.', bin: 'retrait', explain: 'La gomme retire du fusain. Elle ne pose pas une matière claire par-dessus.' },
     { label: 'Un outil sans encre soulève des points de relief en pressant l’envers du papier.', bin: 'empreinte', explain: 'La pression déforme le papier : ce sont les reliefs qui accrochent la lumière.' },
@@ -72,9 +74,9 @@ export const galerie = {
       <text x="75" y="245">Entrée</text><text x="307" y="245">Sortie</text>
     </g>`,
   spots: [
-    { x: 122, y: 108, answer: 'Voir l’ensemble avec du recul' },
-    { x: 334, y: 78, answer: 'Observer un détail dans l’alcôve' },
-    { x: 305, y: 196, answer: 'Déplacer des formes sur la table' },
+    { x: 122, y: 108, cue: 'face au grand panneau', answer: 'Voir l’ensemble avec du recul' },
+    { x: 334, y: 78, cue: 'dans le renfoncement à droite', answer: 'Observer un détail dans l’alcôve' },
+    { x: 305, y: 196, cue: 'près de la sortie', answer: 'Déplacer des formes sur la table' },
   ],
   explain: 'Le parcours ménage une vue d’ensemble, puis une observation de près, puis un geste du public. Changer leur ordre changerait la découverte de l’installation.',
 };

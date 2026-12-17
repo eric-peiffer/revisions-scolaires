@@ -19,9 +19,12 @@ function boxHTML(g, depth = 0) {
 function question(params, it, topic) {
   const all = flatten(params.root);
   const right = all.find((x) => x.g.id === it.group);
-  const others = all.filter((x) => x.g.id !== it.group).map((x) => x.g.label).slice(0, 3);
-  return mcq(topic, `${it.icon || ''} <b>${it.label}</b> : quel est le plus petit groupe auquel il appartient ?`, right.g.label, others,
-    `${it.explain} Groupes emboîtés : ${right.path.map((x) => x.label).join(' ⊃ ')}.`);
+  const parents = right.path.slice(0, -1).reverse();
+  const alternatives = [...new Set([...parents, ...all.map(({ g }) => g)])];
+  const others = alternatives.filter((g) => g.id !== it.group).slice(0, 3).map((g) => g.label);
+  return mcq(topic, `${it.icon || ''} <b>${it.label}</b> : dans ces boîtes, quel est le plus petit groupe qui lui correspond ?`, right.g.label, others,
+    `${it.explain} Groupes emboîtés : ${right.path.map((x) => x.label).join(' ⊃ ')}.`,
+    { visual: `<div class="nest">${boxHTML(params.root)}</div>` });
 }
 
 export default {

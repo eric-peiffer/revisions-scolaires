@@ -17,7 +17,7 @@ const townHall = `<svg width="240" height="110" viewBox="0 0 240 110" role="img"
 </svg>`;
 
 // Lyrics: https://www.elysee.fr/la-presidence/la-marseillaise-de-rouget-de-lisle
-const anthemSheet = `<details class="doc">
+const anthemSheet = `<details class="doc" data-no-read>
   <summary>Lire les paroles de La Marseillaise</summary>
   <div class="doc-text">
     <p>Ce chant est né pendant la Révolution française, en temps de guerre.</p>
@@ -51,10 +51,10 @@ const anthemOpening = soundExample(
 );
 
 const motto = [
-  q('Que lit-on sur la façade ?', 'La devise de la France', ['Le règlement de l’école', 'Le titre d’un livre'],
-    '« Liberté, Égalité, Fraternité » est la devise de la République française.', townHall),
-  q('Qu’est-ce qu’une devise ?', 'Des mots qui rappellent des idées importantes', ['Une chanson sans paroles', 'Une liste de villes'],
-    'Une devise est une courte phrase. Celle de la France rappelle trois valeurs.'),
+  q('Observe l’inscription. Quel mot rappelle que chacun doit avoir les mêmes droits ?', 'Égalité', ['Liberté', 'Fraternité'],
+    'L’égalité rappelle que nous avons les mêmes droits. Ces trois mots forment la devise de la République française.', townHall),
+  q('La classe veut une devise pour rappeler qu’on apprend en s’aidant. Quelle phrase choisir ?', 'Ensemble, on apprend mieux.', ['La classe ouvre à huit heures.', 'N’oubliez pas vos livres.'],
+    'Une devise est une courte phrase qui rappelle une idée importante pour un groupe. Les deux autres phrases donnent des informations ou des consignes.'),
   q('Complète : « Liberté, …, Fraternité ».', 'Égalité', ['Amitié', 'Sérénité'],
     'Le deuxième mot de la devise est Égalité.'),
   q('Quel mot vient après « Liberté, Égalité » ?', 'Fraternité', ['Solidité', 'Vitesse'],
@@ -69,9 +69,9 @@ const motto = [
     'La fraternité, c’est faire attention aux autres et se montrer solidaire.'),
   q('Un élève dit qu’il préfère un autre jeu, sans insulter personne. Quelle liberté utilise-t-il ?', 'Dire ce qu’il pense', ['Faire taire les autres', 'Obliger les autres à être d’accord'],
     'La liberté d’expression permet de dire son avis sans insulter ni menacer les autres.'),
-  q('Filles et garçons peuvent-ils tous participer à la chorale ?', 'Oui, ils en ont le même droit', ['Non, seulement les filles', 'Non, seulement les garçons'],
-    'L’égalité permet aux filles et aux garçons de choisir la chorale.'),
-  q('Une élève arrive sans connaître personne. Quel geste montre de la fraternité ?', 'Lui proposer de jouer avec toi', ['Se moquer de sa timidité', 'Lui tourner le dos'],
+  q('L’école ouvre une chorale pour les CE1. Quelle annonce respecte l’égalité entre filles et garçons ?', 'Tous les CE1 peuvent s’inscrire pour chanter.', ['Les filles chantent, les garçons préparent la salle.', 'Les garçons chantent, les filles distribuent les textes.'],
+    'Les filles et les garçons ont le même droit de s’inscrire pour chanter.'),
+  q('Les équipes de jeu sont déjà faites quand une élève arrive. Quel geste montre de la fraternité ?', 'Lui proposer une place dans une équipe', ['Lui montrer le terrain puis retourner jouer', 'Lui dire de revenir quand elle connaîtra les joueurs'],
     'Inviter une personne à participer peut l’aider à se sentir accueillie.'),
   q('Tout le monde a le droit de parler. Pourquoi la classe demande-t-elle d’attendre son tour ?', 'Pour que chacun puisse être entendu', ['Pour que le plus bruyant gagne', 'Pour que seuls les plus grands parlent'],
     'Une règle de parole protège la liberté de chacun de dire une idée.'),
@@ -84,24 +84,24 @@ const motto = [
 ];
 
 const conscience = [
-  q('En France, est-on obligé d’avoir une religion ?', 'Non, chacun peut croire ou ne pas croire', ['Oui, tout le monde doit croire', 'Oui, une seule religion est possible'],
-    'La liberté de conscience protège le choix de croire ou de ne pas croire.'),
-  q('Une personne peut-elle changer de religion ?', 'Oui, elle est libre de changer de croyance', ['Non, elle doit garder la même', 'Non, ses camarades choisissent pour elle'],
-    'La liberté de conscience permet aussi de changer de croyance.'),
+  q('Sam dit : « Je n’ai pas de religion. » Une amie lui dit qu’il doit en choisir une. Pourquoi peut-il refuser ?', 'Il est libre de croire ou de ne pas croire.', ['Il doit attendre d’être adulte pour choisir.', 'Il peut refuser seulement si ses amis sont d’accord.'],
+    'La liberté de conscience protège le choix de croire ou de ne pas croire, même si d’autres font un autre choix.'),
+  q('Mina change de croyance. Qui doit en décider ?', 'Mina elle-même', ['Ses amis, en votant', 'Sa maîtresse, en choisissant pour elle'],
+    'La liberté de conscience permet de changer de croyance. On ne décide pas à la place de Mina.'),
   q('Ton ami ne veut pas dire s’il a une religion. Que faire ?', 'Respecter son choix', ['Lui poser la question sans arrêt', 'Inventer sa réponse'],
     'Chacun peut garder ses croyances pour lui.'),
   q('Deux enfants ont des croyances différentes. Peuvent-ils jouer ensemble ?', 'Oui, les croyances n’empêchent pas de jouer ensemble', ['Non, il faut croire la même chose', 'Non, ils doivent changer de croyance'],
     'On peut être amis et avoir des croyances différentes, ou n’en avoir aucune.'),
-  q('Quel mot désigne le principe qui protège la liberté de conscience ?', 'Laïcité', ['Politesse', 'Gratuité'],
-    'La laïcité protège le droit de croire ou de ne pas croire. Elle permet de vivre ensemble.'),
+  q('À l’école publique, quelle décision respecte la laïcité ?', 'Accueillir les enfants avec ou sans religion dans la même classe', ['Faire une classe pour chaque croyance', 'Demander aux familles sans religion d’en choisir une'],
+    'La laïcité protège la liberté de croire ou non. À l’école publique, les élèves apprennent ensemble quelles que soient leurs croyances.'),
   q('À l’école publique, qui suit les règles communes ?', 'Tous les élèves, quelles que soient leurs croyances', ['Les élèves qui ont la même croyance', 'Les élèves sans religion seulement'],
     'L’école publique accueille tous les élèves avec les mêmes règles.'),
   q('Un camarade célèbre une fête que tu ne connais pas. Que peux-tu faire ?', 'L’écouter s’il veut t’en parler', ['Le forcer à changer de fête', 'Te moquer de lui'],
     'On peut découvrir des habitudes différentes sans se moquer ni être obligé de les suivre.'),
   q('Un groupe veut obliger Lou à croire comme lui. Est-ce permis ?', 'Non, on ne peut pas imposer une croyance', ['Oui, si le groupe est nombreux', 'Oui, dans la cour seulement'],
     'La liberté de conscience appartient à Lou comme à chacun.'),
-  q('Une élève ne croit en aucun dieu. Comment l’accueillir à l’école ?', 'Comme chaque autre élève', ['En lui imposant une religion', 'En l’écartant de la classe'],
-    'L’école publique accueille les enfants qu’ils aient une religion ou non.'),
+  q('Pour participer à une sortie de l’école publique, faut-il dire si on a une religion ?', 'Non, les mêmes règles de participation valent pour tous.', ['Oui, pour répartir les élèves par croyance.', 'Oui, sauf si l’élève n’a pas de religion.'],
+    'Les croyances sont personnelles et ne déterminent pas le droit de participer à la sortie.'),
   q('Éli et Sam ne sont pas d’accord sur une croyance. Que peuvent-ils faire ?', 'Garder chacun leur idée et se respecter', ['S’insulter pour gagner', 'Choisir une idée obligatoire pour tous'],
     'On peut ne pas être d’accord et continuer à se respecter.'),
   q('À quoi sert la charte de la laïcité à l’école ?', 'À expliquer comment vivre ensemble avec des croyances différentes', ['À choisir une religion pour la classe', 'À faire une liste des fêtes de famille'],
@@ -112,8 +112,8 @@ const conscience = [
     'Avoir une religion différente ou ne pas en avoir ne justifie jamais d’écarter un élève.'),
   q('Peut-on étudier une fête religieuse en classe sans la pratiquer ?', 'Oui, pour apprendre à connaître des traditions', ['Non, l’étudier oblige à la pratiquer', 'Non, on ne peut rien apprendre sur les fêtes'],
     'On peut apprendre ce qu’est une fête sans être obligé de la célébrer.'),
-  q('La République française impose-t-elle une religion à tout le monde ?', 'Non, elle protège la liberté de conscience', ['Oui, elle choisit une religion pour tous', 'Oui, elle change la religion obligatoire chaque année'],
-    'La République est laïque : elle n’impose aucune religion et respecte la liberté de conscience.'),
+  q('La mairie prépare une commémoration ouverte à tous. Quelle règle respecte la liberté de conscience ?', 'Personne n’a besoin de partager une croyance pour y assister.', ['Chaque famille doit annoncer sa croyance en entrant.', 'Chaque personne doit suivre la religion de la majorité.'],
+    'La République est laïque : la mairie peut accueillir tous les habitants sans leur imposer une croyance.'),
 ];
 
 const symbols = [
@@ -125,8 +125,8 @@ const symbols = [
     'Le drapeau représente la France. On le voit sur des bâtiments publics comme la mairie.'),
   q('À la mairie, tu vois un buste de Marianne. Que représente-t-elle ?', 'La République française', ['La directrice de l’école', 'Une reine qui gouverne la France'],
     'Marianne est une figure qui représente la République. Un buste montre sa tête et ses épaules.'),
-  q('Quelle langue est la langue officielle de la République française ?', 'Le français', ['L’italien', 'L’anglais'],
-    'Le français est la langue officielle. Cela n’empêche pas de parler d’autres langues.'),
+  q('Une famille parle italien à la maison. Dans quelle langue la mairie écrit-elle ses documents officiels ?', 'En français', ['En italien pour toutes les familles', 'Dans une langue officielle différente pour chaque famille'],
+    'Le français est la langue officielle. Chacun peut parler d’autres langues en famille.'),
   q(`${anthemOpening}Quel hymne commence ainsi ?`, 'La Marseillaise', ['L’Ode à la joie', 'Au clair de la lune'],
     'La Marseillaise est l’hymne national français.'),
   q('Qu’est-ce qu’un hymne national ?', 'Un chant qui représente un pays', ['Un bâtiment public', 'Une règle du jeu'],
@@ -137,8 +137,8 @@ const symbols = [
     'Le premier couplet commence par « Allons enfants de la Patrie ».'),
   q('Dans « Le jour de gloire est arrivé », que veut dire « gloire » ?', 'Un grand honneur', ['Un jour de fête', 'Un moment de repos'],
     'Ici, la gloire est le grand honneur que les personnes espèrent gagner.'),
-  q('Dans le couplet, qui entend-on dans les campagnes ?', 'Des soldats', ['Des paysans', 'Des voyageurs'],
-    'Le couplet dit : « Entendez-vous dans les campagnes / Mugir ces féroces soldats ? »'),
+  q('Lis : « Entendez-vous dans les campagnes / Mugir ces féroces soldats ? » Quels mots font penser à une menace ?', '« Ces féroces soldats »', ['« Dans les campagnes »', '« Entendez-vous »'],
+    '« Féroces » dit que ces soldats sont redoutés. Le chant est né en temps de guerre.'),
   q('À quelle époque La Marseillaise est-elle née ?', 'Pendant la Révolution française', ['Au Moyen Âge', 'À l’époque des premiers avions'],
     'La Marseillaise date de la Révolution française. C’est pour cela qu’on entend des mots d’une autre époque.'),
   q('Dans « Formez vos bataillons », que veut dire « bataillons » ?', 'Des groupes de soldats', ['Des groupes de chanteurs', 'Des équipes de joueurs'],
@@ -147,9 +147,9 @@ const symbols = [
     'Dans le refrain, on entend « Marchons, marchons ! ».'),
   q('Que veut dire « sillons », le dernier mot du refrain ?', 'Des traces creusées dans la terre', ['Des chemins entre les villages', 'Des graines dans les champs'],
     'Un sillon est une longue trace creusée dans la terre, par exemple pour y semer des graines.'),
-  q('Dans la chanson, comment s’appelle la partie qui revient ?', 'Le refrain', ['Le drapeau', 'Le premier couplet'],
-    'Le refrain reprend les mêmes paroles après les couplets.'),
-].map((item) => ({ ...item, visual: `${anthemSheet}${item.visual ?? ''}` }));
+  q('Après un autre couplet, quelles paroles reprennent les chanteurs de La Marseillaise ?', '« Aux armes, citoyens ! »', ['« Allons enfants de la Patrie »', '« Le jour de gloire est arrivé ! »'],
+    '« Aux armes, citoyens ! » commence le refrain. Les deux autres extraits viennent du premier couplet, qui ne revient pas après les autres.'),
+].map((item) => ({ ...item, explain: `${item.explain}${anthemSheet}` }));
 
 const lessons = [
   quiz('ce1-e3-devise', 'Liberté, Égalité, Fraternité', 'landmark', motto),
@@ -158,22 +158,37 @@ const lessons = [
 ];
 
 const republicPairs = [
-  ['Le drapeau français', 'Bleu, blanc, rouge', 'Sur le drapeau français, le bleu est près de la hampe.'],
-  ['La Marseillaise', 'L’hymne national', 'La Marseillaise est l’hymne français.'],
-  ['Marianne', 'Un personnage qui représente la République', 'On voit souvent le buste de Marianne à la mairie.'],
-  ['La devise', 'Liberté, Égalité, Fraternité', 'Ces trois mots forment la devise de la République.'],
-  ['Le 14 juillet', 'La fête nationale', 'La fête nationale française a lieu le 14 juillet.'],
-  ['Un buste', 'Une statue de la tête et des épaules', 'Le buste de Marianne montre sa tête et ses épaules.'],
-  ['Une mairie', 'Le bâtiment où travaille le maire', 'La mairie est un bâtiment de la commune.'],
-  ['Une hampe', 'Le bâton qui porte un drapeau', 'On attache le drapeau à la hampe.'],
-  ['Un refrain', 'Des paroles qui reviennent', 'On retrouve le refrain de La Marseillaise après les couplets.'],
-  ['Un sillon', 'Une trace creusée dans la terre', 'On peut semer des graines dans un sillon.'],
-  ['La liberté', 'Pouvoir choisir en respectant les règles', 'La liberté permet de faire des choix dans le respect des autres et de la loi.'],
-  ['L’égalité', 'Les mêmes droits pour tous', 'La loi donne les mêmes droits à tous.'],
-  ['La fraternité', 'S’entraider', 'L’entraide est une façon de vivre la fraternité.'],
-  ['La liberté de conscience', 'Choisir de croire ou non', 'Chacun peut choisir de croire, de ne pas croire ou de changer d’avis.'],
-  ['Une cérémonie', 'Un moment officiel pour se souvenir ou fêter', 'On peut chanter La Marseillaise lors d’une cérémonie officielle.'],
-].map(([a, b, explain]) => ({ a, b, explain }));
+  ['Le drapeau français', 'Bleu, blanc, rouge', 'Sur le drapeau français, le bleu est près de la hampe.',
+    q('Tu dessines le drapeau français. La bande du milieu est blanche et celle du bout rouge. Quelle couleur manque près du mât ?', 'Bleu', ['Rouge', 'Vert'], 'De la hampe vers le bout, les bandes sont bleue, blanche et rouge.')],
+  ['La Marseillaise', 'L’hymne national', 'La Marseillaise est l’hymne français.',
+    q('Lors de la remise des médailles, quel chant peut représenter la France ?', 'La Marseillaise', ['L’Ode à la joie', 'Au clair de la lune'], 'La Marseillaise est l’hymne national français. L’Ode à la joie est l’hymne européen.')],
+  ['Marianne', 'Un personnage qui représente la République', 'On voit souvent le buste de Marianne à la mairie.',
+    q('Le buste de Marianne reste à la mairie, même quand le maire change. Pourquoi ?', 'Marianne représente la République, quel que soit le maire.', ['Marianne est le prénom de chaque maire.', 'Marianne représente la personne qui vient d’être élue.'], 'Marianne est un symbole de la République. Elle ne représente pas un maire en particulier.')],
+  ['La devise', 'Liberté, Égalité, Fraternité', 'Ces trois mots forment la devise de la République.',
+    q('Quel mot de la devise défend le droit de dire ce que tu penses sans insulter les autres ?', 'Liberté', ['Égalité', 'Fraternité'], 'Tu utilises ta liberté d’expression pour donner ton avis en respectant les autres.')],
+  ['Le 14 juillet', 'La fête nationale', 'La fête nationale française a lieu le 14 juillet.',
+    q('La mairie prépare le calendrier. À quelle date doit-elle écrire « fête nationale » ?', '14 juillet', ['1er mai', '11 novembre'], 'Le 14 juillet est la fête nationale. Le 1er mai et le 11 novembre sont aussi des jours fériés, avec d’autres significations.')],
+  ['Un buste', 'Une statue de la tête et des épaules', 'Le buste de Marianne montre sa tête et ses épaules.',
+    q('Quel dessin choisir pour représenter un buste de Marianne ?', 'Une statue de sa tête et de ses épaules', ['Une statue de sa tête à ses pieds', 'Une pièce avec son visage gravé'], 'Un buste représente la tête et le haut du corps. Ce n’est ni une statue entière ni une image sur une pièce.')],
+  ['Une mairie', 'Le bâtiment où travaille le maire', 'La mairie est un bâtiment de la commune.',
+    q('Tu cherches le bâtiment de la commune où travaille le maire. Quel panneau suivre ?', 'Mairie', ['École', 'Bibliothèque municipale'], 'Le bureau du maire se trouve à la mairie. L’école et la bibliothèque ont d’autres usages.')],
+  ['Une hampe', 'Le bâton qui porte un drapeau', 'On attache le drapeau à la hampe.',
+    q('On a le tissu du drapeau, mais rien pour le tenir debout. Qu’est-ce qui manque ?', 'La hampe', ['Le bandeau blanc', 'Le blason'], 'La hampe est le bâton qui permet de porter le drapeau. Les couleurs font partie du tissu.')],
+  ['Un refrain', 'Des paroles qui reviennent', 'On retrouve le refrain de La Marseillaise après les couplets.',
+    q('Tu entends « Aux armes, citoyens ! » après le premier couplet, puis après le deuxième. Qu’est-ce qui te permet de reconnaître le refrain ?', 'Les mêmes paroles reviennent.', ['Les paroles sont toujours nouvelles.', 'C’est la première phrase du premier couplet.'], 'Le refrain est la partie que l’on redit après les couplets.')],
+  ['Un sillon', 'Une trace creusée dans la terre', 'On peut semer des graines dans un sillon.',
+    q('Le jardinier creuse une ligne dans la terre pour y mettre des graines. Quel mot du refrain nomme cette ligne ?', 'Sillon', ['Étendard', 'Bataillon'], 'Un sillon est un petit creux allongé dans la terre. Un étendard est un drapeau et un bataillon est un groupe de soldats.')],
+  ['La liberté', 'Pouvoir choisir en respectant les règles', 'La liberté permet de faire des choix dans le respect des autres et de la loi.',
+    q('Tu es libre de choisir un livre au coin lecture. Quelle règle protège aussi la liberté des autres lecteurs ?', 'Attendre que le livre soit rendu s’il est déjà emprunté', ['Prendre le livre dans les mains de celui qui lit', 'Garder ton livre préféré toute l’année'], 'Ta liberté de choisir ne retire pas aux autres la possibilité de lire. On attend son tour.')],
+  ['L’égalité', 'Les mêmes droits pour tous', 'La loi donne les mêmes droits à tous.',
+    q('Il y a un seul jeu de cartes. Quelle règle donne le même droit de jouer à tous ?', 'Changer de joueurs à chaque partie', ['Faire jouer les mêmes élèves à chaque partie', 'Changer de joueurs seulement si les gagnants le veulent'], 'En organisant des tours, tous les élèves peuvent accéder au même jeu.')],
+  ['La fraternité', 'S’entraider', 'L’entraide est une façon de vivre la fraternité.',
+    q('Milo a du mal à transporter sa boîte de jeux. Quel geste montre de la fraternité ?', 'Lui demander s’il veut que tu l’aides à porter la boîte', ['Lui montrer où poser la boîte puis partir', 'Lui demander de porter aussi tes affaires'], 'La fraternité se montre en proposant un coup de main à quelqu’un qui en a besoin.')],
+  ['La liberté de conscience', 'Choisir de croire ou non', 'Chacun peut choisir de croire, de ne pas croire ou de changer d’avis.',
+    q('Yanis ne veut pas parler de sa religion. Quelle réponse respecte sa liberté de conscience ?', 'Tu peux garder tes croyances pour toi.', ['Tu dois le dire au chef du groupe.', 'On va décider ce que tu crois.'], 'Chacun est libre de ses croyances et peut les garder pour soi.')],
+  ['Une cérémonie', 'Un moment officiel pour se souvenir ou fêter', 'On peut chanter La Marseillaise lors d’une cérémonie officielle.',
+    q('À quel moment La Marseillaise peut-elle servir à rendre un hommage officiel ?', 'Lors d’un rassemblement devant le monument aux morts', ['Lors d’une répétition seule à la maison', 'Lors d’une partie d’un jeu de mémoire'], 'La commune peut organiser une cérémonie au monument aux morts. L’hymne peut faire partie de cet hommage.')],
+].map(([a, b, explain, review]) => ({ a, b, aText: a, bText: b, explain, review }));
 
 export default {
   id: 'ce1-e3', subject: 'emc', title: 'Les principes et les symboles de la République', short: 'La République', icon: 'flag',

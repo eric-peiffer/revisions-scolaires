@@ -10,7 +10,7 @@ const S = (scene, ask, choices, explain) => Q(`<div class="scenario">${scene}</d
 
 const DONNEES_BINS = [
   { id: 'perso', label: 'Donnée personnelle', icon: '🔐', desc: 'concerne une personne identifiable' },
-  { id: 'pas', label: 'Pas personnelle', icon: '🌐', desc: 'ne dit rien sur moi' },
+  { id: 'pas', label: 'Pas personnelle', icon: '🌐', desc: 'ne se rapporte à aucune personne identifiée ou identifiable' },
 ];
 
 const DONNEES_ITEMS = [
@@ -127,14 +127,14 @@ const IMAGE_CARDS = [
 
 const CYBER_SEQ = [
   {
-    title: 'Remets dans l\'ordre : avant de publier une photo 📸',
+    title: 'Remets dans l’ordre : demander l’accord sur la version précise d’une photo avant de la publier 📸',
     steps: [
-      'Regarder qui apparaît sur la photo',
-      'Demander l\'accord des personnes',
-      'Vérifier qu\'aucune info privée n\'est visible',
-      'Choisir qui pourra voir la publication',
+      'Préparer la photo à partager : repérer les personnes et masquer les informations privées',
+      'Présenter cette version aux personnes et leur préciser qui pourra la voir',
+      'Demander et obtenir leur accord pour cette photo et ce public',
+      'Publier la version acceptée auprès du public convenu',
     ],
-    explain: "On repère qui est sur la photo, on demande l'<b>accord</b>, on cache les <b>infos privées</b>, puis on règle la <b>confidentialité</b>.",
+    explain: "L’accord porte sur la version montrée et sur le public annoncé. Si l’accord manque ou si l’on veut changer la photo ou le public, on attend avant de publier.",
   },
 ];
 
@@ -190,10 +190,10 @@ const CYBER_QUIZ = [
 
 const INFO_CARDS = [
   { label: '🔎 Vérifier qui a écrit l\'info', good: true, explain: "Connaître la <b>source</b> aide à savoir si on peut lui faire confiance." },
-  { label: '📰 Comparer avec d\'autres médias', good: true, explain: "<b>Croiser les sources</b> : si plusieurs médias sérieux le disent, c'est plus fiable." },
+  { label: 'Comparer deux enquêtes et vérifier qu’elles ne reprennent pas la même annonce', good: true, explain: "<b>Croiser les sources</b> suppose qu’elles ne se recopient pas. Deux articles tirés d’une même dépêche ne font qu’une seule origine." },
   { label: '📅 Regarder la date de l\'info', good: true, explain: "Une vieille info partagée comme nouvelle peut <b>tromper</b>." },
   { label: '🖼️ Chercher d\'où vient une photo', good: true, explain: "Une photo peut être <b>sortie de son contexte</b> ou truquée." },
-  { label: '🤔 Se méfier d\'un titre choc', good: true, explain: "Les titres très choquants servent souvent à <b>attirer les clics</b>." },
+  { label: 'Lire l’article et voir si les faits rapportés soutiennent le titre', good: true, explain: "Un titre peut exagérer pour attirer les clics. Vérifier les faits cités aide à distinguer ce qu’on sait de ce que le titre affirme." },
   { label: '🙋 Demander à un adulte ou au prof', good: true, explain: "Un adulte peut t'aider à <b>vérifier</b> une info." },
   { label: '🔁 Partager une info sans la lire', good: false, explain: "Partager sans vérifier peut <b>propager</b> une fausse information." },
   { label: '👍 Croire une info parce qu\'elle a beaucoup de likes', good: false, explain: "Le nombre de likes ne prouve <b>pas</b> qu'une info est vraie." },
@@ -209,8 +209,8 @@ const INFO_QUIZ = [
   S('🦈 Une vidéo montre « un requin dans une rue inondée de Paris ». Elle a 2 millions de vues.', 'Que faire ?',
     ['Vérifier la source avant d\'y croire', 'La croire : beaucoup l\'ont vue', 'La partager vite'],
     "Beaucoup de vues ne prouvent rien : on <b>vérifie la source</b> et on <b>croise</b> avec des médias sérieux."),
-  Q('Que veut dire « croiser les sources » ?', ['Comparer l\'info dans plusieurs médias', 'Lire une seule source', 'Changer de réseau social', 'Inventer une source'],
-    "Si plusieurs <b>sources fiables</b> différentes donnent la même info, elle est plus sûre."),
+  Q('Deux sites annoncent que le collège fermera demain. Tous les deux copient le même message anonyme. Quelle vérification apporterait une source indépendante ?', ['Chercher une annonce du collège sur l’ENT', 'Chercher un troisième site qui recopie le même message', 'Comparer le nombre de vues des deux sites'],
+    "Les deux sites reprennent la même origine ; ils ne se confirment pas entre eux. Une annonce du collège apporte une source indépendante et directement concernée."),
   S('📢 Un message dit : « Demain, pas d\'école dans toute la France ! Partage vite ! »', 'Que fais-tu ?',
     ['Je vérifie sur le site du collège', 'Je le partage à tous', 'Je reste chez moi demain'],
     "On vérifie auprès d'une <b>source officielle</b> (collège, ENT) avant de croire et de partager."),

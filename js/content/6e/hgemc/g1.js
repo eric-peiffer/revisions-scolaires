@@ -79,15 +79,15 @@ const CITY_BINS = [
   { id: 'peri', label: 'Périurbain', icon: '🏡' },
 ];
 const CITY_ITEMS = [
-  { label: 'Tours de bureaux du centre de Manhattan', icon: '🏙️', bin: 'centre', explain: "Au cœur de New York, les gratte-ciel de bureaux forment le quartier des affaires : c'est le <b>centre</b> (CBD)." },
-  { label: 'Cathédrale Notre-Dame, au cœur de Paris', icon: '⛪', bin: 'centre', explain: "Notre-Dame est sur l'île de la Cité, la partie la plus ancienne de Paris : c'est le <b>centre</b> historique." },
-  { label: 'Musée du Louvre, au cœur de Paris', icon: '🏛️', bin: 'centre', explain: "Le Louvre, ancien palais des rois, se trouve dans le <b>centre</b> historique de Paris." },
-  { label: 'Quartier historique au cœur de la ville-centre', icon: '🏰', bin: 'centre', explain: "Le quartier le plus ancien, au cœur de la ville-centre, c'est le <b>centre</b>." },
+  { label: 'À Manhattan, des tours de bureaux autour d’un grand nœud de métro', icon: '🏙️', bin: 'centre', explain: "Dans cet exemple, les bureaux et les transports se concentrent dans le quartier des affaires de Manhattan." },
+  { label: 'L’île de la Cité, où se dresse la cathédrale Notre-Dame de Paris', icon: '⛪', bin: 'centre', explain: "Notre-Dame est sur l'île de la Cité, la partie la plus ancienne de Paris : c'est le <b>centre</b> historique." },
+  { label: 'Le Louvre et les rues anciennes autour du palais, sur les bords de la Seine', icon: '🏛️', bin: 'centre', explain: "Le Louvre, ancien palais des rois, se trouve dans le <b>centre</b> historique de Paris." },
+  { label: 'Les plus anciennes rues partent de la place principale de la métropole.', icon: '🏰', bin: 'centre', explain: "Le réseau des rues anciennes autour de la place est un indice du <b>centre</b> historique." },
   { label: 'Stade de France à Saint-Denis', icon: '🏟️', bin: 'banlieue', explain: "Saint-Denis est une commune collée à Paris, au nord : le Stade de France est en <b>banlieue</b>." },
   { label: 'Commune urbanisée collée à la ville-centre, sans champs entre elles', icon: '🧩', bin: 'banlieue', explain: "La <b>banlieue</b>, ce sont les communes urbanisées qui touchent la ville-centre : la ville est continue." },
   { label: 'Grand ensemble de tours construit dans une commune voisine de Paris dans les années 1960', icon: '🏢', bin: 'banlieue', explain: "Les grands ensembles des années 1960 ont été construits dans les communes collées à la ville-centre : la <b>banlieue</b>." },
   { label: 'Village entouré de champs dont beaucoup d\'habitants travaillent dans la métropole', icon: '🌾', bin: 'peri', explain: "On vit à la campagne mais on travaille en ville : c'est l'espace <b>périurbain</b>." },
-  { label: 'Lotissement neuf construit sur des champs, à 40 km de la ville-centre', icon: '🏡', bin: 'peri', explain: "Loin de la ville-centre, séparé d'elle par des champs : ce lotissement est dans l'espace <b>périurbain</b>." },
+  { label: 'Lotissement séparé de la ville par des champs mais relié par un train très utilisé pour aller y travailler.', icon: '🏡', bin: 'peri', explain: "La coupure dans le bâti distingue ce lotissement de la banlieue contiguë. Les trajets réguliers le rattachent à la ville : il est <b>périurbain</b>." },
   { label: 'Bourg rural d\'où l\'on part chaque matin en voiture travailler en ville', icon: '🚗', bin: 'peri', explain: "Un bourg à la campagne dont les habitants travaillent en ville : c'est le <b>périurbain</b>, où la voiture est indispensable." },
 ];
 

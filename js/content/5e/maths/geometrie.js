@@ -33,7 +33,7 @@ const questions = [
     'Les angles à la base B et C sont égaux. Ils se partagent les 140° qui restent : chacun mesure 70°.'),
   question('Un triangle de côtés 3 cm, 4 cm et 8 cm est-il constructible ?', 'Non, car 3 + 4 &lt; 8.', ['Oui, car 3 + 8 &gt; 4.', 'Oui, car les trois longueurs sont positives.', 'Non, car les trois longueurs sont différentes.'],
     'Pour un triangle non aplati, le plus grand côté doit être plus court que la somme des deux autres. Ici, 8 dépasse 7.'),
-  question('Deux droites parallèles sont coupées par une sécante. Un angle mesure 65°. Combien mesure l’angle alterne-interne qui lui correspond ?', '65°', ['115°', '25°', '130°'],
+  question('Deux droites parallèles sont coupées par une sécante. Entre les parallèles, un angle mesure 65°. Combien mesure l’angle alterne-interne qui lui correspond ?', '65°', ['115°', '25°', '130°'],
     'Avec deux droites parallèles, les angles alternes-internes sont égaux : ils sont entre les parallèles, de part et d’autre de la sécante.'),
   question('Dans le parallélogramme ABCD, l’angle en A mesure 115°. Combien mesure l’angle en B ?', '65°', ['115°', '75°', '25°'],
     'Dans un parallélogramme, deux angles consécutifs sont supplémentaires. 180° − 115° = 65°.'),
@@ -41,8 +41,8 @@ const questions = [
     'Il y a deux bases triangulaires et trois faces latérales rectangulaires, une pour chaque côté du triangle.'),
   question('Un cylindre droit a une base d’aire 15 cm² et une hauteur de 4 cm. Quel est son volume ?', '60 cm³', ['19 cm³', '30 cm³', '120 cm³'],
     'Le volume d’un cylindre se calcule par aire de base × hauteur, soit 15 × 4 = 60 cm³.'),
-  question('Quel type de figure forme la surface latérale d’un cylindre droit dans son patron ?', 'Un rectangle', ['Un disque', 'Un triangle', 'Un losange non rectangle'],
-    'La surface enroulée se déplie en rectangle. Ses côtés mesurent la hauteur du cylindre et le périmètre du disque de base.'),
+  question('Tu déroules la paroi d’un cylindre droit de 8 cm de haut. Le tour du disque de base mesure 15 cm. Quel rectangle faut-il découper pour refaire la paroi, sans chevauchement ?', '8 cm × 15 cm', ['8 cm × 8 cm', '8 cm × 30 cm', '15 cm × 15 cm'],
+    'Un côté du rectangle suit la hauteur du cylindre (8 cm). L’autre fait exactement un tour de la base (15 cm).'),
 ];
 
 const bins = [
@@ -68,6 +68,7 @@ export default chapter('maths', 'maths-geometrie', 'Espace et géométrie', 'Gé
   lesson('maths-geometrie-figures', 'Se repérer et raisonner sur les figures', 'shapes', 'quiz', { questions, count: 8 }),
   lesson('maths-geometrie-proprietes', 'Toujours, parfois ou jamais ?', 'ruler', 'sort', {
     prompt: 'Pour chaque propriété, indique quand elle est vraie.',
+    recallPrompt: 'Cette propriété est-elle toujours vraie, vraie dans certains cas ou jamais vraie ?',
     bins,
     items,
     perRound: 7,

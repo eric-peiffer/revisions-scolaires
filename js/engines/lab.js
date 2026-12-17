@@ -2,7 +2,16 @@
 // params: { experiments: [{title, add: emoji/text, into: text, liquid: color, anim, observe, choices: [string], answer: index, explain}], count?, topic? }
 //   anim: 'bubbles' | 'dissolve' | 'settle' | 'melt' | 'color' | 'flame' | 'none'
 import { icon } from '../icons.js';
-import { el, sfx, sample, sleep } from '../core.js';
+import { el, sfx, sample, shuffle, sleep } from '../core.js';
+
+function questionFor(exp, topic) {
+  const question = exp.question || 'Que s’est-il passé ?';
+  return {
+    kind: 'mcq', topic,
+    prompt: `<b>Simulation : ${exp.title}</b><br>${exp.into}<br><b>Observation :</b> ${exp.observe}<br>${question}`,
+    choices: exp.choices, answer: exp.answer, explain: exp.explain,
+  };
+}
 
 function beaker(exp) {
   const liquid = exp.liquid || '#74b9ff';
@@ -44,26 +53,25 @@ export default {
       box.querySelector('.beaker').classList.add('run');
       await sleep(exp.anim === 'none' ? 800 : 2200);
       box.querySelector('.observe').innerHTML = `${icon('eye')} Observation simulée : ${exp.observe}`;
-      const q = { kind: 'mcq', topic, prompt: exp.question || 'Que s\'est-il passé ?', choices: exp.choices, answer: exp.answer, explain: exp.explain };
       const qz = box.querySelector('.q-zone');
-      const grid = el(`<div><div class="question" style="margin-top:.6rem">${q.prompt}</div><div class="choices"></div></div>`);
+      const grid = el(`<div><div class="question" style="margin-top:.6rem">${exp.question || 'Que s’est-il passé ?'}</div><div class="choices"></div></div>`);
       qz.appendChild(grid);
       const ok = await new Promise((resolve) => {
-        q.choices.forEach((c, i) => {
-          const b = el(`<button class="choice" data-haptic-touch>${c}</button>`);
+        shuffle(exp.choices.map((choice, index) => ({ choice, correct: index === exp.answer }))).forEach(({ choice, correct }) => {
+          const b = el(`<button class="choice" data-haptic-touch>${choice}</button>`);
           b.onclick = () => {
             grid.querySelectorAll('button').forEach((x) => (x.disabled = true));
-            b.classList.add(i === q.answer ? 'right' : 'wrong');
-            resolve(i === q.answer);
+            b.classList.add(correct ? 'right' : 'wrong');
+            resolve(correct);
           };
           grid.querySelector('.choices').appendChild(b);
         });
       });
-      await api.answer(ok, exp.explain, { ...q, prompt: `Simulation : ${exp.title}. Observation : ${exp.observe}. ${q.prompt}` }, { keep: !ok });
+      await api.answer(ok, exp.explain, questionFor(exp, topic), { keep: !ok });
     }
   },
   sample(params) {
     const exp = params.experiments[Math.floor(Math.random() * params.experiments.length)];
-    return { kind: 'mcq', topic: params.topic, prompt: `Simulation : ${exp.title}. Observation : ${exp.observe}. ${exp.question || 'Que s\'est-il passé ?'}`, choices: exp.choices, answer: exp.answer, explain: exp.explain };
+    return questionFor(exp, params.topic);
   },
 };

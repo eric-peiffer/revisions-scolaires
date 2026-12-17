@@ -42,12 +42,12 @@ const comprehension = {
 };
 
 const plan = [
-  ['Une recette', 'Rince les pommes.', 'Coupe les pommes.', 'Mets les morceaux dans le saladier.', 'On nettoie les pommes avant de couper et de rassembler les morceaux.'],
+  ['Une recette', 'Rince les pommes entières.', 'Coupe les pommes en quartiers.', 'Mets les quartiers dans le saladier.', 'Les pommes sont encore entières au rinçage ; il faut les couper avant de mettre les quartiers dans le saladier.'],
   ['Un récit de sortie', 'On monte dans le car.', 'On visite le musée.', 'On rentre à l’école.', 'On peut suivre le début, le milieu et la fin de la sortie.'],
   ['Une lettre', 'Chère Lou,', 'Merci pour ta carte.', 'À bientôt, Sami.', 'On s’adresse d’abord à Lou, puis on écrit le message et on signe.'],
   ['Un message de rendez-vous', 'Retrouvons-nous devant l’école.', 'Nous partirons de là à neuf heures.', 'À tout à l’heure !', '« De là » renvoie au lieu de rendez-vous. La formule « À tout à l’heure ! » clôt le message.'],
-  ['Un récit avec « enfin »', 'D’abord, Inès sort son vélo.', 'Puis elle regonfle un pneu.', 'Enfin, elle part rouler.', 'Les mots « d’abord », « puis » et « enfin » donnent l’ordre.'],
-  ['Un texte avec « elle »', 'Maya ouvre la cage.', 'Elle prend le bol vide.', 'Elle le remplit d’eau.', 'On présente Maya, puis le bol : « elle » et « le » renvoient à des mots déjà nommés.'],
+  ['Une sortie à vélo', 'D’abord, Inès sort son vélo.', 'Puis elle regonfle un pneu.', 'Enfin, elle part rouler.', 'Les mots « d’abord », « puis » et « enfin » donnent l’ordre.'],
+  ['Le bol vide', 'Maya ouvre la cage.', 'Elle prend le bol vide.', 'Elle le remplit d’eau.', 'On présente Maya, puis le bol : « elle » et « le » renvoient à des mots déjà nommés.'],
   ['Un compte rendu d’observation', 'Nous avons planté trois graines.', 'Une semaine après, deux ont germé.', 'La troisième a germé plus tard.', 'On raconte les observations dans l’ordre où elles ont eu lieu.'],
   ['Une fin de récit', 'Le renard aperçoit le fromage.', 'Il fait tomber le fromage en secouant la branche.', 'Le fromage roule jusqu’à la souris.', 'Chaque événement prépare le suivant.'],
   ['Le dessin à légender', 'Trace un cercle.', 'Ajoute deux yeux dans le cercle.', 'Colorie l’œil droit.', 'Pour colorier l’œil, il faut d’abord qu’il soit dessiné.'],
@@ -64,28 +64,28 @@ const writing = {
 
 const words = quiz('mots', 'Relier les mots', 'chapters', [
   ...[
-    ['jardiner', 'jardinier', 'journal', 'jardin'],
-    ['dentiste', 'dentaire', 'dedans', 'dent'],
-    ['chanter', 'chanteuse', 'changer', 'chant'],
-    ['colorier', 'coloration', 'colline', 'color-'],
-    ['laitier', 'laitage', 'laine', 'lait'],
-    ['terrasse', 'terrain', 'terrible', 'terr-'],
-  ].map(([word, related, wrong, base]) => [`Quel mot est de la même famille que <b>${word}</b> ?`, [related, wrong, 'bleu'],
+    ['jardiner', 'jardinier', 'journal', 'arrosage', 'jardin'],
+    ['dentiste', 'dentaire', 'dedans', 'brosse', 'dent'],
+    ['chanter', 'chanteuse', 'changer', 'musicien', 'chant'],
+    ['colorier', 'coloration', 'colline', 'peinture', 'color-'],
+    ['laitier', 'laitage', 'laine', 'fromage', 'lait'],
+    ['terrasse', 'terrain', 'terrible', 'balcon', 'terr-'],
+  ].map(([word, related, similar, sameTopic, base]) => [`Quel mot est de la même famille que <b>${word}</b> ?`, [related, similar, sameTopic],
     `« ${word} » et « ${related} » partagent « ${base} » et une partie de leur sens.`]),
   ...[
-    ['fragile', 'cassant', 'solide', 'qui se casse facilement'],
-    ['rapide', 'prompt', 'lent', 'qui se fait en peu de temps'],
-    ['joyeux', 'gai', 'triste', 'de bonne humeur'],
-    ['observer', 'examiner', 'oublier', 'regarder attentivement'],
-    ['parler', 's’exprimer', 'se taire', 'dire quelque chose'],
-  ].map(([word, synonym, opposite, meaning]) => [`Quel mot a un sens proche de <b>${word}</b> ?`, [synonym, opposite, 'pousser'],
-    `Dans un contexte adapté, « ${word} » et « ${synonym} » expriment une idée proche : ${meaning}.`]),
+    ['Ce vase est <b>fragile</b>.', 'délicat', 'solide', 'léger', 'Le vase demande des précautions : il peut se casser facilement.'],
+    ['Sa réponse est <b>rapide</b>.', 'immédiate', 'lente', 'courte', 'La réponse arrive vite ; cela ne dit pas combien de mots elle contient.'],
+    ['Noé est <b>joyeux</b> aujourd’hui.', 'gai', 'calme', 'triste', 'Noé est de bonne humeur. « Calme » ne nous dit pas s’il est content.'],
+    ['Il faut <b>observer</b> cette feuille à la loupe.', 'examiner', 'découper', 'dessiner', '« Examiner », c’est regarder attentivement. La loupe aide à regarder les détails.'],
+    ['Au conseil, Inès peut <b>parler</b>.', 's’exprimer', 'se taire', 'écouter', 'Inès peut dire ce qu’elle pense : elle peut s’exprimer.'],
+  ].map(([sentence, synonym, wrong1, wrong2, explain]) =>
+    [`${sentence}<br>Quel mot peut remplacer celui en gras sans changer l’idée principale ?`, [synonym, wrong1, wrong2], explain]),
   ...[
-    ['repeindre', 'peindre de nouveau', 'arrêter de peindre', 'peindre à moitié'],
-    ['défaire', 'enlever ce qui a été fait', 'faire deux fois', 'attendre avant de faire'],
-    ['relire', 'lire une nouvelle fois', 'lire en silence', 'lire en courant'],
-    ['incapable', 'qui ne peut pas faire quelque chose', 'qui apprend chaque jour', 'qui aide les autres'],
-  ].map(([word, answer, ...wrong]) => [`Que veut dire <b>${word}</b> ?`, [answer, ...wrong], `« ${word} » signifie « ${answer} ». Le début du mot aide à trouver son sens.`]),
+    ['repeindre', 'peindre de nouveau', 'arrêter de peindre', 'peindre à moitié', '« Re- » indique qu’on peint une nouvelle fois.'],
+    ['défaire', 'enlever ce qui a été fait', 'faire deux fois', 'attendre avant de faire', '« Dé- » inverse ici l’action : défaire un nœud, c’est le dénouer.'],
+    ['relire', 'lire une nouvelle fois', 'lire en silence', 'lire en courant', '« Re- » indique qu’on lit une nouvelle fois.'],
+    ['incapable', 'qui ne peut pas faire quelque chose', 'qui ne veut pas le faire', 'qui sait déjà le faire', '« In- » marque la négation : « incapable » veut dire « pas capable ».'],
+  ].map(([word, answer, wrong1, wrong2, explain]) => [`Que veut dire <b>${word}</b> ?`, [answer, wrong1, wrong2], explain]),
 ]);
 
 const syntax = {
@@ -103,10 +103,11 @@ const syntax = {
       const role = ['sujet', 'verbe', 'complément'][target];
       const [subject, verb, complement] = groups;
       return {
-        ask: `Touche ${target === 2 ? 'le groupe complément' : `le ${role}`}.`,
-        sentence: `${groups.map((group, i) => i === target ? `[${group}]` : group).join(' ')}.`,
+         ask: `Touche ${target === 2 ? 'le groupe complément' : `le ${role}`}.`,
+         sentence: `${groups.map((group, i) => i === target ? `[${group}]` : group).join(' ')}.`,
+         wrong: groups.filter((_, i) => i !== target),
         explain: [
-          `« ${subject} » est le sujet : on dit de qui ou de quoi il s’agit quand on dit « ${verb} ${complement} ».`,
+           `Qui ${verb} ${complement} ? « ${subject} ». Ce groupe est le sujet du verbe « ${verb} ».`,
           `« ${verb} » est le verbe. Pour le retrouver, change le moment : « Hier… », « Demain… ».`,
           `« ${complement} » complète l’information donnée par le sujet et le verbe « ${verb} ».`,
         ][target],
@@ -131,28 +132,32 @@ const agreement = quiz('accords', 'Accorder le groupe du nom', 'pen', [
   ['On préfère préparer le repas dans une …', 'une', 'cuisine propre', 'cuisines propre', 'cuisine propres'],
   ['Le chat guette les …', 'les', 'souris grises', 'souris gris', 'souris grise'],
   ['On se retrouve à la … pour lire.', 'la', 'grande bibliothèque', 'grand bibliothèque', 'grandes bibliothèques'],
-].map(([prompt, determiner, answer, ...wrong]) => [`Complète : <b>${prompt}</b>`, [answer, ...wrong],
-  `On écrit « ${determiner} ${answer} ». Le déterminant et l’adjectif s’accordent en genre et en nombre avec le nom.`]));
+  ].map(([prompt, determiner, answer, ...wrong]) => {
+    const clue = ['des', 'les'].includes(determiner) ? 'le pluriel' :
+      ['une', 'la'].includes(determiner) ? 'le féminin singulier' : 'le masculin singulier';
+    return [`Complète : <b>${prompt}</b>`, [answer, ...wrong],
+      `« ${determiner} » indique ${clue}. On écrit « ${determiner} ${answer} » : l’adjectif s’accorde avec le nom.`];
+  }));
 
 const conjugation = sort('conjuguer', 'Reconnaître les temps du verbe', 'clock',
   'Classe chaque verbe écrit en gras.', ['Présent', 'Imparfait', 'Futur', 'Passé composé'], [
-    ['Je <b>cherche</b> un livre.', 0, '« Je cherche » : c’est le présent de chercher.'],
-    ['Vous <b>êtes</b> prêts.', 0, '« Vous êtes » : c’est le présent du verbe être.'],
-    ['Elles <b>font</b> un dessin.', 0, '« Elles font » : c’est le présent de faire.'],
-    ['Tu <b>viens</b> avec nous.', 0, '« Tu viens » : c’est le présent de venir.'],
+    ['Je <b>cherche</b> un livre.', 0, '« Je cherche » peut se dire pendant la recherche. Au futur, on dirait « je chercherai ».'],
+    ['Vous <b>êtes</b> prêts.', 0, 'Pour dire qu’on est prêt maintenant, on dit « vous êtes prêts ». À l’imparfait, ce serait « vous étiez ».'],
+    ['Elles <b>font</b> un dessin.', 0, '« Elles font » est la forme du présent de faire. Compare avec « elles faisaient » à l’imparfait.'],
+    ['Tu <b>viens</b> avec nous.', 0, '« Tu viens » est la forme du présent ; « tu viendras » serait la forme du futur.'],
     ['Tu <b>jouais</b> dehors.', 1, '« Tu jouais » : avec tu, la terminaison de l’imparfait s’écrit -ais.'],
-    ['Elle <b>avait</b> un vélo rouge.', 1, '« Elle avait » : c’est l’imparfait du verbe avoir.'],
+    ['Elle <b>avait</b> un vélo rouge.', 1, 'La terminaison « -ait » marque ici l’imparfait avec « elle ». Au présent : « elle a ».'],
     ['Nous <b>allions</b> à pied.', 1, '« Nous allions » : la terminaison -ions marque ici l’imparfait.'],
     ['Les oiseaux <b>chantaient</b>.', 1, '« Ils chantaient » : on écrit -aient à l’imparfait avec ils ou elles.'],
-    ['Vous <b>irez</b> au marché.', 2, '« Vous irez » : c’est le futur du verbe aller.'],
-    ['Il <b>sera</b> à l’heure.', 2, '« Il sera » : c’est le futur du verbe être.'],
+    ['Vous <b>irez</b> au marché.', 2, '« Vous irez » permet de parler d’une sortie à venir. « Vous allez » est la forme du présent.'],
+    ['Il <b>sera</b> à l’heure.', 2, '« Il sera » permet de parler de ce qui va arriver. Au présent, on dit « il est ».'],
     ['Nous <b>finirons</b> le puzzle.', 2, '« Nous finirons » : la terminaison -ons s’accroche ici à finir pour former le futur.'],
-    ['Je <b>prendrai</b> le bus.', 2, '« Je prendrai » : c’est le futur du verbe prendre.'],
+    ['Je <b>prendrai</b> le bus.', 2, 'Regarde la terminaison « -ai » ajoutée à « prendr- » : c’est la forme du futur avec « je ».'],
     ['J’<b>ai écouté</b> une chanson.', 3, '« Ai » et « écouté » forment le passé composé, en deux mots.'],
-    ['Vous <b>avez dit</b> bonjour.', 3, '« Avez dit » : c’est le passé composé du verbe dire.'],
-    ['Elles <b>ont fait</b> un gâteau.', 3, '« Ont fait » : c’est le passé composé du verbe faire.'],
-    ['Tu <b>as choisi</b> une histoire.', 3, '« As choisi » : c’est le passé composé du verbe choisir.'],
-  ]);
+    ['Vous <b>avez dit</b> bonjour.', 3, 'Le passé composé de « dire » se forme ici avec « avez » et « dit ». Au présent : « vous dites ».'],
+    ['Elles <b>ont fait</b> un gâteau.', 3, '« Ont » et « fait » forment le passé composé : le gâteau est déjà fait.'],
+    ['Tu <b>as choisi</b> une histoire.', 3, 'Le passé composé se forme ici avec « as » et « choisi », deux mots pour parler d’un choix déjà fait.'],
+  ], (label) => `${label}<br>À quel temps est conjugué le verbe en gras ?`);
 
 export default [
   francais('textes', 'Lire, écrire et enrichir son vocabulaire', 'Textes et mots', 'book', [comprehension, writing, words]),

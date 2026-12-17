@@ -15,15 +15,21 @@ const SOLID_ART = {
 };
 const SOLID_CLUES = {
   cube: 'Ses six faces sont des carrés de même taille.',
-  'pavé droit': 'Il ressemble à une boîte allongée. Toutes ses faces sont des rectangles.',
+  'pavé droit': 'Ses six faces sont des rectangles. Dans cette boîte allongée, certaines faces ne sont pas carrées.',
   boule: 'Elle est ronde de tous les côtés, sans face plate.',
   cône: 'Il a une base ronde et une pointe.',
   cylindre: 'Il a deux bases rondes, plates et de même taille.',
   pyramide: 'Sur ce dessin, sa base est un quadrilatère. Ses faces latérales triangulaires se rejoignent en une pointe.',
 };
 const solidNames = Object.keys(SOLID_ART);
-const solidClue = solid => SOLID_CLUES[solid];
-const solidWrong = solid => solidNames.filter(other => other !== solid).slice(0, 3);
+const solidWrong = {
+  cube: ['pavé droit', 'pyramide', 'cylindre'],
+  'pavé droit': ['cube', 'pyramide', 'cylindre'],
+  boule: ['cylindre', 'cône', 'cube'],
+  cône: ['cylindre', 'pyramide', 'boule'],
+  cylindre: ['cône', 'boule', 'pavé droit'],
+  pyramide: ['cône', 'cube', 'pavé droit'],
+};
 const solidAlt = {
   cube: 'Six faces carrées identiques.',
   'pavé droit': 'Six faces rectangulaires ; certaines sont allongées.',
@@ -33,44 +39,65 @@ const solidAlt = {
   pyramide: 'Une base à quatre côtés et quatre triangles jusqu’à la pointe.',
 };
 
-const solids = solidNames.map(solid => choice(SOLIDS, 'Quel est ce solide ?', solid, solidWrong(solid),
-  solidClue(solid), svg(130, 97, solidAlt[solid], SOLID_ART[solid]))).concat([
-  ['dé de jeu', 'cube'], ['carton à chaussures', 'pavé droit'], ['ballon de basket', 'boule'],
-  ['cornet de glace vide', 'cône'], ['boîte de conserve', 'cylindre'], ['bloc cubique d’un jeu de construction', 'cube'],
-  ['brique de lait en forme de boîte allongée', 'pavé droit'],
-  ['balle de tennis', 'boule'], ['chapeau de fête pointu à base ronde', 'cône'],
-  ['rouleau de papier essuie-tout plein', 'cylindre'],
-].map(([object, solid]) => choice(SOLIDS, `À quel solide ressemble cet objet : ${object} ?`, solid, solidWrong(solid), solidClue(solid))), [
+const solids = solidNames.map(solid => choice(SOLIDS, 'Quel est ce solide ?', solid, solidWrong[solid],
+  SOLID_CLUES[solid], svg(130, 97, solidAlt[solid], SOLID_ART[solid]))).concat([
+  ['Ce dé a six faces toutes pareilles, et chacune porte un nombre. De quelle forme doivent être ses faces pour qu’il soit un cube ?',
+    'Des carrés', ['Des rectangles allongés', 'Des triangles'], SOLID_CLUES.cube],
+  ['Une boîte à chaussures a des coins et des faces plates. Son couvercle est un rectangle allongé. Quel solide a cette forme ?',
+    'pavé droit', solidWrong['pavé droit'], SOLID_CLUES['pavé droit']],
+  ['Deux objets roulent : un ballon et une boîte de conserve. Quel solide roule sans avoir de face plate ?',
+    'La boule', ['Le cylindre', 'Le cône'], SOLID_CLUES.boule],
+  ['Pour construire un cône comme un cornet, quelle forme faut-il découper pour fermer sa base ?',
+    'Un disque', ['Un carré', 'Un triangle'], SOLID_CLUES.cône],
+  ['On pose le fond d’une boîte de conserve sur une feuille et on en trace le contour. Quelle figure obtient-on ?',
+    'Un cercle', ['Un carré', 'Un rectangle'], 'Le fond d’un cylindre est un disque. Son contour est un cercle.'],
+  ['Lina a dessiné trois faces carrées d’un cube. Combien lui en reste-t-il à dessiner ?',
+    '3', ['2', '4'], 'Un cube a six faces. On en a déjà dessiné trois : 6 − 3 = 3.'],
+  ['Un cube et une boîte en forme de pavé droit ont-ils le même nombre de faces ?', 'Oui, six chacun',
+    ['Non, le cube en a plus', 'Non, la boîte en a plus'], 'Trois paires de faces opposées font six faces dans les deux solides.'],
+  ['Quel solide peut-on poser à plat sur l’une ou l’autre de ses deux bases rondes ?',
+    'cylindre', solidWrong.cylindre, SOLID_CLUES.cylindre],
+  ['Un cône et une pyramide ont une pointe. Qu’est-ce qui aide à les distinguer ?',
+    'La forme de la base', ['Le nombre de pointes au-dessus de la base', 'La hauteur du dessin'],
+    'La base du cône est un disque. La base d’une pyramide est un polygone.'],
+  ['On choisit une face d’un cube ou d’un pavé droit pour la reproduire sur une feuille. Quel solide donne forcément un carré, quelle que soit la face choisie ?',
+    'Le cube', ['Le pavé droit', 'Aucun des deux'], 'Les faces du cube sont toujours des carrés. Celles d’un pavé droit ne sont pas toujours carrées.'],
+].map(([prompt, right, wrong, explain]) => choice(SOLIDS, prompt, right, wrong, explain)), [
   num(SOLIDS, 'Combien de faces a un cube ?', 6, 'Deux faces opposées, puis quatre faces autour : 6 faces.'),
   num(SOLIDS, 'Combien de sommets a un pavé droit ?', 8, 'Il y a 4 sommets en haut et 4 en bas : 8 sommets.'),
   num(SOLIDS, 'Combien d’arêtes a un cube ?', 12, 'Compte 4 arêtes en haut, 4 en bas et 4 qui les relient : 12.'),
 ]);
 
 const FIGURES = [
-  ['carré', '32,21 90,21 90,79 32,79', 'Quatre côtés égaux et quatre angles droits.'],
-  ['rectangle', '14,28 110,28 110,72 14,72', 'Quatre angles droits. Les grands et les petits côtés n’ont pas la même longueur.'],
-  ['triangle', '17,76 56,19 104,76', 'Trois côtés et trois sommets.'],
-  ['losange', '14,50 61,24 108,50 61,76', 'Quatre côtés égaux, mais aucun angle droit.'],
+  ['carré', '32,21 90,21 90,79 32,79', '58, 58, 58, 58. Les coins ont la forme du coin d’une feuille.',
+    'Quatre côtés égaux et quatre angles droits.'],
+  ['rectangle', '14,28 110,28 110,72 14,72', '96, 44, 96, 44. Les coins ont la forme du coin d’une feuille.',
+    'Quatre angles droits. Les grands et les petits côtés n’ont pas la même longueur.'],
+  ['triangle', '17,76 56,19 104,76', '69, 75, 87 environ.',
+    'Trois côtés et trois sommets.'],
+  ['losange', '14,50 61,24 108,50 61,76', '54, 54, 54, 54 environ. Les angles sont tour à tour plus fermés et plus ouverts que le coin d’une feuille.',
+    'Quatre côtés égaux, mais aucun angle droit.'],
 ];
 
-const drawnFigures = FIGURES.flatMap(([name, points, clue], index) => range(4).map(i => {
+const drawnFigures = FIGURES.flatMap(([name, points, measurements, clue]) => range(4).map(i => {
   const drawing = `<polygon points="${points}" transform="rotate(${i * 13} 61 50)" fill="#bce2be" stroke="#275551" stroke-width="2"/>`;
-  return { name, clue, index, visual: svg(124, 101, clue, drawing) };
+  return { name, clue, visual: svg(124, 101, `Longueurs en suivant le contour : ${measurements}`, drawing) };
 }));
 
-const figures = drawnFigures.map(({ clue, index, visual }) => {
-  const names = ['carré', 'rectangle allongé', 'triangle', 'losange sans angle droit'];
-  return choice(SHAPES, 'Quel nom décrit précisément cette figure ?', names[index], names.filter(other => other !== names[index]),
-    clue, visual);
-}).concat([
-  choice(SHAPES, 'Quelle ligne faut-il tracer pour faire un cercle ?', 'Une ligne ronde fermée',
-    ['Trois segments', 'Quatre segments'], 'Le cercle n’a pas de côtés droits.'),
-  choice(SHAPES, 'Ce triangle a un angle droit. Quel est son nom ?', 'Un triangle rectangle',
-    ['Un rectangle', 'Un carré'], 'Il a trois côtés et un angle droit : c’est un triangle rectangle.',
+const figureNames = { carré: 'carré', rectangle: 'rectangle allongé', triangle: 'triangle', losange: 'losange sans angle droit' };
+const figures = drawnFigures.map(({ name, clue, visual }) =>
+  choice(SHAPES, 'Quel nom décrit précisément cette figure ?', figureNames[name],
+    Object.values(figureNames).filter(other => other !== figureNames[name]), clue, visual)).concat([
+  choice(SHAPES, 'Comment tracer un cercle au compas autour du point A ?', 'Garde la pointe sur A et la même ouverture',
+    ['Garde la pointe sur A et augmente l’ouverture en tournant', 'Déplace la pointe en gardant la même ouverture'],
+    'A est le centre. La mine reste à la même distance du centre pendant tout le tracé.'),
+  choice(SHAPES, 'Que peux-tu affirmer en regardant le petit carré dans le triangle ?', 'Le triangle a un angle droit',
+    ['Le triangle a deux angles droits', 'Le triangle a trois côtés égaux'],
+    'Le petit carré ne marque qu’un seul angle droit. Ce triangle est donc un triangle rectangle.',
     svg(124, 101, 'Triangle dont le coin du bas à gauche est un angle droit.',
       '<path d="M25 19V79H105Z" fill="#bce2be" stroke="#275551" stroke-width="2"/><path d="M25 66h13v13" fill="none" stroke="#275551" stroke-width="2"/>')),
-  choice(SHAPES, 'Quel point est au centre du cercle ?', 'A', ['B', 'C'],
-    'Le point A est au milieu du cercle, à la même distance de tous les points du bord.',
+  choice(SHAPES, 'Sur le dessin, quel point doit recevoir la pointe du compas pour retracer le même cercle ?', 'A', ['B', 'C'],
+    'Pose la pointe au centre A. Pour retrouver la bonne ouverture, mets la mine sur B, un point du cercle.',
     svg(124, 101, 'Cercle avec A au milieu, B sur le cercle et C à l’extérieur.',
       '<circle cx="54" cy="50" r="31" fill="#eef8fd" stroke="#275551" stroke-width="2"/>'
         + '<path d="M54 50h0M85 50h0M107 74h0" stroke="#146c94" stroke-width="5" stroke-linecap="round"/>'
@@ -89,7 +116,7 @@ function grid() {
 
 const angles = range(18).map(i => {
   const direction = i % 4;
-  const right = i % 3 !== 0;
+  const right = i % 2 !== Math.floor(i / 4) % 2;
   const offset = right ? 0 : (i % 2 === 0 ? 15 : -15);
   const rotation = direction * 90 + Math.floor(i / 4) * 8;
   const drawing = `<g transform="rotate(${rotation} 70 70)">
@@ -108,10 +135,12 @@ const angles = range(18).map(i => {
   const centerY = 12 + (reverseY ? 6 : Math.floor(i / 4)) * 25;
   const end = centerX + side * 25;
   const endY = centerY + (reverseY ? -side : side) * 25;
+  const gridPoint = (x, y) => `colonne ${1 + (x - 12) / 25}, ligne ${1 + (y - 12) / 25}`;
   const drawing = `<path d="M${end} ${centerY}H${centerX}V${endY}" fill="none" stroke="#174975" stroke-width="4"/>`;
-  return num(ANGLES, 'Compte les carreaux sur un côté. Tu peux finir le carré sur ton cahier. Tape seulement la longueur d’un côté.',
-    side, `Chaque côté du carré a la même longueur : ${side} ${side === 1 ? 'carreau' : 'carreaux'}.`,
-    svg(175, 175, `Quadrillage ; deux côtés voisins du carré suivent des lignes du quadrillage. Chacun s’étend sur ${side} carreaux.`, grid() + drawing),
+  const description = `Quadrillage. Un coin est en ${gridPoint(centerX, centerY)}. Les deux côtés tracés vont jusqu’à ${gridPoint(end, centerY)} et ${gridPoint(centerX, endY)}.`;
+  return num(ANGLES, 'Il manque deux côtés à ce carré. Sur ton cahier, termine-le. Combien de carreaux mesure chaque côté à tracer ?',
+    side, `Les quatre côtés du carré ont la même longueur : ${side} ${side === 1 ? 'carreau' : 'carreaux'}. Repère les deux extrémités libres pour tracer les côtés manquants.`,
+    svg(175, 175, description, grid() + drawing),
     'carreaux');
 }));
 
@@ -151,6 +180,12 @@ const moves = range(24).map(i => {
     `Lis la colonne ${letters[targetX]}, puis la ligne ${targetY + 1}.`, plan(x, y, targetX, targetY));
 }));
 
+const sideBins = [
+  { id: 'trois', label: '3 côtés' }, { id: 'egaux', label: '4 côtés de même longueur' },
+  { id: 'differents', label: '4 côtés, des longs et des courts' },
+];
+const binByFigure = { carré: 'egaux', triangle: 'trois', rectangle: 'differents', losange: 'egaux' };
+
 export default chapter('geometrie', 'Solides, figures et déplacements', 'Géométrie', 'ruler', [
   quiz('geometrie-solides', 'Reconnais les solides', 'chapters', SOLIDS, solids),
   quiz('geometrie-figures', 'Observe côtés et sommets', 'ruler', SHAPES, figures),
@@ -158,12 +193,15 @@ export default chapter('geometrie', 'Solides, figures et déplacements', 'Géom�
   quiz('geometrie-deplacements', 'Décode un trajet', 'arrow', MOVE, moves),
   activity('geometrie-tri-figures', 'Range les figures', 'shapes', SHAPES, 'sort', {
     prompt: 'Range les figures en regardant leurs côtés.',
-    bins: [{ id: 'trois', label: '3 côtés' }, { id: 'egaux', label: '4 côtés de même longueur' },
-      { id: 'differents', label: '4 côtés, des longs et des courts' }],
-    items: drawnFigures.map(({ name, index, visual, clue }) => ({
-      label: visual, bin: ['egaux', 'differents', 'trois', 'egaux'][index],
-      explain: `C’est un ${name}. ${clue}`,
-    })),
+    bins: sideBins,
+    items: drawnFigures.map(({ name, visual, clue }) => {
+      const bin = sideBins.find(({ id }) => id === binByFigure[name]);
+      return {
+        label: visual, bin: bin.id, explain: clue,
+        review: choice(SHAPES, 'Quelle propriété des côtés observes-tu sur cette figure ?', bin.label,
+          sideBins.filter(other => other !== bin).map(other => other.label), clue, visual),
+      };
+    }),
     perRound: 5,
   }),
 ]);

@@ -110,7 +110,7 @@ const FLOWER_QUIZ = [
 
 const REPRO_BINS = [
   { id: 'sex', label: 'Reproduction sexuée', icon: '💞', desc: 'avec fécondation' },
-  { id: 'asex', label: 'Reproduction asexuée', icon: '🌿', desc: 'sans fécondation, à partir d\'un seul individu' },
+  { id: 'asex', label: 'Reproduction asexuée', icon: '🌿', desc: 'sans fécondation' },
 ];
 
 const REPRO_ITEMS = [
@@ -122,9 +122,9 @@ const REPRO_ITEMS = [
   { label: 'Bouture de saule dans l\'eau', icon: '🌳', bin: 'asex', explain: "Une branche de saule fait vite des racines : <b>bouturage</b>." },
   { label: 'Une bactérie qui se divise en deux', icon: '🦠', bin: 'asex', explain: "La bactérie se coupe en deux bactéries identiques : <b>reproduction asexuée</b>." },
   { label: 'Feuille de plante grasse qui fait des racines', icon: '🌵', bin: 'asex', explain: "Une seule feuille peut donner une nouvelle plante : <b>bouturage de feuille</b>." },
-  { label: 'Pépin de pomme formé après fécondation', icon: '🍎', bin: 'sex', explain: "Le pépin est une graine formée après l'union d'une cellule apportée par le pollen et d'une cellule dans l'ovule." },
-  { label: 'Graine formée dans une fleur de haricot après fécondation', icon: '🫘', bin: 'sex', explain: "La graine de haricot est issue d'une <b>fécondation</b>, qui peut faire intervenir le pollen de la même fleur." },
-  { label: 'Noyau de pêche planté', icon: '🍑', bin: 'sex', explain: "Le noyau contient une graine, issue de la <b>fécondation</b>." },
+  { label: 'Formation du pépin après dépôt de pollen sur une fleur de pommier', icon: '🍎', bin: 'sex', explain: "Le pépin est une graine formée après l'union d'une cellule apportée par le pollen et d'une cellule dans l'ovule." },
+  { label: 'Formation d’une graine de haricot à partir du pollen de la même fleur', icon: '🫘', bin: 'sex', explain: "Même avec le pollen de la même fleur, il y a union de deux cellules reproductrices : une <b>fécondation</b>." },
+  { label: 'Formation de la graine à l’intérieur du noyau d’une pêche, sur l’arbre', icon: '🍑', bin: 'sex', explain: "La graine se forme après une <b>fécondation</b>. Si on la sème, son développement ensuite s’appelle la germination, pas la fécondation." },
   { label: 'Œufs de grenouille fécondés', icon: '🐸', bin: 'sex', explain: "Le mâle féconde les ovules pondus par la femelle : <b>deux parents</b>." },
   { label: 'Chatons nés d\'un chat et d\'une chatte', icon: '🐈', bin: 'sex', explain: "Un mâle et une femelle : reproduction <b>sexuée</b>." },
   { label: 'Poussin sorti d\'un œuf fécondé', icon: '🐣', bin: 'sex', explain: "L'œuf a été fécondé par un coq : reproduction <b>sexuée</b>." },
@@ -135,8 +135,8 @@ const REPRO_ITEMS = [
 const REPRO_QUIZ = [
   Q('Qu\'est-ce que la fécondation ?', ['L\'union d\'une cellule reproductrice mâle et d\'une cellule reproductrice femelle', 'La division d\'une bactérie', 'Le fait de planter une bouture', 'La sortie d\'un stolon'],
     "La <b>fécondation</b> réunit deux cellules reproductrices. Chez les humains, ce sont le spermatozoïde et l'ovule ; chez les plantes à fleurs, une cellule apportée par le pollen s'unit à une cellule située dans l'ovule."),
-  Q('La reproduction sexuée nécessite…', ['l\'union de deux cellules reproductrices, une mâle et une femelle', 'un seul morceau de plante', 'de l\'eau salée', 'une bouture'],
-    "Reproduction <b>sexuée</b> = fécondation : une cellule reproductrice mâle s'unit à une cellule reproductrice femelle. Le plus souvent, elles viennent de deux parents (mais une fleur peut parfois se féconder elle-même)."),
+  Q('Une fleur forme une graine après l’union de deux cellules reproductrices provenant de la même plante. De quel mode de reproduction s’agit-il ?', ['Sexuée : il y a eu fécondation', 'Asexuée : il n’y a qu’une plante de départ', 'Impossible à déterminer sans observer la germination'],
+    "Reproduction <b>sexuée</b> = fécondation. Chez certaines plantes, les cellules reproductrices peuvent venir du même individu."),
   Q('Les fraisiers obtenus par stolons sont…', ['identiques au plant de départ', 'tous différents', 'des graines', 'issus de fécondation'],
     "Un seul parent, pas de fécondation : les nouveaux plants sont des <b>copies</b> du fraisier de départ."),
   Q('Pourquoi les jardiniers utilisent-ils le bouturage ?', ['Pour obtenir rapidement des plantes identiques à la plante mère', 'Pour créer une nouvelle variété', 'Pour faire des graines', 'Pour polliniser'],
@@ -158,9 +158,9 @@ const REPRO_QUIZ = [
 // ---------- 4. Puberté ----------
 
 const PUB_BINS = [
-  { id: 'f', label: 'Chez les filles', icon: '👧' },
-  { id: 'g', label: 'Chez les garçons', icon: '👦' },
-  { id: 'deux', label: 'Chez les deux', icon: '🧑‍🤝‍🧑' },
+  { id: 'f', label: 'Habituel surtout chez les filles', icon: '👧' },
+  { id: 'g', label: 'Habituel surtout chez les garçons', icon: '👦' },
+  { id: 'deux', label: 'Courant chez les deux', icon: '🧑‍🤝‍🧑' },
 ];
 
 const PUB_ITEMS = [
@@ -171,11 +171,11 @@ const PUB_ITEMS = [
   { label: 'Les organes reproducteurs deviennent fonctionnels', bin: 'deux', explain: "Chez <b>les deux</b>, la puberté rend le corps capable, plus tard, d'avoir des enfants." },
   { label: 'Émotions qui changent vite', bin: 'deux', explain: "Les changements de la puberté peuvent rendre les <b>émotions</b> plus fortes, chez les deux." },
   { label: 'Les seins se développent', bin: 'f', explain: "Chez les <b>filles</b>, la poitrine se développe." },
-  { label: 'Les hanches s\'élargissent', bin: 'f', explain: "Chez les <b>filles</b>, le bassin s'élargit." },
+  { label: 'Élargissement marqué des hanches par rapport aux épaules', bin: 'f', explain: "Ce changement de proportions est fréquent chez les filles. Les proportions varient d’une personne à l’autre." },
   { label: 'Premières règles', bin: 'f', explain: "Les règles sont un écoulement de sang par le vagin. Les premiers cycles sont souvent irréguliers." },
   { label: 'Les ovaires peuvent libérer un ovule', bin: 'f', explain: "La libération d'un ovule s'appelle l'<b>ovulation</b>. Elle ne se produit pas forcément à chaque cycle, notamment au début de la puberté." },
   { label: 'La voix mue et devient nettement plus grave', bin: 'g', explain: "Chez les <b>garçons</b>, la voix mue et devient beaucoup plus grave : elle peut « dérailler » pendant quelques mois. (La voix des filles change aussi un peu, mais bien moins.)" },
-  { label: 'Les épaules s\'élargissent', bin: 'g', explain: "Chez les <b>garçons</b>, les épaules s'élargissent et les muscles se développent." },
+  { label: 'Élargissement marqué des épaules par rapport aux hanches', bin: 'g', explain: "Ce changement de proportions est fréquent chez les garçons. Les épaules peuvent aussi s’élargir chez les filles." },
   { label: 'Les testicules produisent des spermatozoïdes', bin: 'g', explain: "Les <b>testicules</b>, organes reproducteurs des garçons, commencent à produire des spermatozoïdes." },
   { label: 'Poils de barbe et moustache', bin: 'g', explain: "Chez les <b>garçons</b>, des poils poussent sur le visage." },
 ];
@@ -246,7 +246,7 @@ export default {
       id: 'svt4-repro', title: 'Sexuée ou asexuée ?', icon: 'leaf', engine: 'mix', topic: 'Reproduction sexuée et asexuée',
       params: {
         parts: [
-          { engine: 'sort', params: { bins: REPRO_BINS, items: REPRO_ITEMS, perRound: 6, prompt: 'Reproduction sexuée (fécondation) ou asexuée (un seul parent) ?' } },
+          { engine: 'sort', params: { bins: REPRO_BINS, items: REPRO_ITEMS, perRound: 6, prompt: 'Le nouvel individu provient-il d’une fécondation ?', questionPrompt: 'Ce mode de reproduction fait-il intervenir une fécondation ?' } },
           { engine: 'quiz', params: { questions: REPRO_QUIZ, count: 3 } },
         ],
       },
@@ -255,7 +255,7 @@ export default {
       id: 'svt4-puberte', title: 'La puberté', icon: 'user', engine: 'mix', topic: 'Puberté',
       params: {
         parts: [
-          { engine: 'sort', params: { bins: PUB_BINS, items: PUB_ITEMS, perRound: 6, prompt: 'Ce changement de la puberté concerne qui ?' } },
+          { engine: 'sort', params: { bins: PUB_BINS, items: PUB_ITEMS, perRound: 6, prompt: 'Chez qui observe-t-on le plus couramment ces changements de la puberté ?', questionPrompt: 'Chez qui ce changement est-il courant ? Le développement de chacun peut varier.' } },
           { engine: 'quiz', params: { questions: PUB_QUIZ, count: 4 } },
         ],
       },
@@ -265,7 +265,7 @@ export default {
       params: {
         parts: [
           { engine: 'order', params: { sequences: CYCLES, count: 1 } },
-          { engine: 'sort', params: { bins: REPRO_BINS, items: REPRO_ITEMS, perRound: 4 } },
+          { engine: 'sort', params: { bins: REPRO_BINS, items: REPRO_ITEMS, perRound: 4, prompt: 'Le nouvel individu provient-il d’une fécondation ?', questionPrompt: 'Ce mode de reproduction fait-il intervenir une fécondation ?' } },
           { engine: 'quiz', params: { questions: [...CYCLE_QUIZ, ...FLOWER_QUIZ, ...REPRO_QUIZ, ...PUB_QUIZ], count: 5 } },
         ],
       },

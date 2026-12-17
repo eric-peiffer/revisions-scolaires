@@ -85,7 +85,7 @@ const ROLE_ITEMS = [
   { label: 'Être humain', icon: '🧒', bin: 'cons', explain: "Nous mangeons plantes et animaux : <b>consommateurs</b>." },
   { label: 'Coccinelle', icon: '🐞', bin: 'cons', explain: "Elle mange des pucerons : <b>consommateur</b>." },
   { label: 'Champignon sur une souche morte', icon: '🍄', bin: 'dec', explain: "Il se nourrit du bois mort et le décompose : <b>décomposeur</b>." },
-  { label: 'Bactéries du sol', icon: '🦠', bin: 'dec', explain: "Elles transforment les restes en <b>sels minéraux</b> : <b>décomposeurs</b>." },
+  { label: 'Bactéries qui se nourrissent de feuilles mortes dans le sol', icon: '🦠', bin: 'dec', explain: "Ces bactéries dégradent des restes organiques et participent à leur transformation en matière minérale." },
   { label: 'Ver de terre', icon: '🪱', bin: 'dec', explain: "Il avale et fragmente les feuilles mortes, ce qui aide les bactéries et champignons à finir le travail : il participe à la <b>décomposition</b> (on le range avec les décomposeurs au collège)." },
   { label: 'Cloporte', bin: 'dec', explain: "Ce petit animal grignote les feuilles mortes : <b>décomposeur</b>." },
   { label: 'Moisissure sur une pomme pourrie', icon: '🍏', bin: 'dec', explain: "Champignon microscopique qui décompose le fruit mort : <b>décomposeur</b>." },
@@ -113,8 +113,8 @@ const CHAIN_QUIZ = [
     "La flèche se lit « <b>est mangé par</b> » : elle va du mangé vers le mangeur."),
   Q('Quelle chaîne est écrite correctement ?', ['Salade → Escargot → Hérisson', 'Hérisson → Escargot → Salade', 'Escargot → Salade → Hérisson', 'Salade ← Escargot ← Hérisson'],
     "On part du <b>producteur</b> (salade), et chaque flèche pointe vers celui qui mange."),
-  Q('Par quoi commence une chaîne alimentaire qui part d\'un être vivant ?', ['Un producteur primaire (végétal chlorophyllien)', 'Un grand carnivore', 'Un décomposeur', 'Un humain'],
-    "Une chaîne commence par un <b>producteur primaire</b> : plante verte ou algue. (Même une chaîne qui part de feuilles mortes commence en fait par l'arbre qui les a produites.)"),
+  Q('« Herbe → Criquet → Lézard » et « Feuilles mortes → Ver de terre → Merle » : qu’est-ce qui diffère au départ ?', ['La première commence par une plante vivante ; la seconde par des restes végétaux', 'La première commence par un animal ; la seconde par une plante vivante', 'Les deux commencent par un être vivant qui produit sa matière grâce à la lumière'],
+    "L’herbe est un <b>producteur primaire</b> vivant. Les feuilles mortes sont des restes de végétaux : elles nourrissent des êtres vivants sans produire de nouvelle matière."),
   Q('Dans « Herbe → Criquet → Lézard », le lézard est…', ['un consommateur qui mange le criquet', 'un producteur', 'mangé par le criquet', 'un décomposeur'],
     "Le lézard est au bout de la flèche partant du criquet : il <b>mange</b> le criquet."),
   Q('Que représente la flèche du point de vue de la matière ?', ['La matière passe du mangé au mangeur', 'La matière va du mangeur au mangé', 'Rien ne passe', 'La lumière passe'],
@@ -129,7 +129,8 @@ const CHAIN_QUIZ = [
 
 // ---------- 4. Réseaux trophiques et circulation de la matière ----------
 
-const NET_SVG = `<svg viewBox="0 0 360 245" width="100%" style="max-width:360px;background:#fff;border-radius:12px" xmlns="http://www.w3.org/2000/svg">
+const NET_SVG = `<svg viewBox="0 0 360 245" width="100%" style="max-width:360px;background:#fff;border-radius:12px" role="img"
+  aria-label="Réseau : Herbe vers Lapin et Criquet ; Criquet vers Mésange ; Lapin vers Renard ; Mésange vers Renard et Épervier. Chaque flèche va de l’aliment à son mangeur." xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="svt3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2d3436"/></marker></defs>
   <g stroke="#2d3436" stroke-width="2.5" marker-end="url(#svt3-arrow)">
     <line x1="150" y1="205" x2="100" y2="166"/><line x1="210" y1="205" x2="262" y2="171"/>
@@ -153,7 +154,7 @@ const NET_QUIZ = [
   { ...Q('Dans ce réseau, quel est le producteur primaire ?', ['L\'herbe', 'Le lapin', 'Le criquet', 'Le renard'],
     "Toutes les chaînes partent de l'<b>herbe</b>, plante verte."), visual: NET_SVG },
   { ...Q('Quel animal se nourrit de criquets sans autre proie représentée pour lui ?', ['La mésange', 'Le lapin', 'Le renard', 'L\'épervier'],
-    "La mésange ne mange ici que des criquets : elle perd sa <b>seule nourriture</b> du réseau, et l'épervier en subira les conséquences."), visual: NET_SVG },
+    "La seule flèche qui arrive à la mésange part du criquet. Le schéma ne représente pas d’autre aliment pour elle."), visual: NET_SVG },
   Q('Qu\'est-ce qu\'un réseau trophique ?', ['Plusieurs chaînes alimentaires reliées entre elles', 'Une seule chaîne très longue', 'Un filet de pêche', 'La liste des plantes d\'un milieu'],
     "Dans la nature, un animal mange souvent plusieurs espèces : les chaînes s'entrecroisent en un <b>réseau trophique</b>."),
   Q('Que deviennent les feuilles mortes, les cadavres et les excréments ?', ['Ils sont décomposés par les décomposeurs', 'Ils restent intacts pour toujours', 'Ils deviennent des cailloux', 'Ils s\'envolent'],

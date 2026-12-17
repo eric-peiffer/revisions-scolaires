@@ -10,9 +10,10 @@ const T_AXE = 'Axes de symétrie et propriétés';
 /* ---------- triangles (sort, items generated at load) ---------- */
 const BINS = [
   { id: 'equi', label: 'Équilatéral', icon: '🔺', desc: '3 côtés égaux' },
-  { id: 'iso', label: 'Isocèle (non équilatéral)', icon: '⛺', desc: '2 côtés égaux' },
-  { id: 'rect', label: 'Rectangle', icon: '📐', desc: 'un angle droit' },
-  { id: 'quel', label: 'Quelconque', icon: '〰️', desc: 'rien de particulier' },
+  { id: 'iso', label: 'Isocèle seulement', icon: '⛺', desc: 'exactement 2 côtés égaux, pas d’angle droit' },
+  { id: 'rect', label: 'Rectangle seulement', icon: '📐', desc: 'un angle droit, trois côtés différents' },
+  { id: 'both', label: 'Rectangle et isocèle', desc: 'un angle droit et 2 côtés égaux' },
+  { id: 'quel', label: 'Trois côtés différents, pas d’angle droit', icon: '〰️' },
 ];
 function triItem() {
   const kind = pick(['equiS', 'equiA', 'isoS', 'isoA', 'rectA', 'rectA2', 'quelA']);
@@ -26,7 +27,23 @@ function triItem() {
   let x, y; do { x = rnd(25, 80); y = rnd(25, 80); } while (x === y || x + y === 90 || x + y >= 150 || 180 - x - y === x || 180 - x - y === y || x === 60 || y === 60);
   return { label: `Â = ${x}° et B̂ = ${y}°`, bin: 'quel', explain: `Ĉ = 180 − ${x} − ${y} = ${180 - x - y}° : trois angles différents, aucun droit. Triangle <b>quelconque</b>.` };
 }
-const TRI_ITEMS = (() => { const seen = new Set(), out = []; while (out.length < 24) { const it = triItem(); if (!seen.has(it.label)) { seen.add(it.label); out.push(it); } } return out; })();
+const rightIsosceles = {
+  label: 'B̂ = 45° et Ĉ = 45°', bin: 'both',
+  explain: 'Les angles B̂ et Ĉ sont égaux, donc AB = AC. Â = 180° − 45° − 45° = 90° : le triangle est à la fois rectangle et isocèle en A.',
+};
+const TRI_ITEMS = (() => {
+  const seen = new Set([rightIsosceles.label]);
+  const out = [rightIsosceles];
+  while (out.length < 24) {
+    const item = triItem();
+    if (!seen.has(item.label)) {
+      seen.add(item.label);
+      out.push(item);
+    }
+  }
+  return out;
+})();
+const triangleQuestion = 'À partir de ces données sur le triangle ABC, quelles propriétés peut-on déduire ?';
 
 /* ---------- quadrilatères ---------- */
 const QUA = [
@@ -42,7 +59,7 @@ const QUA = [
   ['Combien un quadrilatère a-t-il de diagonales ?', '2', ['4', '1', '3'], 'Une diagonale relie deux sommets <b>non consécutifs</b> : dans ABCD, [AC] et [BD]. Il y en a <b>2</b>.'],
   ['Dans le quadrilatère ABCD, quels sommets sont opposés à A ?', 'C', ['B', 'D', 'A lui-même'], 'On nomme les sommets dans l\'ordre du tour : A, B, C, D. Le sommet <b>opposé</b> à A est <b>C</b> ([AC] est une diagonale).'],
   ['Un losange qui a 4 angles droits est…', 'un carré', ['un rectangle non carré', 'un triangle', 'impossible'], 'Losange (4 côtés égaux) + 4 angles droits = <b>carré</b>.'],
-  ['Un rectangle a-t-il toujours ses 4 côtés de même longueur ?', 'Non, seulement les côtés opposés', ['Oui, toujours', 'Oui, s\'il est grand', 'Non, aucun côté n\'est égal'], 'Dans un rectangle, les côtés <b>opposés</b> ont la même longueur (2 longueurs, 2 largeurs). S\'ils sont tous égaux, c\'est un carré.'],
+  ['Deux côtés consécutifs d’un rectangle mesurent chacun 5 cm. Que faut-il en déduire ?', 'C’est un carré de côté 5 cm', ['Seuls ces deux côtés mesurent 5 cm', 'Ses diagonales mesurent chacune 5 cm'], 'Les côtés opposés d’un rectangle ont la même longueur. Chacun des deux autres côtés mesure donc aussi 5 cm : le rectangle est un carré.'],
   ['Le périmètre d\'un losange de côté 7 cm est…', '28 cm', ['14 cm', '49 cm', '21 cm'], 'Ses 4 côtés sont égaux : 4 × 7 = <b>28 cm</b>.'],
 ].map(([prompt, r, w, e]) => ({ kind: 'mcq', topic: T_QUA, prompt, choices: [r, ...w], answer: 0, explain: e }));
 
@@ -82,7 +99,7 @@ const AXES = [
   ['Combien d\'axes de symétrie a un segment seul ?', '2', ['1', '0', '4'], 'La droite qui porte le segment et sa médiatrice sont ses <b>deux axes</b>.'],
   ['Combien d\'axes de symétrie a un demi-disque ?', '1', ['2', '0', '3'], 'Le seul axe est la droite qui coupe le diamètre perpendiculairement en son milieu.'],
   ['Combien d\'axes de symétrie a une demi-droite seule ?', '1', ['0', '2', '4'], 'La droite qui porte la demi-droite est son seul axe. Un pli perpendiculaire échangerait les deux sens.'],
-  ['Combien d\'axes de symétrie a un triangle quelconque ?', '0', ['1', '2', '3'], 'Un triangle quelconque n\'a <b>aucun</b> axe de symétrie.'],
+  ['Un triangle a des côtés de 3, 4 et 5 cm. Un axe pourrait-il échanger deux sommets ?', 'Non : les deux côtés issus du sommet fixe devraient être égaux', ['Oui : chaque droite qui passe par un sommet est un axe', 'Oui : la médiatrice du côté le plus long est toujours un axe'], 'Si un axe échange deux sommets, le troisième reste sur l’axe et les deux côtés issus de ce sommet doivent avoir la même longueur. Ici aucun couple de côtés n’a la même longueur.'],
   ['Le symétrique d\'un segment de 5 cm par une symétrie axiale mesure…', '5 cm', ['10 cm', '2,5 cm', 'cela dépend de l\'axe'], 'La symétrie axiale <b>conserve les longueurs</b> : l\'image mesure aussi 5 cm.'],
   ['Le symétrique d\'un angle de 40° mesure…', '40°', ['140°', '80°', '20°'], 'La symétrie axiale <b>conserve les angles</b>.'],
   ['M n\'est pas sur (d) et M\' est son symétrique par rapport à (d). Alors (d) est…', 'la médiatrice de [MM\']', ['parallèle à (MM\')', 'le milieu de M et M\'', 'un rayon'], '(d) est perpendiculaire à [MM\'] en son milieu : c\'est la <b>médiatrice</b> de [MM\'].'],
@@ -98,13 +115,13 @@ export default {
   title: 'Chapitre 5 – Triangles, quadrilatères et symétrie axiale',
   short: 'Ch. 5',
   lessons: [
-    { id: 'm5-triangles', title: 'Le tri des triangles', icon: 'shapes', engine: 'sort', topic: T_TRI, params: { bins: BINS, items: TRI_ITEMS, perRound: 6, prompt: 'Quel type de triangle ABC ? Range chaque carte !' } },
+    { id: 'm5-triangles', title: 'Le tri des triangles', icon: 'shapes', engine: 'sort', topic: T_TRI, params: { bins: BINS, items: TRI_ITEMS, perRound: 6, prompt: triangleQuestion, questionPrompt: triangleQuestion } },
     { id: 'm5-quadri', title: 'Quadrilatères particuliers', icon: 'shapes', engine: 'quiz', topic: T_QUA, params: { questions: QUA, count: 7 } },
     { id: 'm5-sym', title: 'Symétrie sur quadrillage', icon: 'shapes', engine: 'grid', topic: T_SYM, params: { generate: genSym, count: 4 } },
     { id: 'm5-axes', title: 'Axes de symétrie', icon: 'shapes', engine: 'quiz', topic: T_AXE, params: { questions: AXES, count: 7 } },
     { id: 'm5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Triangles, quadrilatères et symétrie (révision du chapitre 5)', boss: true,
       params: { parts: [
-        { engine: 'sort', params: { bins: BINS, items: TRI_ITEMS, perRound: 4, topic: T_TRI } },
+        { engine: 'sort', params: { bins: BINS, items: TRI_ITEMS, perRound: 4, topic: T_TRI, prompt: triangleQuestion, questionPrompt: triangleQuestion } },
         { engine: 'grid', params: { generate: genSym, count: 2, topic: T_SYM } },
         { engine: 'quiz', params: { questions: [...QUA, ...AXES], count: 4 } },
       ] } },

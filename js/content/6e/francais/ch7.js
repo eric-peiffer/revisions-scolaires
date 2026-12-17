@@ -49,9 +49,9 @@ const CONTEXT_CLUES = [
     explain: 'Un clavier sert à utiliser un ordinateur. « Près du clavier » aide donc à comprendre qu’il s’agit d’un accessoire informatique.',
   },
   {
-    sentence: 'Les [spectateurs applaudissent] quand le rideau tombe.',
+    sentence: '[Les spectateurs applaudissent] quand le rideau tombe.',
     ask: 'Touche le sujet et le verbe qui indiquent que la scène se passe pendant un spectacle.',
-    explain: 'Les « spectateurs applaudissent » à la fin de la représentation : ici, le rideau est celui de la scène, pas celui d’une fenêtre.',
+    explain: '« Les spectateurs » est le sujet ; « applaudissent » est le verbe. Ces deux indices montrent que le rideau est celui de la scène.',
   },
   {
     sentence: 'Au restaurant, Mahmoud commande une glace [à la vanille].',

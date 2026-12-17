@@ -82,8 +82,8 @@ const REPAS_QUIZ = [
     "Le repère concerne <b>cinq portions de fruits et légumes</b> par jour, à répartir sur la journée."),
   Q('Quel groupe faut-il limiter ?', ['Les produits sucrés', 'Les fruits', 'Les légumes', 'L\'eau'],
     "Trop de sucre favorise les caries et le surpoids : <b>limiter</b> les produits sucrés."),
-  Q('Quel menu est le plus équilibré ?', ['Carottes râpées, poisson et riz, yaourt, pomme', 'Frites, soda, bonbons', 'Pain, pâtes, riz', 'Gâteau, glace, chocolat'],
-    "Il y a des <b>légumes, du poisson, un féculent, un produit laitier et un fruit</b> : plusieurs groupes."),
+  Q('Au petit déjeuner, Lina a pris du pain, du fromage blanc et une pomme. À midi, elle prend du riz et des lentilles. Quel ajout apporte pour la première fois une portion de légumes à sa journée ?', ['Des carottes râpées', 'Une deuxième pomme', 'Un yaourt nature', 'Un morceau de pain complet'],
+    "Les carottes ajoutent un légume. Les autres choix peuvent aussi faire partie d’un repas : ici, l’objectif est de varier les aliments déjà pris au cours de la journée."),
   Q('Les produits laitiers apportent surtout…', ['du calcium pour les os et les dents', 'des fibres', 'du sucre seulement', 'de la vitamine C'],
     "Le <b>calcium</b> du lait, des yaourts et du fromage solidifie les os."),
   Q('Les féculents (pain, pâtes, riz) apportent surtout…', ['de l\'énergie', 'du calcium', 'de la vitamine C', 'rien d\'utile'],
@@ -133,7 +133,7 @@ const TRANSFO_SEQUENCES = [
   { title: 'De la betterave au sucre', steps: ['Récolter les betteraves', 'Les laver et les couper en lamelles', 'Extraire le jus sucré avec de l\'eau chaude', 'Chauffer le jus pour évaporer l\'eau', 'Récupérer les cristaux de sucre'],
     explain: "Le sucre est dans la racine de betterave : on le <b>dissout</b> dans l'eau puis on fait <b>évaporer</b> l'eau." },
   { title: 'Du raisin au jus de raisin', steps: ['Cueillir le raisin', 'Écraser et presser les grains', 'Filtrer le jus', 'Chauffer le jus pour le conserver', 'Mettre en bouteille'],
-    explain: "Le chauffage (<b>pasteurisation</b>) tue les micro-organismes : le jus ne fermente pas." },
+    explain: "La <b>pasteurisation</b> réduit le nombre de micro-organismes et aide à conserver le jus ; elle ne le stérilise pas." },
 ];
 
 // ---------- 4. Conservation et micro-organismes ----------

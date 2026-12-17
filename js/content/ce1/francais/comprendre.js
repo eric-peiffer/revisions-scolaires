@@ -8,8 +8,8 @@ function document(title, text, questions) {
 const details = [
   document('Une écharpe perdue', 'Mardi, Zoé a perdu son écharpe jaune dans la cour. Yanis la retrouve près du banc. Il la rend à Zoé à la fin de la récréation.', [
     ['Quel jour Zoé perd-elle son écharpe ?', 'Mardi', 'Mercredi', 'Vendredi', 'Le premier mot du texte est « Mardi ».'],
-    ['Où est l’écharpe quand Yanis la trouve ?', 'Près du banc', 'Sous la table', 'Dans le cartable', 'Relis la deuxième phrase : « près du banc ».'],
-    ['Quand Yanis rend-il l’écharpe ?', 'À la fin de la récréation', 'Avant la classe', 'Pendant le repas', 'Le moment est donné à la fin du texte.'],
+    ['Où est l’écharpe quand Yanis la trouve ?', 'Près du banc', 'Au milieu de la cour', 'À l’entrée de la cour', 'Le début donne un lieu général, « dans la cour ». La deuxième phrase donne le lieu précis : « près du banc ».'],
+    ['Quand Yanis rend-il l’écharpe à Zoé ?', 'À la fin de la récréation', 'Au début de la récréation', 'Dès qu’il la trouve près du banc', 'Dans « il la rend à Zoé », « à la fin de la récréation » indique quand Yanis la rend, pas quand il la trouve.'],
   ]),
   document('La visite de la ferme', 'Vendredi, la classe prend le car pour aller à la ferme. Les enfants nourrissent les poules avec du grain. Avant de partir, ils caressent un petit âne.', [
     ['Comment les enfants vont-ils à la ferme ?', 'En car', 'À pied', 'En train', 'La première phrase dit que la classe prend le car.'],
@@ -28,20 +28,20 @@ const details = [
   ]),
   document('L’affiche de la fête', 'Fête de l’école — Samedi à 14 h, dans la cour. Spectacle de danse à 15 h. Apporte un verre pour le goûter.', [
     ['À quelle heure commence la fête ?', 'À 14 h', 'À 15 h', 'À 16 h', 'La fête commence à 14 h. Le spectacle a lieu plus tard, à 15 h.'],
-    ['Que verra-t-on à 15 h ?', 'Un spectacle de danse', 'Un dessin animé', 'Un match de foot', 'L’affiche annonce « Spectacle de danse à 15 h ».'],
+    ['Tu veux voir la danse. Quel jour et à quelle heure dois-tu être dans la cour pour le début du spectacle ?', 'Samedi à 15 h', 'Samedi à 14 h', 'Dimanche à 15 h', 'L’affiche donne le jour de la fête et deux horaires différents. La danse commence samedi à 15 h.'],
     ['Quel objet faut-il apporter ?', 'Un verre', 'Une assiette', 'Une serviette', 'La dernière ligne demande d’apporter un verre.'],
   ]),
 ];
 
 const clues = [
   document('Une surprise dans la nuit', 'Lina ferme les yeux et souffle. Les petites flammes s’éteignent. Tout le monde applaudit autour de la table.', [
-    ['Sur quoi Lina souffle-t-elle sûrement ?', 'Des bougies', 'Des feuilles', 'Des nuages', 'Les petites flammes près de la table font penser à des bougies.'],
-    ['Que fête-t-on sans doute ?', 'Un anniversaire', 'La rentrée des classes', 'Un match qui commence', 'Des bougies à souffler et des applaudissements font penser à un anniversaire.'],
-    ['Que fait-on juste après que les flammes s’éteignent ?', 'On applaudit.', 'On allume les flammes.', 'On ouvre les fenêtres.', '« Tout le monde applaudit » vient après les flammes qui s’éteignent.'],
+    ['Sur quoi Lina souffle-t-elle sûrement ?', 'Des bougies', 'Une tasse de chocolat chaud', 'Des braises dans la cheminée', 'Les petites flammes qui s’éteignent et les gens réunis autour de la table font penser à des bougies.'],
+    ['Que fête-t-on sans doute ?', 'Un anniversaire', 'Le début d’un spectacle', 'Un repas de famille sans occasion spéciale', 'Des bougies à souffler et des applaudissements autour d’une table font penser à un anniversaire.'],
+    ['Quels sont les deux indices qui te font penser à un anniversaire ?', 'Lina souffle des flammes et les autres applaudissent.', 'Lina ferme les yeux et reste à table.', 'Les autres allument des flammes puis sortent de la pièce.', 'On peut fermer les yeux à d’autres moments. C’est le lien entre le souffle, les petites flammes qui s’éteignent et les applaudissements qui donne l’indice.'],
   ]),
   document('En route !', 'Amir pose une serviette au fond de son sac. Il prend aussi son maillot et ses lunettes de nage. Son cours commence bientôt.', [
-    ['Où va sans doute Amir ?', 'À la piscine', 'À la bibliothèque', 'À la boulangerie', 'Le maillot et les lunettes de nage donnent un indice.'],
-    ['Que va-t-il sûrement apprendre à faire ?', 'Nager', 'Lire une carte', 'Jouer de la guitare', 'Le texte parle d’un cours et Amir prépare des affaires pour nager.'],
+    ['Où va sans doute Amir ?', 'À la piscine', 'Au cours de sport dans le gymnase', 'Dans un magasin de sport', 'Le maillot et les lunettes de nage indiquent qu’il va dans l’eau. « Son cours » fait penser à la piscine.'],
+    ['Quel détail indique qu’Amir ne part pas seulement se baigner pour s’amuser ?', 'Son cours va bientôt commencer.', 'Il prend un maillot.', 'Il met une serviette dans son sac.', 'Une serviette et un maillot servent aussi pour une baignade de loisir. Le mot « cours » indique qu’Amir a une leçon.'],
     ['À quoi la serviette servira-t-elle le plus sûrement à la sortie du bassin ?', 'À se sécher', 'À s’asseoir au bord du bassin', 'À envelopper ses affaires mouillées', 'Après avoir nagé, Amir sera mouillé. En sortant du bassin, il prend sa serviette pour se sécher.'],
   ]),
   document('Des traces au réveil', 'Les toits sont blancs. Lila sort avec son bonnet et ses gants. À chaque pas, ses bottes s’enfoncent dans la couche blanche.', [
@@ -52,40 +52,40 @@ const clues = [
   document('Un drôle de bruit', 'Ana entend gratter à la porte. Elle ouvre, et Moka se frotte contre ses jambes. Puis il ronronne sur le tapis.', [
     ['Quel animal est sûrement Moka ?', 'Un chat', 'Une poule', 'Un poisson', 'Ronronner est un indice : c’est le bruit que fait un chat.'],
     ['Pourquoi Moka gratte-t-il sans doute ?', 'Pour qu’Ana le laisse entrer', 'Pour fermer la porte à clé', 'Pour déplacer le tapis', 'Il gratte à la porte et entre dès qu’Ana ouvre.'],
-    ['Quel signe montre que Moka est à l’aise ?', 'Il ronronne sur le tapis.', 'La porte est grande.', 'Ana entend gratter.', 'Ici, Moka se frotte puis ronronne : il semble tranquille sur le tapis.'],
+    ['Quel signe montre que Moka est à l’aise une fois à l’intérieur ?', 'Il ronronne sur le tapis.', 'Il gratte à la porte.', 'Ana ouvre la porte.', 'Il gratte avant d’entrer. Une fois sur le tapis, il ronronne : dans cette scène, il semble tranquille.'],
   ]),
   document('Le dernier morceau', 'Il reste une part de gâteau. Tom tend l’assiette à Rose. « On la coupe en deux ? », demande Rose. Tom sourit et va chercher un couteau.', [
     ['Que veut faire Rose ?', 'Partager le gâteau', 'Cacher le gâteau', 'Donner le gâteau entier à Tom', 'Couper le morceau en deux permet à chacun d’en avoir une part.'],
-    ['Tom accepte-t-il sans le dire ?', 'Oui, il va chercher un couteau.', 'Non, il sort seul.', 'Non, il jette la part.', 'Il va chercher ce qu’il faut pour couper le gâteau.'],
-    ['De quoi parle Rose quand elle dit « la » ?', 'De la part de gâteau', 'De la table', 'De la porte', 'Relis le début : la part de gâteau est ce qu’on va couper.'],
+    ['Quel geste montre le mieux que Tom accepte le partage ?', 'Il va chercher un couteau.', 'Il tend l’assiette à Rose.', 'Il sourit à Rose.', 'Tom tend l’assiette avant la proposition. Ensuite, il va chercher le couteau nécessaire pour couper la part en deux.'],
+    ['Rose dit : « On la coupe en deux ? » Qu’est-ce que Tom doit couper ?', 'La part de gâteau', 'L’assiette', 'Le gâteau entier', '« La » pourrait reprendre « l’assiette », mais c’est la part de gâteau que l’on peut couper pour la partager.'],
   ]),
 ];
 
 const characters = [
-  document('Le ballon dans l’arbre', 'Maya lance le ballon. Le jouet se coince entre deux branches. Hugo apporte une longue perche et le fait tomber.', [
+  document('Le ballon dans l’arbre', 'Maya lance le ballon. Le jouet se coince entre deux branches. Hugo arrive avec une longue perche. Il la lève et fait tomber le ballon.', [
     ['Que désigne « le jouet » ?', 'Le ballon', 'La perche', 'Une branche', 'Le texte donne deux noms au même objet : le ballon et le jouet.'],
-    ['Qui apporte la perche ?', 'Hugo', 'Maya', 'Personne', 'La troisième phrase commence par « Hugo apporte ».'],
-    ['Que fait tomber Hugo ?', 'Le ballon', 'L’arbre', 'Une branche', '« Le fait tomber » reprend le ballon, coincé dans l’arbre.'],
+    ['Qui désigne « il » dans la dernière phrase ?', 'Hugo', 'Maya', 'Le jouet', '« Il » reprend Hugo : c’est lui qui vient d’arriver avec la perche et qui peut la lever.'],
+    ['Que désigne « la » dans « Il la lève » ?', 'La perche', 'Une branche', 'La main de Maya', '« La » reprend la perche que Hugo apporte. Les branches sont déjà en hauteur et Maya ne lève pas la main dans ce récit.'],
   ]),
   document('Deux amis', 'Ali invite sa voisine Nina. Elle arrive avec son jeu de cartes. Les deux amis jouent jusqu’au goûter.', [
     ['De qui parle le mot « elle » ?', 'De Nina', 'D’Ali', 'D’une maîtresse', '« Elle » remplace Nina, la voisine d’Ali.'],
     ['Qui sont « les deux amis » ?', 'Ali et Nina', 'Nina et sa sœur', 'Ali et son frère', 'Les deux personnes nommées sont Ali et Nina.'],
-    ['Qu’apporte Nina ?', 'Son jeu de cartes', 'Son ballon', 'Son goûter', '« Elle arrive avec » annonce ce qu’elle apporte.'],
+    ['À qui appartient le jeu de cartes, d’après « Elle arrive avec son jeu de cartes » ?', 'À Nina', 'À Ali', 'À la maîtresse', '« Elle » désigne Nina. Dans cette phrase, « son jeu » veut dire « le jeu de Nina ».'],
   ]),
   document('Le cheval de Lou', 'Lou s’approche du cheval blanc. L’animal baisse la tête. Lou lui donne une pomme. Le cheval la mange.', [
-    ['Qui est « l’animal » ?', 'Le cheval', 'Un chien', 'Un âne', '« L’animal » désigne le cheval déjà nommé.'],
+    ['Est-ce que « l’animal » est un nouveau personnage ?', 'Non, c’est le cheval blanc.', 'Oui, c’est un deuxième cheval.', 'Oui, c’est Lou qui arrive.', '« L’animal » est une autre manière de nommer le cheval blanc déjà rencontré dans la phrase précédente.'],
     ['À qui Lou donne-t-elle une pomme ?', 'Au cheval', 'À son père', 'À sa sœur', '« Lui » renvoie au cheval qui vient de baisser la tête.'],
     ['Que désigne « la » dans « Le cheval la mange » ?', 'La pomme', 'La tête', 'La main', 'Le cheval mange la pomme que Lou vient de lui donner.'],
   ]),
   document('Le cartable oublié', 'Jade pose son cartable à côté de la porte. Le matin, elle sort sans le prendre. Son père voit le sac et le rapporte à l’école.', [
     ['Que signifie « le sac » ?', 'Le cartable de Jade', 'Le manteau de Jade', 'Le cahier de Jade', '« Le sac » est une autre façon de dire « le cartable ».'],
     ['Qui sort sans prendre le cartable ?', 'Jade', 'Le père', 'Un camarade', '« Elle » reprend Jade, qui est nommée au début.'],
-    ['Qui rapporte le cartable ?', 'Le père de Jade', 'Jade', 'Le gardien de l’école', 'Dans la dernière phrase, c’est le père qui voit puis rapporte le sac.'],
+    ['Dans « Son père voit le sac », de qui parle le mot « son » ?', 'De Jade', 'Du père', 'D’un enfant de l’école', '« Son père » indique le père de Jade, nommée au début. Le cartable appartient également à Jade.'],
   ]),
-  document('Les semis', 'Mila et Sacha mettent des graines en terre. Ils arrosent les graines chaque jour. Une semaine plus tard, de petites tiges sortent.', [
-    ['Qui désigne « ils » ?', 'Mila et Sacha', 'Les enfants de la classe entière', 'Les parents de Mila', '« Ils » remplace les deux enfants nommés avant.'],
-    ['Qu’arrosent les enfants ?', 'Les graines', 'Leurs bottes', 'Les tiges déjà grandes', 'Les enfants arrosent les graines qu’ils ont semées.'],
-    ['Combien de temps s’écoule avant que les tiges sortent ?', 'Une semaine', 'Un jour', 'Un mois', '« Une semaine plus tard » relie les semis aux premières tiges.'],
+  document('Les semis', 'Mila et Sacha sèment des graines dans un pot. Ils les arrosent chaque jour. Une semaine plus tard, de petites tiges sortent de terre. Mila les montre à son frère.', [
+    ['Qui désigne « ils » dans « Ils les arrosent » ?', 'Mila et Sacha', 'Sacha et le frère de Mila', 'Mila et son frère', '« Ils » remplace les deux enfants nommés juste avant. Le frère n’arrive qu’à la fin du texte.'],
+    ['Que désigne « les » dans « Ils les arrosent chaque jour » ?', 'Les graines semées', 'Les tiges déjà sorties', 'Mila et Sacha', 'À ce moment de l’histoire, les tiges ne sont pas encore sorties. Ils arrosent les graines qu’ils viennent de semer.'],
+    ['Que désigne « les » dans « Mila les montre » ?', 'Les petites tiges', 'Les graines encore sous terre', 'Les deux enfants', 'Le même mot « les » peut désigner autre chose dans une nouvelle phrase. Ici, Mila montre les tiges qui viennent de sortir.'],
   ]),
 ];
 
@@ -96,35 +96,36 @@ const listening = [
   ['Le bus arrivera devant l’école à neuf heures. Il partira à neuf heures et demie.', 'À quelle heure partira le bus ?', 'À neuf heures et demie', 'À neuf heures', 'À dix heures', 'La première heure est celle de l’arrivée, la seconde est celle du départ.'],
   ['Prends deux feuilles. Sur la première, écris ton prénom. Garde la seconde pour le dessin.', 'Que feras-tu sur la seconde feuille ?', 'Un dessin', 'Ton prénom', 'Un calcul', 'Ton prénom va sur la première feuille. Le dessin va sur la seconde.'],
   ['Je n’ai pas entendu le dernier mot. Peux-tu le redire, s’il te plaît ?', 'Que te demande cette personne ?', 'De redire le dernier mot', 'D’écrire le premier mot', 'De parler moins fort', 'Elle n’a pas entendu un mot et elle demande de le répéter.'],
-  ['Pardon, je ne connais pas ce jeu. Est-ce que tu peux m’expliquer les règles ?', 'Quelle réponse aide le mieux ?', 'Oui. On lance le dé, puis on avance.', 'Oui. Mon jeu est dans mon sac.', 'Non. La boîte est bleue.', 'Expliquer comment jouer répond à sa question. Dis la réponse à voix haute.'],
-  ['Je suis triste parce que mon château est tombé.', 'Quelle réponse tient compte de ce que la personne dit ?', 'Je comprends. Tu veux qu’on le reconstruise ?', 'Combien de livres as-tu ?', 'Il est dans mon cartable.', 'Tu réponds à sa tristesse et tu proposes de l’aider. Dis la réponse à voix haute.'],
+  ['Pardon, je ne connais pas ce jeu. Est-ce que tu peux m’expliquer les règles ?', 'Quelle réponse explique comment commencer à jouer ?', 'Oui. On lance le dé, puis on avance.', 'Oui. On pourra y jouer à la récréation.', 'Oui. Il y a un dé et des pions dans la boîte.', 'La personne veut savoir quoi faire pour jouer. La première réponse donne deux actions dans l’ordre. Essaie de l’expliquer à voix haute.'],
+  ['Je suis triste parce que mon château est tombé.', 'Quelle réponse montre que tu as écouté et propose de l’aide ?', 'Je comprends. Tu veux qu’on le reconstruise ?', 'Je comprends. Moi aussi, j’ai construit un château hier.', 'Déplace tes cubes, je veux faire mon château ici.', 'Tu réponds à sa tristesse et tu proposes de l’aider à reconstruire son château. Essaie de le dire à voix haute.'],
   ['J’ai prêté mon livre à Lina lundi. Elle me l’a rendu jeudi.', 'Quel jour le livre a-t-il été rendu ?', 'Jeudi', 'Lundi', 'Samedi', 'Le livre est prêté lundi, puis rendu jeudi.'],
   ['Pose le pot de crayons entre les deux cahiers.', 'Où doit être le pot ?', 'Au milieu des deux cahiers', 'Derrière les deux cahiers', 'Sous un seul cahier', '« Entre » veut dire ici qu’il y a un cahier de chaque côté.'],
   ['Pour la sortie, emporte une gourde. Le repas est déjà prévu.', 'Que dois-tu emporter ?', 'Une gourde', 'Un repas', 'Un ballon', 'Seule la gourde est demandée : le repas est prévu.'],
   ['Après la lecture, note le titre du livre sur ton cahier.', 'Quand dois-tu noter le titre ?', 'Après la lecture', 'Avant la lecture', 'Pendant la lecture', 'La phrase commence par « Après la lecture » : écris le titre quand tu as fini de lire.'],
-  ['Le couloir est bruyant. Je n’entends plus l’histoire.', 'Que peux-tu dire pour demander une solution ?', 'Peux-tu fermer la porte, s’il te plaît ?', 'As-tu fini ton goûter ?', 'De quelle couleur est ton sac ?', 'Fermer la porte peut réduire le bruit. Dis ta demande poliment à voix haute.'],
-  ['Je crois qu’on doit lire la première page, mais je ne suis pas sûr.', 'Que peux-tu dire pour vérifier ?', 'Peux-tu répéter la consigne ?', 'Est-ce que ton crayon est rouge ?', 'Je n’aime pas la couleur du livre.', 'Demander la consigne permet de vérifier et de repartir ensemble.'],
-  ['Dans mon histoire, le loup sort de la forêt et voit la maison. Il est surpris.', 'Quelle question aide à comprendre ce qui se passe ?', 'Pourquoi le loup est-il surpris ?', 'Quel jour sommes-nous ?', 'Peux-tu fermer ton cartable ?', 'La question sur la surprise aide à comprendre le personnage. Pose-la à voix haute.'],
+  ['Le couloir est bruyant. Je n’entends plus l’histoire.', 'Quelle demande peut aider à réduire le bruit du couloir ?', 'Peux-tu fermer la porte, s’il te plaît ?', 'Peux-tu relire le début, s’il te plaît ?', 'Peux-tu me montrer l’image, s’il te plaît ?', 'Relire ou montrer une image ne réduit pas le bruit du couloir. Fermer la porte peut aider. Dis ta demande à voix haute.'],
+  ['Je crois qu’on doit lire la première page, mais je ne suis pas sûr.', 'Que peux-tu dire pour vérifier ce qu’on doit faire ?', 'Peux-tu répéter la consigne ?', 'Peux-tu me prêter ton livre ?', 'Peux-tu lire la première page à ma place ?', 'Demander de redire la consigne permet de vérifier la tâche sans décider à l’avance qu’il faut lire la première page.'],
+  ['Dans mon histoire, le loup sort de la forêt et voit la maison. Il est surpris.', 'Quelle question aide à comprendre la réaction du loup ?', 'Pourquoi le loup est-il surpris ?', 'D’où le loup vient-il ?', 'Que voit-il en sortant de la forêt ?', 'On sait déjà d’où il vient et ce qu’il voit. Avec « pourquoi », tu demandes ce qui explique sa réaction. Pose la question à voix haute.'],
 ].map(([say, ask, right, first, second, explain]) =>
   ({ say, ask, choices: [right, first, second], answer: 0, explain }));
 
 const evidence = [
-  ['Lina a mis ses [bottes mouillées] à sécher.', 'Qu’est-ce qui a besoin de sécher ?', 'Ce sont les bottes mouillées.'],
-  ['La classe est vide. Sami attend près de la porte [après la sonnerie].', 'Quels mots disent quand Sami attend ?', '« Après la sonnerie » donne le moment.'],
-  ['Le vent souffle. Jade reprend [son bonnet] avant de sortir.', 'Que reprend Jade ?', 'Jade reprend son bonnet.'],
-  ['Mia met la table : [trois assiettes] sont déjà posées.', 'Quels mots disent combien il y a d’assiettes ?', 'On lit « trois assiettes ».'],
-  ['Le chat remue les oreilles. Un grillon chante [sous le banc].', 'Où le grillon chante-t-il ?', 'Le lieu du chant est « sous le banc ».'],
-  ['Nora est perdue. Elle demande de l’aide [à la bibliothécaire].', 'À qui Nora demande-t-elle de l’aide ?', '« À la bibliothécaire » dit à qui elle parle.'],
-  ['Noé porte un sac [rempli de livres]. Il le pose par terre.', 'Quels mots expliquent pourquoi le sac est lourd ?', 'Les livres rendent le sac lourd.'],
-  ['Lila cherche ses clés. Elle les trouve [dans sa poche].', 'Où étaient les clés ?', '« Dans sa poche » donne le lieu.'],
-  ['Un bruit réveille Malo. Au loin, [le tonnerre gronde].', 'Quels mots expliquent le bruit ?', 'Le bruit vient du tonnerre.'],
-  ['Zoé sort dans la neige. Elle [frissonne de froid].', 'Quels mots montrent que Zoé a froid ?', '« Frissonne de froid » décrit ce que Zoé ressent.'],
-  ['Les enfants se cachent derrière le canapé. Ils préparent [une surprise].', 'Que préparent les enfants ?', 'La dernière phrase dit qu’ils préparent une surprise.'],
-  ['Le soleil se couche. La rue devient sombre. [Les lampes] s’allument.', 'Qu’est-ce qui s’allume ?', 'La dernière phrase nomme les lampes.'],
-  ['Ali range ses affaires. Il veut retrouver [son cahier] demain.', 'Que veut retrouver Ali ?', '« Son cahier » désigne ce qu’Ali veut retrouver.'],
-  ['La salle est silencieuse. Les enfants [lisent sans parler].', 'Quels mots expliquent le silence ?', 'Les enfants ne parlent pas pendant leur lecture.'],
-  ['Le vélo de Tom ne roule plus. Il a [un pneu crevé].', 'Quels mots expliquent la panne ?', 'Le pneu crevé explique pourquoi le vélo ne roule plus.'],
-].map(([sentence, ask, explain]) => ({ sentence, ask: `Touche l’indice. ${ask}`, explain }));
+  ['Lina revient de la cour. [De l’eau coule de ses bottes]. Elle les pose près du radiateur.', 'Pourquoi Lina met-elle ses bottes à sécher ?', 'L’eau qui coule des bottes montre qu’elles sont mouillées.', 'revient de la cour', 'près du radiateur'],
+  ['La classe est vide. Sami attend près de la porte [après la sonnerie].', 'Quels mots prouvent que la sonnerie a déjà retenti ?', '« Après » indique que la sonnerie a eu lieu avant le moment où Sami attend.', 'La classe est vide', 'près de la porte'],
+  ['Dehors, [le vent est glacé]. Jade remet son bonnet. Elle cherche aussi son sac.', 'Pourquoi Jade remet-elle son bonnet ?', 'Le vent glacé indique qu’elle peut avoir froid sans son bonnet.', 'Elle cherche aussi son sac', 'Jade remet son bonnet'],
+  ['Mia met la table pour trois personnes. Deux assiettes sont posées et [la troisième est encore dans le placard].', 'Comment sais-tu que la table n’est pas tout à fait prête ?', 'Il manque une assiette sur la table : la troisième est encore rangée.', 'Deux assiettes sont posées', 'Mia met la table pour trois personnes'],
+  ['Le chat regarde un papillon au-dessus de lui. Soudain, un grillon chante [sous le banc].', 'Quels mots indiquent que le chat doit baisser la tête pour chercher le grillon ?', '« Sous le banc » place le grillon en bas, alors que le papillon était au-dessus du chat.', 'au-dessus de lui', 'un grillon chante'],
+  ['Nora ne trouve pas le rayon des albums. La porte est loin. Nora demande de l’aide [à la bibliothécaire].', 'Quel détail confirme que Nora est dans une bibliothèque ?', 'La bibliothécaire est la personne qui travaille à la bibliothèque.', 'La porte est loin', 'Nora demande de l’aide'],
+  ['Noé a du mal à soulever son sac [rempli de livres]. Il le pose par terre.', 'Quels mots expliquent pourquoi le sac est lourd ?', 'Le sac est plein de livres : c’est ce qui le rend lourd.', 'a du mal à soulever', 'le pose par terre'],
+  ['Lila croyait avoir laissé ses clés sur la table. Elle les retrouve [dans sa poche].', 'Quels mots montrent que Lila a ses clés sur elle ?', 'Ses clés étaient dans sa poche, alors que la table était seulement l’endroit où elle pensait les avoir laissées.', 'sur la table', 'Elle les retrouve'],
+  ['Un bruit réveille Malo. Au loin, [le tonnerre gronde]. Son frère dort encore.', 'Quels mots expliquent le bruit qui a réveillé Malo ?', 'Le tonnerre est le bruit de l’orage. Rien ne dit que le frère a fait du bruit.', 'Un bruit réveille Malo', 'Son frère dort encore'],
+  ['Zoé sort dans la neige. Elle parle à sa sœur et [ses dents claquent].', 'Quels mots montrent comment le corps de Zoé réagit au froid ?', 'Ses dents claquent : sa mâchoire tremble sous l’effet du froid.', 'sort dans la neige', 'Elle parle à sa sœur'],
+  ['Les enfants préparent une surprise. Ils se cachent [derrière le canapé] avant le retour de papa.', 'Quels mots indiquent que papa ne pourra pas voir les enfants tout de suite ?', '« Derrière le canapé » indique la cachette qui les masque.', 'préparent une surprise', 'avant le retour de papa'],
+  ['Le soleil se couche. Dans la rue, les volets se ferment. [Les lampadaires s’allument].', 'Quels mots indiquent que la rue va de nouveau être éclairée ?', 'Le soleil se couche, mais les lampadaires prennent le relais pour éclairer la rue.', 'Le soleil se couche', 'les volets se ferment'],
+  ['Ali veut retrouver son cahier demain. Il ferme sa trousse et pose le cahier [à côté de son sac].', 'Quels mots donnent à Ali un repère pour retrouver son cahier demain ?', '« À côté de son sac » indique l’endroit où Ali pose le cahier.', 'Il ferme sa trousse', 'retrouver son cahier demain'],
+  ['La salle est silencieuse. Les enfants [lisent sans parler]. La maîtresse tourne une page.', 'Quels mots expliquent le silence ?', '« Sans parler » indique qu’ils lisent en silence, et non à voix haute.', 'La salle est silencieuse', 'La maîtresse tourne une page'],
+  ['Le vélo de Tom ne roule plus. Il a [un pneu crevé]. Tom le pousse jusqu’au garage.', 'Quels mots expliquent la panne ?', 'L’air s’échappe du pneu crevé : c’est la cause de la panne, alors que pousser le vélo est une conséquence.', 'ne roule plus', 'le pousse jusqu’au garage'],
+].map(([sentence, ask, explain, first, second]) =>
+  ({ sentence, ask: `Touche l’indice qui répond à la question : ${ask}`, explain, wrong: [first, second] }));
 
 export default chapter('comprendre', 2, 'Comprendre des textes et écouter', 'file', [
   lesson('comprendre-infos', 'Retrouver une information', 'eye', 'doc', { docs: details, count: 2 }),

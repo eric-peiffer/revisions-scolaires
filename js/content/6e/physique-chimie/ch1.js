@@ -100,7 +100,7 @@ const PROPS_QUIZ = [
     explain: 'Le glaçon est <b>solide</b> : il a une forme propre (tant qu\'il ne fond pas).' },
   { kind: 'mcq', prompt: 'L\'odeur d\'un parfum se répand dans toute la pièce. Cela montre qu\'un gaz…', choices: ['occupe tout l\'espace disponible', 'a une forme propre', 'reste près du flacon', 'est incompressible'], answer: 0,
     explain: 'Le parfum devenu gaz se répand partout : un gaz <b>occupe tout l\'espace</b> qu\'on lui laisse.' },
-  { kind: 'mcq', prompt: 'Dans quel état est l\'eau d\'un nuage de vapeur sortant d\'une bouilloire, juste au bec (la partie qu\'on ne voit pas) ?', choices: ['Gazeux (vapeur d\'eau invisible)', 'Solide', 'Liquide', 'Aucun état'], answer: 0,
+  { kind: 'mcq', prompt: 'En sortant d’une bouilloire, l’eau passe par une zone transparente, puis forme un panache blanc plus loin. Dans quel état est-elle dans la première zone, puis dans le panache ?', choices: ['Gaz, puis gouttelettes liquides', 'Gouttelettes liquides, puis gaz', 'Gaz dans les deux zones', 'Gouttelettes liquides dans les deux zones'], answer: 0,
     explain: 'Juste à la sortie du bec, il y a un petit espace transparent : c\'est la <b>vapeur d\'eau</b>, un gaz invisible. Le « nuage » blanc plus loin, ce sont de minuscules gouttes d\'eau liquide.' },
 ];
 
@@ -294,7 +294,7 @@ export default {
       id: 'pc1-materiaux', title: 'Trier les matériaux par propriétés', icon: 'shapes', engine: 'mix', topic: 'Propriétés et choix des matériaux',
       params: { parts: [
         { engine: 'sort', params: { bins: MAGNET_BINS, items: MAGNET_ITEMS, perRound: 6, prompt: 'On approche le même aimant de chaque échantillon. Trie-les selon ce qui a été observé.' } },
-        { engine: 'sort', params: { bins: MATERIAL_BINS, items: MATERIAL_ITEMS, perRound: 6, prompt: 'Quelle propriété veut-on vérifier ? Un matériau peut avoir plusieurs propriétés.' } },
+        { engine: 'sort', params: { bins: MATERIAL_BINS, items: MATERIAL_ITEMS, perRound: 6, prompt: 'Quelle propriété veut-on vérifier ? Un matériau peut avoir plusieurs propriétés.', questionPrompt: 'Quelle propriété de ce matériau l’essai permet-il de vérifier ?' } },
       ] },
     },
     {

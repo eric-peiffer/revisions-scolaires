@@ -44,7 +44,7 @@ const ECHANGES = oralItems(
     ['Un crayon', ['A pencil, please.', 'Can I have a pencil, please?', 'Please give me a pencil.'], 'Écoute « pencil ». À deux, jouez la scène : « A pencil, please. » — « Here you are. ».'],
     ['Une règle', ['A ruler, please.', 'Can I have a ruler, please?', 'Please give me a ruler.'], 'On dit « A ruler, please. » pour demander une règle poliment.'],
   ],
-  ['Que fait la personne ?',
+  ['Dans un échange en classe, à quoi sert cette phrase ?',
     ['Donner quelque chose', ['Here you are.', 'Here you go.'], 'On peut dire « Here you are. » en tendant un objet : « Tiens ! ».'],
     ['Remercier', ['Thanks for your help!', 'Thank you for the pencil!'], 'Écoute « thanks » ou « thank you » : la personne dit merci.'],
     ['Dire « De rien ! »', ["You're welcome!", "Oh, you're welcome!"], 'À deux, l’un dit « Thank you! » et l’autre répond « You’re welcome! ».'],

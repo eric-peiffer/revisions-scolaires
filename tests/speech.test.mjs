@@ -204,7 +204,9 @@ test('listening presents a control for a pending voice and never queues playback
   voices.push(american);
   const mockSetTimeout = test.mock.method(globalThis, 'setTimeout');
   try {
-    await listen.play(null, api, params);
+    // A standard lesson may supply its own written fallback and still reveal a transcript.
+    const withFallback = { ...params, items: [{ ...params.items[0], written: { prompt: 'Lis « Hello ».' } }] };
+    await listen.play(null, api, withFallback);
     assert.equal(mockSetTimeout.mock.callCount(), 0);
     assert.deepEqual(calls, []);
   } finally {

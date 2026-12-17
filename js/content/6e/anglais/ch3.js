@@ -211,7 +211,7 @@ export default {
       id: '6e-en3-weather', title: 'Weather & landscapes', icon: 'globe', engine: 'mix', topic: 'Météo et paysages',
       params: {
         parts: [
-          { engine: 'listen', params: { items: WEATHER_LISTEN, count: 5, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: WEATHER_LISTEN, count: 5, lang: 'en-GB', audioFirst: true } },
           { engine: 'memory', params: { pairs: LANDSCAPE_PAIRS, perGame: 6, prompt: 'Associe chaque paysage à son nom anglais !' } },
           { engine: 'quiz', params: { questions: WEATHER_QUIZ, count: 4 } },
         ],

@@ -87,9 +87,9 @@ const ATHENES_BINS = [
 const ATHENES_ITEMS = [
   { label: 'Périclès, stratège athénien', icon: '🪖', bin: 'citoyen', explain: '<b>Périclès</b>, né de parents athéniens, est citoyen ; il est élu stratège de nombreuses fois.' },
   { label: 'Un potier né à Athènes, fils de citoyens, 30 ans', icon: '🏺', bin: 'citoyen', explain: 'Homme, adulte, né de parents athéniens : il est <b>citoyen</b>, même s\'il est artisan.' },
-  { label: 'Un paysan athénien pauvre', icon: '🧑‍🌾', bin: 'citoyen', explain: 'À Athènes, la pauvreté n\'empêche pas d\'être <b>citoyen</b> : il peut voter à l\'Ecclésia.' },
-  { label: 'Un rameur athénien de 25 ans', icon: '🚣', bin: 'citoyen', explain: 'Les rameurs des navires de guerre sont souvent des citoyens pauvres : ils votent à l\'Ecclésia.' },
-  { label: 'Un vieux sculpteur athénien', icon: '🗿', bin: 'citoyen', explain: 'Homme libre, né de parents athéniens : il reste <b>citoyen</b> toute sa vie.' },
+  { label: 'Un paysan pauvre de 40 ans, libre et de père et mère athéniens', icon: '🧑‍🌾', bin: 'citoyen', explain: 'Sa pauvreté n’enlève pas le droit de vote à cet homme libre, adulte et de parents athéniens.' },
+  { label: 'Un rameur de 25 ans, libre, dont les deux parents sont athéniens', icon: '🚣', bin: 'citoyen', explain: 'Il peut voter à l’Ecclésia grâce à son statut de citoyen ; travailler comme rameur ne suffit pas à l’établir.' },
+  { label: 'Un vieux sculpteur libre, né d’un père et d’une mère athéniens', icon: '🗿', bin: 'citoyen', explain: 'Son métier et son grand âge ne l’excluent pas du vote.' },
   { label: 'Un jeune Athénien de 20 ans, fils de citoyens', icon: '🧑', bin: 'citoyen', explain: 'Après son service militaire (l\'éphébie), le jeune Athénien est un <b>citoyen</b> à part entière.' },
   { label: 'Une Athénienne, fille de citoyen', icon: '👩', bin: 'exclu', explain: 'Les <b>femmes</b>, même athéniennes, ne votent pas et ne participent pas à l\'Ecclésia.' },
   { label: 'Une prêtresse d\'Athéna', icon: '🏛️', bin: 'exclu', explain: 'Elle a un rôle religieux important, mais comme toutes les <b>femmes</b>, elle ne vote pas.' },
@@ -107,8 +107,8 @@ const DEMOCRATIE_DOCS = [
     source: 'D\'après un discours de Périclès rapporté par Thucydide, historien athénien, Ve siècle av. J.-C.',
     text: '« Notre constitution s\'appelle <b>démocratie</b>, parce que le pouvoir est entre les mains du plus grand nombre et non d\'une minorité. Chacun peut s\'occuper des affaires de la cité. La <b>pauvreté</b> n\'empêche personne de servir la cité. »',
     questions: [
-      Q('Qui parle dans ce discours ?', ['Périclès', 'Romulus', 'Homère', 'Hammurabi'],
-        'C\'est <b>Périclès</b>, grand dirigeant d\'Athènes au Ve siècle av. J.-C.'),
+      Q('Quel cas illustre le mieux la phrase de Périclès sur la pauvreté ?', ['Un citoyen qui vit de son travail de rameur peut voter', 'Un marchand étranger peut voter s’il est assez riche', 'Une prêtresse pauvre peut voter au nom de son temple'],
+        'La pauvreté n’empêche pas un <b>citoyen</b> de participer. Ce discours ne dit pas que tous les habitants sont citoyens.'),
       Q('Pourquoi ce régime s\'appelle-t-il démocratie ?', ['Le pouvoir est au plus grand nombre', 'Le pouvoir est à un roi', 'Le pouvoir est aux prêtres', 'Le pouvoir est aux riches'],
         '<b>Dêmos</b> = peuple, <b>kratos</b> = pouvoir : le pouvoir appartient à l\'ensemble des citoyens.'),
       Q('Selon Périclès, un citoyen pauvre peut-il participer ?', ['Oui, la pauvreté n\'empêche pas', 'Non, jamais', 'Seulement s\'il paie', 'Seulement en temps de guerre'],
@@ -176,10 +176,10 @@ const ROME_DOCS = [
     questions: [
       Q('Selon ce récit, qui est le père des jumeaux ?', ['Le dieu Mars', 'Le roi de Rome', 'Zeus', 'Un berger'],
         'Selon la légende, leur père est <b>Mars</b>, dieu de la guerre : les Romains se disent descendants d\'un dieu.'),
-      Q('Tite-Live écrit vers 27 av. J.-C. Combien de temps après la fondation (753) ?', ['Plus de 700 ans après', '10 ans après', 'Le jour même', '50 ans après'],
+      Q('Tite-Live écrit vers 27 av. J.-C. Combien d’années le séparent de 753 av. J.-C., année de fondation selon la tradition romaine ?', ['Plus de 700 ans', 'Environ 75 ans', 'Moins de 30 ans', 'Plus de 750 ans'],
         '753 − 27 = 726 ans : Tite-Live écrit <b>plus de 700 ans après</b>. Il raconte une <b>légende</b>, pas un témoignage.'),
-      Q('Ce récit est-il une preuve historique ?', ['Non, c\'est une légende', 'Oui, c\'est un témoignage', 'Oui, c\'est une photo', 'Oui, c\'est une loi'],
-        'Avec un dieu et une louve qui allaite, c\'est un <b>récit fondateur</b> (un mythe) qui donne une origine glorieuse à Rome.'),
+      Q('Que peut apprendre un historien en lisant ce récit ?', ['Comment les Romains racontaient les origines de leur ville', 'La date exacte de construction de la première cabane à Rome', 'La preuve que le dieu Mars était le père de Romulus'],
+        'Le mythe renseigne sur les représentations des Romains. Il ne prouve pas que les épisodes racontés se sont produits ; les vestiges peuvent renseigner sur les premiers habitats.'),
     ],
   },
   {
@@ -235,7 +235,7 @@ const ROME_SEQUENCES = [
     steps: ['La Boulè prépare un projet de loi', 'Les citoyens se réunissent sur la Pnyx', 'Des orateurs débattent', 'Les citoyens votent à main levée'],
     explain: 'La <b>Boulè</b> prépare, l\'<b>Ecclésia</b> débat puis décide par un vote.' },
   { title: 'Range du plus ancien au plus récent 📅',
-    steps: ['Premières écritures (vers 3500 av. J.-C.)', 'Premiers Jeux olympiques (776 av. J.-C.)', 'Fondation de Rome (753 av. J.-C.)', 'Fondation de Marseille (vers 600 av. J.-C.)', 'Naissance de la République romaine (509 av. J.-C.)'],
+    steps: ['Premières écritures (vers 3500 av. J.-C.)', 'Premiers Jeux olympiques (776 av. J.-C.)', 'Fondation légendaire de Rome (753 av. J.-C.)', 'Fondation de Marseille (vers 600 av. J.-C.)', 'Naissance de la République romaine (509 av. J.-C.)'],
     explain: 'Avant J.-C., on compte à rebours : <b>plus le nombre est grand, plus c\'est ancien</b>.' },
 ];
 
@@ -358,7 +358,7 @@ export default {
       id: '6e-h2-democratie', title: 'Athènes et la démocratie', icon: 'clipboard', engine: 'mix', topic: 'La démocratie athénienne',
       params: {
         parts: [
-          { engine: 'sort', params: { bins: ATHENES_BINS, items: ATHENES_ITEMS, perRound: 6, prompt: 'Au Ve siècle av. J.-C., qui est citoyen à Athènes ?' } },
+          { engine: 'sort', params: { bins: ATHENES_BINS, items: ATHENES_ITEMS, perRound: 6, prompt: 'Au Ve siècle av. J.-C., qui a le droit de voter à Athènes ?', questionPrompt: 'Cette personne peut-elle voter à l’Ecclésia d’Athènes au Ve siècle av. J.-C. ?' } },
           { engine: 'doc', params: { docs: DEMOCRATIE_DOCS, count: 1 } },
           { engine: 'quiz', params: { questions: DEMOCRATIE_QUIZ, count: 4 } },
         ],
@@ -397,7 +397,7 @@ export default {
       id: '6e-h2-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Récits fondateurs, croyances et citoyenneté (révision)',
       params: {
         parts: [
-          { engine: 'sort', params: { bins: ATHENES_BINS, items: ATHENES_ITEMS, perRound: 4 } },
+          { engine: 'sort', params: { bins: ATHENES_BINS, items: ATHENES_ITEMS, perRound: 4, prompt: 'Au Ve siècle av. J.-C., qui a le droit de voter à Athènes ?', questionPrompt: 'Cette personne peut-elle voter à l’Ecclésia d’Athènes au Ve siècle av. J.-C. ?' } },
           { engine: 'frise', params: { from: -1000, to: 100, step: 100, events: H2_EVENTS, count: 3 } },
           { engine: 'quiz', params: { questions: [...GRECS_QUIZ, ...DEMOCRATIE_QUIZ, ...ROME_QUIZ, ...HEBREUX_QUIZ], count: 6 } },
         ],

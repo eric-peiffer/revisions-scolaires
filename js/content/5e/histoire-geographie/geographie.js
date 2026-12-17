@@ -37,6 +37,7 @@ export default [
       ],
     }),
     lesson('geo-indicateurs-population', 'Distinguer démographie et développement', 'grid', 'sort', {
+      recallPrompt: 'Cet indicateur renseigne-t-il d’abord sur la population ou sur les conditions de vie ?',
       bins: [
         { id: 'population', label: 'Effectif, âge et évolution de la population' },
         { id: 'developpement', label: 'Conditions de vie et accès aux services' },
@@ -71,12 +72,13 @@ export default [
           text: 'Une région récolte assez de céréales pour alimenter ses habitants. Après la fermeture d’un pont, certains villages sont mal desservis. Au marché, le prix des aliments monte : plusieurs familles n’ont plus les moyens d’acheter tout ce dont elles ont besoin.',
           questions: [
             question('Quel problème alimentaire ce cas illustre-t-il ?', 'Des difficultés d’accès à la nourriture malgré la production', ['Une disparition totale des récoltes', 'Un excès d’aliments dans chaque foyer'], 'La sécurité alimentaire suppose une nourriture disponible et accessible. Ici, transport et prix limitent l’accès.'),
-            question('Quelle mesure agit directement sur l’accès des familles les plus pauvres ?', 'Aider ces familles à payer leurs achats alimentaires', ['Compter de nouveau les sacs de céréales', 'Produire une carte historique du pont'], 'Une aide à l’achat répond au manque de moyens des familles, même si d’autres mesures restent nécessaires pour améliorer la desserte.'),
+            question('Quelle mesure répond directement au manque d’argent des familles, sans résoudre la coupure du pont ?', 'Aider ces familles à payer leurs achats alimentaires', ['Organiser une navette vers le marché', 'Réparer puis rouvrir le pont'], 'Une aide à l’achat répond au manque de moyens des familles. La navette ou la réouverture améliorent la desserte.'),
           ],
         },
       ],
     }),
     lesson('geo-gerer-ressources', 'Économiser l’eau, l’énergie et les aliments', 'grid', 'sort', {
+      recallPrompt: 'Quel est l’effet direct recherché par cette mesure ?',
       bins: [
         { id: 'eau', label: 'Préserver directement l’eau douce' },
         { id: 'energie', label: 'Réduire l’usage d’énergies fossiles' },
@@ -95,6 +97,7 @@ export default [
 
   chapter(subject, 'geo-risques', 'Géo. — Prévenir les risques et s’adapter au changement global', 'Risques et changement global', [
     lesson('geo-aleas-vulnerabilites', 'Aléa, enjeux et vulnérabilité', 'grid', 'sort', {
+      recallPrompt: 'Quel élément est mis en évidence : le phénomène possible, ce qui est exposé ou ce qui rend fragile ?',
       bins: [
         { id: 'alea', label: 'Aléa : phénomène possible' },
         { id: 'enjeux', label: 'Enjeux : personnes et biens exposés' },
@@ -104,9 +107,9 @@ export default [
         { label: 'Débordement possible d’un fleuve', bin: 'alea', explain: 'Une crue susceptible de provoquer une inondation est un aléa. Le risque dépend aussi de ce qui se trouve sur la zone inondable.' },
         { label: 'Tempête pouvant atteindre un littoral', bin: 'alea', explain: 'Les vents et les fortes vagues possibles sont des aléas qui peuvent toucher les habitants du littoral.' },
         { label: 'Rejet toxique possible dans une usine chimique', bin: 'alea', explain: 'Un accident industriel peut constituer un aléa technologique, distinct des aléas liés à des phénomènes naturels.' },
-        { label: 'Habitants installés le long d’une rivière qui peut déborder', bin: 'enjeux', explain: 'Les habitants présents dans une zone menacée sont des enjeux humains.' },
-        { label: 'École située sur un littoral menacé par une submersion', bin: 'enjeux', explain: 'L’établissement et les personnes qui le fréquentent sont exposés si la mer déborde sur le littoral.' },
-        { label: 'Maisons mal isolées pendant une canicule', bin: 'vulnerabilite', explain: 'L’isolation insuffisante rend plus difficile la protection des habitants contre les fortes chaleurs.' },
+        { label: '<strong>Habitants</strong> installés le long d’une rivière qui peut déborder', bin: 'enjeux', explain: 'Les habitants présents dans une zone menacée sont des enjeux humains.' },
+        { label: '<strong>École</strong> située sur un littoral menacé par une submersion', bin: 'enjeux', explain: 'L’établissement et les personnes qui le fréquentent sont exposés si la mer déborde sur le littoral.' },
+        { label: 'Maisons <strong>mal isolées</strong> pendant une canicule', bin: 'vulnerabilite', explain: 'L’isolation insuffisante rend plus difficile la protection des habitants contre les fortes chaleurs.' },
         { label: 'Aucune voie de secours hors de la zone inondable', bin: 'vulnerabilite', explain: 'Une évacuation difficile rend la population plus vulnérable en cas de crue.' },
       ],
     }),
@@ -126,7 +129,7 @@ export default [
           source: 'Scénario fictif créé pour cette activité.',
           text: 'Un collège est situé près d’un site industriel où une fuite accidentelle pourrait libérer des gaz toxiques. Les services de secours préparent un dispositif d’alerte et le collège organise un exercice pour apprendre à s’abriter et à suivre les consignes officielles.',
           questions: [
-            question('Quelle est l’origine du risque étudié ?', 'Une activité industrielle', ['Le réchauffement des océans', 'Un séisme sous-marin'], 'C’est un risque technologique : l’aléa envisagé est lié à une installation industrielle.'),
+            question('Dans cette situation, quel est l’aléa ?', 'Une fuite possible de gaz toxiques', ['Les élèves et les adultes présents au collège', 'L’exercice organisé au collège'], 'La fuite est le phénomène dangereux possible, lié à une installation industrielle. Les personnes sont les enjeux exposés ; l’exercice est une mesure de prévention.'),
             question('À quoi sert l’exercice au collège ?', 'À préparer la réponse sans attendre un accident', ['À supprimer la présence de produits sur le site', 'À garantir qu’un accident ne pourra jamais arriver'], 'Un exercice permet de se familiariser avec l’alerte et les consignes des autorités ; il réduit la fragilité des personnes exposées.'),
           ],
         },

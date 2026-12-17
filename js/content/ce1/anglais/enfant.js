@@ -33,11 +33,11 @@ const AGE = oralItems(
 );
 
 const HUMEUR = oralItems(
-  ['Comment se sent la personne ?',
-    ['😀 Content', ["I'm happy.", "Today I'm happy.", "I'm very happy.", 'My friend is happy.'], 'Écoute « happy » : le personnage est content. Répète « I’m happy. ».'],
-    ['😢 Triste', ["I'm sad.", "Today I'm sad.", "I'm very sad.", 'My friend is sad.'], 'Écoute « sad » : le personnage est triste.'],
-    ['😴 Fatigué', ["I'm tired.", "Today I'm tired.", "I'm very tired.", 'My friend is tired.'], 'Écoute « tired » : le personnage est fatigué.'],
-    ['😠 Fâché', ["I'm angry.", "Today I'm angry.", "I'm very angry.", 'My friend is angry.'], 'Écoute « angry » : le personnage est fâché.'],
+  ['Quel visage correspond à la phrase ?',
+    ['😀 Content', ["I'm happy.", "Today I'm happy.", "I'm very happy.", 'My friend is happy.'], '« Happy » veut dire « content ». Pour dire que tu es content, dis « I’m happy. ».'],
+    ['😢 Triste', ["I'm sad.", "Today I'm sad.", "I'm very sad.", 'My friend is sad.'], '« Sad » veut dire « triste ».'],
+    ['😴 Fatigué', ["I'm tired.", "Today I'm tired.", "I'm very tired.", 'My friend is tired.'], '« Tired » veut dire « fatigué ».'],
+    ['😠 Fâché', ["I'm angry.", "Today I'm angry.", "I'm very angry.", 'My friend is angry.'], '« Angry » veut dire « fâché ».'],
   ],
   ['Que dit la personne ?',
     ['Comment ça va ?', ['How are you?', 'How are you today?'], 'Dis « How are you? » pour demander « Comment ça va ? ».'],
@@ -46,7 +46,7 @@ const HUMEUR = oralItems(
   ],
 );
 
-const FAMILLE = oralItems(['De qui parle-t-on ?',
+const FAMILLE = oralItems(['De qui la personne parle-t-elle dans sa famille ?',
   ['Ma sœur', ['My sister.', 'This is my sister.', 'Hello! This is my sister.', "My sister's name is Lucy."], '« My sister » veut dire « ma sœur ».'],
   ['Mon frère', ['My brother.', 'This is my brother.', 'Hi! This is my brother.', "My brother's name is Sam."], '« My brother » veut dire « mon frère ».'],
   ['Ma maman', ['My mum.', 'This is my mum.', 'Look! This is my mum.', "My mum's name is Anna."], 'En anglais britannique, « mum » veut dire « maman ».'],

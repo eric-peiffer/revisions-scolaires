@@ -173,7 +173,7 @@ const ECOLE_QUIZ = [
     "Les agents de l'école publique respectent la <b>neutralité</b> : ils ne montrent pas leurs convictions aux élèves."),
   Q('Pourquoi les enseignants doivent-ils être neutres ?', ['Pour traiter tous les élèves de la même façon', 'Parce qu\'ils n\'ont pas d\'opinion', 'Pour gagner plus', 'Pour faire peur'],
     "La <b>neutralité</b> garantit l'égalité : aucun élève n'est favorisé ou influencé."),
-  S('📿 Emma porte un tout petit pendentif religieux au collège public.', 'Est-ce permis ?',
+  S('📿 Au collège public, Emma porte un pendentif religieux discret qui ne manifeste pas ostensiblement une appartenance religieuse.', 'Est-ce permis ?',
     ['Oui, un signe discret est permis', 'Non, tout signe est interdit', 'Oui, mais seulement le lundi'],
     "La loi de 2004 interdit les signes <b>ostensibles</b> ; un signe <b>discret</b> reste permis."),
   S('📚 En histoire, la classe étudie les débuts d\'une religion. Un élève refuse d\'écouter.', 'Peut-il refuser ?',

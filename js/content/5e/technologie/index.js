@@ -16,9 +16,9 @@ const uses = chapter('technologie', 'technologie-usages', 'Objets techniques, us
           question('Que faut-il comparer pour discuter de l’impact environnemental de ces solutions ?', 'La fabrication, l’utilisation, l’entretien et la fin de vie',
             ['Seulement la vitesse maximale des véhicules', 'Uniquement les kilomètres parcourus le premier jour'],
             'Un bilan tient compte du cycle de vie entier. Pour comparer convenablement, on étudie aussi le service rendu, par exemple un trajet par personne.'),
-          question('Quelle mesure permet de comparer la durée réelle du trajet en bus et à vélo ?', 'Chronométrer chaque trajet depuis le départ jusqu’à l’arrivée, attente comprise',
-            ['Lire uniquement la vitesse maximale du bus', 'Mesurer la taille des pneus du vélo'],
-            'On choisit un critère mesurable et une procédure commune qui prend en compte l’usage entier.'),
+          question('Comment comparer les durées habituelles en bus et à vélo ?', 'Répéter les mesures à des horaires comparables, de porte à porte, attente comprise',
+            ['Comparer les durées passées en mouvement, sans compter l’attente', 'Mesurer une seule fois chaque trajet à des heures très différentes'],
+            'En répétant le même protocole, on tient compte des variations. L’attente du bus fait partie du temps réel de déplacement.'),
         ],
       },
       {
@@ -28,8 +28,9 @@ const uses = chapter('technologie', 'technologie-usages', 'Objets techniques, us
           question('Quelle donnée est nécessaire pour afficher uniquement un total de pas ?', 'Le nombre de pas détectés',
             ['Le mot de passe du réseau Wi-Fi du collège', 'L’ensemble des positions du propriétaire'],
             'Afficher un total localement ne nécessite pas de connaître où la personne se trouve ni d’envoyer ses données à distance.'),
-          question('Si l’utilisateur a seulement besoin du total de pas, quel réglage limite les données collectées ?', 'Laisser l’historique de position désactivé',
-            ['Élargir le partage de l’historique', 'Accepter l’enregistrement de la position en continu'],
+          question('Si l’utilisateur veut seulement le total de pas sur son bracelet, quels réglages sont suffisants ?',
+            'Refuser la localisation et garder la synchronisation désactivée',
+            ['Autoriser la localisation avec la synchronisation désactivée', 'Refuser la localisation mais synchroniser l’historique des pas'],
             'On utilise les fonctions et les autorisations nécessaires à son usage. Les positions révèlent des lieux fréquentés.'),
           question('Le bracelet tombe en panne. Quel choix peut prolonger sa durée d’usage ?', 'Le faire réparer lorsque la panne le permet',
             ['Le remplacer systématiquement par le modèle le plus récent', 'Effacer les anciens pas en espérant réparer la panne matérielle'],
@@ -40,6 +41,7 @@ const uses = chapter('technologie', 'technologie-usages', 'Objets techniques, us
   }),
   lesson('technologie-usages-vie-objet', 'Situer une action dans le cycle de vie', 'review', 'sort', {
     prompt: 'À quelle étape de la vie de l’objet appartient chaque action ?',
+    recallPrompt: 'À quelle étape du cycle de vie de l’objet appartient cette action ?',
     bins: [
       { id: 'fabrication', label: 'Fabrication' },
       { id: 'usage', label: 'Utilisation ou entretien' },
@@ -67,9 +69,10 @@ const systems = chapter('technologie', 'technologie-fonctionnement', 'Comprendre
           question('Quelle information entre dans la carte programmable ?', 'La présence détectée par le capteur',
             ['La lumière produite par la lampe', 'Le courant reçu par la lampe'],
             'Le capteur transmet une information d’entrée. La carte la traite avant d’envoyer sa commande.'),
-          question('Quelle est la sortie visible du système pour l’usager ?', 'L’éclairage produit par la lampe',
-            ['Le passage de l’usager devant le capteur', 'La mesure de luminosité reçue par la carte'],
-            'La sortie se manifeste ici par la lumière produite après la commande de la carte.'),
+          question('La lampe s’allume. Qu’est-ce qui sort de la carte et qu’est-ce que l’usager perçoit ?',
+            'La carte envoie une commande ; l’usager voit la lumière.',
+            ['La carte envoie de la lumière ; l’usager voit la mesure du capteur.', 'La carte envoie une mesure de présence ; l’usager voit la commande.'],
+            'La carte traite les informations des capteurs et commande la lampe. C’est la lampe qui produit la lumière.'),
           question('Si une personne arrive dans le couloir déjà bien éclairé, que doit faire la lampe ?', 'Rester éteinte',
             ['S’allumer systématiquement', 'S’allumer parce qu’une seule condition suffit'],
             'La règle utilise « et » : la présence et l’obscurité doivent être réunies.'),
@@ -96,6 +99,7 @@ const systems = chapter('technologie', 'technologie-fonctionnement', 'Comprendre
   }),
   lesson('technologie-fonctionnement-flux', 'Entrée, traitement ou sortie ?', 'settings', 'sort', {
     prompt: 'Repère la fonction décrite : acquisition d’une information, traitement d’une décision ou action en sortie.',
+    recallPrompt: 'Quelle fonction du système cette action remplit-elle : acquérir une information, la traiter ou agir ?',
     bins: [
       { id: 'entree', label: 'Acquérir (entrée)' },
       { id: 'traitement', label: 'Traiter' },
@@ -115,8 +119,12 @@ const systems = chapter('technologie', 'technologie-fonctionnement', 'Comprendre
     docs: [
       {
         title: 'Voir les mesures de la serre en salle de classe',
-        source: 'Schéma textuel d’un réseau local fictif.',
-        text: '<p>La carte de la serre mesure la température. Elle est reliée par un câble à un commutateur. Le même commutateur est relié par câble à l’ordinateur de la salle et à une borne Wi-Fi. Une tablette se connecte à la borne sans fil.</p>',
+        source: 'Schéma d’un réseau local fictif.',
+        text: `<p>La carte de la serre mesure la température.</p>
+          <ul><li>Câble : carte de la serre ↔ commutateur.</li>
+          <li>Câble : commutateur ↔ ordinateur.</li>
+          <li>Câble : commutateur ↔ borne Wi-Fi.</li>
+          <li>Sans fil : borne Wi-Fi ↔ tablette.</li></ul>`,
         questions: [
           question('Par quel chemin la mesure arrive-t-elle à la tablette ?', 'Carte → commutateur → borne Wi-Fi → tablette',
             ['Carte → tablette → borne Wi-Fi → commutateur', 'Carte → ordinateur → tablette sans passer par la borne'],
@@ -141,7 +149,7 @@ const creation = chapter('technologie', 'technologie-creation', 'Mini-projet : u
     docs: [
       {
         title: 'Mission : arroser un bac de plantes',
-        text: 'Le bac doit être arrosé lorsque la terre est sèche. Le dispositif doit aussi empêcher la pompe de démarrer lorsque le réservoir est vide. En classe, on commence avec une maquette où deux interrupteurs simulent les capteurs et un voyant simule la pompe.',
+        text: 'Le bac doit être arrosé lorsque la terre est sèche, sauf si le réservoir est vide. Sur la maquette, on saisit une mesure d’humidité simulée. Un interrupteur indique si le réservoir contient de l’eau ; un voyant représente la pompe.',
         questions: [
           question('Quel besoin le dispositif doit-il satisfaire ?', 'Arroser le bac lorsque c’est nécessaire',
             ['Installer un voyant quelle que soit son utilité', 'Mesurer uniquement la taille du bac'],
@@ -149,7 +157,7 @@ const creation = chapter('technologie', 'technologie-creation', 'Mini-projet : u
           question('Quel test vérifie l’exigence liée au réservoir vide ?', 'Simuler une terre sèche et un réservoir vide : le voyant doit rester éteint',
             ['Simuler une terre humide et un réservoir plein : le voyant doit être éteint', 'Simuler une terre sèche et un réservoir plein : le voyant doit s’allumer'],
             'Avec une terre sèche, le système autoriserait l’arrosage si le réservoir contenait de l’eau. Le réservoir vide doit bloquer cette commande.'),
-          question('Que permet surtout la maquette à interrupteurs et voyant ?', 'Vérifier la logique de commande avant l’essai sur le système réel',
+          question('Que permet surtout cette maquette avec des mesures simulées et un voyant ?', 'Vérifier la logique de commande avant l’essai sur le système réel',
             ['Mesurer la quantité d’eau effectivement distribuée', 'Mesurer la croissance des plantes'],
             'On manipule les entrées et on observe la sortie simulée. La maquette ne mesure ni le débit ni les effets sur les plantes.'),
         ],
@@ -158,9 +166,9 @@ const creation = chapter('technologie', 'technologie-creation', 'Mini-projet : u
         title: 'La logique attendue',
         text: 'Régler le seuil d’humidité sur 35. Si la mesure est inférieure à ce seuil <b>et</b> que le réservoir contient de l’eau, allumer le voyant ; sinon, l’éteindre. Le programme réévalue régulièrement les entrées.',
         questions: [
-          question('Réservoir plein, mesure 31 : quelle réponse doit donner le prototype ?', 'Voyant allumé',
-            ['Voyant éteint', 'Voyant qui change d’état sans raison'],
-            '31 est inférieur à 35 et le réservoir contient de l’eau : la condition combinée est vraie.'),
+          question('On essaie trois cas : 31 avec de l’eau, 31 sans eau, puis 35 avec de l’eau. Quels états du voyant attend-on, dans cet ordre ?', 'Allumé, éteint, éteint',
+            ['Allumé, allumé, éteint', 'Allumé, éteint, allumé'],
+            'Dans le premier cas, les deux conditions sont réunies. Dans le deuxième, il manque l’eau. Dans le troisième, 35 n’est pas inférieur à 35.'),
           question('Pourquoi réévaluer les entrées pendant le fonctionnement ?', 'Pour pouvoir couper l’arrosage quand la terre est assez humide ou le réservoir vide',
             ['Pour conserver la première décision pour toujours', 'Pour que les capteurs n’aient plus jamais à fournir de mesure'],
             'La répétition permet d’adapter la commande aux nouvelles valeurs relevées par les capteurs.'),
@@ -179,13 +187,20 @@ const creation = chapter('technologie', 'technologie-creation', 'Mini-projet : u
     sequences: [
       {
         title: 'Préparer un premier essai de l’arrosage automatique',
-        steps: ['Écrire le besoin et les exigences', 'Décrire une règle avec les entrées et la sortie', 'Programmer la règle sur la maquette', 'Actionner les interrupteurs et noter les réponses du voyant'],
+        steps: ['Écrire le besoin et les exigences', 'Décrire une règle avec les entrées et la sortie', 'Programmer la règle sur la maquette', 'Simuler les mesures et noter les réponses du voyant'],
         explain: 'Un prototype sert à confronter la solution aux exigences. On compare chaque résultat observé à un résultat attendu.',
+        recall: question('Tu veux vérifier que le manque d’eau empêche à lui seul l’arrosage. Quels essais compares-tu ?',
+          'Terre sèche dans les deux cas, d’abord avec de l’eau puis sans eau.',
+          ['Terre sèche avec de l’eau, puis terre humide sans eau.', 'Réservoir plein dans les deux cas, avec puis sans lumière.'],
+          'On garde la terre sèche dans les deux essais pour ne faire varier que la présence d’eau dans le réservoir.'),
       },
       {
         title: 'Mettre au point une maquette qui déclenche au mauvais seuil',
         steps: ['Reproduire le défaut avec une mesure et un seuil connus', 'Repérer la comparaison incorrecte dans le programme', 'Corriger la comparaison sur la maquette', 'Refaire le même essai et un essai à la valeur limite'],
         explain: 'On garde d’abord les mêmes entrées pour vérifier la correction, puis on teste aussi l’égalité pour contrôler le seuil.',
+        recall: question('Après correction, la maquette doit arroser seulement pour une humidité inférieure à 35, avec de l’eau. Quel essai distingue « inférieur à » de « inférieur ou égal à » ?',
+          'Humidité 35, réservoir plein', ['Humidité 34, réservoir plein', 'Humidité 35, réservoir vide'],
+          'À 35 exactement avec de l’eau, les deux comparaisons donnent des commandes différentes. Si le réservoir est vide, la pompe s’arrête dans les deux cas.'),
       },
     ],
   }),

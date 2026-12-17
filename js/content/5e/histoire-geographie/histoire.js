@@ -21,11 +21,11 @@ export default [
     lesson('hist-echanges-mediterraneens', 'Des mondes en contact', 'file', 'doc', {
       docs: [
         {
-          title: 'Un palais à Palerme',
+          title: 'La chapelle palatine de Palerme',
           source: 'Description pédagogique créée pour cette activité, d’après la chapelle palatine de Palerme (XIIe siècle).',
           text: 'En Sicile, les rois normands font décorer une chapelle chrétienne. Des mosaïques de style byzantin couvrent ses murs. Son plafond en bois peint rappelle l’art des palais du monde islamique.',
           questions: [
-            question('Quel décor témoigne d’un apport byzantin ?', 'Les mosaïques', ['Le plafond en bois peint', 'Le portail d’une mosquée'], 'Les mosaïques de style byzantin mêlent l’art de l’Orient chrétien à d’autres traditions.'),
+            question('Quel élément du décor rapproche cette chapelle des palais du monde islamique ?', 'Le plafond en bois peint', ['Les mosaïques de style byzantin', 'La fonction de chapelle chrétienne'], 'Le plafond reprend des formes utilisées dans les palais du monde islamique. Les mosaïques s’inscrivent, elles, dans une tradition byzantine.'),
             question('Que montre la chapelle sur la Sicile du XIIe siècle ?', 'Des traditions artistiques de plusieurs mondes s’y rencontrent', ['Les rois normands interdisent les arts venus d’ailleurs', 'Palerme est la capitale de l’Empire byzantin'], 'Les Normands font travailler des artisans qui utilisent plusieurs traditions. Les échanges ne concernent pas seulement les marchandises.'),
           ],
         },
@@ -35,7 +35,7 @@ export default [
           text: 'Des marchands vénitiens naviguent vers Constantinople. L’empereur byzantin leur accorde des privilèges : ils peuvent notamment commercer dans certains ports sans payer les taxes habituelles.',
           questions: [
             question('Quel avantage favorise le commerce des Vénitiens ?', 'Ils sont dispensés de certaines taxes', ['Ils n’ont plus besoin de navires', 'Ils gouvernent tous les ports byzantins'], 'La dispense de taxes réduit le coût du commerce pour les marchands vénitiens.'),
-            question('Quel type de relation le texte met-il en évidence ?', 'La négociation d’avantages commerciaux', ['Un pèlerinage vers Jérusalem', 'Une guerre menée par le pape'], 'Les échanges négociés entre Venise et Byzance montrent que les contacts méditerranéens ne se résument pas aux guerres.'),
+            question('Pourquoi ces privilèges peuvent-ils rendre les marchandises des Vénitiens plus compétitives ?', 'Ils réduisent le coût des échanges pour ces marchands.', ['Ils imposent davantage de taxes aux Vénitiens.', 'Ils réservent les ports byzantins au commerce terrestre.'], 'En payant moins de taxes, les marchands vénitiens peuvent vendre moins cher ou réaliser un meilleur bénéfice.'),
           ],
         },
         {
@@ -53,6 +53,7 @@ export default [
 
   chapter(subject, 'hist-occident-feodal', 'Hist. — Société, Église et pouvoir politique dans l’Occident féodal (XIe–XVe siècles)', 'L’Occident féodal', [
     lesson('hist-campagnes-villes-rois', 'Campagnes, villes et pouvoir royal', 'grid', 'sort', {
+      recallPrompt: 'Quel aspect de l’Occident féodal cet exemple permet-il surtout d’étudier ?',
       bins: [
         { id: 'seigneurie', label: 'Vie dans la seigneurie' },
         { id: 'ville', label: 'Essor des villes' },
@@ -86,7 +87,7 @@ export default [
           source: 'Description pédagogique créée pour cette activité, inspirée de la règle de saint Benoît (chapitre 48).',
           text: 'Dans une abbaye qui suit la règle de saint Benoît, les moines vivent en communauté. Ils se retrouvent pour prier à des heures fixées. Ils consacrent aussi une partie de leur journée au travail et à la lecture.',
           questions: [
-            question('Qu’est-ce qui organise le quotidien des moines ?', 'Une règle de vie commune', ['Les ordres des artisans de la ville', 'Le calendrier des foires'], 'La règle fixe des temps de prière, de travail et de lecture pour toute la communauté.'),
+            question('Une abbaye organise le temps des moines selon une règle. Un seigneur accorde un fief à un chevalier qui lui promet fidélité et aide militaire. Quel lien unit le seigneur et le chevalier ?', 'Un lien de vassalité', ['Une redevance due par un paysan', 'L’obéissance à une règle monastique'], 'Le vassal promet fidélité et services à son seigneur, qui lui concède ici un fief. Ce lien ne se confond pas avec la vie selon une règle monastique.'),
             question('Pourquoi ces moines appartiennent-ils au clergé régulier ?', 'Parce qu’ils suivent une règle religieuse', ['Parce qu’ils collectent l’impôt royal régulièrement', 'Parce qu’ils gouvernent tous les villages voisins'], 'On dit « régulier » à cause de la règle suivie par cette communauté ; le prêtre de paroisse vit, lui, parmi les habitants.'),
           ],
         },
@@ -123,7 +124,7 @@ export default [
         {
           title: 'L’argent de Potosí',
           source: 'Synthèse pédagogique créée pour cette activité, à partir de faits historiques sur Potosí au XVIe siècle.',
-          text: 'À Potosí, dans les Andes, les Espagnols exploitent de grandes mines d’argent. Le pouvoir colonial oblige des communautés autochtones à fournir des travailleurs. Une partie de l’argent gagne l’Europe et circule ensuite vers l’Asie.',
+          text: 'À Potosí, dans les Andes, les Espagnols exploitent de grandes mines d’argent. Le pouvoir colonial oblige des communautés autochtones à fournir des travailleurs. De l’argent américain traverse l’Atlantique vers l’Europe et du métal américain gagne aussi l’Asie par le Pacifique.',
           questions: [
             question('Quelle conséquence de la colonisation est visible pour les habitants des Andes ?', 'Des communautés doivent fournir une main-d’œuvre contrainte', ['Les communautés reçoivent toutes les mines', 'Le travail dans les mines devient interdit'], 'Le pouvoir colonial impose du travail aux populations autochtones pour exploiter les mines.'),
             question('Pourquoi cet exemple illustre-t-il l’ouverture sur le monde ?', 'L’argent extrait en Amérique circule vers d’autres continents', ['Les mines n’approvisionnent que les villages voisins', 'La production se déroule entièrement en Europe'], 'L’argent américain s’insère dans des circuits commerciaux à l’échelle de plusieurs continents.'),

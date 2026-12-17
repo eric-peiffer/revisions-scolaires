@@ -69,8 +69,18 @@ const additions = range(24).map(i => {
 const subtractions = range(24).map(i => {
   const a = 210 + i * 23;
   const b = 7 + i * 7;
+  const unitsA = a % 10;
+  const unitsB = b % 10;
+  const tensA = Math.floor(a / 10) % 10;
+  const tensB = Math.floor(b / 10) % 10;
+  const borrowUnit = unitsA < unitsB;
+  const availableTens = tensA - Number(borrowUnit);
+  const exchanges = [];
+  if (availableTens < tensB) exchanges.push('Échange 1 centaine contre 10 dizaines.');
+  if (borrowUnit) exchanges.push('Échange 1 dizaine contre 10 unités.');
+  const unitsStep = `Dans la colonne des unités : ${unitsA + (borrowUnit ? 10 : 0)} − ${unitsB} = ${(a - b) % 10}.`;
   return num(SUB, `Entraîne-toi à poser ${a} − ${b} sur ton cahier. Tape seulement le résultat.`, a - b,
-    `Aligne unités, dizaines et centaines. Tu peux vérifier : ${a - b} + ${b} = ${a}.`,
+    [...exchanges, unitsStep, `Tu peux vérifier : ${a - b} + ${b} = ${a}.`].join(' '),
     columns(a, b, '−'));
 });
 
@@ -83,10 +93,17 @@ const inverse = range(16).map(i => {
 });
 
 const totals = [10, 20, 30];
-const sums = totals.flatMap(total => [2, 4, 5, 6, 9].map(a => ({
-  label: `${a} + ${total - a}`, bin: `total-${total}`,
-  explain: `${a} + ${total - a} = ${total}.`,
-})));
+const sums = totals.flatMap((total, binIndex) => [2, 4, 5, 7, 9].map((a, i) => {
+  const b = total - a;
+  const isAddition = (binIndex + i) % 2 === 0;
+  const operation = isAddition ? `${a} + ${b}` : `${total + a} − ${a}`;
+  const explain = isAddition ? `${a} + ${b} = ${total}.`
+    : `En retirant les ${a} unités de ${total + a}, il reste ${total}.`;
+  return {
+    label: operation, bin: `total-${total}`, explain,
+    review: num(FACTS, `Quel est le résultat de ${operation} ?`, total, explain),
+  };
+}));
 
 export default chapter('calcul', 'Les calculs et les opérations', 'Calcul', 'calculator', [
   quiz('calcul-faits', 'Retrouve les petits résultats', 'calculator', FACTS, facts),

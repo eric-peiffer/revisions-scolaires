@@ -33,8 +33,8 @@ w.structuredClone ??= structuredClone;
 w.eval(bundle);
 const { state, LEVELS, allLessons, buildExam } = w.__rev6;
 
-const eventually = async (selector) => {
-  for (let attempt = 0; attempt < 75; attempt++) {
+const eventually = async (selector, attempts = 75) => {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const node = $(selector);
     if (node) return node;
     await sleep(20);
@@ -121,9 +121,127 @@ try {
   assert.deepEqual(new Set(exam.map((q) => q.lessonId)), alteredIds);
   assert.ok(exam.every((q) => q.kind === 'mcq' || q.kind === 'num'));
   assert.equal(state.stars['m3-cercle'], 2);
+
+  await openLesson('6e-en5-rules', '.cards .dcard');
+  const rules = allLessons('6e').find((l) => l.id === '6e-en5-rules');
+  const card = $('.cards .dcard');
+  const rule = rules.params.parts[0].params.items.find((item) => item.label === card.textContent);
+  tap(card);
+  tap($(`.bin[data-drop="${rule.bin === 'yes' ? 'no' : 'yes'}"]`));
+  assert.match((await eventually('.feedback.bad .explain')).textContent, /règlement|salles/);
+  const replay = state.review.find((q) => q.lessonId === rules.id);
+  assert.match(replay.prompt, /ne touche pas les œuvres/);
+  assert.equal(replay.choices[replay.answer], rule.bin === 'yes' ? 'Respecte le règlement' : 'Ne respecte pas le règlement');
+  state.review = [replay];
+  w.location.hash = '#/review';
+  (await eventually('.review-start')).click();
+  assert.match((await eventually('.stage .question')).textContent, /ne touche pas les œuvres/);
+  const answer = $$('.stage .choice').find((button) => button.textContent.trim() === replay.choices[replay.answer]);
+  answer.click();
+  await eventually('.feedback.ok');
+  $('.feedback .fb-continue').click();
+  assert.equal((await eventually('.panel h1')).textContent, 'Révision terminée');
+  assert.equal(state.review.length, 0);
+
+  const english = subjectFilter.find((subject) => subject.id === 'anglais');
+  const greeting = allLessons('6e').find((l) => l.params?.parts?.some((part) => part.params?.audioFirst));
+  const listeningPart = greeting.params.parts.find((part) => part.params?.audioFirst);
+  const [audio] = buildExam([{ ...greeting.chapter, lessons: [{ ...greeting, ...listeningPart }], subjectInfo: english }], 1);
+  assert.ok(audio?.prompt.includes('data-say') && !audio.prompt.includes('class="said"'));
+
+  w.location.hash = '#/exam';
+  (await eventually('.toggle-picks')).click();
+  $(`.chapter-pick[value="${rules.chapter.id}"]`).click();
+  const timeout = w.setTimeout.bind(w);
+  const random = w.Math.random;
+  let ruleMissed = false;
+  try {
+    w.setTimeout = (callback, delay, ...args) => timeout(callback, Math.min(delay ?? 0, 15), ...args);
+    // Draw the first part of the rules lesson (the sort, rather than the invitation quiz).
+    w.Math.random = () => 0;
+    $('.exam-panel .start').click();
+    w.Math.random = random;
+    for (let i = 0; i < 20; i++) {
+      const firstChoice = await eventually('.stage .choice:not([disabled]), .score20');
+      if (firstChoice.matches('.score20')) break;
+      const question = $('.stage .question');
+      if (question.textContent.includes('ne touche pas les œuvres')) {
+        const current = rules.params.parts[0].params.items.find((item) => item.label === question.querySelector('b').textContent);
+        const wrong = current.bin === 'yes' ? 'Ne respecte pas le règlement' : 'Respecte le règlement';
+        $$('.stage .choice').find((button) => button.textContent.trim() === wrong).click();
+        ruleMissed = true;
+      } else {
+        firstChoice.click();
+      }
+      assert.equal($('.stage .choice.right, .stage .choice.wrong, .feedback'), null);
+    }
+    await eventually('.score20');
+  } finally {
+    w.setTimeout = timeout;
+    w.Math.random = random;
+  }
+  assert.ok(ruleMissed);
+  assert.ok($$('.corr.bad').some((result) => result.textContent.includes('ne touche pas les œuvres') && result.textContent.includes('Bonne réponse')));
+  assert.ok(state.review.some((q) => q.lessonId === rules.id && q.prompt.includes('ne touche pas les œuvres')));
+
+  const lab = allLessons('6e').find((l) => l.id === 'pc2-lab');
+  await openLesson(lab.id, '.lab-bench');
+  const experiment = lab.params.experiments.find((exp) => $('.stage .question').textContent.endsWith(exp.title));
+  try {
+    w.Math.random = () => 0;
+    $('.stage button.go').click();
+    await eventually('.q-zone .choice', 200);
+  } finally {
+    w.Math.random = random;
+  }
+  const choices = $$('.q-zone .choice');
+  assert.notEqual(choices[0].innerHTML, experiment.choices[experiment.answer]);
+  choices[0].click();
+  await eventually('.feedback.bad .explain');
+  const labReplay = state.review.find((q) => q.lessonId === lab.id);
+  assert.ok(labReplay.prompt.includes(experiment.into) && labReplay.prompt.includes(experiment.observe));
+  assert.equal(labReplay.choices[labReplay.answer], experiment.choices[experiment.answer]);
+
+  w.Audio = class {
+    play() { return Promise.reject(new Error('Audio unavailable')); }
+    pause() {}
+  };
+  const thirdGradeListening = allLessons('3e').find(({ engine }) => engine === 'listen');
+  for (const id of [thirdGradeListening.id, '5e-en-quotidien-reperes', greeting.id]) {
+    const navigated = new Promise((resolve) => w.addEventListener('hashchange', resolve, { once: true }));
+    w.location.hash = `#/lesson/${id}`;
+    await navigated;
+    const audioButton = await eventually('.stage .listen-box .say-btn');
+    const transcript = $('.stage .listen-box .show-text');
+    const choicesBefore = $$('.stage .choice').map(({ textContent }) => textContent);
+    assert.ok(transcript, id);
+    assert.equal($('.stage [data-listen-alternative]'), null, id);
+    audioButton.click();
+    assert.equal((await eventually('.stage .listen-box .said')).textContent, audioButton.dataset.say, id);
+    assert.deepEqual($$('.stage .choice').map(({ textContent }) => textContent), choicesBefore, id);
+  }
+  console.log('Audio : la panne MP3 conserve la transcription et les choix ordinaires de 3e, 5e et 6e.');
+
+  const openedPairs = new Promise((resolve) => w.addEventListener('hashchange', resolve, { once: true }));
+  w.location.hash = '#/lesson/6e-en1-sons';
+  await openedPairs;
+  const sound = await eventually('.stage .say-btn');
+  const soundedWord = sound.dataset.say;
+  assert.equal($('.stage .show-text'), null);
+  assert.ok($$('.stage .choice').some((choice) => choice.textContent.trim() === soundedWord));
+  sound.click();
+  await eventually('.stage .question b[lang="en-GB"]');
+  assert.match($('.stage .question').textContent, /Sans audio/);
+  assert.ok(!$$('.stage .choice').some((choice) => choice.textContent.trim() === soundedWord));
+  $('.stage .choice[data-i="0"]').click();
+  await eventually('.feedback.ok');
+  $('.feedback .fb-continue').click();
+  (await eventually('[data-listen-alternative]')).click();
+  assert.match((await eventually('.stage .question b[lang="en-GB"]')).closest('.question').textContent, /Sans audio/);
+
   assert.equal(w.localStorage.getItem(realKey), sentinel);
   assert.deepEqual(errors, []);
-  console.log('Contrôle : 20 questions réutilisables ; progression historique et réelle intacte.');
+  console.log('Contrôle et révision : règlement conservé, audio disponible avant la transcription et progression intacte.');
 } finally {
   dom.window.close();
 }

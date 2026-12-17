@@ -1,7 +1,22 @@
 // Engine "sort": drag (or tap) each card into the right bin.
-// params: { bins: [{id, label, desc?, icon?}], items: [{label, icon?, bin, explain}], perRound?: number, topic? }
+// params: { bins: [{id, label, desc?, icon?}], items: [{label, icon?, bin, explain, reviewPrompt?, review?: Question}],
+//           perRound?: number, topic?, recallPrompt?, questionPrompt? }
 import { el, sfx, sample, makeDraggable } from '../core.js';
 import { keyboardAction, mcq } from './util.js';
+
+function reviewQuestion(item, { bins, recallPrompt, questionPrompt }, topic) {
+  if (item.review) return { ...item.review, topic };
+  const card = `${item.icon || ''} <b>${item.label}</b>`;
+  let prompt = item.reviewPrompt;
+  if (!prompt) {
+    if (recallPrompt) prompt = `${recallPrompt}<br>${item.label}`;
+    else if (questionPrompt) prompt = `${card}<br>${questionPrompt}`;
+    else prompt = `${card} : dans quelle catégorie ?`;
+  }
+  const correct = bins.find((bin) => bin.id === item.bin).label;
+  const distractors = bins.filter((bin) => bin.id !== item.bin).map((bin) => bin.label);
+  return mcq(topic, prompt, correct, distractors, item.explain);
+}
 
 export default {
   defaultTotal: (p) => Math.min(p.perRound || 6, p.items.length),
@@ -43,8 +58,7 @@ export default {
       card.classList.add('reveal'); // the feedback sheet scrolls it into view
       right.appendChild(card);
       card.style.pointerEvents = 'none';
-      const reviewQ = mcq(params.topic || api.lesson.topic, `${it.icon || ''} <b>${it.label}</b> : dans quelle catégorie ?`,
-        binOf(it.bin).label, params.bins.filter((b) => b.id !== it.bin).map((b) => b.label), it.explain);
+      const reviewQ = reviewQuestion(it, params, params.topic || api.lesson.topic);
       try {
         await api.answer(ok, ok ? it.explain : `<b>${it.label}</b> va dans « ${binOf(it.bin).label} ». ${it.explain}`, reviewQ, { keep: !ok });
       } catch (e) { resolveAll(e); return; }
@@ -86,8 +100,6 @@ export default {
   },
   sample(params) {
     const it = params.items[Math.floor(Math.random() * params.items.length)];
-    const right = params.bins.find((b) => b.id === it.bin);
-    return mcq(params.topic, `${it.icon || ''} <b>${it.label}</b> : dans quelle catégorie ?`, right.label,
-      params.bins.filter((b) => b.id !== it.bin).map((b) => b.label), it.explain);
+    return reviewQuestion(it, params, params.topic);
   },
 };

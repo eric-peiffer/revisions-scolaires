@@ -1,4 +1,4 @@
-const RELEASE = { version: "b8bf5561b7f571dff4399f35a087dbdbc86ebea7", assets: [
+const RELEASE = { version: "51db65b633cee27d2c479d4dfd18b20f65869c26", assets: [
   "css/style.css",
   "css/theme.css",
   "css/ux.css",
@@ -410,6 +410,7 @@ const RELEASE = { version: "b8bf5561b7f571dff4399f35a087dbdbc86ebea7", assets: [
   "js/content/5e/maths/index.js",
   "js/content/5e/maths/nombres.js",
   "js/content/5e/maths/proportionnalite.js",
+  "js/content/5e/obsolete-reviews.js",
   "js/content/5e/outils.js",
   "js/content/5e/physique-chimie/index.js",
   "js/content/5e/svt/index.js",

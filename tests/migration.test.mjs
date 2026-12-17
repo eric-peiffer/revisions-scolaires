@@ -17,6 +17,22 @@ const OLD = {
   streak: { count: 1, last: '2026-12-15' }, stats: { answered: 40, correct: 31, bestCombo: 7, exams: [{ date: 1, score: 2 }], reviewDone: 3 },
 };
 
+{
+  const replaced = {
+    level: '5e', lessonId: '5e-maths-proportionnalite-representations', kind: 'mcq',
+    prompt: 'On exprime le périmètre d’un carré en fonction de la longueur de son côté. Quelle est la donnée de départ ?',
+    choices: ['La longueur du côté', 'Le périmètre'], answer: 0,
+  };
+  const replacedSort = { ...replaced, lessonId: '5e-maths-nombres-defi', prompt: ' <b>−7 + 3</b> : dans quelle catégorie ?' };
+  const retained = { ...replaced, prompt: 'Sur ce graphique, quel prix correspond à une masse de 3 kg ?' };
+  const otherLevel = { ...replaced, level: '6e' };
+  const saved = { ...OLD, level: '5e', review: [replaced, replacedSort, retained, otherLevel], stars: { [retained.lessonId]: 3 } };
+  const normalized = normalizeState(saved);
+  check(normalized.review.length === 2 && normalized.review[0] === retained && normalized.review[1] === otherLevel
+    && normalized.stars[retained.lessonId] === 3 && normalized.xp === saved.xp && saved.review.length === 4,
+  'ancien profil 5e : seuls les rappels remplacés sont retirés, sans réutiliser leurs anciennes réponses');
+}
+
 { // real namespace: old progress is copied, level set to 6e, old key kept as backup
   const s = fakeStorage({ [LEGACY_KEYS.real[0]]: JSON.stringify(OLD) });
   const r = migrateStorage(s, false);
@@ -126,6 +142,21 @@ const OLD = {
   const state = normalizeState({ ...OLD, review });
   check(state.review.length === 2 && state.review[0] === kept && state.review[1] === ce1 && review.length === 6,
     'audit maths : questions hors programme écartées, priorités simples et autre niveau conservés');
+}
+
+{
+  const kept = { level: '6e', lessonId: '6e-en5-rules', prompt: 'Tu acceptes l’invitation avec plaisir :', answer: 0 };
+  const previous = { ...kept, prompt: '🐕 <b>You must bring your dog.</b> : dans quelle catégorie ?', answer: 1 };
+  const fixed = { ...previous, prompt: '<b>You must speak quietly in the rooms.</b><br>Cette phrase est-elle compatible avec le règlement ?', answer: 0 };
+  const anotherLevel = { ...previous, level: '5e' };
+  const protocolLost = { prompt: 'Simulation : plantes. Observation : plantules jaunes. Que s’est-il passé ?', answer: 0 };
+  const staleFruit = { prompt: 'Complète : « … banana, please. »', answer: 0 };
+  const stalePort = { lessonId: '6e-g3-tourisme', prompt: '<b>Pétrolier</b> : dans quelle catégorie ?', choices: ['Littoral touristique', 'Littoral industrialo-portuaire'], answer: 1 };
+  const review = [kept, previous, fixed, anotherLevel, protocolLost, staleFruit, stalePort];
+  const state = normalizeState({ ...OLD, review });
+  check(state.review.length === 3 && state.review[0] === kept && state.review[1] === fixed && state.review[2] === anotherLevel
+    && review.length === 7 && state.xp === OLD.xp,
+    'audit 6e : anciens instantanés ambigus retirés, réponses valides et progression conservées');
 }
 
 {

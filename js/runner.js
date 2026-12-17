@@ -242,10 +242,14 @@ export async function runLesson(app, lesson, onExit) {
       if (hearts <= 0 && !stopped) stopped = 'hearts';
       api.check();
     },
+    /** Render a question before deciding how its result should be recorded. */
+    renderQuestion(q) {
+      api.check();
+      return renderQ(stage, q);
+    },
     /** Ask a generic question with feedback. Returns ok. */
     async ask(q, reviewQ = q) {
-      api.check();
-      const { ok } = await renderQ(stage, q);
+      const { ok } = await api.renderQuestion(q);
       await api.answer(ok, q.explain, reviewQ, { keep: !ok });
       return ok;
     },

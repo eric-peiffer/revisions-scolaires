@@ -22,15 +22,15 @@ const present = [
 ];
 
 const imperfect = [
-  ['Avant, je … dans cette rue.', 'habiter', 'habitais', 'habitait', 'habiterez', 'À l’imparfait, avec « je », le verbe finit par -ais.'],
+  ['Quand j’étais petit, je … dans cette rue.', 'habiter', 'habitais', 'habitait', 'habite', '« Quand j’étais petit » situe la scène dans le passé. À l’imparfait, avec « je », le verbe finit par -ais.'],
   ['Avant, tu … chaque matin.', 'chanter', 'chantais', 'chantait', 'chanteras', 'À l’imparfait, avec « tu », le verbe finit par -ais.'],
-  ['Hier, elle … sur le tapis.', 'jouer', 'jouait', 'jouais', 'jouera', 'À l’imparfait, avec « elle », le verbe finit par -ait.'],
+  ['Quand je suis entré, elle … sur le tapis.', 'jouer', 'jouait', 'jouais', 'joue', 'Elle était déjà en train de jouer. À l’imparfait, avec « elle », le verbe finit par -ait.'],
   ['Avant, nous … dans la cour.', 'jouer', 'jouions', 'jouaient', 'jouons', 'On écrit « nous jouions » : la fin est -ions.'],
   ['Avant, vous … vos cahiers ici.', 'poser', 'posiez', 'posions', 'poserez', '« Vous posiez » est la forme de l’imparfait en -iez.'],
   ['Hier, elles … près du lac.', 'marcher', 'marchaient', 'marchait', 'marchent', 'Avec « elles », l’imparfait se termine par -aient.'],
   ['L’an dernier, j’… en CP.', 'être', 'étais', 'était', 'suis', 'Avant, j’étais : la fin de l’imparfait avec « je » est -ais.'],
   ['Hier, tu … dans le train.', 'être', 'étais', 'était', 'seras', '« Tu étais » est le verbe être à l’imparfait.'],
-  ['Ce matin, elle … en retard.', 'être', 'était', 'étais', 'est', '« Elle était » se termine par -ait à l’imparfait.'],
+  ['Autrefois, Mina … souvent en retard.', 'être', 'était', 'étais', 'est', 'Mina, c’est « elle ». Pour cette habitude du passé, l’imparfait « était » se termine par -ait.'],
   ['Hier, nous … au gymnase.', 'être', 'étions', 'étaient', 'sommes', 'On écrit « nous étions » quand on conjugue être à l’imparfait.'],
   ['L’été dernier, vous … à la mer.', 'être', 'étiez', 'étions', 'serez', '« Vous étiez » est la forme de l’imparfait pour « vous ».'],
   ['Avant, elles … dans la même classe.', 'être', 'étaient', 'était', 'sont', '« Elles étaient » se termine par -aient.'],
@@ -45,7 +45,7 @@ const future = [
   ['Plus tard, elle … son manteau.', 'porter', 'portera', 'porteras', 'porte', 'Avec « elle », on ajoute -a à « porter ».'],
   ['Demain, nous … avec la classe.', 'chanter', 'chanterons', 'chanteront', 'chantons', 'Le futur de « nous » finit par -ons après « chanter ».'],
   ['Demain, vous … dans le jardin.', 'jouer', 'jouerez', 'jouerons', 'jouez', 'Le futur de « vous » finit par -ez après « jouer ».'],
-  ['Samedi, ils … le musée.', 'visiter', 'visiteront', 'visiterons', 'visitent', 'Au futur, « ils visiteront » se termine par -ont.'],
+  ['La semaine prochaine, les élèves … le musée.', 'visiter', 'visiteront', 'visiterons', 'visitent', '« Les élèves » se remplace par « ils ». Au futur, avec « ils », on écrit « visiter » + -ont.'],
   ['Demain, je … à l’heure.', 'être', 'serai', 'seras', 'suis', 'Au futur, le verbe être avec « je » donne « je serai ».'],
   ['Demain, tu … à la maison.', 'être', 'seras', 'sera', 'es', 'On écrit « tu seras » pour parler de demain.'],
   ['Ce soir, elle … chez papi.', 'être', 'sera', 'seras', 'est', 'Pour « elle », être au futur donne « sera ».'],
@@ -74,7 +74,7 @@ const compoundPast = [
   ['Samedi, vous … au parc.', 'jouer', 'avez joué', 'avons joué', 'jouerez', 'Au passé composé, « vous avez joué » s’écrit en deux mots après « vous ».'],
   ['Hier, les deux filles … dans la cour.', 'danser', 'ont dansé', 'a dansé', 'ont danser', 'Les deux filles, ce sont « elles » : elles ont dansé.'],
   ['Hier, Paul … à l’heure.', 'arriver', 'est arrivé', 'a arrivé', 'arrivait', 'Pour « arriver », on utilise ici être : Paul est arrivé.'],
-  ['Lina … de sa chaise.', 'tomber', 'est tombée', 'a tombé', 'tombe', 'On écrit « Lina est tombée » : le passé composé de « tomber » se construit avec être.'],
+  ['Lina … de sa chaise.', 'tomber', 'est tombée', 'a tombé', 'est tombé', 'Pour « tomber », on utilise ici être : Lina est tombée. Avec être, on ajoute ici un e car Lina est une fille.'],
   ['Nous … par le chemin du parc.', 'marcher', 'avons marché', 'sommes marché', 'marchons', 'Le passé composé de « marcher » se construit avec avoir : nous avons marché.'],
 ];
 
@@ -95,11 +95,11 @@ const verbParts = [
   ['Quel est le radical commun à ces trois formes ?', 'je joue · nous jouons · elles jouent', 'jou', 'joue', 'ent', '« Jou » reste le même. « e », « ons » et « ent » sont les terminaisons.'],
   ['Quel est le radical commun à ces trois formes ?', 'il marche · vous marchez · elles marchaient', 'march', 'marche', 'aient', 'Le morceau « march » reste le même quand le verbe change.'],
   ['Quel est le radical commun à ces trois formes ?', 'elle danse · nous dansons · vous dansiez', 'dans', 'danse', 'iez', 'Le début « dans » est commun aux trois formes.'],
-  ['Quelle terminaison a été ajoutée au radical « chant » ?', 'Nous chantons.', 'ons', 'chant', 'on', 'On écrit chant + ons, donc la terminaison est « ons ».'],
-  ['Quelle terminaison a été ajoutée au radical « parl » ?', 'Vous parlez.', 'ez', 'par', 'ent', 'On écrit parl + ez. « Ez » est la terminaison avec « vous ».'],
-  ['Quelle terminaison a été ajoutée au radical « jou » ?', 'Elles jouent.', 'ent', 'e', 'ouent', 'On écrit jou + ent. Les lettres « ent » ne s’entendent pas ici.'],
-  ['Quelle terminaison a été ajoutée au radical « lav » ?', 'Tu laves.', 'es', 'ves', 'e', 'On écrit lav + es : la terminaison est « es ».'],
-  ['Quelle terminaison a été ajoutée au radical « march » ?', 'Il marchait.', 'ait', 'hait', 't', 'À l’imparfait, « il marchait » s’écrit march + ait.'],
+  ['Remplace « je » par « nous ». Quelle terminaison faut-il ajouter ?', 'Je chante. → Nous chant…', 'ons', 'ez', 'ont', 'Avec « nous » au présent, on écrit chant + ons. Ne confonds pas -ons avec -ont.'],
+  ['Remplace « nous » par « vous » sans changer le temps.', 'Nous parlons. → Vous parl…', 'ez', 'ons', 'iez', 'Avec « vous » au présent, on écrit parl + ez. -iez conviendrait à l’imparfait : vous parliez.'],
+  ['Remplace « elle » par « elles » sans changer le temps.', 'Elle joue. → Elles jou…', 'ent', 'e', 'es', 'Avec « elles » au présent, on écrit jou + ent : on n’entend pas le changement, mais on le voit à l’écrit.'],
+  ['Remplace « je » par « tu » sans changer le temps.', 'Je lave. → Tu lav…', 'es', 'e', 'ent', 'Avec « tu » au présent, on écrit lav + es. Le s ne s’entend pas à la fin de « laves ».'],
+  ['Remplace « tu » par « il » sans changer le temps.', 'Tu marchais. → Il march…', 'ait', 'ais', 'aient', 'À l’imparfait, -ais va avec « tu », -ait avec « il » et -aient avec « ils ». On peut entendre le même son dans les trois cas.'],
 ].map(([ask, text, right, first, second, explain]) =>
   question(`${ask}<br>${silent(`« ${text} »`)}`, silent(right), [silent(first), silent(second)], explain));
 
@@ -111,7 +111,7 @@ const dictation = [
   ['Elle prend [toujours] son sac.', 'Elle le prend à chaque fois, sans exception.', ['toujour', 'tujours'], 'On retrouve « jours » dans « toujours », avec le s final.'],
   ['Nous irons au parc [demain].', 'C’est le jour qui vient après aujourd’hui.', ['demin', 'deman'], '« Demain » se termine comme « main ».'],
   ['Je me lave les mains [avant] de manger.', 'Le mot qu’on cherche est le contraire d’« après ».', ['avan', 'avent'], '« Avant » s’écrit avec an et un t muet.'],
-  ['Léo pose son sac [dans] le coffre.', 'Le sac va à l’intérieur du coffre.', ['dan', 'dent'], 'Ici, « dans » indique le lieu et se termine par un s.'],
+  ['Léo pose son sac [dans] le coffre.', 'Le sac va à l’intérieur du coffre.', ['dan', 'd’en'], 'Ici, « dans » indique le lieu et se termine par un s. « D’en » s’emploie autrement, comme dans « j’essaie d’en prendre ».'],
   ['La souris mange un [fromage].', 'On le fabrique avec du lait, comme le camembert.', ['fromaje', 'fromaj'], 'À la fin de « fromage », ge donne le son de « village ».'],
   ['Le poisson nage dans la [mare].', 'C’est une petite étendue d’eau qui ne coule pas.', ['mar', 'marre'], '« Mare » s’écrit avec un seul r.'],
   ['Jade regarde les [étoiles].', 'Ce sont les petits points qui brillent dans le ciel la nuit.', ['etoiles', 'étoile'], 'On écrit « étoiles » avec é et un s, car il y en a plusieurs.'],

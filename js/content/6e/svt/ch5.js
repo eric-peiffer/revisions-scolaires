@@ -117,18 +117,18 @@ const SV_BINS = [
 
 const SV_ITEMS = [
   { label: 'Coulée de lave', bin: 'volcan', explain: "La <b>lave</b> est du magma sorti du volcan." },
-  { label: 'Cratère', bin: 'volcan', explain: "Le <b>cratère</b> est l'ouverture au sommet du volcan." },
-  { label: 'Nuage de cendres', bin: 'volcan', explain: "Les volcans explosifs projettent des <b>cendres</b> très haut." },
+  { label: 'Une ouverture au sommet laisse passer des gaz et des fragments de roche chaude', bin: 'volcan', explain: "Un cratère seul ne suffit pas à reconnaître une éruption. La sortie de gaz et de matière chaude par cette ouverture indique ici une activité volcanique." },
+  { label: 'Un nuage de cendres s’élève au-dessus d’une ouverture où de la roche fondue remonte', bin: 'volcan', explain: "La présence de roche fondue distingue ici les projections volcaniques d’un nuage de cendres dû à un incendie." },
   { label: 'Magma', bin: 'volcan', explain: "Roche fondue en profondeur : le <b>magma</b> alimente les volcans." },
   { label: 'Bombes volcaniques', bin: 'volcan', explain: "Morceaux de lave projetés qui refroidissent en l'air : <b>volcan</b>." },
   { label: 'Nuée ardente', bin: 'volcan', explain: "Avalanche brûlante de gaz et de cendres d'un volcan <b>explosif</b>." },
-  { label: 'Cheminée', bin: 'volcan', explain: "Le conduit par lequel monte le magma : la <b>cheminée</b> du volcan." },
-  { label: 'Épicentre', bin: 'seisme', explain: "Point de la surface situé juste au-dessus du foyer : <b>séisme</b>." },
+  { label: 'Du magma remonte dans un conduit jusqu’à la surface', bin: 'volcan', explain: "Le conduit par lequel monte le magma est la <b>cheminée</b> volcanique." },
+  { label: 'Sur la carte des secousses, point à la verticale de la rupture en profondeur', bin: 'seisme', explain: "Ce point en surface s’appelle l’<b>épicentre</b> du séisme." },
   { label: 'Foyer (en profondeur)', bin: 'seisme', explain: "Lieu, sous terre, où les roches cassent : le <b>foyer</b> du séisme." },
   { label: 'Secousse provoquée par un glissement soudain sur une faille', bin: 'seisme', explain: "Ce glissement fait vibrer le sol : c'est un <b>séisme</b>." },
   { label: 'Réplique après un tremblement de terre', bin: 'seisme', explain: "Une <b>réplique</b> est un autre séisme après la secousse principale." },
   { label: 'Magnitude', bin: 'seisme', explain: "La <b>magnitude</b> mesure l'énergie libérée par un séisme." },
-  { label: 'Faille', bin: 'seisme', explain: "Cassure des roches le long de laquelle elles glissent : <b>séisme</b>." },
+  { label: 'Le sol a tremblé lorsque deux blocs de roche ont glissé brusquement le long d’une cassure', bin: 'seisme', explain: "La cassure est une <b>faille</b>. C’est le glissement brusque et les vibrations qui indiquent ici un séisme, pas la seule présence de la faille." },
   { label: 'Bâtiments parasismiques', bin: 'seisme', explain: "Ces bâtiments sont conçus pour mieux résister aux secousses et <b>réduire les dégâts</b>. Ils n'empêchent pas les séismes." },
   { label: 'Fumerolles (gaz chauds)', bin: 'volcan', explain: "Des gaz chauds s'échappent du sol volcanique : <b>volcan</b>." },
 ];
@@ -259,7 +259,7 @@ const CLIMATE_SYNTHESIS = [{
   source: 'GIEC, AR6, groupe I (2021), résumé A.1.2–A.1.3 et figure SPM.2.',
   text: `<p><b>Observation :</b> +1,09 °C en 2011–2020 par rapport à 1850–1900.</p>
     <p><b>Attribution du réchauffement en 2010–2019 :</b> contribution humaine estimée entre +0,8 et +1,3 °C ; contribution des facteurs naturels estimée entre −0,1 et +0,1 °C.</p>
-    <p>Sur papier ou à l’oral, utilise les deux résultats pour répondre : « Que sait-on du réchauffement récent et de sa cause ? » Explique le rôle des gaz à effet de serre, donne un effet sur un milieu et propose une adaptation et une atténuation.</p>`,
+    <p>Sur papier ou à l’oral, réponds à « Que sait-on du réchauffement récent et de sa cause ? » Vérifie trois points : une conclusion qui répond à la question, une mesure et une estimation chiffrées, puis une phrase qui explique pourquoi ces deux résultats soutiennent la conclusion. Explique le rôle des gaz à effet de serre. Donne ensuite un effet sur un milieu, une adaptation et une atténuation.</p>`,
   questions: [
     Q('Quel lien entre les résultats doit figurer dans ton argumentation ?', ['La hausse est mesurée et les facteurs naturels seuls ne permettent pas de l’expliquer', 'La hausse dépend d’une seule journée chaude', 'La contribution naturelle estimée est plus grande que la hausse mesurée'], 'Distingue bien ce que les mesures montrent et ce que la comparaison des simulations permet d’expliquer.'),
   ],

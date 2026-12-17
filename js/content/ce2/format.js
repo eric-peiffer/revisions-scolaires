@@ -6,9 +6,11 @@ export function quiz(id, title, icon, rows) {
   return { id, title, icon, topic: title, engine: 'quiz', params: { count: 5, questions } };
 }
 
-export function sort(id, title, icon, prompt, labels, rows) {
+export function sort(id, title, icon, prompt, labels, rows, reviewPrompt) {
   const bins = labels.map((label, index) => ({ id: `bin-${index}`, label }));
-  const items = rows.map(([label, index, explain]) => ({ label, bin: bins[index].id, explain }));
+  const items = rows.map(([label, index, explain]) => ({
+    label, bin: bins[index].id, explain, reviewPrompt: reviewPrompt(label),
+  }));
   return { id, title, icon, topic: title, engine: 'sort', params: { prompt, bins, items, perRound: 5 } };
 }
 

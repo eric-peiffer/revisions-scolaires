@@ -104,7 +104,7 @@ export function genQuotient() {
         `On a multiplié le dénominateur par ${k} (${b} × ${k} = ${b * k}) : on multiplie aussi le numérateur par ${k} : ${a} × ${k} = <b>${a * k}</b>.`);
     }
     return mcqOf(T_QUOT, `Quelle fraction est égale à <b>${fr(a, b)}</b> ?`, fr(a * k, b * k), [[a + k, b + k], [a * k, b + k], [a + k, b * k], [b, a], [a * k + 1, b * k]].filter(([n, d], k, all) => n * b !== d * a && all.findIndex(([n2, d2]) => n2 * d === n * d2) === k).map(([n, d]) => fr(n, d)),
-      `On obtient une fraction égale en <b>multipliant</b> (ou divisant) le numérateur ET le dénominateur par le même nombre non nul : ${fr(a, b)} = ${fr(`${a} × ${k}`, `${b} × ${k}`)} = ${fr(a * k, b * k)}. Ajouter le même nombre en haut et en bas ne donne pas, en général, une fraction égale !`);
+      `On multiplie le numérateur et le dénominateur par le <b>même entier non nul</b> : ${fr(a, b)} = ${fr(`${a} × ${k}`, `${b} × ${k}`)} = ${fr(a * k, b * k)}. Dans l’autre sens, on peut diviser les deux par un diviseur commun. Ajouter le même nombre en haut et en bas ne conserve pas, en général, la valeur.`);
   }
   const b = pick([2, 3, 4, 5]), e = rnd(1, 4), r = rnd(1, b - 1), a = e * b + r;
   if (kind === 'bound') {
@@ -124,21 +124,21 @@ export function genCompareFrac() {
     b = d = rnd(3, 12); a = rnd(1, 2 * b); do { c = rnd(1, 2 * b); } while (c === a);
     why = `Même dénominateur ${b} : on compare les numérateurs (${a} et ${c}).`;
   } else if (kind === 'toOne') {
-    b = rnd(3, 9); a = rnd(1, 2 * b); if (a === b) a++;
-    c = d = 1;
-    const s = a > b ? '>' : '<';
+    b = rnd(3, 9);
+    a = rnd(1, 2 * b);
+    const s = a > b ? '>' : a < b ? '<' : '=';
+    const relation = a > b ? 'plus grand que' : a < b ? 'plus petit que' : 'égal à';
     return mcqOf(T_CMP, `Compare : <b>${fr(a, b)} … 1</b>`, s, ['<', '>', '='].filter((x) => x !== s),
-      `1 = ${fr(b, b)}. Le numérateur ${a} est ${a > b ? 'plus grand' : 'plus petit'} que le dénominateur ${b}, donc ${fr(a, b)} <b>${s}</b> 1.`);
+      `1 = ${fr(b, b)}. Le numérateur ${a} est ${relation} le dénominateur ${b}, donc ${fr(a, b)} <b>${s}</b> 1.`);
   } else if (kind === 'multDen') {
     b = rnd(2, 6); const k = rnd(2, 3); d = b * k; a = rnd(1, 2 * b); c = rnd(1, 2 * d);
-    if (a * k === c) c++;
     why = `On met au même dénominateur : ${fr(a, b)} = ${fr(a * k, d)}. Puis on compare ${fr(a * k, d)} et ${fr(c, d)}.`;
   } else {
     a = c = rnd(1, 9); b = rnd(2, 9); do { d = rnd(2, 12); } while (d === b);
     why = `Même numérateur : plus on partage en <b>beaucoup</b> de parts, plus chaque part est <b>petite</b>. On compare donc les dénominateurs à l'envers.`;
   }
-  const v1 = a / b, v2 = c / d;
-  const s = Math.abs(v1 - v2) < 1e-12 ? '=' : v1 > v2 ? '>' : '<';
+  const [left, right] = [a * d, c * b];
+  const s = left === right ? '=' : left > right ? '>' : '<';
   return mcqOf(T_CMP, `Compare : <b>${fr(a, b)} … ${fr(c, d)}</b>`, s, ['<', '>', '='].filter((x) => x !== s), `${why} Donc ${fr(a, b)} <b>${s}</b> ${fr(c, d)}.`);
 }
 

@@ -58,6 +58,64 @@ export function removeOutdatedMathReviews(review) {
   });
 }
 
+const retiredCe2SortLessons = new Set([
+  'ce2-francais-phrase-conjuguer', 'ce2-francais-phrase-defi',
+  'ce2-maths-geometrie-figures', 'ce2-maths-geometrie-solides', 'ce2-maths-geometrie-defi',
+  'ce2-qlm-observer-matiere', 'ce2-qlm-observer-defi',
+  'ce2-qlm-se-reperer-histoire', 'ce2-qlm-se-reperer-defi',
+  'ce2-emc-ensemble-devise', 'ce2-emc-ensemble-defi',
+]);
+
+/** Match only the old generic question templates in lessons and challenges that used them. */
+export function removeOutdatedCe2Reviews(review) {
+  return review.filter(({ lessonId, kind, prompt, level }) => {
+    if (kind !== 'mcq' || (level && level !== 'ce2') || typeof prompt !== 'string') return true;
+    if (retiredCe2SortLessons.has(lessonId)) return !/^ <b>.+<\/b> : dans quelle catégorie \?$/.test(prompt);
+    if (lessonId === 'ce2-maths-mesures-unites' || lessonId === 'ce2-maths-mesures-defi') {
+      return !/^Quelle carte va avec : .+ \?$/.test(prompt);
+    }
+    if (lessonId === 'ce2-maths-calcul-problemes' || lessonId === 'ce2-maths-calcul-defi') {
+      return !/^.+<br>Quelle étape vient juste <b>après<\/b> : « .+ » \?$/.test(prompt);
+    }
+    if (lessonId === 'ce2-anglais-comprendre-classe' || lessonId === 'ce2-anglais-comprendre-defi') {
+      return !/^Construis en anglais : <b>.+<\/b><br><span class="muted">Quelle phrase est correcte \?<\/span>$/.test(prompt);
+    }
+    return true;
+  });
+}
+
+/** Old snapshots contain their own choices and answer index. Drop defective snapshots as a whole. */
+export function removeOutdatedSixthGradeReviews(review) {
+  return review.filter((q) => {
+    if (q.level && q.level !== LEGACY_LEVEL) return true;
+    const prompt = String(q.prompt);
+    if (prompt.includes('quel est le plus petit groupe auquel il appartient ?') && !q.visual) return false;
+    if (prompt.startsWith('Simulation : ') && prompt.includes('. Observation : ')) return false;
+    if (prompt.includes('dans quelle catégorie ?') && (
+      q.lessonId === '6e-en5-rules' || q.lessonId === 'm5-triangles' || q.lessonId === 'm5-boss'
+      || (q.lessonId === '6e-g3-tourisme' && q.choices?.includes('Littoral industrialo-portuaire'))
+      || (q.lessonId === '6e-g3-boss' && q.choices?.includes('Littoral industrialo-portuaire'))
+      || prompt.includes('Tout était calme. Un cri retentit.') || prompt.includes('<b>Décrire le décor</b>')
+    )) return false;
+    if ([prompt, q.visual, ...(Array.isArray(q.choices) ? q.choices : [])].some((html) =>
+      typeof html === 'string' && html.includes('aria-label="pictogramme '))) return false;
+    if (prompt.includes('Choisis le sujet et le verbe qui indiquent que la scène se passe pendant un spectacle.')
+      && !q.choices?.includes('Les spectateurs applaudissent')) return false;
+    if (prompt.includes('Quelle opération donne ce prix ?') && prompt.includes('croissants coûtent')) return false;
+    if ([
+      'Complète : « … banana, please. »',
+      'Complète : « I\'d like … apple, please. »',
+      'Quel continent Homo sapiens a-t-il peuplé en dernier ?',
+      'Quel est le premier port d\'Europe ?',
+      'Quel est le premier port à conteneurs du monde ?',
+      'Quel est le premier port français pour l\'ensemble des marchandises ?',
+      'Un ballon de foot a la forme…',
+      'Que veut dire « croiser les sources » ?',
+    ].includes(prompt)) return false;
+    return !prompt.includes('Pour savoir combien de bouquets il peut faire, quelle opération utilise-t-il ?');
+  });
+}
+
 /**
  * Copy the progress of the former app into the new key, once.
  * - Never overwrites an existing new key, never deletes the old key (kept as a backup).

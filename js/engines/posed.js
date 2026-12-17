@@ -29,9 +29,12 @@ export function multExplain(a, b) {
   return s;
 }
 
-const multQ = (a, b, topic) => ({ kind: 'num', topic, prompt: `Pose et calcule : ${fmt(a)} × ${fmt(b)} = ?`, answer: clean(a * b), explain: multExplain(a, b) });
+const multQ = ({ a, b, explain }, topic) => ({
+  kind: 'num', topic, prompt: `Pose et calcule : ${fmt(a)} × ${fmt(b)} = ?`, answer: clean(a * b), explain: explain || multExplain(a, b),
+});
 
-async function playMult(stage, api, a, b) {
+async function playMult(stage, api, round) {
+  const { a, b, explain } = round;
   const topic = api.lesson.topic;
   const A = digitsOf(a), B = digitsOf(b);
   const Ai = parseInt(A.str, 10), Bi = parseInt(B.str, 10);
@@ -121,15 +124,17 @@ async function playMult(stage, api, a, b) {
     f.classList.add(good ? 'right' : 'wrong');
     if (!good) ok = false;
   }
-  await api.answer(ok, ok ? `${fmt(a)} × ${fmt(b)} = <b>${fmt(a * b)}</b>` : multExplain(a, b), multQ(a, b, topic), { keep: !ok });
+  const review = multQ(round, topic);
+  const feedback = ok && !explain ? `${fmt(a)} × ${fmt(b)} = <b>${fmt(a * b)}</b>` : review.explain;
+  await api.answer(ok, feedback, review, { keep: !ok });
 }
 
 export const posedMult = {
   defaultTotal: (p) => p.rounds.length,
   async play(stage, api, params) {
-    for (const gen of params.rounds) { api.check(); const { a, b } = gen(); await playMult(stage, api, a, b); }
+    for (const gen of params.rounds) { api.check(); await playMult(stage, api, gen()); }
   },
-  sample(params) { const { a, b } = pick(params.rounds)(); return multQ(a, b, params.topic); },
+  sample(params) { return multQ(pick(params.rounds)(), params.topic); },
 };
 
 /* ======================= division ======================= */

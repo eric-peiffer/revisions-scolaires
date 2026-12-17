@@ -73,6 +73,8 @@ export default {
     }
   },
   questionFor(seq, topic) {
+    const review = seq.review ?? seq.recall;
+    if (review) return { ...review, topic };
     const k = Math.floor(Math.random() * (seq.steps.length - 1));
     const others = seq.steps.filter((_, i) => i !== k + 1 && i !== k);
     return mcq(topic, `${seq.title}<br>Quelle étape vient juste <b>après</b> : « ${seq.steps[k]} » ?`, seq.steps[k + 1], others.slice(0, 3),

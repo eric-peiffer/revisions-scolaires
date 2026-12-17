@@ -106,13 +106,13 @@ const VALEUR_BINS = [
 ];
 
 const VALEUR_ITEMS = [
-  S('Décrire le décor', 'imp', "Le décor est l'<b>arrière-plan</b> du récit : on le décrit à l'imparfait."),
-  S('Raconter une habitude', 'imp', "« Chaque soir, il lisait » : une habitude se dit à l'<b>imparfait</b>."),
-  S('Faire le portrait d\'un personnage', 'imp', "Une description (« Elle avait les yeux verts ») est à l'<b>imparfait</b>."),
-  S('Faire avancer le récit : « La porte s’ouvrit »', 'ps', "L'ouverture de la porte fait avancer le récit : action de <b>premier plan</b>, au passé simple."),
-  S('Raconter les étapes : « Il entra, salua et s’assit »', 'ps', "Les actions s'enchaînent et font avancer le récit : elles sont au <b>passé simple</b>."),
+  S('La brume (couvrir) encore le lac quand le bateau partit.', 'imp', "« Couvrait » décrit ce qui était déjà en cours quand le bateau est parti."),
+  S('Dès que sa sœur rentrait, elle (lire) avec elle.', 'imp', "« Lisait » : la lecture se répète à chaque retour de sa sœur."),
+  S('Le gardien était grand et (avoir) une cicatrice au menton.', 'imp', "« Avait » complète la description du gardien."),
+  S('On attendait depuis une heure quand la porte (s’ouvrir).', 'ps', "« S’ouvrit » marque un événement qui interrompt l’attente et fait avancer le récit."),
+  S('Il entra, (saluer) les invités et s’assit.', 'ps', "« Salua » s’insère entre deux actions du récit, au <b>passé simple</b>."),
   S("Chaque matin, il (se lever) tôt.", 'imp', "« Chaque matin » annonce une habitude : il se levait (<b>imparfait</b>)."),
-  S('Tout était calme. Un cri retentit.', 'ps', "Le cri interrompt le calme et fait avancer le récit : « retentit » est ici au <b>passé simple</b>."),
+  S('Tout était calme lorsqu’un cri (retentir).', 'ps', "Le cri interrompt le calme et fait avancer le récit : « retentit » est ici au <b>passé simple</b>."),
   S('Le château (être) immense et sombre.', 'imp', "C'est une description : le château était (<b>imparfait</b>)."),
   S('Tout à coup, la porte (claquer).', 'ps', "« Tout à coup » : la porte claqua (<b>passé simple</b>)."),
   S('Il (pleuvoir) depuis des heures.', 'imp', "Une action qui dure, en arrière-plan : il pleuvait (<b>imparfait</b>)."),
@@ -129,11 +129,12 @@ const VALEUR_QUIZ = [
     "Le passé simple présente la traversée comme un événement achevé du récit, même si elle <b>dure trois mois</b>."),
   Q('« Le soleil brillait. Soudain, un orage éclata. » Quel verbe est au premier plan ?', ['éclata', 'brillait'],
     "<b>Éclata</b> (passé simple) est l'action qui fait avancer l'histoire ; « brillait » décrit le décor."),
-  Q('Les terminaisons -ai, -as, -a, -âmes, -âtes, -èrent sont celles du…', ['passé simple des verbes en -er', 'imparfait', 'futur', 'présent du 2e groupe'],
-    "Ce sont les terminaisons du <b>passé simple</b> des verbes du 1er groupe (et d'aller)."),
-  Q('Au futur, les terminaisons sont…', ['-ai, -as, -a, -ons, -ez, -ont', '-ais, -ais, -ait, -ions, -iez, -aient', '-e, -es, -e, -ons, -ez, -ent', '-is, -is, -it, -îmes, -îtes, -irent'],
-    "Futur : radical (souvent l'infinitif) + <b>-ai, -as, -a, -ons, -ez, -ont</b>."),
+  Q('Complète au passé simple : « À cet instant, les rameurs … le signal. »', ['donnèrent', 'donnaient', 'donnèrent-ils', 'donnons'],
+    'Le sujet « les rameurs » correspond à « ils ». Au passé simple, « donner » prend ici la terminaison <b>-èrent</b>.'),
+  Q('Complète au futur : « Demain, je … les deux équipes. »', ['retrouverai', 'retrouvais', 'retrouverais', 'retrouva'],
+    'Au futur, on ajoute <b>-ai</b> à « retrouver » avec « je ». « Retrouverais », avec un s, est au conditionnel.'),
 ];
+const valueQuestion = 'Dans ce récit au passé, à quel temps faut-il conjuguer le verbe entre parenthèses ?';
 
 export default {
   id: 'fr-ch3', subject: 'francais', title: 'Chapitre 3 – Conjuguer : présent, imparfait, futur, passé simple', short: 'Ch. 3',
@@ -163,8 +164,8 @@ export default {
     {
       id: '6e-fr3-valeurs', title: 'Quel temps ? Quel rôle ?', icon: 'file', engine: 'mix', topic: 'Reconnaître les temps et leurs valeurs',
       params: { parts: [
-        { engine: 'sort', params: { prompt: 'À quel temps est ce verbe ?', bins: TENSE_BINS, items: TENSE_ITEMS, perRound: 8 } },
-        { engine: 'sort', params: { prompt: 'Dans un récit au passé : imparfait ou passé simple ?', bins: VALEUR_BINS, items: VALEUR_ITEMS, perRound: 6 } },
+        { engine: 'sort', params: { prompt: 'À quel temps est ce verbe ?', questionPrompt: 'À quel temps est ce verbe ?', bins: TENSE_BINS, items: TENSE_ITEMS, perRound: 8 } },
+        { engine: 'sort', params: { prompt: valueQuestion, questionPrompt: valueQuestion, bins: VALEUR_BINS, items: VALEUR_ITEMS, perRound: 6 } },
         { engine: 'quiz', params: { questions: VALEUR_QUIZ, count: 3 } },
       ] },
     },
@@ -172,7 +173,7 @@ export default {
       id: '6e-fr3-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', boss: true, topic: 'Présent, imparfait, futur, passé simple (révision)',
       params: { parts: [
         { engine: 'dictee', params: { prompt: 'Conjugue le verbe au temps demandé', items: [...PRESENT_DICTEE, ...IMP_FUT_DICTEE, ...PS_DICTEE], count: 5 } },
-        { engine: 'sort', params: { prompt: 'À quel temps est ce verbe ?', bins: TENSE_BINS, items: TENSE_ITEMS, perRound: 4 } },
+        { engine: 'sort', params: { prompt: 'À quel temps est ce verbe ?', questionPrompt: 'À quel temps est ce verbe ?', bins: TENSE_BINS, items: TENSE_ITEMS, perRound: 4 } },
         { engine: 'quiz', params: { questions: VALEUR_QUIZ, generate: () => genConjQuestion({ tenses: ['present', 'imparfait', 'futur', 'passe-simple'], persons: [2, 5] }), generateRatio: 0.6, count: 5 } },
       ] },
     },

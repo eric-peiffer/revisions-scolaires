@@ -123,15 +123,15 @@ const OPINION_ITEMS = [
 // ---------- 3. What are you doing? (be + -ing) ----------
 
 const DOING_BUILDER = [
-  B("Traduis : Qu'est-ce que tu fais ?", "What are you doing?", ['do', 'is'],
+  B("Au téléphone, tu demandes ce que fait ton amie en ce moment : « Qu’est-ce que tu fais ? »", "What are you doing?", ['do', 'is'],
     "Pour une action <b>en ce moment</b> : be + verbe en <b>-ing</b> → What are you doing?"),
-  B("Traduis : Je peins un tableau.", "I am painting a picture.", ['paint', "I'm"],
+  B("On te demande ce que tu fais en ce moment. Réponds en anglais : « Je peins un tableau. »", "I am painting a picture.", ['paint', "I'm"],
     "En ce moment : <b>I am</b> + verbe en <b>-ing</b> (painting).", ["I'm painting a picture."]),
-  B("Traduis : Elle chante une chanson.", "She is singing a song.", ['sing', 'are'],
+  B("Décris ce que fait la fille que tu entends en ce moment : « Elle chante une chanson. »", "She is singing a song.", ['sing', 'are'],
     "Avec she : <b>is</b> + singing. C'est en train de se passer."),
-  B("Traduis : Ils regardent un film.", "They are watching a film.", ['is', 'watch'],
+  B("Décris ce que font tes amis en ce moment : « Ils regardent un film. »", "They are watching a film.", ['is', 'watch'],
     "Avec they : <b>are</b> + watching. (US : a movie)"),
-  B("Traduis : Nous ne dansons pas.", "We are not dancing.", ['don\'t', 'dance'],
+  B("On croit que vous êtes en train de danser. Détrompe ton interlocuteur : « Nous ne dansons pas. »", "We are not dancing.", ['don\'t', 'dance'],
     "Négation : be + <b>not</b> + verbe en -ing."),
   B("Traduis : Est-ce qu'il est en train de jouer de la batterie ?", "Is he playing the drums?", ['Does', 'play'],
     "Question au présent en -ing : on inverse → <b>Is he</b> playing…?"),
@@ -161,19 +161,24 @@ const DOING_DICTEE = [
 // ---------- 4. Rules and invitations ----------
 
 const RULE_CARDS = [
-  { label: '🤫 You must be quiet in the museum.', good: true, explain: "Au musée, il faut être silencieux : <b>must</b> = il faut, obligation." },
-  { label: '🚫🖐️ You mustn\'t touch the paintings.', good: true, explain: "<b>mustn't</b> = interdiction : on ne touche pas les tableaux, ils sont fragiles." },
-  { label: '🚫🍔 You mustn\'t eat in the museum.', good: true, explain: "Manger est interdit près des œuvres : <b>mustn't</b>." },
-  { label: '🚫📸 You mustn\'t use the flash.', good: true, explain: "Le flash peut abîmer les couleurs anciennes : <b>mustn't</b>." },
-  { label: '📋 You must follow the museum rules.', good: true, explain: "Il faut respecter les règles du musée : <b>must</b> exprime une obligation." },
-  { label: '🚶 You must walk, not run.', good: true, explain: "On marche dans un musée : <b>must</b> walk." },
-  { label: '🏃 You must run in the rooms.', good: false, explain: "Non ! Courir est dangereux pour toi et pour les œuvres : <b>you mustn't run</b>." },
-  { label: '🖍️ You must draw on the statues.', good: false, explain: "Surtout pas ! <b>You mustn't</b> draw on the statues." },
-  { label: '📢 You must shout.', good: false, explain: "Crier dérange les visiteurs : <b>you mustn't shout</b>." },
-  { label: '🖐️ You must touch the paintings.', good: false, explain: "Faux : on ne touche jamais les tableaux. <b>You mustn't touch</b> them." },
-  { label: '🍦 You must eat ice cream in the museum.', good: false, explain: "Non, la nourriture est interdite : <b>you mustn't eat</b>." },
-  { label: '🐕 You must bring your dog.', good: false, explain: "Non, les animaux sont en général interdits dans les musées." },
+  { label: 'You must speak quietly in the rooms.', good: true, explain: "« Speak quietly » veut dire parler doucement. <b>Must</b> indique que le règlement l’exige." },
+  { label: 'You mustn’t touch the paintings.', good: true, explain: "<b>Mustn’t</b> marque une interdiction : le règlement dit de ne pas toucher les tableaux." },
+  { label: 'You mustn’t eat in the rooms.', good: true, explain: "Manger est interdit dans les salles : <b>mustn’t eat</b>." },
+  { label: 'You mustn’t use the flash.', good: true, explain: "Le règlement interdit le flash. <b>Mustn’t</b> veut dire « il ne faut pas »." },
+  { label: 'You must leave your snack outside the rooms.', good: true, explain: "« Leave your snack outside » veut dire laisser ton goûter dehors : c’est compatible avec l’interdiction de manger dans les salles." },
+  { label: 'You must walk, not run.', good: true, explain: "Le règlement exige de marcher : <b>must walk</b>." },
+  { label: 'You must run in the rooms.', good: false, explain: "« Must run » demande de courir. Le règlement exige au contraire de marcher." },
+  { label: 'You must put your hand on the statue.', good: false, explain: "Poser la main sur la statue, c’est toucher une œuvre. Le règlement dit de ne pas le faire." },
+  { label: 'You must speak loudly.', good: false, explain: "« Loudly » veut dire fort. Il faut au contraire parler doucement : <b>speak quietly</b>." },
+  { label: 'You must touch the paintings.', good: false, explain: "« Must touch » donne un ordre. Le règlement interdit le geste : <b>you mustn’t touch</b>." },
+  { label: 'You must eat ice cream in the rooms.', good: false, explain: "« Must eat » demande de manger, mais c’est interdit dans ces salles." },
+  { label: 'You can use the flash if the room is dark.', good: false, explain: "« Can » donne une permission. Le règlement ne prévoit pas d’exception pour une salle sombre." },
 ];
+const museumRules = 'Dans les salles, parle doucement, marche, ne touche pas les œuvres, ne mange pas et n’utilise pas le flash.';
+const rulesSort = {
+  ...classification(`${museumRules} Classe les phrases selon ce règlement.`, RULE_CARDS, 8, 'Respecte le règlement', 'Ne respecte pas le règlement'),
+  questionPrompt: `${museumRules}<br>Cette phrase est-elle compatible avec le règlement ?`,
+};
 
 const INVITE_QUIZ = [
   Q("« Tu veux venir à ma fête ? »", ["Do you want to come to my party?", "Do you want come to my party?", "Are you want to come to my party?", "You want to come at my party?"],
@@ -229,7 +234,7 @@ export default {
       params: {
         parts: [
           { engine: 'memory', params: { pairs: FEELING_PAIRS, perGame: 6, prompt: 'Associe chaque émoji à son sentiment !' } },
-          { engine: 'listen', params: { items: FEELING_LISTEN, count: 4, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: FEELING_LISTEN, count: 4, lang: 'en-GB', audioFirst: true } },
           { engine: 'quiz', params: { questions: FEELING_QUIZ, count: 3 } },
         ],
       },
@@ -257,7 +262,7 @@ export default {
       id: '6e-en5-rules', title: 'Rules & invitations', icon: 'file', engine: 'mix', topic: 'Must / mustn\'t et invitations',
       params: {
         parts: [
-          { engine: 'sort', params: classification('Ce musée demande de parler doucement, de marcher et de ne pas toucher les œuvres, manger ni utiliser le flash. Classe les phrases selon ce règlement.', RULE_CARDS, 8, 'Respecte le règlement', 'Ne respecte pas le règlement') },
+          { engine: 'sort', params: rulesSort },
           { engine: 'quiz', params: { questions: INVITE_QUIZ, count: 5 } },
         ],
       },
@@ -266,7 +271,7 @@ export default {
       id: '6e-en5-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Arts, likes and feelings (révision)', boss: true,
       params: {
         parts: [
-          { engine: 'listen', params: { items: FEELING_LISTEN, count: 3, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: FEELING_LISTEN, count: 3, lang: 'en-GB', audioFirst: true } },
           { engine: 'builder', params: { items: DOING_BUILDER, count: 3, lang: 'en-GB' } },
           { engine: 'quiz', params: { questions: [...FEELING_QUIZ, ...ARTS_QUIZ, ...INVITE_QUIZ], count: 6 } },
         ],

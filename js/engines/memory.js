@@ -1,8 +1,15 @@
 // Engine "memory": flip cards to find matching pairs (a ↔ b).
-// params: { pairs: [{a: html, b: html, aText?: string, bText?: string, explain}], perGame?: number, prompt?, topic? }
+// params: { pairs: [{a: html, b: html, aText?: string, bText?: string, explain, review?: Question}],
+//           perGame?: number, prompt?, topic?, recallPrompt? }
 import { icon } from '../icons.js';
 import { el, sfx, shuffle, sample, sleep, confetti } from '../core.js';
 import { mcq } from './util.js';
+
+function reviewQuestion(pair, others, topic, recallPrompt, visual) {
+  if (pair.review) return { ...pair.review, topic };
+  const prompt = recallPrompt ? `${recallPrompt}<br>${pair.aText}` : `Quelle carte va avec : ${pair.aText || pair.a} ?`;
+  return mcq(topic, prompt, pair.bText || pair.b, others.map((other) => other.bText || other.b), pair.explain, visual);
+}
 
 export default {
   defaultTotal: (p) => Math.min(p.perGame || 6, p.pairs.length),
@@ -49,8 +56,11 @@ export default {
           a.classList.remove('flipped'); b.classList.remove('flipped');
           if (known) {
             const p = pairs[cards[i].k];
-            api.record(false, mcq(params.topic || api.lesson.topic, `Quelle carte va avec : ${p.aText || p.a} ?`, p.bText || p.b,
-              pairs.filter((x) => x !== p).slice(0, 3).map((x) => x.bText || x.b), p.explain), { noHeart: true });
+            const topic = params.topic || api.lesson.topic;
+            const others = pairs.filter((x) => x !== p).slice(0, 3);
+            const visual = params.recallPrompt ? { visual: p.aVisual } : undefined;
+            const review = reviewQuestion(p, others, topic, params.recallPrompt, visual);
+            api.record(false, review, { noHeart: true });
             info.textContent = 'Tu avais déjà vu une de ces cartes… concentre-toi !';
           }
           lock = false;
@@ -68,8 +78,8 @@ export default {
   },
   sample(params) {
     const p = params.pairs[Math.floor(Math.random() * params.pairs.length)];
+    if (p.review) return { ...p.review, topic: params.topic };
     const others = shuffle(params.pairs.filter((x) => x !== p)).slice(0, 3);
-    return mcq(params.topic, `Quelle carte va avec : ${p.aText || p.a} ?`, p.bText || p.b, others.map((x) => x.bText || x.b), p.explain,
-      { visual: p.aVisual || '' });
+    return reviewQuestion(p, others, params.topic, params.recallPrompt, { visual: p.aVisual || '' });
   },
 };

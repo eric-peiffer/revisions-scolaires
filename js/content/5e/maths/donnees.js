@@ -29,7 +29,7 @@ const docs = [
         '16 °C est la plus grande mesure de la série. Elle a été relevée jeudi.'),
       question('Combien de jours la mesure est-elle strictement supérieure à 12 °C ?', '2', ['1', '3', '4'],
         'Seuls jeudi (16 °C) et vendredi (14 °C) dépassent 12 °C. Mardi vaut exactement 12 °C et ne compte pas.'),
-      question('En ajoutant une mesure de 12 °C le samedi, que devient la moyenne de la série ?', 'Elle reste à 12 °C.', ['Elle augmente.', 'Elle diminue.', 'Elle devient 10 °C.'],
+      question('En ajoutant une mesure de 12 °C le samedi, que devient la moyenne de la série ?', 'Elle reste à 12 °C.', ['Elle augmente.', 'Elle diminue.'],
         'La nouvelle mesure est égale à la moyenne initiale. La somme devient 72 °C et 72 ÷ 6 vaut encore 12 °C.'),
     ],
   },
@@ -72,6 +72,7 @@ export default chapter('maths', 'maths-donnees', 'Données et probabilités', 'D
   lesson('maths-donnees-documents', 'Lire des données et calculer', 'chart', 'doc', { docs, count: 3 }),
   lesson('maths-donnees-hasard', 'Certain ou impossible ?', 'target', 'sort', {
     prompt: 'Classe les événements selon leurs chances de se produire.',
+    recallPrompt: 'Cet événement est-il certain, possible mais non certain, ou impossible ?',
     bins,
     items,
     perRound: 7,

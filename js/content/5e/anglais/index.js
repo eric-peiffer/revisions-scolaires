@@ -12,23 +12,25 @@ function reading(id, title, source, text, questions) {
 
 function sentences(id, items) {
   return lesson(`en-${id}-phrases`, 'Construire des phrases', 'chat', 'builder', {
-    items: items.map(([prompt, answer, explain]) => ({ prompt, answer, explain })),
+    items: items.map(([prompt, answer, explain, wrong]) => ({
+      prompt, answer, explain, recall: question(prompt, answer, wrong, explain),
+    })),
   });
 }
 
 const routineClips = [
   [
-    "I get up at seven o'clock.", 'À quelle heure se lève ton correspondant ?',
+    "I get up at seven o'clock.", 'À quelle heure la personne qui parle se lève-t-elle ?',
     'À 7 h', ['À 6 h', 'À 7 h 30'],
     '« Get up » veut dire se lever ; « seven o’clock » désigne sept heures pile.',
   ],
   [
-    'I have breakfast at half past seven.', 'À quelle heure prend-il son petit déjeuner ?',
+    'I have breakfast at half past seven.', 'À quelle heure la personne qui parle prend-elle son petit déjeuner ?',
     'À 7 h 30', ['À 6 h 30', 'À 7 h 15'],
     '« Half past seven » désigne une demi-heure après sept heures, donc 7 h 30.',
   ],
   [
-    'He goes to school by bus.', 'Comment va-t-il à l’école ?',
+    'He goes to school by bus.', 'Comment le garçon va-t-il à l’école ?',
     'En bus', ['À vélo', 'À pied'],
     '« By bus » indique le moyen de transport. À pied se dit « on foot ».',
   ],
@@ -71,9 +73,9 @@ export default [
         'Le texte associe « wrote » (a écrit) et « illustrated » (a illustré).'),
     ]),
     sentences('portraits', [
-      ['Traduis : Je dessine des animaux.', 'I draw animals.', 'Au présent simple, avec « I », on utilise la base « draw ».'],
-      ['Traduis : Elle a les cheveux bouclés.', 'She has got curly hair.', 'On dit « has got » avec « she » ; « curly » se place avant « hair ».'],
-      ['Traduis : Il est né à Londres.', 'He was born in London.', '« Was born » signifie « est né » ; devant une ville, on met « in ».'],
+      ['Traduis : Je dessine des animaux.', 'I draw animals.', 'Au présent simple, avec « I », on utilise la base « draw ».', ['I draws animals.', 'I draw portraits.']],
+      ['Traduis avec « has got » : Elle a les cheveux bouclés.', 'She has got curly hair.', 'On dit « has got » avec « she » ; « curly » se place avant « hair ».', ['She has got hair curly.', 'She have got curly hair.']],
+      ['Traduis : Il est né à Londres.', 'He was born in London.', '« Was born » signifie « est né » ; devant une ville, on met « in ».', ['He were born in London.', 'He was born on London.']],
     ]),
   ], 'Le parcours de l’application est l’anglais en LVA (cible A2) et propose des activités sur les six axes. À deux : présente ton autoportrait en trois phrases, puis réponds à une question sur tes goûts.'),
 
@@ -91,9 +93,9 @@ export default [
         '« Because » introduit la raison : « it is still light » signifie qu’il fait encore jour.'),
     ]),
     sentences('quotidien', [
-      ['Traduis : Le bus part à huit heures.', 'The bus leaves at eight.', '« At » introduit une heure ; « leave » prend un « s » avec « the bus ».'],
-      ['Traduis : Il pleut en automne.', 'It rains in autumn.', '« Autumn » est le mot courant en anglais britannique ; on dit « in » pour une saison.'],
-      ['Traduis : La bibliothèque est près du parc.', 'The library is near the park.', '« Near » introduit ce qui est à proximité, ici « the park ».'],
+      ['Traduis : Le bus part à huit heures.', 'The bus leaves at eight.', '« At » introduit une heure ; « leave » prend un « s » avec « the bus ».', ['The bus leave at eight.', 'The bus leaves on eight.']],
+      ['Traduis : Il pleut en automne.', 'It rains in autumn.', '« Autumn » est le mot courant en anglais britannique ; on dit « in » pour une saison.', ['It rain in autumn.', 'It rains at autumn.']],
+      ['Traduis : La bibliothèque est près du parc.', 'The library is near the park.', '« Near » introduit ce qui est à proximité, ici « the park ».', ['The library is behind the park.', 'The library is far from the park.']],
     ]),
     routinePractice,
   ], 'Compare ton quotidien à celui d’Aisha : note un point commun et une différence. L’activité sur les repères réutilise quatre extraits Emma déjà intégrés ; sans accès aux enregistrements, elle se fait à l’écrit.'),
@@ -108,13 +110,13 @@ export default [
         'La ligne du lundi associe « Drama club » (club de théâtre) à « school hall » (salle polyvalente).'),
       question('What do you need to bring on Wednesday?', 'Trainers', ['Pencils', 'Paper'],
         '« Bring » veut dire apporter ; « trainers » désigne des chaussures de sport en anglais britannique.'),
-      question('Which club can lend you materials?', 'The art club', ['The drama club', 'The football club'],
+      question('You’ve forgotten your pencils. Which club can lend you some?', 'The art club', ['The drama club', 'The football club'],
         '« You can borrow » signifie « tu peux emprunter » ; l’affiche cite des crayons et du papier.'),
     ]),
     sentences('ecole-loisirs', [
-      ['Traduis : J’aimerais rejoindre le club.', 'I would like to join the club.', '« Would like to » suivi du verbe exprime poliment un souhait.'],
-      ['Traduis : Pouvons-nous emprunter des crayons ?', 'Can we borrow pencils?', 'Dans cette question, « can » passe devant « we » et le verbe « borrow » reste à la base.'],
-      ['Traduis : Tu dois apporter tes chaussures de sport.', 'You must bring your trainers.', 'Après « must », on met directement le verbe : « bring ».'],
+      ['Traduis : J’aimerais rejoindre le club.', 'I would like to join the club.', '« Would like to » suivi du verbe exprime poliment un souhait.', ['I would like joining the club.', 'I like joining the club.']],
+      ['Traduis : Pouvons-nous emprunter des crayons ?', 'Can we borrow pencils?', 'Dans cette question, « can » passe devant « we » et le verbe « borrow » reste à la base.', ['Can we to borrow pencils?', 'Can we lend pencils?']],
+      ['Traduis : Tu dois apporter tes chaussures de sport.', 'You must bring your trainers.', 'Après « must », on met directement le verbe : « bring ».', ['You must to bring your trainers.', 'You can bring your trainers.']],
     ]),
   ], 'Avec un partenaire : choisis un club, demande à quelle heure il commence et dis pourquoi il t’intéresse.'),
 
@@ -132,9 +134,9 @@ export default [
         'Le château dans les nuages appartient au monde merveilleux ; le marché est un lieu ordinaire.'),
     ]),
     sentences('reel-imaginaire', [
-      ['Traduis : Jack a rencontré un homme.', 'Jack met a man.', '« Meet » fait « met » au prétérit : on raconte une rencontre passée.'],
-      ['Traduis : Les haricots étaient magiques.', 'The beans were magic.', 'Avec « beans » au pluriel, le passé de « be » est « were ».'],
-      ['Traduis : Sa mère n’a pas acheté les haricots.', 'His mother did not buy the beans.', '« Did not » marque déjà le passé ; le verbe qui suit reste « buy ».'],
+      ['Traduis : Jack a rencontré un homme.', 'Jack met a man.', '« Meet » fait « met » au prétérit : on raconte une rencontre passée.', ['Jack meets a man.', 'Jack meeted a man.']],
+      ['Traduis : Les haricots étaient magiques.', 'The beans were magic.', 'Avec « beans » au pluriel, le passé de « be » est « were ».', ['The beans was magic.', 'The beans are magic.']],
+      ['Traduis : Sa mère n’a pas acheté les haricots.', 'His mother did not buy the beans.', '« Did not » marque déjà le passé ; le verbe qui suit reste « buy ».', ['His mother did not bought the beans.', 'His mother has not sold the beans.']],
     ]),
   ], 'Raconte la suite en deux phrases : qui vit dans le château et que fait Jack en arrivant ?'),
 
@@ -153,9 +155,9 @@ export default [
         'La phrase « Caerdydd is Welsh » donne la langue du premier nom. « Wales » est le nom anglais du pays de Galles.'),
     ]),
     sentences('langues-lieux-histoires', [
-      ['Traduis : L’affiche est bilingue.', 'The sign is bilingual.', '« Bilingual » signifie que deux langues sont utilisées.'],
-      ['Traduis : Le gallois est une langue.', 'Welsh is a language.', 'On dit « Welsh » sans article pour nommer la langue, et avec une majuscule.'],
-      ['Traduis : Je peux lire les deux noms.', 'I can read both names.', '« Both » signifie « les deux » ; après « can », on met « read » sans « to ».'],
+      ['Traduis : Le panneau est bilingue.', 'The sign is bilingual.', '« Bilingual » signifie que deux langues sont utilisées.', ['The sign is in Welsh only.', 'The sign is in English only.']],
+      ['Traduis : Le gallois est une langue.', 'Welsh is a language.', 'On dit « Welsh » sans article pour nommer la langue, et avec une majuscule.', ['The Welsh is a language.', 'Wales is a language.']],
+      ['Traduis : Je peux lire les deux noms.', 'I can read both names.', '« Both » signifie « les deux » ; après « can », on met « read » sans « to ».', ['I can to read both names.', 'I can read only one name.']],
     ]),
   ], 'Explique à un visiteur pourquoi l’affiche comporte deux noms. Pense à un lieu que l’on désigne autrement dans une autre langue.'),
 
@@ -169,14 +171,14 @@ export default [
         '« Lives in » désigne la ville où elle habite. Les autres villes sont celles d’une amie ou d’un voyage.'),
       question('Which place do the friends plan to visit first?', 'Edinburgh', ['London', 'Belfast'],
         '« Then » (ensuite) introduit Londres, après la visite d’Édimbourg.'),
-      question('Que peut-on dire de l’Angleterre et du Royaume-Uni ?', 'L’Angleterre est l’une des quatre nations du Royaume-Uni.',
-        ['Angleterre et Royaume-Uni nomment le même territoire.', 'Le Royaume-Uni fait partie de l’Angleterre.'],
+      question('Which list names the four countries of the United Kingdom?', 'England, Scotland, Wales and Northern Ireland',
+        ['England, Scotland, Wales and Ireland', 'England, Scotland, London and Northern Ireland'],
         'Le Royaume-Uni comprend l’Angleterre, l’Écosse, le pays de Galles et l’Irlande du Nord. Londres en est la capitale.'),
     ]),
     sentences('royaume-uni', [
-      ['Traduis : Cardiff est au pays de Galles.', 'Cardiff is in Wales.', '« Wales » désigne le pays de Galles ; pas besoin d’article devant ce nom en anglais.'],
-      ['Traduis : Belfast est en Irlande du Nord.', 'Belfast is in Northern Ireland.', '« Northern Ireland » est le nom anglais de l’Irlande du Nord.'],
-      ['Traduis : Ils veulent visiter l’Écosse.', 'They want to visit Scotland.', 'Après « want », le verbe s’introduit avec « to » : « want to visit ».'],
+      ['Traduis : Cardiff est au pays de Galles.', 'Cardiff is in Wales.', '« Wales » désigne le pays de Galles ; pas besoin d’article devant ce nom en anglais.', ['Cardiff is in the Wales.', 'Cardiff is in Welsh.']],
+      ['Traduis : Belfast est en Irlande du Nord.', 'Belfast is in Northern Ireland.', '« Northern Ireland » est le nom anglais de l’Irlande du Nord.', ['Belfast is in the Northern Ireland.', 'Belfast is near Northern Ireland.']],
+      ['Traduis : Ils veulent visiter l’Écosse.', 'They want to visit Scotland.', 'Après « want », le verbe s’introduit avec « to » : « want to visit ».', ['They want visit Scotland.', 'They want to visit Scottish.']],
     ]),
   ], 'Axe obligatoire : le Royaume-Uni. Choisis deux destinations du document et propose un itinéraire : « First, … Then, … ».'),
 ];

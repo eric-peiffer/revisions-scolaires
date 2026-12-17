@@ -20,7 +20,7 @@ function genEnquete() {
   const kind = pick(['collecte', 'filtre', 'total', 'tri']);
   if (kind === 'collecte') {
     return mcqOf(T_ENQUETE, `On enquête sur les trajets vers le collège. Quelle question permet de remplir ce tableau ?${table}`,
-      'Comment es-tu venu au collège ce matin ?', ['Ton collège est-il grand ?', 'Quel sport préfères-tu ?', 'À quelle heure es-tu parti ?'],
+      'Comment es-tu venu au collège ce matin ?', ['Viens-tu habituellement à vélo ?', 'Quel moyen de transport préfères-tu ?', 'Combien de temps a duré ton trajet ce matin ?'],
       'On pose la même question chaque jour, puis on regroupe les réponses par jour et par mode de déplacement. Ici le tableau ne montre que la marche et le vélo.');
   }
   if (kind === 'filtre') {
@@ -95,6 +95,7 @@ export function genDonnees() {
 
 /* ---------- probabilités ---------- */
 const COULEURS = [['rouges', 'rouge'], ['bleues', 'bleue'], ['vertes', 'verte'], ['jaunes', 'jaune']];
+const PROBABILITY_SCALE = ['Impossible', 'Moins d’une chance sur deux sans être impossible', 'Une chance sur deux', 'Plus d’une chance sur deux sans être certain', 'Certain'];
 export function genProba() {
   const kind = pick(['urne', 'urne', 'de', 'echelle', 'echelle', 'bank']);
   if (kind === 'urne') {
@@ -107,21 +108,21 @@ export function genProba() {
   }
   if (kind === 'de') {
     const [desc, n] = pick([['un nombre pair', 3], ['un 6', 1], ['un nombre plus grand que 4', 2], ['un nombre inférieur ou égal à 4', 4], ['un multiple de 3', 2], ['un 7', 0], ['un nombre de 1 à 6 inclus', 6]]);
-    return mcqOf(T_PRO, `On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir <b>${desc}</b> ?`, n === 0 ? '0' : n === 6 ? '1' : frt(n, 6),
+    return mcqOf(T_PRO, `On lance un dé équilibré numéroté de 1 à 6. Quelle est la probabilité d'obtenir <b>${desc}</b> ?`, n === 0 ? '0' : n === 6 ? '1' : frt(n, 6),
       [[1, 6], [n + 1, 6], [6 - n, 6], [1, 1], [0, 1], [n, 3]].filter(([a, d], k, all) => a * 6 !== d * n && a <= d && all.findIndex(([a2, d2]) => a2 * d === a * d2) === k).map(([a, d]) => (d === 1 ? String(a) : frt(a, d))),
       `Les 6 faces ont la même chance. ${n === 0 ? 'Aucune face ne convient : l\'événement est <b>impossible</b>, sa probabilité est 0.' : n === 6 ? 'Toutes les faces conviennent : l\'événement est <b>certain</b>, sa probabilité est 1.' : `${n} face${n > 1 ? 's' : ''} sur 6 convien${n > 1 ? 'nent' : 't'} : la probabilité est <b>${n}/6</b>.`}`);
   }
   if (kind === 'echelle') {
-    const [ev, ans] = pick([
-      ['Obtenir « pile » en lançant une pièce équilibrée.', 'Une chance sur deux'],
-      ['Obtenir 8 avec un dé numéroté de 1 à 6.', 'Impossible'],
-      ['Tirer une boule rouge dans un sac qui ne contient que des boules rouges.', 'Certain'],
-      ['Ne pas obtenir 6 en lançant un dé équilibré numéroté de 1 à 6.', 'Plus d’une chance sur deux sans être certain'],
-      ['Tirer au hasard un cœur dans un jeu de 32 cartes (8 cœurs).', 'Moins d’une chance sur deux sans être impossible'],
-      ['Obtenir un nombre pair avec un dé équilibré numéroté de 1 à 6.', 'Une chance sur deux'],
+    const [event, answer, explain] = pick([
+      ['Obtenir « pile » en lançant une pièce équilibrée.', 2, 'Pile est un résultat sur deux de même probabilité.'],
+      ['Obtenir 8 avec un dé numéroté de 1 à 6.', 0, 'Aucune face ne porte le 8.'],
+      ['Tirer une boule rouge dans un sac qui ne contient que des boules rouges.', 4, 'Toutes les boules du sac sont rouges.'],
+      ['Ne pas obtenir 6 en lançant un dé équilibré numéroté de 1 à 6.', 3, 'Cinq faces sur six conviennent. C’est plus de la moitié, mais pas toutes les faces.'],
+      ['Tirer au hasard un cœur dans un jeu de 32 cartes (8 cœurs).', 1, 'Huit cartes sur 32 sont des cœurs : c’est un quart du paquet, donc moins de la moitié.'],
+      ['Obtenir un nombre pair avec un dé équilibré numéroté de 1 à 6.', 2, 'Trois faces sur six conviennent : 2, 4 et 6. C’est la moitié.'],
     ]);
-    return mcqOf(T_PRO, `Où placer cet événement sur l'échelle des probabilités ? <i>${ev}</i>`, ans, shuffle(['Impossible', 'Moins d’une chance sur deux sans être impossible', 'Une chance sur deux', 'Plus d’une chance sur deux sans être certain', 'Certain'].filter((x) => x !== ans)),
-      `Une probabilité est un nombre <b>entre 0 (impossible) et 1 (certain)</b>. 1/2 : une chance sur deux. Ici : <b>${ans.toLowerCase()}</b>.`);
+    return { kind: 'mcq', topic: T_PRO, prompt: `Où placer cet événement sur l’échelle des probabilités ? <i>${event}</i>`,
+      choices: PROBABILITY_SCALE, answer, keepOrder: true, explain };
   }
   return pick([
     { kind: 'mcq', topic: T_PRO, prompt: 'Une probabilité est toujours…', choices: ['un nombre entre 0 et 1', 'un nombre entier', 'plus grande que 1', 'un pourcentage plus grand que 100 %'], answer: 0, explain: 'Une probabilité est un nombre <b>compris entre 0 et 1</b> : 0 pour un événement impossible, 1 pour un événement certain.' },
@@ -188,9 +189,9 @@ export function genRobot() {
   return pick(ALGO_BANK);
 }
 const ALGO_BANK = [
-  ['Un programme est…', 'une suite d\'instructions exécutées dans l\'ordre', ['un dessin', 'un robot', 'une seule instruction'], 'Un <b>programme</b> est une suite d\'instructions que la machine exécute <b>dans l\'ordre</b>.'],
+  ['Le robot regarde vers le haut. Éva veut d’abord tourner à droite puis avancer d’une case. Elle a écrit « avancer d’une case ; tourner à droite ». Que fait son robot ?', 'Il avance vers le haut, puis s’oriente à droite sur sa nouvelle case', ['Il tourne d’abord à droite et avance vers la droite', 'Il avance vers le haut puis vers la droite', 'Il tourne sur place sans avancer'], 'Le robot suit l’ordre écrit : « avancer » utilise l’orientation actuelle. La rotation suivante change sa direction, pas sa case.'],
   ['Le bloc « répéter 4 fois [avancer de 2, tourner à droite] » fait tracer au robot…', 'un carré de côté 2', ['un rectangle de 4 sur 2', 'une ligne droite de 8', 'un triangle'], '4 côtés de même longueur, et un quart de tour à chaque fois : le robot trace un <b>carré</b> et revient au départ.'],
-  ['À quoi sert une boucle « répéter » ?', 'à refaire plusieurs fois les mêmes instructions', ['à arrêter le programme', 'à changer de robot', 'à effacer l\'écran'], 'Une <b>boucle</b> évite d\'écrire plusieurs fois les mêmes blocs : on les répète.'],
+  ['Le programme contient « répéter 3 fois [avancer d’une case ; tourner à droite] », puis « émettre un son ». Combien de fois le robot avance-t-il et combien de fois émet-il un son ?', 'Trois déplacements et un son', ['Trois déplacements et trois sons', 'Un déplacement et trois sons', 'Deux déplacements et un son'], 'À chaque tour, le robot avance et tourne. Après trois tours, il sort de la boucle et exécute une seule fois le bloc « émettre un son ».'],
   ['Le robot regarde vers le haut. Il « tourne à droite » 2 fois. Où regarde-t-il ?', 'vers le bas', ['vers le haut', 'vers la droite', 'vers la gauche'], 'Deux quarts de tour = un demi-tour : il regarde maintenant <b>vers le bas</b>.'],
   ['Le robot regarde vers la droite. Il « tourne à gauche ». Où regarde-t-il ?', 'vers le haut', ['vers le bas', 'vers la gauche', 'vers la droite'], 'Si on regarde vers la droite de l\'écran et qu\'on tourne d\'un quart de tour à gauche, on regarde <b>vers le haut</b>.'],
   ['Combien de fois faut-il répéter [avancer de 3, tourner à gauche] pour revenir au départ ?', '4', ['3', '2', '6'], 'Chaque fois, le robot tourne d\'un quart de tour : après <b>4</b> quarts de tour, il a fait un tour complet et trace un carré.'],
@@ -199,9 +200,9 @@ const genRobotMix = () => (Math.random() < 0.7 ? genRobot() : pick(ALGO_BANK));
 
 /* ---------- programmes à remettre dans l'ordre (order engine) ---------- */
 const ORDER_PROGS = [
-  { title: 'Remets les blocs dans l\'ordre pour que le chat dessine un <b>carré de côté 50</b> (à chaque tour, il avance d\'abord, puis il tourne).', steps: ['quand le drapeau est cliqué', 'stylo en position d\'écriture', 'répéter 4 fois', 'avancer de 50 pas', 'tourner de 90 degrés'], explain: 'On commence par l\'événement de départ, on pose le stylo, puis on répète 4 fois « avancer, tourner de 90° » : 4 côtés égaux et 4 angles droits.' },
+  { title: 'Remets les blocs dans l\'ordre pour que le chat dessine un <b>carré de côté 50</b> (à chaque tour, il avance d\'abord, puis il tourne).', steps: ['quand le drapeau est cliqué', 'stylo en position d\'écriture', 'début de la boucle : répéter 4 fois', 'dans la boucle : avancer de 50 pas', 'dans la boucle : tourner de 90 degrés'], explain: 'Premier tour : le lutin trace 50 pas, puis tourne d’un quart de tour. Les trois tours suivants refont ces deux gestes et ferment le carré.' },
   { title: 'Remets dans l\'ordre le programme : le lutin <b>se place à l’origine</b>, dit bonjour, puis avance.', steps: ['quand le drapeau est cliqué', 'aller à x : 0 y : 0', 'dire « Bonjour ! » pendant 2 secondes', 'avancer de 100 pas'], explain: 'Un programme commence par un <b>événement</b> (drapeau), puis on place le lutin à son point de départ, et les actions s\'enchaînent dans l\'ordre voulu.' },
-  { title: 'Remets dans l\'ordre le programme qui dessine un <b>triangle équilatéral</b> (à chaque tour, il avance d\'abord, puis il tourne).', steps: ['quand le drapeau est cliqué', 'stylo en position d\'écriture', 'répéter 3 fois', 'avancer de 80 pas', 'tourner de 120 degrés'], explain: 'Pour un triangle équilatéral, on répète 3 fois « avancer, tourner de 120° » (le lutin tourne de l\'angle <b>extérieur</b> : 180 − 60 = 120°).' },
+  { title: 'Remets dans l\'ordre le programme qui dessine un <b>triangle équilatéral</b> (à chaque tour, il avance d\'abord, puis il tourne).', steps: ['quand le drapeau est cliqué', 'stylo en position d\'écriture', 'début de la boucle : répéter 3 fois', 'dans la boucle : avancer de 80 pas', 'dans la boucle : tourner de 120 degrés'], explain: 'Premier tour : le lutin trace un côté de 80 pas et tourne de 120°. Il refait ces deux gestes deux fois. Il tourne de l’angle <b>extérieur</b> : 180 − 60 = 120°.' },
 ];
 
 export default {

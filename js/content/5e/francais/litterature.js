@@ -12,9 +12,9 @@ const heroes = chapter('francais', 'fr-heros', 'Devenir héroïne/héros : desti
           question('Quel détail décide Alice à suivre le lapin ?', 'Il tire une montre de sa poche.',
             ['Il court devant elle.', 'Il se cache sous un arbre.', 'Il appelle Alice par son nom.'],
             'Le lapin qui court n’a d’abord rien d’exceptionnel. La montre et la poche lui donnent des habitudes humaines qui éveillent la curiosité d’Alice.'),
-          question('Que laisse entrevoir la dernière phrase ?', 'Un obstacle possible au retour d’Alice',
-            ['La certitude qu’Alice retrouvera sa sœur', 'Une entrée déjà préparée par Alice', 'Le souvenir d’une aventure précédente'],
-            'Le texte signale qu’Alice ne sait pas comment ressortir : sa curiosité l’entraîne plus vite que sa prudence.'),
+          question('Que révèle la façon dont Alice entre dans le terrier ?', 'Elle suit le lapin sans réfléchir à son retour.',
+            ['Elle suit le lapin après avoir repéré une sortie.', 'Elle hésite à entrer parce qu’elle pense à sa sœur.'],
+            'La dernière phrase précise qu’Alice n’a pas pensé à sa sortie. Sa curiosité l’emporte sur sa prudence.'),
         ],
       },
       {
@@ -33,6 +33,7 @@ const heroes = chapter('francais', 'fr-heros', 'Devenir héroïne/héros : desti
     ],
   }),
   lesson('fr-heros-indices', 'Portrait, acte ou jugement ?', 'chapters', 'sort', {
+    recallPrompt: 'Qu’apprend-on sur le personnage dans cet extrait : son apparence, son action ou l’avis d’un témoin ?',
     bins: [
       { id: 'portrait', label: 'Détail du portrait' },
       { id: 'acte', label: 'Acte du personnage' },
@@ -73,13 +74,14 @@ const poetry = chapter('francais', 'fr-poesie', 'Voyager en poésie : « Du mond
             ['Les bruits des environs', 'Les personnes qu’il croise', 'La beauté du lever du soleil'],
             '« Les yeux fixés sur mes pensées » exprime une attention tournée vers lui-même. « Sans rien voir » et « sans entendre » le confirment.'),
           question('Quel effet produit la comparaison du jour avec la nuit ?', 'Elle fait sentir que la tristesse assombrit le jour.',
-            ['Elle indique l’heure exacte du départ.', 'Elle décrit une éclipse.', 'Elle annonce un changement soudain de saison.'],
+            ['Elle décrit l’obscurité réelle du paysage.', 'Elle indique que le marcheur a attendu la nuit pour partir.'],
             'Le mot « comme » rapproche le jour de la nuit. « Pour moi » montre que cette obscurité traduit le ressenti de celui qui parle.'),
         ],
       },
     ],
   }),
   lesson('fr-poesie-images', 'Des images pour faire voyager', 'chapters', 'sort', {
+    recallPrompt: 'Le rapprochement se fait-il avec un mot de comparaison ou directement, par une métaphore ?',
     bins: [
       { id: 'comparaison', label: 'Comparaison' },
       { id: 'metaphore', label: 'Métaphore' },
@@ -105,9 +107,9 @@ const theater = chapter('francais', 'fr-theatre', 'Expérimenter et jouer au th�
           question('Qu’est-ce qui crée le comique de la scène ?', 'Jourdain s’émerveille de faire quelque chose de tout à fait ordinaire.',
             ['Le maître de philosophie ne sait pas répondre.', 'Nicole refuse de parler à Jourdain.', 'Jourdain invente un mot que personne ne comprend.'],
             'La demande de pantoufles est banale. Le décalage entre cet exemple et l’émerveillement de Jourdain rend sa découverte comique.'),
-          question('Qui donne l’ordre d’apporter des pantoufles dans la phrase citée ?', 'Monsieur Jourdain',
-            ['Le maître de philosophie', 'Nicole', 'Le public'],
-            'Jourdain reprend ses propres paroles après « quand je dis ». Nicole en est la destinataire.'),
+          question('Comment un comédien peut-il faire entendre la surprise de Jourdain ?', 'Marquer une pause après « Quoi ! », puis poser la question d’un ton étonné.',
+            ['Dire toute la réplique d’un ton assuré, comme si Jourdain connaissait déjà la réponse.', 'Parler sur le ton d’un ordre au maître de philosophie.'],
+            '« Quoi ! » et la question montrent que Jourdain vient de découvrir quelque chose. Une pause peut souligner ce changement.'),
         ],
       },
       {
@@ -126,6 +128,7 @@ const theater = chapter('francais', 'fr-theatre', 'Expérimenter et jouer au th�
     ],
   }),
   lesson('fr-theatre-jeu', 'À dire ou à jouer ?', 'chapters', 'sort', {
+    recallPrompt: 'Sur scène, le personnage doit-il prononcer ce passage ou le jouer sans le dire ?',
     bins: [
       { id: 'replique', label: 'Réplique' },
       { id: 'didascalie', label: 'Didascalie' },
@@ -151,7 +154,7 @@ const tales = chapter('francais', 'fr-recits', 'Imaginer, sentir, raisonner : de
           question('Quel fait permet à l’agneau de répondre à la première accusation ?', 'L’eau suit un sens qui l’empêche de troubler celle du loup.',
             ['L’eau ne coule pas dans le ruisseau.', 'Le loup est lui aussi placé en aval de l’agneau.', 'L’agneau n’a pas soif.'],
             '« En aval » signifie plus bas dans le sens du courant. L’eau troublée par l’agneau ne peut donc pas remonter vers le loup.'),
-          question('Que révèle le dénouement sur les accusations du loup ?', 'Elles servent de prétextes à une décision déjà prise.',
+          question('Que révèle le dénouement sur les accusations du loup ?', 'Le loup cherche un prétexte plutôt que de répondre à l’argument de l’agneau.',
             ['Elles prouvent que l’agneau ment.', 'Elles établissent les règles d’un procès équitable.', 'Elles permettent au loup de reconnaître son erreur.'],
             'Le loup change d’accusation dès qu’on lui répond. Il impose sa force alors que l’agneau a donné une réponse logique.'),
         ],
@@ -172,6 +175,7 @@ const tales = chapter('francais', 'fr-recits', 'Imaginer, sentir, raisonner : de
     ],
   }),
   lesson('fr-recits-lecon', 'Du récit à la leçon', 'chapters', 'sort', {
+    recallPrompt: 'Cette phrase raconte-t-elle un événement précis ou propose-t-elle une leçon valable au-delà du récit ?',
     bins: [
       { id: 'recit', label: 'Épisode raconté' },
       { id: 'lecon', label: 'Leçon générale' },

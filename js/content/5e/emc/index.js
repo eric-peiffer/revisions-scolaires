@@ -12,7 +12,7 @@ export default [
           text: 'Un club de robotique du collège annonce que tous les élèves peuvent s’inscrire. Il reste des places, mais on refuse l’inscription de Lina parce que « la robotique est une affaire de garçons ».',
           questions: [
             question('Quel est le critère utilisé pour écarter Lina ?', 'Son sexe', ['Son âge', 'Son niveau en robotique'], 'Le refus se fonde sur le fait que Lina est une fille et non sur une règle d’inscription commune.'),
-            question('Pourquoi la phrase sur la robotique est-elle un stéréotype ?', 'Elle attribue une aptitude à tout un groupe sans tenir compte des personnes', ['Elle décrit le résultat d’un test de Lina', 'Elle annonce les horaires du club'], 'Un stéréotype est une idée toute faite sur un groupe. Les goûts et les aptitudes en robotique ne dépendent pas du fait d’être une fille ou un garçon.'),
+            question('En quoi la phrase sur la robotique exprime-t-elle un stéréotype ?', 'Elle présente l’activité comme réservée aux garçons, sans regarder les goûts de chacun.', ['Elle décrit un problème d’accès lié au nombre de places disponibles.', 'Elle explique un critère d’inscription fondé sur l’expérience en robotique.'], 'Un stéréotype est une idée toute faite sur un groupe. Les goûts et les aptitudes en robotique ne dépendent pas du fait d’être une fille ou un garçon.'),
             question('Quelle démarche un témoin peut-il proposer ?', 'Écouter Lina et demander l’aide d’un adulte du collège avec elle', ['Décider à sa place et publier son nom en ligne', 'Lui conseiller de renoncer parce qu’il serait trop tard'], 'Écouter la personne et vérifier les règles avec un adulte permet de signaler la situation et de demander un accès égal au club.'),
           ],
         },
@@ -31,13 +31,14 @@ export default [
           source: 'Scénario fictif créé pour cette activité, d’après les missions du Défenseur des droits.',
           text: 'Une famille pense qu’une résidence a refusé son dossier uniquement en raison de son origine supposée. Elle garde les courriels échangés, écrit les faits dans l’ordre et contacte le Défenseur des droits.',
           questions: [
-            question('Pourquoi la famille garde-t-elle ses courriels ?', 'Ils peuvent aider à établir les faits', ['Ils remplacent la loi sur le logement', 'Ils prouvent à eux seuls que la résidence a été condamnée'], 'Des messages datés peuvent permettre de comprendre le motif d’un refus. Garder des traces aide à signaler les faits avec précision.'),
+            question('Quel courriel appuierait directement le soupçon de la famille ?', '« Nous ne louons pas aux familles de votre origine. »', ['« Il manque un justificatif à votre dossier. »', '« Le logement a déjà été attribué. »'], 'Le premier courriel relie explicitement le refus à l’origine, un critère interdit. Les autres avancent des raisons administratives qui ne prouvent pas à elles seules une discrimination.'),
             question('Qu’est-ce que le Défenseur des droits peut faire dans ce cas ?', 'Examiner le signalement et accompagner la défense des droits', ['Attribuer automatiquement le logement à la famille', 'Remplacer un tribunal et prononcer une condamnation pénale'], 'Le Défenseur des droits est une autorité indépendante qui peut notamment enquêter sur des discriminations et recommander des solutions.'),
           ],
         },
       ],
     }),
     lesson('emc-prejuges-discriminations', 'Distinguer stéréotype, discrimination et action pour l’égalité', 'grid', 'sort', {
+      recallPrompt: 'Cette situation exprime-t-elle une idée toute faite, refuse-t-elle un accès pour un motif interdit ou favorise-t-elle l’égalité ?',
       bins: [
         { id: 'stereotype', label: 'Stéréotype exprimé sans refus d’accès' },
         { id: 'discrimination', label: 'Refus fondé sur un critère interdit' },
@@ -65,7 +66,7 @@ export default [
           questions: [
             question('Pourquoi parle-t-on de solidarité ?', 'Les contributions de tous aident à couvrir les besoins de soins de chacun', ['Chacun ne peut dépenser que sa propre contribution', 'La prise en charge est réservée aux personnes qui ne tombent jamais malades'], 'Les ressources sont mises en commun, ce qui répartit le coût des soins et rend leur accès moins dépendant de l’argent disponible au moment de se soigner.'),
             question('Qu’est-ce qui distingue ce système d’une collecte ponctuelle ?', 'Il est organisé durablement par des règles communes', ['Il redémarre seulement après une catastrophe', 'Il dépend uniquement des dons spontanés'], 'La protection sociale est une solidarité organisée dans la durée, avec des règles de financement et de prise en charge.'),
-            question('À quel risque ce dispositif répond-il principalement ?', 'Le risque de devoir faire face à des dépenses de santé', ['Le risque de perdre son cartable à l’école', 'Le risque d’une inondation dans un autre pays'], 'L’Assurance maladie est une branche de la protection sociale qui aide notamment à faire face aux dépenses de santé.'),
+            question('Une personne peu malade cette année contribue aussi au financement des soins. Qui peut bénéficier de sa contribution ?', 'Les personnes qui ont besoin de soins, selon les règles communes.', ['Seulement elle, quand elle aura dépensé sa propre contribution.', 'Seulement ses proches, si elle les a choisis.'], 'Les contributions sont mises en commun, au lieu de constituer une épargne personnelle. Cette entraide organisée est une façon de faire vivre la fraternité.'),
           ],
         },
         {
@@ -81,6 +82,7 @@ export default [
       ],
     }),
     lesson('emc-echelles-solidaires', 'Trier les actions du collège au monde', 'globe', 'sort', {
+      recallPrompt: 'À quelle échelle cette aide est-elle organisée ? Regarde qui la coordonne plutôt que le lieu où elle arrive.',
       bins: [
         { id: 'locale', label: 'Collège, commune ou quartier' },
         { id: 'nationale', label: 'Échelle nationale' },
@@ -92,7 +94,7 @@ export default [
         { label: 'Le centre communal d’action sociale aide des habitants à faire leurs démarches', bin: 'locale', explain: 'Le centre communal d’action sociale, ou CCAS, apporte un soutien de proximité aux personnes de sa commune.' },
         { label: 'La Sécurité sociale organise le versement de prestations familiales dans tout le pays', bin: 'nationale', explain: 'Il s’agit d’un dispositif de solidarité organisé selon des règles communes à l’échelle de la France.' },
         { label: 'L’État attribue des bourses de collège selon les revenus des familles', bin: 'nationale', explain: 'Les bourses de collège contribuent aux frais de scolarité selon des critères fixés à l’échelle nationale.' },
-        { label: 'Le Fonds de solidarité de l’Union européenne soutient un État après une grave catastrophe', bin: 'europeenne', explain: 'Ce fonds est un outil européen d’aide financière aux États touchés par de grandes catastrophes.' },
+        { label: 'L’Union européenne coordonne l’envoi de matériel à un pays hors de l’UE après une catastrophe', bin: 'europeenne', explain: 'La destination est hors de l’UE, mais la coordination repose ici sur un dispositif européen.' },
         { label: 'Des jeunes de plusieurs pays travaillent dans le cadre du Corps européen de solidarité', bin: 'europeenne', explain: 'Ce programme de l’Union européenne permet aux jeunes qui remplissent les conditions de s’engager dans des projets solidaires.' },
         { label: 'Le Programme alimentaire mondial de l’ONU fournit une aide alimentaire dans plusieurs régions du monde', bin: 'internationale', explain: 'Un organisme des Nations unies peut intervenir dans différents pays et mobiliser une aide au-delà d’un seul continent.' },
         { label: 'Des associations de plusieurs continents réunissent des dons pour les victimes d’un séisme', bin: 'internationale', explain: 'Un même besoin mobilise ici des organisations qui coopèrent dans plusieurs régions du monde.' },

@@ -168,9 +168,10 @@ const NEST_ARTICULES_ITEMS = [
   { label: 'Fougère', icon: '🌿', group: 'cell2', explain: "Une plante est faite de <b>cellules</b> ; elle n'a aucun autre attribut de cet arbre." },
 ];
 
-const KINSHIP_TREE = `<svg class="fig" viewBox="0 0 300 130" role="img" aria-label="Arbre de parenté : le chat et la chauve-souris partagent un nœud plus récent que celui qui les relie au pigeon">
+const KINSHIP_TREE = `<svg class="fig" viewBox="0 0 300 130" role="img" aria-label="Arbre de parenté. En remontant les branches : Chat vers le nœud B ; Chauve-souris vers B ; Pigeon vers A. B est relié à A, et A est relié à la base de l’arbre.">
   <path d="M22 65 H75 V102 H215 M75 65 V39 H145 V17 H215 M145 39 V60 H215" fill="none" stroke="#636e72" stroke-width="3"/>
   <circle cx="75" cy="65" r="5" fill="#6c5ce7"/><circle cx="145" cy="39" r="5" fill="#6c5ce7"/>
+  <g fill="#2d3436" font-size="12"><text x="60" y="59">A</text><text x="130" y="33">B</text></g>
   <g fill="#2d3436" font-size="12"><text x="220" y="21">Chat</text><text x="220" y="64">Chauve-souris</text><text x="220" y="106">Pigeon</text></g>
 </svg>`;
 
@@ -185,8 +186,8 @@ const CLASS_QUIZ = [
     "Un <b>attribut</b> est un caractère observable : « a des plumes », « a 6 pattes », « a une coquille »…"),
   Q('Dans les groupes emboîtés, le groupe « Plumes » est placé dans…', ['le groupe « 4 membres »', 'le groupe « Nageoires rayonnées »', 'le groupe « 6 pattes »', 'le groupe « Coquille »'],
     "Tous les animaux à plumes ont aussi <b>4 membres</b> (2 ailes + 2 pattes) et un squelette interne : le groupe « Plumes » est emboîté dedans."),
-  Q('Un groupe très petit (comme « Plumes ») regroupe des êtres vivants qui partagent…', ['beaucoup d\'attributs', 'aucun attribut', 'un seul attribut', 'le même milieu de vie'],
-    "Plus on va vers l'intérieur des boîtes, plus les êtres vivants partagent d'<b>attributs</b> : ils sont plus proches."),
+  Q('Dans un classement, la boîte « Plumes » est dans « 4 membres », elle-même dans « Squelette interne ». Que peut-on affirmer d’un animal de la boîte « Plumes » ?', ['Il a les trois attributs', 'Il a seulement des plumes et quatre membres', 'Il a des plumes mais peut ne pas avoir de squelette interne'],
+    "Un animal dans une petite boîte appartient aussi aux boîtes qui l’entourent. Il a donc des plumes, quatre membres et un squelette interne."),
   Q('La chauve-souris vole. Avec qui est-elle classée ?', ['Avec les animaux à poils', 'Avec les animaux à plumes', 'Avec les insectes', 'Avec les animaux à coquille'],
     "Voler n'est pas un critère : la chauve-souris a des <b>poils</b>, elle est classée avec le chat et la souris."),
   Q('Pourquoi ne fait-on pas de groupe « animaux qui vivent dans l\'eau » ?', ['Car le milieu de vie n\'est pas un attribut', 'Car il n\'y a pas d\'animaux dans l\'eau', 'Car ils sont trop nombreux', 'Car l\'eau est non vivante'],

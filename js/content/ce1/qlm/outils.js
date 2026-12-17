@@ -8,7 +8,9 @@ export function quiz(id, title, icon, topic, rows) {
 
 export function tri(id, title, icon, topic, prompt, labels, rows) {
   const bins = labels.map((label, index) => ({ id: `bac-${index}`, label }));
-  const items = rows.map(([label, index, explain]) => ({ label, bin: bins[index].id, explain }));
+  const items = rows.map(([label, index, explain, review]) => ({
+    label, bin: bins[index].id, explain, ...(review ? { review } : {}),
+  }));
   return { id, title, icon, topic, engine: 'sort', params: { prompt, bins, items, perRound: 5 } };
 }
 

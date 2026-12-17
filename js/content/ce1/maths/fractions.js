@@ -9,6 +9,8 @@ const DENOMINATORS = { 2: 'demi', 3: 'tiers', 4: 'quart', 5: 'cinquième',
 const divisors = [2, 3, 4, 5, 6, 8, 10];
 const fraction = (n, d) => `${n}/${d}`;
 const terms = (n, d) => `${DENOMINATORS[d]}${n > 1 && d !== 3 ? 's' : ''}`;
+const words = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+const named = (n, d) => `${words[n]} ${terms(n, d)}`;
 
 function strip(filled, total, y = 6) {
   const width = 216 / total;
@@ -28,13 +30,12 @@ function addends(a, b, d) {
   return svg(228, 97, `Deux bandes de ${d} parts égales. La première a ${a} parts coloriées et la deuxième en a ${b}.`, drawing);
 }
 
-const read = divisors.flatMap(d => range(d, 1).map(n => {
-  const partName = terms(n, d);
-  const otherNames = divisors.filter(other => other !== d).slice(0, 3);
-  const words = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
-  return choice(READ, `Lis la fraction affichée : <span data-no-read>${fraction(n, d)}</span>.`, `${words[n]} ${partName}`,
-    otherNames.map(other => `${words[n]} ${terms(n, other)}`),
-    `Le ${d} en bas dit qu’on partage en ${d} parts égales. Le ${n} en haut dit combien on en prend.`);
+const read = divisors.flatMap((d, i) => range(d, 1).map(n => {
+  const neighbor = divisors[i + (i === divisors.length - 1 ? -1 : 1)];
+  const otherNumerator = n === 1 ? 2 : n - 1;
+  return choice(READ, `Lis la fraction affichée : <span data-no-read>${fraction(n, d)}</span>.`, named(n, d),
+    [named(otherNumerator, d), named(n, neighbor), named(otherNumerator, neighbor)],
+    `Le ${d} en bas donne le nom des parts : ${terms(1, d)}. Le ${n} en haut dit combien on en prend : ${named(n, d)}.`);
 }));
 
 const images = divisors.flatMap(d => range(d, 1).map(n => {
@@ -43,13 +44,13 @@ const images = divisors.flatMap(d => range(d, 1).map(n => {
   return choice(IMAGE, 'Quelle fraction de la bande est coloriée ?', fraction(n, d), wrong,
     `Sur ${d} parts égales, ${n} ${n === 1 ? 'est coloriée' : 'sont coloriées'}. C’est ${fraction(n, d)}.`, bar(n, d));
 })).concat([
-  choice(IMAGE, 'Deux morceaux, un petit et un grand. Un morceau vaut-il la moitié ?',
-    'Non, les parts ne sont pas égales', ['Oui, il y a deux parts'],
-    'Pour faire deux moitiés, il faut deux morceaux de même taille.',
+  choice(IMAGE, 'Peut-on dire que la partie bleue représente 1/2 de la bande ?',
+    'Non, les parts ne sont pas égales', ['Oui, une part bleue sur deux'],
+    'Le 2 de 1/2 indique deux parts de même taille. Ici la partie bleue est plus petite que la partie blanche.',
     svg(228, 42, 'Bande coupée en deux parts inégales, une petite et une grande.',
       '<rect x="6" y="6" width="216" height="30" fill="#fff" stroke="#244657"/><rect x="6" y="6" width="70" height="30" fill="#146c94" stroke="#244657"/>')),
-  choice(IMAGE, 'La bande est toute coloriée. Quelle fraction représente la bande ?',
-    '4/4', ['1/4', '3/4'], 'Les 4 parts sur 4 sont coloriées. La bande entière vaut 1.', bar(4, 4)),
+  choice(IMAGE, 'Cette bande représente 1 unité. Quelle fraction faut-il encore colorier pour obtenir 1 unité entière ?',
+    '3/4', ['1/4', '4/4'], 'Une part sur quatre est déjà coloriée. Il reste trois parts sur quatre à colorier.', bar(1, 4)),
 ]);
 
 const compare = divisors.flatMap(d => range(d - 1, 1).map(n => {
@@ -77,7 +78,7 @@ const calculate = divisors.flatMap(d => range(d - 1, 1).flatMap(a => {
       `On réunit ${a} et ${b} parts : ${a} + ${b} = ${total}. Cela fait ${total} parts sur ${d}, soit un tout.`, addends(a, b, d)),
     choice(CALC, `Calcule : ${fraction(total, d)} − ${fraction(b, d)}.`, fraction(a, d),
       [fraction(a + 1, d), fraction(a, d + 1)],
-      `Sur ${total} parts, on en retire ${b}. Il reste ${a} ${terms(a, d)}.`, bar(total, d)),
+      `Les parts gardent la même taille : des ${terms(2, d)}. On retire ${b} des ${total} parts. Il reste ${a} ${terms(a, d)}.`, bar(total, d)),
   ];
 })).concat(range(16).map(i => {
   const d = [5, 6, 8, 10][i % 4];
@@ -89,11 +90,18 @@ const calculate = divisors.flatMap(d => range(d - 1, 1).flatMap(a => {
     `On réunit ${a} et ${b} parts : ${a} + ${b} = ${total}. Cela fait ${total} parts sur ${d}.`, addends(a, b, d));
 }));
 
-const halves = [4, 6, 8, 10].flatMap(d => range(d - 1, 1).map(n => ({
-  label: bar(n, d),
-  bin: n * 2 < d ? 'moins' : n * 2 > d ? 'plus' : 'moitie',
-  explain: `La moitié de la bande, c’est ${d / 2} parts sur ${d}. Ici, ${n} ${n === 1 ? 'part est coloriée' : 'parts sont coloriées'}.`,
-})));
+const halfBins = [{ id: 'moins', label: 'Moins que la moitié' }, { id: 'moitie', label: 'La moitié' },
+  { id: 'plus', label: 'Plus que la moitié' }];
+const halves = [4, 6, 8, 10].flatMap(d => range(d - 1, 1).map(n => {
+  const bin = halfBins[Math.sign(n * 2 - d) + 1];
+  const visual = bar(n, d);
+  const explain = `La moitié de la bande, c’est ${d / 2} parts sur ${d}. Compare avec ${n}, le nombre de parts coloriées.`;
+  return {
+    label: visual, bin: bin.id, explain,
+    review: choice(COMPARE, 'La partie coloriée vaut-elle moins, autant ou plus qu’une moitié ?', bin.label,
+      halfBins.filter(other => other !== bin).map(other => other.label), explain, visual),
+  };
+}));
 
 export default chapter('fractions', 'Les fractions d’un tout', 'Fractions', 'calculator', [
   quiz('fractions-lire', 'Lis les fractions', 'book', READ, read),
@@ -102,8 +110,7 @@ export default chapter('fractions', 'Les fractions d’un tout', 'Fractions', 'c
   quiz('fractions-calculer', 'Ajoute et retire des parts', 'calculator', CALC, calculate),
   activity('fractions-demi', 'Trouve les moitiés', 'ruler', COMPARE, 'sort', {
     prompt: 'Range les bandes selon la partie coloriée.',
-    bins: [{ id: 'moins', label: 'Moins que la moitié' }, { id: 'moitie', label: 'La moitié' },
-      { id: 'plus', label: 'Plus que la moitié' }],
+    bins: halfBins,
     items: halves, perRound: 5,
   }),
 ]);

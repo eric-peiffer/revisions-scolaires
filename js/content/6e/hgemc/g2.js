@@ -62,15 +62,15 @@ const MILIEUX_ITEMS = [
   { label: 'Station de ski', icon: '⛷️', bin: 'montagne', explain: "Le tourisme d'hiver fait vivre beaucoup de villages de <b>montagne</b> comme dans les Alpes." },
   { label: 'Sahara : très peu de pluie et fortes chaleurs', icon: '☀️', bin: 'desert', explain: "Le Sahara est un <b>désert chaud</b> : il reçoit moins de 250 mm de pluie par an : l'eau est la grande contrainte." },
   { label: 'Oasis avec palmiers', icon: '🌴', bin: 'desert', explain: "Une <b>oasis</b> est un lieu du désert où l'eau souterraine permet de cultiver et de s'installer." },
-  { label: 'Dunes de sable', icon: '🏜️', bin: 'desert', explain: "Le vent forme des <b>dunes</b> dans certaines parties des déserts chauds comme le Sahara." },
-  { label: 'Caravanes de nomades', icon: '🐪', bin: 'desert', explain: "Certains peuples du <b>désert</b>, comme les Touaregs, se déplaçaient avec leurs troupeaux." },
+  { label: 'Dunes loin de la mer : il pleut rarement, et il fait plus de 40 °C l’été', icon: '🏜️', bin: 'desert', explain: "Le sable seul ne permet pas de trancher. La faible pluie et la chaleur estivale désignent ici un <b>désert chaud</b>." },
+  { label: 'Des groupes se déplacent entre des points d’eau très éloignés dans le nord aride du Niger', icon: '🐪', bin: 'desert', explain: "Ici, l’aridité du Sahara oblige à organiser les déplacements autour des points d’eau. Le nomadisme seul ne suffit pas à reconnaître un désert chaud." },
   { label: 'Nuit pendant des mois', icon: '🌑', bin: 'polaire', explain: "Près des pôles, le soleil ne se lève pas pendant une partie de l'hiver : c'est la <b>nuit polaire</b>." },
   { label: 'Banquise', icon: '🧊', bin: 'polaire', explain: "La <b>banquise</b> est l'eau de mer gelée des régions polaires ; elle fond avec le réchauffement climatique." },
-  { label: 'Sol gelé toute l\'année', icon: '🥶', bin: 'polaire', explain: "Dans les <b>régions polaires</b>, le sol reste parfois gelé en profondeur : la végétation et les constructions doivent s'adapter." },
+  { label: 'Dans une plaine proche de l’océan Arctique, le sol reste gelé en profondeur', icon: '🥶', bin: 'polaire', explain: "Le sol gelé existe aussi en haute montagne. Ici, l’océan Arctique indique le milieu <b>polaire</b>." },
   { label: 'Chasse au phoque', icon: '🦭', bin: 'polaire', explain: "Les Inuits des <b>régions polaires</b> pratiquent la chasse et la pêche, car le froid rend les cultures très difficiles." },
   { label: 'Chaleur humide toute l\'année', icon: '💦', bin: 'foret', explain: "Près de l'équateur, il fait chaud et il pleut presque chaque jour : c'est le climat de la <b>forêt équatoriale</b>." },
-  { label: 'Arbres géants très serrés', icon: '🌳', bin: 'foret', explain: "La <b>forêt équatoriale</b> est si dense que la lumière atteint à peine le sol." },
-  { label: 'Pirogue sur le fleuve', icon: '🛶', bin: 'foret', explain: "Dans la <b>forêt équatoriale</b>, il y a peu de routes : les fleuves servent de chemins." },
+  { label: 'Près de l’équateur, des arbres serrés profitent des pluies régulières toute l’année', icon: '🌳', bin: 'foret', explain: "La position près de l’équateur, l’humidité régulière et la végétation dense indiquent ici une <b>forêt équatoriale</b>." },
+  { label: 'Pirogue sur un fleuve bordé d’une forêt dense qui reste chaude et humide toute l’année', icon: '🛶', bin: 'foret', explain: "C’est le climat, autant que la végétation, qui indique la <b>forêt équatoriale</b>. Le fleuve y sert ici de voie de déplacement." },
 ];
 
 const MILIEUX_DOCS = [
@@ -135,16 +135,16 @@ const AMAZON_DOCS = [
 
 const AMAZON_ITEMS = [
   { label: 'Créer un parc national', good: true, explain: "Dans un <b>parc national</b>, comme le Parc amazonien de Guyane, la forêt est protégée par la loi." },
-  { label: 'Replanter des arbres', good: true, explain: "Le <b>reboisement</b> aide la forêt à repousser sur les terres abîmées." },
+  { label: 'Restaurer une parcelle dégradée avec plusieurs espèces d’arbres locaux', good: true, explain: "La restauration peut aider à retrouver des habitats variés. Une plantation d’une seule espèce ne remplace pas une forêt diversifiée." },
   { label: 'Protéger les terres autochtones', good: true, explain: "Là où les <b>peuples autochtones</b> gardent leurs terres, la forêt est souvent mieux conservée." },
   { label: 'Surveiller la forêt par satellite', good: true, explain: "Les <b>satellites</b> repèrent vite les coupes et les incendies illégaux." },
-  { label: 'Acheter du bois labellisé', good: true, explain: "Un <b>label</b> garantit que le bois vient d'une forêt gérée durablement." },
+  { label: 'Vérifier l’origine du bois et les règles de coupe avant de choisir son fournisseur', good: true, explain: "Des informations contrôlables sur l’origine et les pratiques permettent d’éviter les filières de coupe illégale ; le mot « durable » tout seul ne suffit pas." },
   { label: 'Arrêter les chercheurs d\'or illégaux', good: true, explain: "Lutter contre l'<b>orpaillage illégal</b> protège les rivières du mercure." },
   { label: 'Brûler la forêt pour faire des prés', good: false, explain: "Les <b>incendies</b> volontaires détruisent la forêt pour l'élevage : c'est la déforestation." },
   { label: 'Élevage géant de bovins', good: false, explain: "L'<b>élevage de bovins</b> est la première cause de déforestation en Amazonie." },
   { label: 'Immenses champs de soja', good: false, explain: "On rase la forêt pour cultiver du <b>soja</b>, souvent exporté pour nourrir des animaux d'élevage." },
   { label: 'Mine d\'or illégale', good: false, explain: "L'<b>orpaillage illégal</b> creuse la forêt et empoisonne les rivières au mercure." },
-  { label: 'Nouvelle route dans la forêt', good: false, explain: "Une <b>route</b> ouvre la forêt aux bûcherons, aux éleveurs et aux chercheurs d'or." },
+  { label: 'Ouvrir une nouvelle route pour atteindre des parcelles jusque-là intactes et les défricher', good: false, explain: "La route facilite l’accès aux parcelles et les nouvelles coupes : elle ouvre un front de défrichement." },
   { label: 'Coupe illégale de bois', good: false, explain: "Les grands arbres précieux sont abattus sans autorisation : la forêt s'appauvrit." },
 ];
 

@@ -59,11 +59,13 @@ const read = [71, 80, 91, 103, 172, 199, 200, 201, 269, 305, 380, 404, 459, 510,
 
 const order = range(18).map(i => {
   const n = 101 + i * 43;
-  const m = i % 3 === 0 ? n : (i % 3 === 1 ? n + 6 : n - 29);
+  const m = n + [0, 6, -9][i % 3];
+  const tens = Math.floor(m / 10);
+  const otherOnes = m % 10;
   const sign = n === m ? '=' : n < m ? '&lt;' : '&gt;';
-  const why = n === m ? 'Les chiffres sont les mêmes.' : 'Compare les centaines, puis les dizaines, puis les unités.';
-  return choice(ORDER, `Quel signe manque ? ${n} … ${m}`, sign,
-    ['&lt;', '=', '&gt;'].filter(symbol => symbol !== sign), `${n} ${sign} ${m}. ${why}`);
+  return choice(ORDER, `Quel signe manque ? ${n} … ${tens} dizaines et ${otherOnes} unités`, sign,
+    ['&lt;', '=', '&gt;'].filter(symbol => symbol !== sign),
+    `${tens} dizaines valent ${tens * 10}. Avec ${otherOnes} unités, cela fait ${m} : ${n} ${sign} ${m}.`);
 }).concat(range(16).map(i => {
   const first = 130 + i * 50;
   const n = first + i % 9 + 1;
@@ -79,9 +81,11 @@ const order = range(18).map(i => {
 }), range(16).map(i => {
   const x = 120 + 43 * i;
   const values = [x, x + 5, x + 32];
-  return choice(ORDER, `Range du plus petit au plus grand : ${values[2]}, ${values[0]}, ${values[1]}.`,
-    values.join(' ; '), [[values[0], values[2], values[1]].join(' ; '), [values[2], values[1], values[0]].join(' ; ')],
-    `On commence par ${values[0]}, puis ${values[1]}, et on finit par ${values[2]}.`);
+  const [a, b, c] = values;
+  const shown = [[c, a, b], [b, c, a], [b, a, c], [a, c, b]][i % 4];
+  return choice(ORDER, `Range du plus petit au plus grand : ${shown.join(', ')}.`,
+    values.join(' ; '), [[a, c, b].join(' ; '), [b, a, c].join(' ; ')],
+    `${a} est plus petit que ${b}, et ${b} est plus petit que ${c}. Vérifie dans cet ordre : centaines, dizaines, unités.`);
 }));
 
 const lines = range(24).map(i => {
@@ -97,7 +101,7 @@ const lines = range(24).map(i => {
     ticks, labels: { 0: value(0), [ticks / 2]: value(ticks / 2), [ticks]: value(ticks) },
     target, answerText,
     wrongTexts: [target - 1, target + 1, target > ticks / 2 ? target - 3 : target + 3].map(value),
-    explain: `Chaque petit pas vaut ${step}. Depuis ${value(0)}, avance de ${target} pas : tu arrives à ${answerText}.`,
+    explain: `De ${value(0)} à ${value(ticks / 2)}, il y a ${ticks / 2} pas égaux. Un pas vaut donc ${step}. Après ${target} pas depuis ${value(0)}, tu arrives à ${answerText}.`,
   };
 });
 

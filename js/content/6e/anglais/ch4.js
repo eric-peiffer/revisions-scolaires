@@ -198,7 +198,7 @@ export default {
       id: '6e-en4-tales', title: 'Fairy tales', icon: 'book', engine: 'mix', topic: 'Contes de fées',
       params: {
         parts: [
-          { engine: 'listen', params: { items: TALE_LISTEN, count: 5, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: TALE_LISTEN, count: 5, lang: 'en-GB', audioFirst: true } },
           { engine: 'builder', params: { items: TALE_BUILDER, count: 4, lang: 'en-GB' } },
         ],
       },
@@ -207,7 +207,7 @@ export default {
       id: '6e-en4-past', title: 'Once upon a time: was & were', icon: 'clock', engine: 'mix', topic: 'Was / were et verbes au passé',
       params: {
         parts: [
-          { engine: 'listen', params: { items: PAST_LISTEN, count: 6, lang: 'en-GB', prompt: 'Écoute ce qui s\'est passé et choisis la bonne traduction.' } },
+          { engine: 'listen', params: { items: PAST_LISTEN, count: 6, lang: 'en-GB', audioFirst: true, prompt: 'Écoute ce qui s\'est passé et choisis la bonne traduction.' } },
           { engine: 'dictee', params: { items: PAST_DICTEE, count: 2, lang: 'en-GB', accents: false } },
           { engine: 'quiz', params: { questions: PAST_QUIZ, count: 4 } },
         ],
@@ -226,7 +226,7 @@ export default {
       id: '6e-en4-boss', title: 'Défi du chapitre', icon: 'trophy', engine: 'mix', topic: 'Tales and legends (révision)', boss: true,
       params: {
         parts: [
-          { engine: 'listen', params: { items: TALE_LISTEN, count: 3, lang: 'en-GB' } },
+          { engine: 'listen', params: { items: TALE_LISTEN, count: 3, lang: 'en-GB', audioFirst: true } },
           { engine: 'dictee', params: { items: PAST_DICTEE, count: 3, lang: 'en-GB', accents: false } },
           { engine: 'quiz', params: { questions: [...LEGEND_QUIZ, ...PAST_QUIZ, ...FEST_QUIZ], count: 6 } },
         ],

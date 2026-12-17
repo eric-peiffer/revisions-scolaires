@@ -1,40 +1,41 @@
 import { chapter, lesson, question, silent } from './format.js';
 
 const subjects = [
-  ['[Le lapin] mange une carotte.', 'C’est le lapin qui mange.'],
-  ['[Les oiseaux] chantent dans le jardin.', 'Ce sont les oiseaux qui chantent.'],
-  ['[Mila] prépare un gâteau.', 'C’est Mila qui prépare le gâteau.'],
-  ['Ce matin, [ma sœur] prend le train.', '« Ce matin » dit quand. C’est « ma sœur » qui prend le train.'],
-  ['Dans la mare, [les grenouilles] sautent.', 'Le lieu est « dans la mare ». Le sujet de « sautent » est « les grenouilles ».'],
-  ['[Il] regarde le ciel.', 'Le pronom « il » indique de qui on parle.'],
-  ['[Nous] rangeons nos crayons.', '« Nous » est le sujet : nous faisons l’action de ranger.'],
-  ['[Le petit chat] dort dans un panier.', 'Tout le groupe « le petit chat » indique qui dort.'],
-  ['[Une voiture rouge] passe devant l’école.', 'C’est la voiture rouge qui passe. Sélectionne tout le groupe.'],
-  ['[Vous] fermez la porte.', 'Qui ferme la porte ? Vous.'],
-  ['Après la pluie, [le soleil] revient.', 'C’est « le soleil » qui revient. « Après la pluie » dit quand.'],
-  ['[Les trois amis] jouent ensemble.', 'Ce sont les trois amis qui jouent.'],
-  ['[Le grand chêne] perd ses feuilles.', '« Le grand chêne » est ce dont on parle dans la phrase.'],
-  ['[Elles] dessinent des fleurs.', 'Le pronom « elles » est le sujet de « dessinent ».'],
-  ['Chaque soir, [Tom et Lina] lisent.', 'Tom et Lina lisent tous les deux : ensemble, ils forment le sujet.'],
-].map(([sentence, explain]) => ({ sentence, explain, ask: 'Touche tout le sujet du verbe.' }));
+  ['[Le lapin] mange une carotte.', 'C’est le lapin qui mange.', 'une carotte', 'lapin'],
+  ['[Les oiseaux] chantent dans le jardin.', 'Ce sont les oiseaux qui chantent. « Dans le jardin » dit où.', 'dans le jardin', 'oiseaux'],
+  ['Chez Nino, [Mila] prépare un gâteau.', 'C’est Mila qui prépare le gâteau, même si elle est chez Nino.', 'Nino', 'un gâteau'],
+  ['Ce matin, [ma sœur] prend le train.', '« Ce matin » dit quand. C’est « ma sœur » qui prend le train.', 'Ce matin', 'le train'],
+  ['Dans la mare, [les grenouilles] sautent.', 'Le lieu est « dans la mare ». Le sujet de « sautent » est « les grenouilles ».', 'Dans la mare', 'grenouilles'],
+  ['[Il] regarde le ciel près de la mare.', 'Le pronom « il » indique qui regarde. « Le ciel » est ce qu’il regarde.', 'le ciel', 'la mare'],
+  ['Ce soir, [nous] rangeons nos crayons dans la boîte.', 'Qui range les crayons ? « Nous ». « Nos crayons » indique ce que nous rangeons.', 'nos crayons', 'Ce soir'],
+  ['[Le petit chat] dort dans un panier.', 'Tout le groupe « le petit chat » indique qui dort.', 'chat', 'un panier'],
+  ['[Une voiture rouge] passe devant l’école.', 'C’est la voiture rouge qui passe. Sélectionne tout le groupe.', 'Une voiture', 'l’école'],
+  ['Avant de sortir, [vous] fermez les fenêtres du salon.', 'Qui ferme les fenêtres ? Vous. « Du salon » précise de quelles fenêtres il s’agit.', 'les fenêtres du salon', 'Avant de sortir'],
+  ['Après la pluie, [le soleil] revient.', 'C’est « le soleil » qui revient. « Après la pluie » dit quand.', 'Après la pluie', 'la pluie'],
+  ['Dans le pré, [les trois amis] jouent ensemble.', 'Tout le groupe « les trois amis » indique qui joue. « Dans le pré » dit où.', 'trois amis', 'Dans le pré'],
+  ['[Le grand chêne] perd ses feuilles.', 'Le grand chêne perd quelque chose : c’est lui le sujet. Les feuilles, c’est ce qu’il perd.', 'grand chêne', 'ses feuilles'],
+  ['Près du massif, [elles] dessinent les fleurs.', 'Qui dessine ? « Elles ». Les fleurs ne dessinent pas : elles sont ce que l’on dessine.', 'les fleurs', 'Près du massif'],
+  ['Chaque soir, [Tom et Lina] lisent.', 'Tom et Lina lisent tous les deux : ensemble, ils forment le sujet.', 'Lina', 'Chaque soir'],
+].map(([sentence, explain, first, second]) =>
+  ({ sentence, explain, ask: 'Touche tout le sujet du verbe.', wrong: [first, second] }));
 
 const verbs = [
-  ['Mina [écoute] la radio.', '« Écoute » devient « écoutait » si on raconte la scène au passé.'],
+  ['Pour s’endormir, Mina [écoute] la radio.', 'Quand on dit « Hier, Mina écoutait la radio pour s’endormir », « écoute » change. « S’endormir » reste à l’infinitif.', ['s’endormir', 'radio']],
   ['Les deux chiens [aboient] dehors.', 'Aujourd’hui ils aboient ; hier ils aboyaient. Le verbe change.'],
-  ['Tu [portes] ton cartable.', '« Portes » dit ce que tu fais. Avec « nous », le verbe devient « portons ».'],
+  ['Tu [portes] ton cartable avant de rentrer.', 'Avec « nous », on dit « nous portons notre cartable ». Le verbe « rentrer » ne change pas : il est à l’infinitif.', ['rentrer', 'cartable']],
   ['Lina [est] dans la cuisine.', '« Est » est le verbe être. Au passé, on peut dire « Lina était dans la cuisine ».'],
-  ['Nous [avons] de la chance.', '« Avons » est une forme du verbe avoir. Avec « vous » : « vous avez ».'],
+  ['Nous [avons] de la chance de partir ensemble.', '« Avons » change avec le sujet : « vous avez ». « Partir » ne change pas : c’est un infinitif.', ['partir', 'chance']],
   ['Ce matin, Noé [ouvre] ses volets.', 'Le mot « ouvre » change quand on dit « Hier, Noé ouvrait ses volets ».'],
   ['Dans le pré, les chevaux [galopent].', '« Galopent » dit ce que font les chevaux.'],
   ['Le vent [souffle] fort.', '« Souffle » dit ce que fait le vent. Au futur : « le vent soufflera ».'],
-  ['Mon frère [lit] un album.', '« Lit » vient du verbe lire. Ici, ce n’est pas le nom d’un meuble !'],
+  ['Sur le canapé, mon frère [lit] un album.', 'Ici, « lit » veut dire « est en train de lire ». Au futur, on dira « mon frère lira ».'],
   ['La danseuse [tourne] sur la scène.', '« Tourne » est le verbe tourner : il indique ce que fait la danseuse.'],
   ['Demain, le facteur [passera].', 'Le verbe « passera » indique ce que le facteur fera demain.'],
   ['Autrefois, le moulin [tournait].', '« Tournait » est une forme au passé du verbe tourner.'],
   ['Vous [jouez] aux cartes.', 'Le verbe est « jouez ». Avec « tu », on dit « tu joues ».'],
   ['Sami [range] ses billes.', '« Range » dit ce que fait Sami. On pourrait dire « Sami rangera ses billes demain ».'],
   ['Les feuilles [tombent] en automne.', '« Tombent » devient « tomberont » quand on passe au futur.'],
-].map(([sentence, explain]) => ({ sentence, explain, ask: 'Touche le verbe.' }));
+].map(([sentence, explain, wrong]) => ({ sentence, explain, wrong, ask: 'Touche le verbe conjugué.' }));
 
 const classes = [
   ['[Le] poisson nage.', 'déterminant', '« Le » est placé devant le nom « poisson ».'],
@@ -122,15 +123,16 @@ const complements = [
   ['Dans la cuisine, Omar épluche [les pommes].', 'ce qu’Omar épluche', '« Les pommes » précise ce qu’Omar épluche.'],
   ['La boulangère prépare [des baguettes].', 'ce que la boulangère prépare', 'Ce sont les baguettes que la boulangère prépare.'],
   ['Mina boit [de la soupe].', 'ce que Mina boit', 'Mina boit « de la soupe ». Le groupe commence par « de ».'],
-  ['Après l’école, Tom lit [un album].', 'ce que Tom lit', 'Le groupe « un album » indique ce que Tom lit.'],
-  ['Dans la cour, Noé cherche [sa bille bleue].', 'ce que Noé cherche', 'On cherche sa bille bleue. « Dans la cour » indique le lieu.'],
+  ['Après l’école, Tom lit [un album de blagues] à Mila.', 'ce que Tom lit', 'Tom lit tout un « album de blagues ». « À Mila » indique qui l’écoute.', ['Après l’école', 'à Mila', 'un album']],
+  ['Dans la cour, Noé cherche [sa bille bleue] sous le banc.', 'ce que Noé cherche', 'Noé cherche la bille bleue, en entier. « Sous le banc » indique seulement où il cherche.', ['Dans la cour', 'sa bille', 'sous le banc']],
   ['Papa ouvre [les volets].', 'ce que papa ouvre', '« Les volets » complète le verbe « ouvre ».'],
   ['Jade a cueilli [des fleurs jaunes].', 'ce que Jade a cueilli', 'Tout le groupe « des fleurs jaunes » dit ce que Jade a cueilli.'],
   ['Les hirondelles attrapent [des insectes].', 'ce que les hirondelles attrapent', '« Des insectes » dit ce qu’attrapent les hirondelles.'],
-  ['Lina arrose [les plantes du balcon].', 'ce que Lina arrose', 'Lina arrose « les plantes du balcon ». Le balcon précise quelles plantes.'],
-  ['Sami regarde [les nuages] par la fenêtre.', 'ce que Sami regarde', 'Sami regarde les nuages. « Par la fenêtre » explique comment il les voit.'],
-  ['Une tortue mange [une feuille de salade].', 'ce que la tortue mange', 'La tortue mange « une feuille de salade » : ces mots complètent le verbe.'],
-].map(([sentence, target, explain]) => ({ sentence, explain, ask: `Touche tout le groupe qui dit ${target}.` }));
+  ['Lina arrose [les plantes du balcon] avec un arrosoir.', 'ce que Lina arrose', '« Du balcon » précise quelles plantes Lina arrose. L’arrosoir est l’objet qu’elle utilise.', ['les plantes', 'du balcon', 'avec un arrosoir']],
+  ['Sami regarde [les nuages] par la fenêtre.', 'ce que Sami regarde', 'Sami regarde les nuages. « Par la fenêtre » dit par où il les voit.', ['Sami', 'par la fenêtre', 'la fenêtre']],
+  ['Une tortue mange [une feuille de salade] sous un arbre.', 'ce que la tortue mange', '« Une feuille de salade » désigne ce que la tortue mange en entier. « Sous un arbre » dit où elle mange.', ['une feuille', 'de salade', 'sous un arbre']],
+].map(([sentence, target, explain, wrong]) =>
+  ({ sentence, explain, wrong, ask: `Touche tout le groupe qui dit ${target}.` }));
 
 export default chapter('grammaire', 5, 'Les mots dans la phrase', 'chapters', [
   lesson('grammaire-verbe', 'Repérer le verbe', 'target', 'tagger', { items: verbs, count: 6 }),
