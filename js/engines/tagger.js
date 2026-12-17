@@ -1,16 +1,19 @@
 // Engine "tagger": tap the word(s) of a sentence asked for (verbe conjugué, sujet, COD, adjectif…).
 // params: { items: [{ sentence: 'Le petit [chat] dort.', ask: 'Touche le nom noyau du sujet.', explain, wrong?: [string] }],
-//           count?, topic? }
+//           count?, topic?, joinElisions? }
 //   Words between [ ] are the expected answer (one or several words, possibly several groups).
 //   wrong: optional distractors for the replay question (default: other words of the sentence).
 import { el, sfx, sample, shuffle } from '../core.js';
 import { mcq } from './util.js';
 
 /** Split a sentence into tokens: { t: text, target: bool, word: bool, glue: bool (no space before) }. */
-export function tokenize(sentence) {
+export function tokenize(sentence, joinElisions = false) {
   const out = [];
   let inside = false;
-  const re = /\[|\]|[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ0-9-]+['’]?|['’]|[.,!?;:«»…()—"]/g;
+  // An explicit bracket boundary can still separate an elided pronoun from the following word.
+  const re = joinElisions
+    ? /\[|\]|[\p{L}\d-]+(?:['’][\p{L}\d-]+)*['’]?|['’]|[.,!?;:«»…()—"]/gu
+    : /\[|\]|[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ0-9-]+['’]?|['’]|[.,!?;:«»…()—"]/g;
   let m;
   while ((m = re.exec(sentence))) {
     const s = m[0];
@@ -33,8 +36,7 @@ const targetText = (toks) => {
   return groups.map((g) => plain(g)).join(' … ');
 };
 
-function question(it, topic) {
-  const toks = tokenize(it.sentence);
+function question(it, topic, toks) {
   const right = targetText(toks);
   let wrong = it.wrong ? it.wrong.slice() : [];
   if (!wrong.length) {
@@ -56,7 +58,7 @@ export default {
     const topic = params.topic || api.lesson.topic;
     for (const it of sample(params.items, Math.min(params.count || 6, params.items.length))) {
       api.check();
-      const toks = tokenize(it.sentence);
+      const toks = tokenize(it.sentence, params.joinElisions);
       stage.innerHTML = '';
       const box = el(`<div class="panel pop-in">
         <div class="question">${it.ask}</div>
@@ -87,10 +89,11 @@ export default {
         if (k.target && !on) ok = false;
       });
       box.querySelector('.tg-sentence').classList.add('reveal');
-      await api.answer(ok, `${ok ? '' : `La réponse : <b>${targetText(toks)}</b>. `}${it.explain}`, question(it, topic), { keep: !ok });
+      await api.answer(ok, `${ok ? '' : `La réponse : <b>${targetText(toks)}</b>. `}${it.explain}`, question(it, topic, toks), { keep: !ok });
     }
   },
   sample(params) {
-    return question(params.items[Math.floor(Math.random() * params.items.length)], params.topic);
+    const it = params.items[Math.floor(Math.random() * params.items.length)];
+    return question(it, params.topic, tokenize(it.sentence, params.joinElisions));
   },
 };

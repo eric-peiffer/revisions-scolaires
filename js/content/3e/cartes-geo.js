@@ -86,15 +86,21 @@ export const AIRE_DIAGRAM = {
     ${[[170, 60], [380, 250], [150, 250], [200, 290], [355, 80], [140, 180]].map(([x, y]) => `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="#fff" stroke="#636e72"/>`).join('')}
     ${[[455, 285], [475, 300], [490, 280]].map(([x, y]) => `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="#fff" stroke="#636e72"/>`).join('')}`,
   spots: [
-    { x: 260, y: 170, answer: 'Ville-centre', cue: 'Repère au centre du schéma, dans le plus petit cercle.' },
-    { x: 260, y: 112, answer: 'Banlieue', cue: 'Repère dans l’anneau rose qui entoure le cercle central.' },
-    { x: 152, y: 112, answer: 'Couronne périurbaine', cue: 'Repère dans le grand anneau jaune, parmi des maisons dispersées.' },
-    { x: 470, y: 312, answer: 'Commune hors de l’aire d’attraction', cue: 'Repère en bas à droite, hors des cercles, sur le fond vert.' },
-    { x: 390, y: 113, answer: 'Axe routier des navettes domicile-travail', cue: 'Repère sur la large route grise qui part du centre vers le nord-est.' },
-    { x: 351, y: 228, answer: 'Zone d’activités en périphérie', cue: 'Repère sur le rectangle violet, au sud-est du centre.' },
+    { x: 260, y: 170, answer: 'Ville-centre', cue: 'Repère au centre du schéma, dans le plus petit cercle.',
+      explain: 'Au cœur du pôle, la ville-centre concentre des emplois, des services et des équipements.' },
+    { x: 260, y: 112, answer: 'Banlieue', cue: 'Repère dans l’anneau rose qui entoure le cercle central.',
+      explain: 'L’anneau rose représente ici les espaces bâtis dans le prolongement de la ville-centre, avant l’habitat plus dispersé de la couronne.' },
+    { x: 152, y: 112, answer: 'Couronne périurbaine', cue: 'Repère dans le grand anneau jaune, parmi des maisons dispersées.',
+      explain: 'Les petites zones bâties représentent les communes de la couronne : au moins 15 % de leurs actifs occupés travaillent dans le pôle.' },
+    { x: 470, y: 312, answer: 'Commune hors de l’aire d’attraction', cue: 'Repère en bas à droite, hors des cercles, sur le fond vert.',
+      explain: 'Cette commune est hors du pôle et n’atteint pas le seuil de 15 % d’actifs occupés travaillant dans ce pôle.' },
+    { x: 390, y: 113, answer: 'Axe routier des navettes domicile-travail', cue: 'Repère sur la large route grise qui part du centre vers le nord-est.',
+      explain: 'La route grise relie le pôle à la couronne et sert aux trajets réguliers entre le logement et le lieu de travail.' },
+    { x: 351, y: 228, answer: 'Zone d’activités en périphérie', cue: 'Repère sur le rectangle violet, au sud-est du centre.',
+      explain: 'Le rectangle violet représente un regroupement d’entreprises ou de commerces en périphérie.' },
   ],
   extraLabels: ['Zone industrialo-portuaire', 'Mégalopole'],
-  explain: 'Le pôle (ville-centre et banlieue) concentre emplois et services ; la couronne périurbaine regroupe les communes dont une part importante des actifs travaille dans le pôle. Les navettes quotidiennes suivent les grands axes. Au-delà, les communes ne dépendent plus principalement de ce pôle.',
+  explain: 'Le pôle concentre emplois et services. Selon le zonage de l’Insee, chaque commune de la couronne envoie au moins 15 % de ses actifs occupés travailler dans le pôle. Les navettes quotidiennes empruntent notamment les grands axes.',
 };
 
 // ---------------------------------------------------------------- Europe (schematic)
@@ -158,7 +164,7 @@ export const EUROPE_MAP = {
   places: [
     eu('Paris', 2.35, 48.86, 'capitale de la France et ville mondiale, en bordure de la mégalopole européenne.', 'Repère au nord de la France, dans le Bassin parisien.'),
     eu('Londres', -0.13, 51.51, 'ville mondiale de la mégalopole, hors de l’UE depuis le Brexit (2020).', 'Repère dans le sud-est de la grande île au nord-ouest.'),
-    eu('Amsterdam', 4.9, 52.37, 'capitale des Pays-Bas ; avec Rotterdam, une grande porte d’entrée maritime de l’Europe.', 'Repère au bord de la mer du Nord, au nord de Bruxelles.'),
+    eu('Amsterdam', 4.9, 52.37, 'capitale des Pays-Bas ; son port est relié à la mer du Nord par un canal.', 'Repère non loin du littoral de la mer du Nord, au nord de Bruxelles.'),
     eu('Berlin', 13.4, 52.52, 'capitale de l’Allemagne, État le plus peuplé de l’UE.', 'Repère au nord-est de l’Allemagne, loin de la mer du Nord.'),
     eu('Varsovie', 21.01, 52.23, 'capitale de la Pologne, entrée dans l’UE lors de l’élargissement de 2004.', 'Repère à l’est, dans la grande plaine au sud de la Baltique.'),
     eu('Milan', 9.19, 45.46, 'métropole du nord de l’Italie, extrémité sud de la mégalopole européenne.', 'Repère dans le nord de la péninsule italienne, au sud des Alpes.'),
@@ -257,9 +263,9 @@ export const DROM_MAP = {
     drom('Guadeloupe', antXY(-61.55, 16.2), 'archipel des Antilles, en forme de papillon (Basse-Terre et Grande-Terre) ; DROM.', 'Dans l’encart agrandi, l’île la plus au nord, formée de deux ailes.'),
     drom('Martinique', antXY(-61.02, 14.65), 'île des Antilles au sud de la Dominique (État indépendant) ; DROM.', 'Dans l’encart agrandi, l’île la plus au sud.'),
     drom('Guyane', dromXY(-53.1, 4), 'seul DROM continental, en Amérique du Sud ; le Centre spatial guyanais est à Kourou.', 'Repère sur la côte nord-est de l’Amérique du Sud.'),
-    drom('Mayotte', dromXY(45.1, -12.8), 'île du canal du Mozambique, devenue département en 2011 ; le plus pauvre des départements.', 'Repère dans l’océan Indien, au nord-ouest de Madagascar.'),
+    drom('Mayotte', dromXY(45.1, -12.8), 'territoire de l’archipel des Comores, devenu département en 2011 puis Département-Région en 2026.', 'Repère dans l’océan Indien, au nord-ouest de Madagascar.'),
     drom('La Réunion', dromXY(55.5, -21.1), 'île volcanique de l’océan Indien, à l’est de Madagascar ; DROM.', 'Repère dans l’océan Indien, à l’est de Madagascar.'),
-    drom('Hexagone (France métropolitaine)', dromXY(2.5, 46.5), 'la France métropolitaine, en Europe de l’Ouest, à environ 8 000 km de Mayotte.', 'Repère en Europe de l’Ouest, en haut de la carte.'),
+    drom('Hexagone (France continentale)', dromXY(2.5, 46.5), 'partie continentale de la France métropolitaine. La France métropolitaine comprend aussi la Corse et d’autres îles.', 'Repère sur le continent européen, à l’ouest, en haut de la carte.'),
   ],
 };
 
@@ -273,7 +279,7 @@ export const MAYOTTE_DIAGRAM = {
   title: 'Schéma de Mayotte et de son lagon',
   viewBox: '0 0 520 360',
   caption: 'Schéma simplifié de Mayotte (contours approximatifs, sans mesure possible). Pour une carte exacte : IGN, Géoportail. Le nord est en haut.',
-  svg: `${title('Schéma de Mayotte : deux îles dans un lagon fermé par une barrière de corail')}<rect x="0" y="0" width="520" height="360" fill="${WATER}"/>
+  svg: `${title('Schéma de Mayotte : deux îles dans un lagon bordé par une barrière de corail')}<rect x="0" y="0" width="520" height="360" fill="${WATER}"/>
     <path d="${mPath([[44.97, -12.62], [45.12, -12.63], [45.25, -12.7], [45.32, -12.76], [45.31, -12.86], [45.25, -12.97], [45.2, -13.04], [45.08, -13.03], [44.99, -12.95], [44.98, -12.82], [44.96, -12.7]])}" fill="#b8ecf2" stroke="#e17055" stroke-width="4" stroke-dasharray="9 4"/>
     <path d="${mPath([[45.04, -12.64], [45.1, -12.69], [45.14, -12.72], [45.19, -12.74], [45.22, -12.77], [45.23, -12.8], [45.21, -12.84], [45.22, -12.9], [45.2, -12.95], [45.18, -12.99], [45.13, -13], [45.1, -12.97], [45.07, -12.94], [45.09, -12.9], [45.06, -12.87], [45.1, -12.83], [45.08, -12.79], [45.05, -12.76], [45.06, -12.71], [45.03, -12.68]])}" ${LAND}/>
     <path d="${mPath([[45.26, -12.76], [45.29, -12.77], [45.3, -12.8], [45.28, -12.82], [45.26, -12.8]])}" ${LAND}/>
@@ -283,15 +289,21 @@ export const MAYOTTE_DIAGRAM = {
     <path d="M60 40 L22 14" stroke="#2d3436" stroke-width="4"/><path d="M14 9 L30 12 L22 22 Z" fill="#2d3436"/>
     <g transform="translate(470 40)"><path d="M0 -22 L8 0 L0 -6 L-8 0 Z" fill="#2d3436"/><text x="0" y="16" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d3436">N</text></g>`,
   spots: [
-    { ...mXY(45.13, -12.86), answer: 'Grande-Terre', cue: 'Repère au milieu de la plus grande île.' },
-    { ...mXY(45.285, -12.805), answer: 'Petite-Terre (aéroport de Pamandzi)', cue: 'Repère sur la petite île à l’est, où une piste est dessinée.' },
-    { ...MAMOUDZOU, answer: 'Mamoudzou, chef-lieu', cue: 'Repère sur la côte est de la grande île, au départ d’une liaison en pointillés.' },
-    { x: 110, y: 250, answer: 'Lagon', cue: 'Repère dans l’eau claire entre la côte ouest et la ligne en tirets.' },
-    { ...mXY(45.25, -12.97), answer: 'Barrière de corail', cue: 'Repère sur la ligne en tirets orange, au sud-est.' },
-    { x: 40, y: 26, answer: 'Direction des Comores (Anjouan, environ 70 km)', cue: 'Repère sur la flèche noire qui part vers le nord-ouest.' },
+    { ...mXY(45.13, -12.86), answer: 'Grande-Terre', cue: 'Repère au milieu de la plus grande île.',
+      explain: 'Grande-Terre est la plus vaste et la plus peuplée des îles de Mayotte. Mamoudzou est sur sa côte est.' },
+    { ...mXY(45.285, -12.805), answer: 'Petite-Terre (aéroport de Pamandzi)', cue: 'Repère sur la petite île à l’est, où une piste est dessinée.',
+      explain: 'La piste représente l’aéroport de Pamandzi, sur Petite-Terre. Une barge relie cette île à Grande-Terre.' },
+    { ...MAMOUDZOU, answer: 'Mamoudzou, chef-lieu', cue: 'Repère sur la côte est de la grande île, au départ d’une liaison en pointillés.',
+      explain: 'Le point marque Mamoudzou, le chef-lieu. Les pointillés indiquent la liaison maritime vers Petite-Terre.' },
+    { x: 110, y: 250, answer: 'Lagon', cue: 'Repère dans l’eau claire entre la côte ouest et la ligne en tirets.',
+      explain: 'Le lagon est l’étendue d’eau entre la côte et la barrière de corail, qui l’abrite de la houle du large.' },
+    { ...mXY(45.25, -12.97), answer: 'Barrière de corail', cue: 'Repère sur la ligne en tirets orange, au sud-est.',
+      explain: 'Les tirets orange figurent le récif qui sépare le lagon des eaux du large.' },
+    { x: 40, y: 26, answer: 'Direction d’Anjouan (Union des Comores)', cue: 'Repère sur la flèche noire qui part vers le nord-ouest.',
+      explain: 'La flèche indique la direction d’Anjouan, île de l’Union des Comores, au nord-ouest de Mayotte.' },
   ],
   extraLabels: ['Direction de Madagascar', 'Grand port de commerce mondial'],
-  explain: 'Grande-Terre et Petite-Terre, les deux principales îles de Mayotte, sont reliées par une barge. Mamoudzou est le chef-lieu, l’aéroport est à Pamandzi. Le lagon abrité par une barrière de corail est un atout environnemental. Au nord-ouest, l’île d’Anjouan (Comores) est à environ 70 km.',
+  explain: 'Grande-Terre et Petite-Terre, les deux principales îles de Mayotte, sont reliées par une barge. Mamoudzou est le chef-lieu, l’aéroport est à Pamandzi. Le lagon est abrité par un récif. Au nord-ouest, l’île d’Anjouan appartient à l’État voisin, l’Union des Comores.',
 };
 
 // ---------------------------------------------------------------- Strasbourg–Kehl (schematic, local scale)
@@ -316,12 +328,18 @@ export const STRASBOURG_KEHL_DIAGRAM = {
     <text x="380" y="334" font-size="13" font-weight="bold" fill="#2d3436">ALLEMAGNE</text>
     <g transform="translate(480 40)"><path d="M0 -22 L8 0 L0 -6 L-8 0 Z" fill="#2d3436"/><text x="0" y="16" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d3436">N</text></g>`,
   spots: [
-    { x: 330, y: 40, answer: 'Le Rhin, frontière franco-allemande', cue: 'Repère sur le large ruban bleu, doublé de tirets rouges, en haut du schéma.' },
-    { x: 150, y: 190, answer: 'Centre de Strasbourg (Grande Île)', cue: 'Repère sur la tache grise entourée d’une rivière, à l’ouest.' },
-    { x: 420, y: 235, answer: 'Kehl (Allemagne)', cue: 'Repère dans l’espace bâti à l’est du ruban bleu.' },
-    { x: 240, y: 205, answer: 'Ligne D du tramway transfrontalier', cue: 'Repère sur la ligne rose ponctuée de stations, qui traverse le pont.' },
-    { x: 190, y: 80, answer: 'Parlement européen', cue: 'Repère sur le bâtiment bleu, au nord du centre.' },
-    { x: 270, y: 110, answer: 'Port autonome de Strasbourg', cue: 'Repère sur les bassins le long de la rive ouest du ruban bleu, au nord.' },
+    { x: 330, y: 40, answer: 'Le Rhin, frontière franco-allemande', cue: 'Repère sur le large ruban bleu, doublé de tirets rouges, en haut du schéma.',
+      explain: 'Le ruban bleu représente le Rhin. Les tirets rouges indiquent qu’il marque ici la frontière entre la France et l’Allemagne.' },
+    { x: 150, y: 190, answer: 'Centre de Strasbourg (Grande Île)', cue: 'Repère sur la tache grise entourée d’une rivière, à l’ouest.',
+      explain: 'Le centre historique de Strasbourg se trouve sur la Grande Île, entourée par l’Ill et le canal du Faux-Rempart, à l’ouest du Rhin.' },
+    { x: 420, y: 235, answer: 'Kehl (Allemagne)', cue: 'Repère dans l’espace bâti à l’est du ruban bleu.',
+      explain: 'Kehl est la ville allemande sur la rive est du Rhin, en face de Strasbourg.' },
+    { x: 240, y: 205, answer: 'Ligne D du tramway transfrontalier', cue: 'Repère sur la ligne rose ponctuée de stations, qui traverse le pont.',
+      explain: 'La ligne rose relie les stations de Strasbourg à celles de Kehl : le tram franchit la frontière depuis 2017.' },
+    { x: 190, y: 80, answer: 'Parlement européen', cue: 'Repère sur le bâtiment bleu, au nord du centre.',
+      explain: 'Le bâtiment représente le Parlement européen : Strasbourg est le siège de cette institution et y accueille ses sessions plénières ordinaires.' },
+    { x: 270, y: 110, answer: 'Port autonome de Strasbourg', cue: 'Repère sur les bassins le long de la rive ouest du ruban bleu, au nord.',
+      explain: 'Les bassins aménagés près du Rhin appartiennent au port fluvial qui relie Strasbourg aux réseaux de transport de marchandises.' },
   ],
   extraLabels: ['Commission européenne', 'Aéroport international'],
   explain: 'Depuis 2017, la ligne D du tramway franchit le Rhin et relie le centre de Strasbourg à Kehl : un aménagement transfrontalier au quotidien. Le port fluvial et le Parlement européen montrent que le même lieu se lit aussi aux échelles des échanges et des institutions de l’UE.',

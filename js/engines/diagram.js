@@ -1,6 +1,6 @@
 // Engine "diagram": label numbered spots on an SVG drawing.
 // params: { title, svg: string (inner SVG, viewBox given by viewBox), viewBox: "0 0 W H",
-//           spots: [{x, y, answer, cue?}], extraLabels?: [string], caption?, explain, topic? }
+//           spots: [{x, y, answer, cue?, explain?}], extraLabels?: [string], caption?, explain, topic? }
 import { el, sfx, shuffle } from '../core.js';
 import { mcq } from './util.js';
 
@@ -49,7 +49,7 @@ export default {
       if (!ok) allOk = false;
       api.record(ok, ok ? null : this.questionFor(params, i, topic), { silent: true, noHeart: true });
     });
-    const list = `<ol style="margin:.3rem 0;padding-left:1.3rem">${params.spots.map((s) => `<li>${s.answer}</li>`).join('')}</ol>`;
+    const list = `<ol style="margin:.3rem 0;padding-left:1.3rem">${params.spots.map((s) => `<li>${s.answer}${s.explain ? ` — ${s.explain}` : ''}</li>`).join('')}</ol>`;
     await api.feedback(allOk, `${allOk ? '' : 'Les bonnes légendes :'}${list}${params.explain || ''}`, { title: allOk ? 'Schéma parfait !' : undefined });
   },
   questionFor(params, i, topic) {
@@ -57,7 +57,7 @@ export default {
     const spot = params.spots[i];
     const visual = `${drawing(params, i)}${params.caption ? `<p class="visual-caption muted">${params.caption}</p>` : ''}`;
     const cue = spot.cue ? ` (${spot.cue})` : '';
-    return mcq(topic, `${params.title} — que désigne le repère <b>${i + 1}</b>${cue} ?`, spot.answer, others, params.explain, { visual });
+    return mcq(topic, `${params.title} — que désigne le repère <b>${i + 1}</b>${cue} ?`, spot.answer, others, spot.explain ?? params.explain, { visual });
   },
   sample(params) {
     return this.questionFor(params, Math.floor(Math.random() * params.spots.length), params.topic);

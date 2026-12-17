@@ -116,6 +116,44 @@ export function removeOutdatedSixthGradeReviews(review) {
   });
 }
 
+const retiredThirdGradeSortLessons = new Set([
+  '3e-fr-progres-trier', '3e-maths-geometrie-hypotheses', '3e-maths-geometrie-defi',
+  '3e-emc-opinion-redaction', '3e-pc-matiere-equilibrer', '3e-eps-affrontement-coacher',
+]);
+
+const retiredThirdGradePrompts = [
+  'De quoi est constitué le noyau d’un atome ?',
+  'Que vaut le pH d’une solution neutre ?',
+  'Un appareil branché sur 230 V absorbe 2 A. Quelle est sa puissance ?',
+  'Quel couple de chromosomes détermine le sexe génétique masculin ?',
+  'Les anticorps produits sont-ils efficaces contre un autre virus ?',
+  'Quelle structure exécute des instructions seulement si une condition est vraie ?',
+  'Quelle forme poétique Rimbaud utilise-t-il pour « Ma Bohème » ?',
+  'Quel mot, révélé seulement à la fin du poème, est ce « nom » ?',
+  'Au discours indirect au passé, que devient « demain » ?',
+  'Qu’est-ce qu’une source primaire en histoire ?',
+  'Comment appelle-t-on l’espace entre le centre-ville et la périphérie, construit au XXe siècle ?',
+  'Qu’est-ce que la mégalopole européenne ?',
+  'Comment les sénateurs sont-ils élus ?',
+];
+
+/** Retire specific 3e snapshots that contain misleading content or lack essential context. */
+export function removeOutdatedThirdGradeReviews(review) {
+  return review.filter((q) => {
+    if (q.level !== '3e') return true;
+    if (q.lessonId && !String(q.lessonId).startsWith('3e-')) return true;
+    const prompt = String(q.prompt);
+    // Older sort snapshots have the card and bins, but omit the situation and decision to make.
+    if (retiredThirdGradeSortLessons.has(q.lessonId) && prompt.endsWith('</b> : dans quelle catégorie ?')) return false;
+    // The old explanation equates the percentage removed with the percentage that remains.
+    if (prompt.startsWith('Diminuer un prix de ') &&
+        String(q.explain).startsWith('Il reste 100 % −')) return false;
+    const plainPrompt = prompt.replace(/<br><span class="muted">Quelle phrase est correcte \?<\/span>$/, '')
+      .replace(/<[^>]*>/g, '').trimEnd();
+    return !retiredThirdGradePrompts.some((oldPrompt) => plainPrompt.endsWith(oldPrompt));
+  });
+}
+
 /**
  * Copy the progress of the former app into the new key, once.
  * - Never overwrites an existing new key, never deletes the old key (kept as a backup).

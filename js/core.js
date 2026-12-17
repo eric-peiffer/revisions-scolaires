@@ -1,5 +1,5 @@
 // Core utilities: state persistence, sound, confetti, mascot, helpers.
-import { migrateStorage, removeOutdatedCe2Reviews, removeOutdatedMathReviews, removeOutdatedSixthGradeReviews, removeRetiredTechnology } from './storage.js';
+import { migrateStorage, removeOutdatedCe2Reviews, removeOutdatedMathReviews, removeOutdatedSixthGradeReviews, removeOutdatedThirdGradeReviews, removeRetiredTechnology } from './storage.js';
 import { removeOutdatedFifthGradeReviews } from './content/5e/obsolete-reviews.js';
 import { haptic } from './haptics.js';
 import { animalSVG, characterById, outfitById, outfitLabel, outfitSVG, STARTER_MASCOT } from './mascots.js';
@@ -45,6 +45,7 @@ export function normalizeState(s) {
   progress.review = removeOutdatedCe2Reviews(removeOutdatedMathReviews(progress.review));
   progress.review = removeOutdatedFifthGradeReviews(progress.review);
   progress.review = removeOutdatedSixthGradeReviews(progress.review);
+  progress.review = removeOutdatedThirdGradeReviews(progress.review);
   // The old streak includes challenges, and activity totals have no qualifying dates.
   progress.revisionDays = Array.isArray(progress.revisionDays)
     ? [...new Set(progress.revisionDays.filter((day) => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day)))]

@@ -17,6 +17,7 @@ export function order(id, title, sequences) {
 export function sort(id, title, prompt, bins, cards) {
   return lesson(id, title, 'shapes', 'sort', {
     prompt,
+    recallPrompt: prompt,
     bins: bins.map(([id, label]) => ({ id, label })),
     items: cards.map(([label, bin, explain]) => ({ label, bin, explain })),
   });
@@ -33,13 +34,17 @@ export function pairs(id, title, prompt, cards) {
 
 export function tag(id, title, excerpts) {
   return lesson(id, title, 'pen', 'tagger', {
+    joinElisions: true,
     items: excerpts.map(([sentence, ask, explain, wrong]) => ({ sentence, ask, explain, wrong })),
   });
 }
 
 export function words(id, title, items) {
   return lesson(id, title, 'chat', 'builder', {
-    items: items.map(([prompt, answer, explain]) => ({ prompt, answer, explain })),
+    items: items.map(([prompt, answer, explain, { alts, extra, review } = {}]) => ({
+      prompt, answer, explain, alts, extra,
+      review: review && { ...review, explain: review.explain ?? explain },
+    })),
     count: Math.min(4, items.length),
   });
 }
@@ -54,7 +59,7 @@ export function chapter(subject, id, title, short, detail, activities, practice 
   const coreLessons = activities.map(withTopic);
   // Extra practice joins the chapter without increasing the existing challenge's length.
   const parts = coreLessons.map(({ engine, params, topic }) => ({
-    engine, params: { ...params, topic, count: engine === 'doc' ? 1 : 2 },
+    engine, params: { ...params, topic, count: engine === 'doc' ? 1 : 2, ...(engine === 'memory' ? { perGame: 2 } : {}) },
   }));
   return {
     id: `3e-${id}`, subject, title, short, detail,

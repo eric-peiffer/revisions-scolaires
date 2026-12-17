@@ -1,55 +1,62 @@
 import { soundExample } from '../../sound-example.js';
-import { chapter, document, lesson, order, question, quiz, words } from './outils.js';
+import { chapter, document, lesson, order, pairs, question, quiz } from './outils.js';
 
 const subject = 'education-musicale';
 
 // Short original motifs, heard before reconstructing their pitch contour one move at a time.
 const contours = [
-  [[262, 330, 330, 294], 'monte reste descend', 'Positions de la première à la quatrième note : 1, 3, 3, 2 (1 est le plus grave).'],
-  [[392, 330, 262, 294], 'descend descend monte', 'Positions : 4, 3, 1, 2 (1 est le plus grave).', ['reste', 'reste']],
-  [[294, 294, 330, 392], 'reste monte monte', 'Positions : 2, 2, 3, 4 (2 est plus grave que 3 et 4).', ['descend', 'descend']],
-].map(([notes, answer, alternative, extra]) => ({
-  prompt: `Écoute les quatre notes. Assemble les trois déplacements de hauteur, du premier au dernier.${soundExample(notes.map((frequency) => [frequency, 0.38]), alternative)}`,
-  answer,
-  extra,
-  explain: `Compare les hauteurs deux par deux : ${answer.split(' ').join(' → ')}. Une note identique conserve la même hauteur.`,
-}));
+  [[262, 330, 330, 294], 'monte reste descend', 'Positions de la première à la quatrième note : 1, 3, 3, 2 (1 est le plus grave).',
+    undefined, ['monte → monte → monte', 'monte → reste → monte', 'monte → descend → reste']],
+  [[392, 330, 262, 294], 'descend descend monte', 'Positions : 4, 3, 1, 2 (1 est le plus grave).',
+    ['reste', 'reste'], ['descend → descend → descend', 'descend → monte → descend', 'monte → monte → descend']],
+  [[294, 294, 330, 392], 'reste monte monte', 'Positions : 2, 2, 3, 4 (2 est plus grave que 3 et 4).',
+    ['descend', 'descend'], ['monte → monte → monte', 'monte → monte → reste', 'reste → descend → descend']],
+].map(([notes, answer, alternative, extra, wrong]) => {
+  const sound = soundExample(notes.map((frequency) => [frequency, 0.38]), alternative);
+  const direction = answer.split(' ').join(' → ');
+  const explain = `Compare chaque note à la précédente : ${direction}. Deux notes identiques donnent « reste ».`;
+  return {
+    prompt: `Écoute les quatre notes. Assemble les trois déplacements de hauteur, du premier au dernier.${sound}`,
+    answer, extra, explain,
+    review: question(`Quel contour décrit les trois déplacements successifs de hauteur ?${sound}`, direction, wrong, explain),
+  };
+});
 
 const comparer = [
-  question(`Écoute les deux accords arpégés. Lequel sonne en mode mineur ?${soundExample([[262, 0.35], [330, 0.35], [392, 0.5], [0, 0.4], [262, 0.35], [311, 0.35], [392, 0.5]], 'Premier arpège : do, mi, sol. Second arpège : do, mi bémol, sol. Seule la note du milieu change, abaissée d’un demi-ton dans le second.')}`,
+  question(`Écoute les deux arpèges. Lequel fait entendre un accord mineur ?${soundExample([[262, 0.35], [330, 0.35], [392, 0.5], [0, 0.4], [262, 0.35], [311, 0.35], [392, 0.5]], 'Premier arpège : do, mi, sol. Second arpège : do, mi bémol, sol. Seule la note du milieu change, abaissée d’un demi-ton dans le second.')}`,
     'Le second', ['Le premier', 'Aucun des deux'],
-    'Le second arpège contient une <b>tierce mineure</b> (do – mi bémol). Le mode ne se déduit pas du tempo mais des intervalles.'),
-  question(`Les notes répétées de cet extrait se rapprochent peu à peu. Quel terme décrit ce changement ?${soundExample([[440, 0.15], [0, 0.45], [440, 0.15], [0, 0.35], [440, 0.15], [0, 0.25], [440, 0.15], [0, 0.15], [440, 0.15], [0, 0.08], [440, 0.15]], 'Six notes identiques. L’espace entre elles diminue : ●———●——●—●-●●.')}`,
+    'La tierce au-dessus de do vaut trois demi-tons avec mi bémol : c’est une <b>tierce mineure</b>. Avec mi naturel, elle vaut quatre demi-tons et l’accord est majeur.'),
+  question(`Écoute les six notes répétées. Quel changement entends-tu ?${soundExample([[440, 0.15], [0, 0.45], [440, 0.15], [0, 0.35], [440, 0.15], [0, 0.25], [440, 0.15], [0, 0.15], [440, 0.15], [0, 0.08], [440, 0.15]], 'Même note et même volume. Intervalles de temps entre les départs, en secondes : 0,76 ; 0,66 ; 0,56 ; 0,46 ; 0,39.')}`,
     'Un accelerando', ['Un crescendo', 'Une modulation'],
     'L’<b>accelerando</b> est une accélération du tempo. Le crescendo concerne l’intensité et la modulation le changement de tonalité.'),
-  question('Deux versions d’un même chant : l’une a cappella, l’autre accompagnée par une guitare. Quel critère précis peut-on comparer ?',
-    'L’effectif et l’accompagnement', ['La date de naissance du compositeur', 'Le nombre de couplets imprimés'],
-    'L’<b>effectif</b> désigne les voix et instruments présents. <i>A cappella</i> signifie sans accompagnement instrumental.'),
+  question('Dans les deux versions d’un chant, on entend les mêmes quatre voix. Dans la seconde seulement, une guitare joue. Quelle observation est justifiée ?',
+    'L’effectif change sans que le nombre de chanteurs change', ['La seconde version a une voix de plus au lieu d’un instrument', 'Les deux versions sont a cappella puisque les quatre voix sont présentes'],
+    'L’<b>effectif</b> comprend les voix et les instruments. Seule la première version est <i>a cappella</i>, c’est-à-dire sans accompagnement instrumental.'),
   question('Une mélodie est jouée une première fois puis reprise une quarte plus haut. Qu’est-ce qui reste identique ?',
     'Le dessin mélodique et le rythme', ['La hauteur de chaque note', 'L’instrument utilisé obligatoirement'],
     'En <b>transposant</b>, on décale toutes les hauteurs du même intervalle : le contour et le rythme sont conservés.'),
   question('Dans un extrait, la musique alterne un soliste et tout l’orchestre. Comment décrire ce procédé ?',
     'Une alternance soliste / tutti', ['Un unisson permanent', 'Un bourdon tenu'],
     'Le <b>tutti</b> fait entendre tous les musiciens. Son alternance avec un soliste crée des contrastes de masse sonore.'),
-  question('Pour comparer deux enregistrements d’une même œuvre, quelle démarche est la plus rigoureuse ?',
-    'Choisir les mêmes passages et relever tempo, nuances et timbres', ['Comparer seulement les pochettes des disques', 'Préférer automatiquement le plus récent'],
+  question('Tu veux vérifier si une interprétation accélère davantage que l’autre avant le refrain. Quelles mesures faut-il comparer ?',
+    'La pulsation au début et à la fin du même passage, dans les deux versions', ['La pulsation au début du passage dans la première et à la fin dans la seconde', 'La durée totale des deux enregistrements uniquement'],
     'Comparer exige des <b>critères communs</b> appliqués aux mêmes moments de l’œuvre.'),
 ];
 
 const reich = {
   title: 'Clapping Music : deux mains, un décalage',
   source: 'Steve Reich, Clapping Music (1972). Fiche d’écoute pédagogique.',
-  text: 'Le compositeur américain Steve Reich écrit <i>Clapping Music</i> pour deux interprètes qui frappent dans leurs mains, sans autre instrument. Le premier répète le même motif rythmique du début à la fin. Le second joue d’abord le même motif, puis, après un certain nombre de répétitions, le décale d’une croche. Les décalages se succèdent jusqu’à ce que les deux parties se retrouvent alignées comme au départ. On rattache ce type de musique à la musique répétitive.',
+  text: 'Le compositeur américain Steve Reich écrit <i>Clapping Music</i> pour deux interprètes qui frappent dans leurs mains, sans autre instrument. Le premier répète le même motif rythmique du début à la fin. Le second joue d’abord le même motif, puis, après un certain nombre de répétitions, le décale d’une croche. Les décalages se succèdent jusqu’à ce que les deux parties se retrouvent alignées comme au départ.',
   questions: [
-    question('Quelle partie reste fixe pendant toute la pièce ?',
-      'Celle du premier interprète', ['Celle du second interprète', 'Aucune des deux'],
+    question('Un troisième interprète doit marquer le début de chaque répétition au même moment pendant toute la pièce. Sur quelle partie peut-il s’appuyer ?',
+      'Celle du premier interprète', ['Celle du second interprète', 'Les frappes où les deux jouent ensemble'],
       'La partie fixe sert de repère : c’est par rapport à elle qu’on entend les décalages de l’autre.'),
     question('Qu’est-ce qui crée des combinaisons rythmiques nouvelles alors que le motif ne change pas ?',
       'Le décalage progressif entre les deux parties', ['L’ajout d’instruments à percussion', 'Une accélération régulière du tempo'],
       'En superposant un motif à lui-même avec un décalage, Reich obtient des rythmes résultants différents.'),
-    question('À quel courant du XXe siècle associe-t-on cette œuvre ?',
-      'La musique répétitive', ['L’opéra baroque', 'Le chant grégorien'],
-      'La <b>musique répétitive</b> (années 1960-1970) construit des pièces à partir de motifs répétés qui évoluent lentement.'),
+    question('Pour créer votre propre pièce sur le principe de Reich, que faudrait-il préserver même avec un autre motif ?',
+      'Deux répétitions du motif superposées, dont l’une se décale par étapes', ['Deux motifs différents qui changent entièrement à chaque répétition', 'Deux répétitions du motif qui accélèrent ensemble sans se décaler'],
+      'La <b>musique répétitive</b> construit ici une évolution en changeant le rapport entre deux lignes, sans remplacer le motif.'),
   ],
 };
 
@@ -60,12 +67,12 @@ const creation = [
   question('Pour écrire la structure de votre création, vous notez A – B – A. Que signifie ce schéma ?',
     'Une première partie revient après une partie contrastée', ['Trois parties toutes différentes', 'Une seule partie jouée trois fois'],
     'La forme <b>ABA</b> (ou forme ternaire) repose sur un retour après un contraste.'),
-  question('Pendant l’interprétation d’un chant, le chef ouvre lentement les mains vers l’extérieur. Quelle indication donne-t-il probablement ?',
-    'Augmenter progressivement l’intensité', ['S’arrêter immédiatement', 'Chanter une octave plus bas'],
-    'Les gestes de direction indiquent départs, arrêts et <b>nuances</b>. Le geste s’ouvre souvent pour un crescendo.'),
-  question('Votre groupe enregistre sa création puis l’écoute. Quel est l’intérêt principal de cette écoute ?',
-    'Repérer des points précis à améliorer et en discuter', ['Vérifier seulement que le micro fonctionne', 'Éviter de répéter'],
-    'L’<b>écoute critique</b> de sa propre production permet d’argumenter des choix et de les ajuster.'),
+  question('Sur la partition, un signe &lt; s’étend sous quatre mesures et la vitesse ne change pas. Que doivent coordonner les chanteurs ?',
+    'Une augmentation progressive de l’intensité sur les quatre mesures', ['Une attaque plus forte au début, puis rester au même volume', 'Une accélération progressive sans changer le volume'],
+    'Le signe <b>crescendo</b> ressemble à un éventail qui s’ouvre : le son grandit progressivement. La pulsation reste stable.'),
+  question('À l’enregistrement, les percussions masquent la voix seulement au retour du refrain. Quel ajustement pouvez-vous essayer avant de réécouter ?',
+    'Alléger les frappes à ce moment sans changer la pulsation', ['Ralentir l’introduction sans toucher au refrain', 'Renforcer le volume de toutes les parties en même temps'],
+    'L’<b>écoute critique</b> repère où l’équilibre se perd. Baisser les percussions au refrain cible ce problème sans déplacer les entrées.'),
   question('Tu dois justifier le choix d’un tempo lent pour un passage. Quel argument est recevable ?',
     'Le tempo lent soutient le caractère calme recherché dans ce passage', ['Le tempo lent est toujours meilleur', 'Un tempo lent évite de compter'],
     'Un argument relie un élément musical à une <b>intention expressive</b> précise.'),
@@ -78,21 +85,21 @@ const projet = [
     explain: 'Le projet part de l’écoute, passe par le travail des parties, puis s’achève par une prestation et un retour critique.',
   },
   {
-    title: 'Construire une courte pièce sur un ostinato',
-    steps: ['Inventer un motif rythmique court', 'Le répéter pour en faire un ostinato', 'Superposer une mélodie ou un texte', 'Prévoir un début et une fin nets'],
+    title: 'Construire une courte pièce sur un ostinato, puis décider où faire entrer et sortir chacune des deux parties.',
+    steps: ['Inventer un motif rythmique court', 'Le répéter pour en faire un ostinato', 'Superposer une mélodie ou un texte', 'Écouter les deux parties et fixer leurs entrées et leurs sorties'],
     explain: 'L’ostinato sert de base stable. Les ajouts se construisent par-dessus, puis la forme est fixée.',
   },
   {
-    title: 'Préparer un commentaire d’écoute argumenté',
+    title: 'Construire le commentaire de la référence de l’extrait jusqu’à l’avis : l’effet et le jugement devront s’appuyer sur les observations.',
     steps: ['Situer l’extrait : titre, compositeur, date', 'Décrire ce que l’on entend avec le vocabulaire précis', 'Relier ces éléments à un effet produit', 'Donner un avis justifié'],
     explain: 'Un commentaire va de la description à l’interprétation : l’avis s’appuie sur des éléments entendus.',
   },
 ];
 
 const repere = [
-  question('Pourquoi relie-t-on une œuvre musicale à son contexte historique ?',
-    'Le contexte éclaire les intentions et les conditions de création', ['Le contexte remplace l’écoute de l’œuvre', 'Le contexte détermine la note du devoir'],
-    'Situer une œuvre aide à comprendre pourquoi elle a été composée ainsi, sans dispenser de l’écouter.'),
+  question('Une chanson est composée pour être reprise en chœur lors d’une manifestation. Quel choix musical est particulièrement cohérent avec cette destination ?',
+    'Un refrain bref, répété sur la même mélodie', ['Un refrain dont la mélodie change à chaque retour', 'Un long solo improvisé à la place du refrain'],
+    'Le contexte éclaire les choix musicaux : un refrain stable et court est plus facile à mémoriser et à reprendre ensemble.'),
   question('Une chanson engagée dénonce une guerre. Quel élément faut-il analyser pour en comprendre le message ?',
     'Le texte et la façon dont la musique le met en valeur', ['Uniquement la tonalité', 'Seulement la durée totale'],
     'Dans une chanson, texte, mélodie, accompagnement et interprétation agissent ensemble.'),
@@ -109,9 +116,9 @@ const messiaen = {
     question('Pourquoi l’effectif de l’œuvre est-il inhabituel ?',
       'Messiaen écrit pour les instruments disponibles parmi les prisonniers', ['Il veut imiter un orchestre symphonique complet', 'Il écrit pour quatre chanteurs a cappella'],
       'Les conditions de création imposent l’effectif : clarinette, violon, violoncelle et piano.'),
-    question('Quel élément sonore de la nature Messiaen imite-t-il dans cette œuvre ?',
-      'Des chants d’oiseaux', ['Le bruit des machines d’usine', 'Des sirènes de bateaux'],
-      'Ornithologue passionné, Messiaen transcrit des <b>chants d’oiseaux</b> pour les instruments.'),
+    question('Quel passage pourrait illustrer les deux procédés décrits dans la fiche ?',
+      'De brefs appels évoquant des oiseaux, espacés de façon irrégulière', ['De brefs appels évoquant des oiseaux, placés sur une pulsation régulière', 'Des accords tenus sans appels d’oiseaux, espacés de façon irrégulière'],
+      'Les appels évoquent les <b>chants d’oiseaux</b> ; leur espacement irrégulier illustre une écriture qui échappe à une pulsation stable.'),
     question('Quel lien peut-on établir entre cette œuvre et la Seconde Guerre mondiale ?',
       'Elle est composée en captivité et créée dans un camp pendant le conflit', ['Elle célèbre la fin de la guerre en 1945', 'Elle a été écrite avant 1914'],
       'Créée en 1941 au Stalag VIII-A, l’œuvre témoigne de la vie artistique malgré la captivité.'),
@@ -119,10 +126,10 @@ const messiaen = {
 };
 
 const vocabulaire = [
-  ['Remets en ordre la définition du timbre.', 'Le timbre est la couleur du son.', 'Le <b>timbre</b> permet de distinguer deux instruments qui jouent la même note.'],
-  ['Remets en ordre la définition de la nuance.', 'La nuance indique l’intensité du son.', 'Piano, forte, crescendo ou decrescendo sont des indications de <b>nuance</b>.'],
-  ['Remets en ordre la définition du tempo.', 'Le tempo est la vitesse de la pulsation.', 'On l’indique en battements par minute ou par des termes comme lento ou allegro.'],
-  ['Remets en ordre la définition de l’ostinato.', 'Un ostinato est un motif répété.', 'L’<b>ostinato</b> revient obstinément, souvent sous une partie qui évolue.'],
+  ['Une flûte remplace un violon sur la même note, au même volume.', 'Changement de timbre', 'Le <b>timbre</b> permet de distinguer deux instruments même s’ils jouent la même note.'],
+  ['La flûte tient le même la, mais le son devient de plus en plus fort.', 'Changement de nuance', 'Le volume augmente sans changer la hauteur : c’est un <b>crescendo</b>.'],
+  ['La pulsation passe de 60 à 90 battements par minute.', 'Changement de tempo', 'Le <b>tempo</b> est la vitesse de la pulsation ; ici les battements se rapprochent.'],
+  ['Un motif court à la basse revient à l’identique sous une mélodie qui évolue.', 'Ostinato', 'C’est le motif répété qui forme l’<b>ostinato</b>, même si la mélodie se renouvelle.'],
 ];
 
 export default [
@@ -142,6 +149,6 @@ export default [
     'Histoire des arts : relier une œuvre à son contexte, du XXe siècle à aujourd’hui. Les œuvres proposées sont des exemples à écouter en classe.', [
       quiz('musique-histoire-contextes', 'Situer une œuvre dans son contexte', repere),
       document('musique-histoire-messiaen', 'Découvrir le Quatuor de Messiaen', [messiaen]),
-      words('musique-histoire-vocabulaire', 'Réviser le vocabulaire d’écoute', vocabulaire),
+      pairs('musique-histoire-vocabulaire', 'Réviser le vocabulaire d’écoute', 'Associe chaque description à ce qui se passe dans la musique.', vocabulaire),
     ]),
 ];

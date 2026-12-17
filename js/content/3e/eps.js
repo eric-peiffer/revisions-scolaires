@@ -4,7 +4,7 @@ const subject = 'eps';
 
 // Original schematic, not to scale. The bridge is the only authorised crossing.
 const courseMap = `<svg viewBox="0 0 360 200" role="img"
-    aria-label="Chemins entre le départ et la balise 4. Le départ est à gauche. Un chemin plein mène au carrefour, puis remonte jusqu’au pont et traverse la rivière. Sur l’autre rive, le chemin redescend jusqu’à la lisière et continue vers la balise 4. Un raccourci en pointillés part du carrefour, traverse la rivière sans pont et rejoint la balise."
+    aria-label="Le chemin plein relie les repères deux à deux : lisière et balise 4 ; pont et carrefour ; départ et carrefour ; pont et lisière. Un chemin pointillé relie le carrefour et la balise 4 en traversant la rivière sans pont."
     style="display:block;width:100%;max-width:28rem;height:auto;margin:.5rem auto">
   <rect width="360" height="200" rx="10" fill="#ecf1df"/>
   <path d="M235 6v186h119V6Z" fill="#c0d8a4"/>
@@ -35,20 +35,20 @@ const route = [
 
 const performance = [
   question('En relais, ton camarade arrive vite et la transmission échoue souvent. Quel repère peut aider le receveur ?',
-    'Une marque au sol qui indique quand démarrer', ['Démarrer seulement quand le témoin est dans sa main', 'Regarder les tribunes pendant la course'],
+    'Une marque à partir de laquelle le passage du donneur déclenche le départ du receveur', ['Une marque qui impose au receveur d’attendre la sortie de la zone de transmission', 'Une marque indiquant au donneur de s’arrêter pour passer le témoin'],
     'Une <b>marque de départ</b> permet au receveur de prendre de la vitesse avant de recevoir le témoin, dans la zone prévue.'),
-  question('Tu observes un camarade au saut en longueur. Quel indice précis peux-tu noter pour l’aider ?',
-    'La position de son pied d’appel par rapport à la planche', ['La couleur de ses chaussures', 'Le nombre de spectateurs'],
-    'Un bon <b>observateur</b> relève un critère précis et utile, défini à l’avance avec le pratiquant.'),
+  question('Au saut en longueur, un camarade cherche à être plus régulier au moment de l’appel. Quelle observation permet de voir s’il progresse sur ce point ?',
+    'L’écart entre le pied d’appel et la planche, à chaque essai', ['La distance totale de saut à son meilleur essai', 'La vitesse au départ de la course d’élan'],
+    'Noter l’écart à chaque essai renseigne directement sur la <b>régularité de l’appel</b>. Un seul bon saut ne suffit pas.'),
   question('Avant un lancer, quelle règle de sécurité s’applique dans l’aire de lancer ?',
     'Personne ne se trouve dans la zone de chute et on attend le signal', ['On lance dès que l’on est prêt', 'On récupère l’engin pendant que d’autres lancent'],
     'Les lancers se font <b>au signal</b>, zone dégagée ; on récupère les engins tous ensemble, quand tout le monde a lancé.'),
-  question('Pour comparer deux de tes essais, quelle donnée mesurable est utile ?',
-    'Le temps ou la distance relevés dans les mêmes conditions', ['Ton impression sans mesure', 'Le résultat d’un camarade d’une autre classe'],
+  question('Tu veux comparer tes deux temps sur 50 m. Lors du second essai, le chronomètre est parti en retard et tu ignores de combien. Comment comparer correctement ?',
+    'Recommencer un essai en déclenchant le chronomètre au même signal qu’au premier', ['Comparer les deux temps tels quels puisque la distance est la même', 'Ajouter deux secondes au premier temps avant de comparer'],
     'Une <b>performance mesurable</b> se compare dans des conditions identiques : même distance, même départ, même chronométrage.'),
-  question('Dans une course longue, tu pars beaucoup trop vite et tu dois t’arrêter. Quel choix pourrais-tu essayer au prochain essai ?',
-    'Partir à une allure que tu peux tenir et la vérifier à chaque tour', ['Partir encore plus vite', 'Ne plus regarder le temps de passage'],
-    'Gérer son <b>allure</b> consiste à répartir son effort ; les temps de passage aident à s’ajuster.'),
+  question('Tu vises des tours de 2 minutes. Tes deux premiers tours prennent 1 min 35 s puis 2 min 25 s et tu es déjà essoufflé. Quel ajustement tester au prochain départ ?',
+    'Viser 2 minutes dès le premier tour et contrôler chaque passage', ['Garder le même départ : la moyenne des deux tours suffit', 'Accélérer encore au premier tour pour pouvoir ralentir davantage ensuite'],
+    'La moyenne vaut 2 minutes mais masque une forte variation. Des passages proches de la cible dès le début répartissent mieux l’effort.'),
 ];
 
 const echauffement = [
@@ -90,9 +90,9 @@ const balise = {
     question('Pendant la course, ton binôme veut partir seul vers une autre balise. Que faites-vous ?',
       'Rester ensemble comme la consigne le demande', ['Se séparer pour aller plus vite', 'Laisser la carte à celui qui part'],
       'Les <b>règles de sécurité</b> fixées par l’enseignant priment sur la recherche de vitesse.'),
-    question('Après la séance, quel bilan est le plus utile ?',
-      'Expliquer pourquoi le choix fait a été efficace ou non', ['Indiquer seulement le classement final', 'Ne rien noter'],
-      'Analyser ses <b>choix</b> permet de mieux décider la fois suivante.'),
+    question('Votre groupe a pris l’itinéraire A, mais a quitté le chemin trop tôt et a dû revenir. Quelle observation noter pour améliorer le prochain passage ?',
+      'Le carrefour visible devait servir de signal pour quitter le chemin', ['La distance totale du parcours explique la sortie trop précoce du chemin', 'Les derniers mètres en forêt auraient dû être courus plus vite'],
+      'Le <b>point d’attaque</b> est le dernier repère évident avant la balise : vérifie que tu l’as atteint avant de quitter le chemin.'),
   ],
 };
 
@@ -131,10 +131,10 @@ const affrontement = [
   question('En badminton, ton adversaire est près du filet. Où viser pour le mettre en difficulté ?',
     'Au fond de son terrain', ['Directement sur sa raquette', 'Toujours au même endroit'],
     'Envoyer le volant <b>loin de l’adversaire</b> l’oblige à se déplacer et peut ouvrir des espaces.'),
-  question('Tu es arbitre lors d’un match en classe. Quelle attitude est attendue ?',
-    'Appliquer les règles de façon impartiale et annoncer clairement ses décisions', ['Favoriser l’équipe de ses amis', 'Laisser les joueurs décider seuls'],
-    'L’<b>arbitre</b> fait respecter les règles et garantit un jeu sûr et équitable.'),
-  question('En lutte ou en jeu d’opposition au sol, ton partenaire tape deux fois sur le tapis. Que fais-tu ?',
+  question('Au handball en classe, le ballon sort en touche après avoir été touché en dernier par un joueur de l’équipe bleue. Quelle remise en jeu annonces-tu ?',
+    'Une touche pour l’autre équipe au point de sortie', ['Une touche pour l’équipe bleue au point de sortie', 'Une remise en jeu au centre pour l’autre équipe'],
+    'La touche revient à l’équipe qui n’a pas touché le ballon en dernier, à l’endroit où le ballon a franchi la ligne.'),
+  question('En lutte au sol, le groupe a convenu que taper deux fois sur le tapis signifie « stop ». Ton partenaire fait ce signal avant la fin. Que fais-tu ?',
     'Tu relâches immédiatement ta prise', ['Tu maintiens la prise jusqu’au signal de fin', 'Tu attends la décision de l’arbitre'],
     'Ce signal convenu veut dire « stop » : il se respecte toujours, sans délai.'),
   question('Ton équipe perd souvent le ballon sur des passes longues. Quel ajustement pouvez-vous tester ?',
@@ -153,9 +153,9 @@ const coach = {
     question('Comment limiter les interceptions au milieu du terrain ?',
       'Proposer des appuis plus proches du porteur et des passes plus rapides', ['Faire des passes en cloche très lentes', 'Laisser le porteur seul'],
       'Réduire la distance de passe et offrir des solutions <b>rapprochées</b> diminue les interceptions.'),
-    question('Pourquoi le coach donne-t-il un ou deux conseils pendant ce temps mort ?',
-      'Les joueurs peuvent retenir et appliquer des consignes courtes', ['Le règlement interdit plus de deux mots', 'Le coach n’a rien observé d’autre'],
-      'Un message <b>court et précis</b> est plus facile à mettre en œuvre en jeu.'),
+    question('Le jeu reprend dans dix secondes. Quel message le coach peut-il donner pour agir à la fois sur les tirs difficiles et les passes interceptées ?',
+      'Proposez un appui proche du porteur et cherchez un tir près du panier.', ['Cherchez tout de suite la passe la plus longue et tirez dès la réception.', 'Surveillez le score et augmentez le nombre de tirs, quelle que soit la distance.'],
+      'Un <b>appui proche</b> réduit la distance de passe ; chercher une position proche du panier s’appuie sur les écarts de réussite observés.'),
   ],
 };
 

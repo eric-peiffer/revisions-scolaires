@@ -40,6 +40,11 @@ const O = 120;
 const gx = (x) => O + x * U;
 const gy = (y) => O - y * U;
 
+function graphReadingChoices(value, candidates) {
+  const nearby = [value - 1, value + 1, value - 2, value + 2, value - 3, value + 3];
+  return [...candidates, ...nearby].filter((n) => Math.abs(n) <= 5 && Number.isInteger(n));
+}
+
 /** Integer points (x, y) of x ↦ ax + b inside the −5…5 window. */
 export function integerPoints(a, b) {
   const pts = [];
@@ -89,17 +94,17 @@ function graphQuestion() {
   const type = pick(['image', 'image', 'antecedent', 'antecedent', 'origine', 'coefficient']);
   if (type === 'image') {
     const [k, y] = pick(pts.filter(([x]) => x !== 0));
-    return numMcq(`Lis sur le graphique l’image de ${fmt(k)} par f.`, y, [-y, k, b, y + a, y - a],
+    return numMcq(`Lis sur le graphique l’image de ${fmt(k)} par f.`, y, graphReadingChoices(y, [k, -y, b, y + a, y - a]),
       `Pars de ${fmt(k)} sur l’axe des abscisses, rejoins la droite verticalement, puis lis l’ordonnée : f(${fmt(k)}) = ${fmt(y)}. Ici f(x) = ${affine(a, b)}.`, visual);
   }
   if (type === 'antecedent') {
     const distinct = pts.filter(([x, y]) => x !== y);
     const [x0, y0] = pick(distinct.length ? distinct : pts);
-    return numMcq(`Lis sur le graphique l’antécédent de ${fmt(y0)} par f.`, x0, [y0, -x0, a * y0 + b, x0 + 1],
+    return numMcq(`Lis sur le graphique l’antécédent de ${fmt(y0)} par f.`, x0, graphReadingChoices(x0, [y0, -x0, a * y0 + b]),
       `Pars de ${fmt(y0)} sur l’axe des ordonnées, rejoins la droite horizontalement, puis lis l’abscisse : f(${fmt(x0)}) = ${fmt(y0)}. L’antécédent se lit sur l’axe horizontal.`, visual);
   }
   if (type === 'origine') {
-    return numMcq('f est affine, de la forme f(x) = ax + b. Lis la valeur de b sur le graphique.', b, [-b, a, -b / a, b + 1],
+    return numMcq('f est affine, de la forme f(x) = ax + b. Lis la valeur de b sur le graphique.', b, graphReadingChoices(b, [-b, a, -b / a]),
       `b = f(0) : c’est l’ordonnée du point où la droite coupe l’axe des ordonnées, ici (0 ; ${fmt(b)}). On l’appelle l’ordonnée à l’origine.`, visual);
   }
   const step = Number.isInteger(a) ? 1 : 2;
@@ -111,11 +116,12 @@ function percentQuestion() {
   const t = pick([5, 10, 15, 20, 25, 30, 40, 60]);
   const up = Math.random() < 0.5;
   const price = pick([20, 40, 60, 80, 120, 150, 200, 240]);
-  const k = up ? 1 + t / 100 : 1 - t / 100;
+  const percent = up ? 100 + t : 100 - t;
+  const k = percent / 100;
   if (Math.random() < 0.5) {
     return numMcq(`${up ? 'Augmenter' : 'Diminuer'} un prix de ${t} %, c’est le multiplier par quel nombre ?`, k,
       [up ? 1 - t / 100 : 1 + t / 100, t / 100, 1 + t / 10, t],
-      `${up ? 'On garde 100 % du prix et on ajoute' : 'Il reste 100 % −'} ${t} % : ${up ? '100 % + ' : ''}${t} %${up ? '' : ` = ${100 - t} %`} = ${fmt(k)}. La fonction x ↦ ${fmt(k)}x est linéaire.`);
+      `Le nouveau prix représente 100 % ${up ? '+' : '−'} ${t} % = ${percent} % du prix initial. Le coefficient multiplicateur est donc ${percent}/100 = ${fmt(k)}. La fonction x ↦ ${fmt(k)}x est linéaire.`);
   }
   return num(`Un article coûte ${price} €. Son prix ${up ? 'augmente' : 'baisse'} de ${t} %. Quel est le nouveau prix, en euros ?`, round(price * k, 2),
     `Le coefficient multiplicateur vaut ${fmt(k)} : ${price} × ${fmt(k)} = ${fmt(round(price * k, 2))} €.`);
@@ -147,8 +153,8 @@ const LABEL = 'fill="currentColor" font-family="sans-serif" font-size="14"';
 
 /** Right triangle ABC, right angle at A. sides = {AB, AC, BC} texts, angle = text of angle B. */
 export function rightTriangle({ AB = '', AC = '', BC = '', angle = '' } = {}) {
-  return `<svg viewBox="0 0 260 185" width="260" height="185" style="max-width:100%;height:auto" role="img"
-    aria-label="Triangle ABC rectangle en A.${AB ? ` AB : ${AB}.` : ''}${AC ? ` AC : ${AC}.` : ''}${BC ? ` BC : ${BC}.` : ''}${angle ? ` Angle B : ${angle}.` : ''}">
+  return `<svg viewBox="0 0 260 200" width="260" height="200" style="max-width:100%;height:auto" role="img"
+    aria-label="Triangle ABC rectangle en A.${AB ? ` AB : ${AB}.` : ''}${AC ? ` AC : ${AC}.` : ''}${BC ? ` BC : ${BC}.` : ''}${angle ? ` Angle B : ${angle}.` : ''} Schéma non à l’échelle.">
     <path d="M65 150L220 150L65 30Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
     <path d="M65 138H77V150" stroke="currentColor" fill="none"/>
     ${angle ? '<path d="M192 150A28 28 0 0 1 197.9 132.9" stroke="#d35400" stroke-width="2.5" fill="none"/>' : ''}
@@ -158,6 +164,7 @@ export function rightTriangle({ AB = '', AC = '', BC = '', angle = '' } = {}) {
       <text x="57" y="94" text-anchor="end" font-weight="bold">${AC}</text>
       <text x="149" y="82" font-weight="bold">${BC}</text>
       ${angle ? `<text x="186" y="142" text-anchor="end" fill="#d35400" font-weight="bold">${angle}</text>` : ''}
+      <text x="130" y="191" text-anchor="middle" font-size="10">Schéma non à l’échelle</text>
     </g></svg>`;
 }
 
@@ -240,7 +247,7 @@ function trigoQuestion() {
     const AC = ri(3, 12);
     const angle = Math.round(deg(Math.atan(AC / AB)));
     return num(`ABC est rectangle en A, AB = ${AB} cm et AC = ${AC} cm. Calcule la mesure de l’angle B, arrondie au degré.`, angle,
-      `Par rapport à B, AC est le côté opposé et AB le côté adjacent : tan(B) = AC/AB = ${AC}/${AB}. Avec la touche arctan : B ≈ ${angle}°.`,
+      `Par rapport à B, AC est le côté opposé et AB le côté adjacent : tan(B) = AC/AB = ${AC}/${AB}. En mode degrés, utilise arctan (ou tan⁻¹) : B ≈ ${angle}°.`,
       rightTriangle({ AB: `${AB} cm`, AC: `${AC} cm`, angle: '?' }));
   }
   const L = ri(4, 15);
@@ -291,13 +298,15 @@ function traceTwoVariables() {
     rows.push(yFirst ? row(`tour ${i}`, x + y + d, y + d) : row(`tour ${i}`, x + y, y + d));
   }
   const body = yFirst ? [`    y ← y + ${d}`, '    x ← x + y'] : ['    x ← x + y', `    y ← y + ${d}`];
+  // The usual slip: computing x with the other value of y (old instead of new, or the reverse).
+  const slip = yFirst ? x0 + y0 : x0 + y0 + d;
   return {
     prompt: 'Complète le tableau de suivi des variables x et y.',
     lines: [`x ← ${x0}`, `y ← ${y0}`, 'Répéter 3 fois :', ...body, 'Afficher x'],
     headers: ['x', 'y'],
     rows,
     blanks: blanksOf(rows, [0, 1]),
-    explain: `${yFirst ? 'y est modifié en premier : x utilise donc la nouvelle valeur de y.' : 'x est modifié en premier, avec l’ancienne valeur de y ; y augmente ensuite.'} Valeurs de x : ${rows.map((r) => r.cells[0]).join(' → ')}. Le programme affiche ${rows.at(-1).cells[0]}.`,
+    explain: `À chaque tour, y augmente de ${d}. ${yFirst ? 'Il est modifié en premier : x utilise donc la nouvelle valeur de y.' : 'x est modifié en premier, avec l’ancienne valeur de y.'} Valeurs de y : ${rows.map((r) => r.cells[1]).join(' → ')}. Valeurs de x : ${rows.map((r) => r.cells[0]).join(' → ')}. Le programme affiche ${rows.at(-1).cells[0]}. Erreur fréquente : au tour 1, trouver x = ${slip} en prenant ${yFirst ? 'l’ancienne' : 'la nouvelle'} valeur de y ; on lit les lignes dans l’ordre écrit.`,
   };
 }
 
@@ -318,7 +327,7 @@ function traceWhile() {
     headers: ['n', 'c'],
     rows,
     blanks: blanksOf(rows, [0]),
-    explain: `On teste « n < ${S} » avant chaque tour : ${seq.join(' → ')}. À ${seq.at(-1)}, le test est faux et la boucle s’arrête ; le programme affiche ${seq.length - 1}.`,
+    explain: `On teste « n < ${S} » avant chaque tour : ${seq.join(' → ')}. ${seq.at(-2)} < ${S} est vrai, donc on fait encore un tour ; à ${seq.at(-1)}, le test est faux et la boucle s’arrête. Le programme affiche ${seq.length - 1}. Erreurs fréquentes : s’arrêter à ${seq.at(-2)} alors que le test est encore vrai, ou faire un tour de plus après le test faux.`,
   };
 }
 
@@ -333,7 +342,7 @@ function traceCondition() {
     headers: ['n'],
     rows,
     blanks: blanksOf(rows, [0]),
-    explain: `La condition porte sur la valeur courante de n : ${seq.join(' → ')}.`,
+    explain: `La condition porte sur la valeur courante de n : ${seq.join(' → ')}. Erreur fréquente : tester la parité de la valeur de départ ${n0} à chaque tour, au lieu de celle que le tour précédent vient de calculer.`,
   };
 }
 
@@ -349,7 +358,7 @@ function traceFor() {
     headers: ['i', 's'],
     rows,
     blanks: blanksOf(rows, [1]),
-    explain: `s change seulement quand i est un multiple de ${m} : ${kept.join(' + ')} = ${rows.at(-1).cells[1]}. Sinon, s garde sa valeur.`,
+    explain: `s change seulement quand i est un multiple de ${m} : ${kept.join(' + ')} = ${rows.at(-1).cells[1]}. Sinon, s garde sa valeur. Erreur fréquente : ajouter i à chaque tour sans tester la condition, ce qui donnerait ${N * (N + 1) / 2}.`,
   };
 }
 
@@ -367,7 +376,7 @@ function traceThreshold() {
     headers: ['x', 'y'],
     rows,
     blanks: blanksOf(rows, [1], 0),
-    explain: `Pour x < ${S}, on calcule ${a}x + ${b} ; sinon, y = x − ${c}. « Strictement inférieur » exclut ${S} : pour x = ${S}, on obtient ${S} − ${c} = ${S - c}.`,
+    explain: `Pour x < ${S}, on calcule ${a}x + ${b} ; sinon, y = x − ${c}. « Strictement inférieur » exclut ${S} : pour x = ${S}, on obtient ${S} − ${c} = ${S - c}. Erreur fréquente : lire « ≤ » et calculer ${a} × ${S} + ${b} = ${a * S + b}.`,
   };
 }
 
@@ -448,10 +457,11 @@ const TRIANGLE_MAP = {
 const sortItem = (label, bin, explain) => ({ label, bin, explain });
 const HYPOTHESES = {
   prompt: 'Range chaque situation selon l’outil qui permet de répondre directement d’après les hypothèses.',
+  recallPrompt: 'Quel outil permet de répondre d’après ces données ?',
   perRound: 6,
   bins: [
-    { id: 'pythagore', label: 'Pythagore ou sa réciproque', desc: 'longueurs d’un triangle rectangle' },
-    { id: 'trigo', label: 'Trigonométrie', desc: 'angle aigu et triangle rectangle' },
+    { id: 'pythagore', label: 'Pythagore ou sa réciproque', desc: 'calculer un côté ou vérifier un angle droit' },
+    { id: 'trigo', label: 'Trigonométrie', desc: 'relier angle aigu et longueurs dans un triangle rectangle' },
     { id: 'thales', label: 'Thalès', desc: 'parallèles connues → longueur' },
     { id: 'reciproque', label: 'Réciproque ou contraposée de Thalès', desc: 'longueurs connues → parallèles ?' },
     { id: 'manque', label: 'Hypothèse manquante', desc: 'aucun de ces outils ne s’applique' },
@@ -466,10 +476,10 @@ const HYPOTHESES = {
     sortItem('M ∈ [AB], N ∈ [AC], (MN) // (BC) ; AM, AB et BC sont connus : calculer MN', 'thales', 'Points alignés et parallélisme donné : le théorème de Thalès donne des rapports égaux.'),
     sortItem('Sur un même terrain plat, on mesure en même temps les ombres d’un piquet vertical de 1 m et d’un arbre vertical : comment trouver la hauteur de l’arbre ?', 'thales', 'Les rayons du soleil sont parallèles : le rapport de la hauteur à la longueur de l’ombre est le même pour le piquet et l’arbre.'),
     sortItem('Droites sécantes en O coupées par deux parallèles : calculer une longueur', 'thales', 'Configuration « papillon » avec parallélisme connu : Thalès s’applique.'),
-    sortItem('Points alignés dans le même ordre et rapports égaux : les droites sont-elles parallèles ?', 'reciproque', 'On cherche à prouver un parallélisme à partir des longueurs : c’est la réciproque.'),
+    sortItem('Dans le triangle ABC, M ∈ [AB], N ∈ [AC] et AM/AB = AN/AC : les droites (MN) et (BC) sont-elles parallèles ?', 'reciproque', 'Les points sont alignés dans le même ordre et les rapports des longueurs correspondantes sont égaux : la réciproque de Thalès donne (MN) // (BC).'),
     sortItem('M ∈ [AB], N ∈ [AC] et AM/AB ≠ AN/AC : montrer que (MN) et (BC) ne sont pas parallèles', 'reciproque', 'Avec ces alignements, si (MN) et (BC) étaient parallèles, les rapports seraient égaux. C’est la contraposée de Thalès.'),
-    sortItem('Triangle ABC sans angle droit connu : calculer BC avec le cosinus de B', 'manque', 'En 3e, cosinus, sinus et tangente s’utilisent seulement dans un triangle rectangle.'),
-    sortItem('M ∈ [AB], N ∈ [AC], parallélisme non précisé : calculer MN par Thalès', 'manque', 'Sans (MN) // (BC), le théorème de Thalès ne s’applique pas.'),
+    sortItem('Dans un triangle ABC, seules les longueurs AB = 5 cm et AC = 7 cm sont données : calculer exactement BC.', 'manque', 'Ces deux longueurs ne fixent pas BC : l’angle en A peut varier. Si l’angle en A était droit, Pythagore donnerait BC.'),
+    sortItem('Dans le triangle ABC, M ∈ [AB] et N ∈ [AC] ; AM, AB et BC sont connus : calculer MN.', 'manque', 'Les alignements sont donnés, mais on ne sait pas si (MN) et (BC) sont parallèles. On ne peut pas appliquer Thalès avec ces seules données.'),
     sortItem('Triangle dont on ignore s’il est rectangle : calculer son « hypoténuse » par Pythagore', 'manque', 'Sans angle droit, il n’y a pas d’hypoténuse et l’égalité de Pythagore peut être fausse.'),
   ],
 };
@@ -478,7 +488,7 @@ export const fonctionsLessons = [
   lesson('maths-fonctions-reperage', 'Repérer sur le graphique des tarifs', 'pin', 'map', TARIFF_MAP),
   lesson('maths-fonctions-entrainement', 'Entraînement à valeurs renouvelées', 'review', 'quiz', { generate: genFonction, count: 6 }),
   order('maths-fonctions-demarches', 'Ordonner une démarche', [{
-    title: 'Au bout de combien d’heures le tarif B (12 + 4h) devient-il égal au tarif A (7h) ?',
+    title: 'Quand les tarifs A (7h) et B (12 + 4h) sont-ils égaux ? Vérifie dans les deux expressions avant de conclure.',
     steps: ['Nommer la variable : h est la durée en heures', 'Écrire l’équation 7h = 12 + 4h', 'Résoudre : 3h = 12, donc h = 4', 'Vérifier : 7 × 4 = 28 et 12 + 4 × 4 = 28', 'Conclure : à 4 h, les deux tarifs coûtent 28 €'],
     explain: 'On modélise, on résout, puis on vérifie dans la situation avant de conclure par une phrase.',
   }, {
@@ -496,7 +506,7 @@ export const geometrieLessons = [
   lesson('maths-geometrie-triangle', 'Repérer les côtés d’un triangle rectangle', 'pin', 'map', TRIANGLE_MAP),
   lesson('maths-geometrie-hypotheses', 'Choisir l’outil d’après les hypothèses', 'shapes', 'sort', HYPOTHESES),
   order('maths-geometrie-redaction', 'Ordonner une démonstration', [{
-    title: 'ABC est rectangle en A, BC = 8 cm et l’angle B mesure 35°. Calculer AC.',
+    title: 'ABC est rectangle en A, BC = 8 cm et l’angle B mesure 35°. Pour calculer AC, commence par rappeler l’hypothèse qui autorise la trigonométrie.',
     visual: rightTriangle({ BC: '8 cm', AC: '?', angle: '35°' }),
     steps: ['Le triangle ABC est rectangle en A', 'Par rapport à l’angle B, AC est le côté opposé et BC l’hypoténuse', 'Donc sin(B) = AC/BC', 'AC = 8 × sin(35°)', 'AC ≈ 4,6 cm, arrondi au dixième'],
     explain: 'L’angle droit est l’hypothèse qui autorise la trigonométrie ; nommer les côtés par rapport à l’angle permet de choisir le sinus.',
@@ -506,7 +516,7 @@ export const geometrieLessons = [
     steps: ['A, M, B et A, N, C sont alignés et (MN) // (BC)', 'D’après le théorème de Thalès, AM/AB = AN/AC', 'On remplace : 3/5 = AN/8', 'AN = 3 × 8 ÷ 5 = 4,8 cm'],
     explain: 'On cite d’abord les hypothèses (alignements, parallélisme), puis le théorème, puis le calcul.',
   }, {
-    title: 'ABC est rectangle en A, AB = 7 cm et AC = 5 cm. Calculer l’angle B.',
+    title: 'ABC est rectangle en A, AB = 7 cm et AC = 5 cm. Calculer l’angle B, arrondi au degré. Commence par identifier l’hypoténuse.',
     visual: rightTriangle({ AB: '7 cm', AC: '5 cm', angle: '?' }),
     steps: ['Repérer l’angle droit et l’hypoténuse [BC]', 'Par rapport à B, AC est opposé et AB adjacent', 'Choisir la tangente, qui relie ces deux côtés', 'Écrire tan(B) = 5/7', 'Utiliser arctan : B ≈ 36°'],
     explain: 'Les deux côtés connus ne sont pas l’hypoténuse : seule la tangente les relie.',

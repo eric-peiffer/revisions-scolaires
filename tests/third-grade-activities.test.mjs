@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { allChapters, allLessons } from '../js/content/registry.js';
 import { ENGINES } from '../js/engines/index.js';
 import { genTrace } from '../js/content/3e/maths-interactif.js';
+import { tokenize } from '../js/engines/tagger.js';
 
 const chapters = allChapters('3e');
 const geography = chapters.filter(({ id }) => id.startsWith('3e-geo-'));
@@ -43,6 +44,49 @@ test('map and diagram markers stay inside the viewBox and are individually reach
   }
 });
 
+test('third-grade diagram questions explain the highlighted spot', () => {
+  for (const { id, params, topic } of thirdGrade.filter(({ engine }) => engine === 'diagram')) {
+    for (const [i, spot] of params.spots.entries()) {
+      const question = ENGINES.diagram.questionFor(params, i, topic);
+      assert.ok(spot.explain && spot.explain !== params.explain, `${id}, repère ${i + 1}`);
+      assert.equal(question.explain, spot.explain);
+      assert.equal(question.choices[question.answer], spot.answer);
+      assert.match(question.visual, new RegExp(`class="spot active" data-i="${i}"`));
+    }
+  }
+});
+
+test('non-language third-grade builders use authored review questions and reachable variants', () => {
+  const builders = thirdGrade.filter(({ id, engine }) => engine === 'builder' && !/^3e-(en|es)-/.test(id));
+  for (const { id, params, topic } of builders) {
+    for (const item of params.items) {
+      const review = ENGINES.builder.sample({ items: [item], topic });
+      assert.deepEqual(review, { ...item.review, topic }, id);
+      assert.ok(review.explain && review.choices.length >= 3, item.prompt);
+      assert.equal(new Set(review.choices).size, review.choices.length, item.prompt);
+      for (const alt of item.alts ?? []) {
+        const tiles = [...item.answer.split(/\s+/), ...(item.extra ?? [])];
+        for (const token of alt.split(/\s+/)) {
+          const index = tiles.indexOf(token);
+          assert.notEqual(index, -1, alt);
+          tiles.splice(index, 1);
+        }
+      }
+    }
+  }
+});
+
+test('tagger joins both apostrophes within a target but respects an explicit boundary', () => {
+  for (const apostrophe of ["'", '’']) {
+    const tokens = tokenize(`[Quand les lumières s${apostrophe}éteignent], la salle se tait.`, true);
+    assert.deepEqual(tokens.filter((token) => token.target).map((token) => token.t),
+      ['Quand', 'les', 'lumières', `s${apostrophe}éteignent`]);
+    const partial = tokenize(`L${apostrophe}[enfant] court.`, true);
+    assert.deepEqual(partial.filter((token) => token.target).map((token) => token.t), ['enfant']);
+    assert.equal(partial[1].glue, true);
+  }
+});
+
 test('tariff markers lie on the two lines and their crossing', () => {
   const { params } = thirdGrade.find(({ id }) => id === '3e-maths-fonctions-reperage');
   const point = ({ x, y }) => [(x - 50) / 48, (280 - y) / 6];
@@ -80,6 +124,7 @@ test('algorithm traces follow both assignment orders, loops and branches', () =>
   ];
   for (const [spec, expected] of example) {
     assert.deepEqual(spec.rows.map(({ cells }) => cells), expected, spec.lines.join('\n'));
+    assert.match(spec.explain, /Erreurs? fréquentes? :/, spec.lines.join('\n'));
     const question = ENGINES.trace.sample({ generate: () => spec, topic: 'Trace' });
     const blankValues = spec.blanks.map(([row, column]) => expected[row][column]);
     assert.ok(blankValues.includes(question.answer));

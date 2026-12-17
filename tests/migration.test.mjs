@@ -160,6 +160,22 @@ const OLD = {
 }
 
 {
+  const suffix = '<br><span class="muted">Quelle phrase est correcte ?</span>';
+  const obsolete = {
+    level: '3e', lessonId: '3e-pc-matiere-phrases', kind: 'mcq',
+    prompt: `Que vaut le pH d’une solution neutre ?${suffix}`,
+    choices: ['Une solution neutre a un pH égal à 7.'], answer: 0,
+  };
+  const current = { ...obsolete, prompt: `Que vaut le pH d’une solution neutre à 25 °C ?${suffix}` };
+  const anotherLevel = { ...obsolete, level: 'ce1', lessonId: 'ce1-f-ecrire-phrases' };
+  const review = [obsolete, current, anotherLevel];
+  const state = normalizeState({ ...OLD, level: '3e', review });
+  check(state.review.length === 2 && state.review[0] === current && state.review[1] === anotherLevel
+    && review.length === 3 && state.xp === OLD.xp,
+    'audit 3e : ancien rappel de construction du pH retiré, rappel corrigé et autre niveau conservés');
+}
+
+{
   const resume = { '6e': 'm6-mult', ce1: 'ce1-f-lecture-sons', ce2: 'ce2-maths-nombres-entiers' };
   const stars = Object.fromEntries(Object.values(resume).map((id) => [id, 2]));
   const raw = JSON.stringify({ ...OLD, level: 'ce2', resume, stars });

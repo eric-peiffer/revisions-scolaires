@@ -910,11 +910,68 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   const legendReady = !$('.check').disabled;
   tap($('.check'));
   await sleep(40);
-  const legendCorrect = !!$('.feedback.ok') && $$('.spot.filled').length === labels.length;
+  const legendCorrect = !!$('.feedback.ok') && $$('.spot.filled').length === labels.length
+    && diagram.params.spots.every((spot) => $('.feedback .explain').textContent.includes(spot.explain));
   const legendEnded = await until(() => $('.lesson-end'), 50);
   const legendOk = legendKeyboard && legendReady && legendCorrect && legendEnded >= 0;
   results.push(`${legendOk ? '✅' : '❌'} 3e légende guidée : listes nommées, figurés reliés, validation et correction`);
   if (!legendOk) failed++;
+
+  const chemistryTiles = w.__rev6.allLessons('3e').find((l) => l.id === '3e-pc-matiere-phrases');
+  const [atoms, ion, ...otherTiles] = chemistryTiles.params.items;
+  const enterInContentOrder = async (id) => {
+    const random = w.Math.random;
+    w.Math.random = () => .999;
+    try { await go(`#/lesson/${id}`); } finally { w.Math.random = random; }
+  };
+  const buildPhrase = async (phrase) => {
+    for (const word of phrase.split(' ')) tap($$('.bd-pool .bd-tok').find((tile) => tile.textContent === word));
+    tap($('.bd-check'));
+    await sleep(40);
+  };
+  await enterInContentOrder(chemistryTiles.id);
+  await buildPhrase(atoms.answer);
+  tap($('.fb-continue'));
+  await sleep(40);
+  await buildPhrase('Il perd ou gagne des électrons.');
+  const alternateAccepted = !!$('.feedback.ok') && $('.bd-line').classList.contains('right');
+
+  await go('#/');
+  await enterInContentOrder(chemistryTiles.id);
+  await buildPhrase(atoms.answer);
+  tap($('.fb-continue'));
+  await sleep(40);
+  await buildPhrase('Il perd ou gagne des protons.');
+  const wrongRejected = !!$('.feedback.bad') && $('.bd-line').classList.contains('wrong');
+  const ionReview = w.__rev6.state.review.find((q) => q.lessonId === chemistryTiles.id && q.prompt === ion.review.prompt);
+  for (const item of otherTiles.slice(0, chemistryTiles.params.count - 2)) {
+    tap($('.fb-continue'));
+    await sleep(40);
+    await buildPhrase(item.answer);
+  }
+  tap($('.fb-continue'));
+  await sleep(40);
+  const recalledIon = $('.stage .question')?.textContent.includes(ion.review.prompt);
+  const chemistry = subjects.find((subject) => subject.id === 'pc');
+  const chapterOfMatter = chemistry.chapters.find(({ id }) => id === '3e-pc-matiere');
+  const examBank = w.__rev6.buildExam([{ ...chapterOfMatter, subjectInfo: chemistry }]);
+  const examUsesAuthoredChoices = examBank.some((q) => q.lessonId === chemistryTiles.id)
+    && examBank.filter((q) => q.lessonId === chemistryTiles.id).every((q) =>
+      chemistryTiles.params.items.some((item) => item.review.prompt === q.prompt));
+  const tilesOk = alternateAccepted && wrongRejected && recalledIon && ionReview?.choices.includes('Il a gagné deux protons.')
+    && examUsesAuthoredChoices;
+  results.push(`${tilesOk ? '✅' : '❌'} 3e tuiles : variante de l’ion acceptée, protons rejetés, QCM de fond au rappel, en Révisions et au contrôle`);
+  if (!tilesOk) failed++;
+
+  await enterInContentOrder('3e-fr-grammaire-delimiter');
+  const words = $$('.tg-word');
+  const relative = ['que', 'tu', 'm’as', 'prêté'];
+  for (const word of words.filter((tile) => relative.includes(tile.textContent))) tap(word);
+  tap($('.tg-check'));
+  await sleep(40);
+  const tagged = !!$('.feedback.ok') && $$('.tg-word.right').map((tile) => tile.textContent).join(' ') === relative.join(' ');
+  results.push(`${tagged ? '✅' : '❌'} 3e balisage : « que tu m’as prêté » accepté en quatre touches`);
+  if (!tagged) failed++;
 
   const mathsLessons = mathsChapters.flatMap((c) => c.lessons);
   const sort = mathsLessons.find((lesson) => lesson.engine === 'sort');
@@ -929,7 +986,32 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   await sleep(40);
   const sorted = sortSelected && card.parentElement === bin && card.tabIndex === -1
     && !!$('.feedback.ok');
+  tap($('.fb-continue'));
+  await sleep(40);
+  const secondCard = $('.cards .dcard');
+  const secondItem = sort.params.items.find((item) => secondCard.textContent.includes(item.label));
+  press(secondCard, 'Enter');
+  press($$('.bin').find((other) => other.dataset.drop !== secondItem.bin), ' ');
+  await sleep(40);
+  const sortFeedback = !!$('.feedback.bad') && $('.feedback').textContent.includes(secondItem.label);
+  const sortReview = w.__rev6.state.review[0];
+  for (const remaining of $$('.cards .dcard')) {
+    tap($('.fb-continue'));
+    await sleep(40);
+    const item = sort.params.items.find((entry) => remaining.textContent.includes(entry.label));
+    press(remaining, 'Enter');
+    press($(`.bin[data-drop="${item.bin}"]`), ' ');
+    await sleep(40);
+  }
   const sortEnded = await until(() => $('.lesson-end'), 120);
+  await go('#/review');
+  tap($('.review-start'));
+  const contextualSortReview = sortReview.lessonId === sort.id
+    && sortReview.prompt.includes(sort.params.recallPrompt)
+    && $('.stage .question')?.textContent.includes(sort.params.recallPrompt);
+  tap($('.stage .choice[data-i="0"]'));
+  await sleep(40);
+  const sortReviewFeedback = !!$('.feedback.ok') && !w.__rev6.state.review.includes(sortReview);
 
   const order = mathsLessons.find((lesson) => lesson.id === '3e-maths-geometrie-redaction');
   await go(`#/lesson/${order.id}`);
@@ -946,8 +1028,9 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
   await sleep(40);
   const ordered = orderSelected && orderRemoved && orderReady && !!$('.feedback.ok') && !!$('.stage .visual svg');
   const orderEnded = await until(() => $('.lesson-end'), 120);
-  const keyboardMaths = sorted && sortEnded >= 0 && ordered && orderEnded >= 0;
-  results.push(`${keyboardMaths ? '✅' : '❌'} 3e maths : tri et résolution ordonnée au clavier, correction et fin de leçon`);
+  const keyboardMaths = sorted && sortFeedback && sortEnded >= 0 && contextualSortReview
+    && sortReviewFeedback && ordered && orderEnded >= 0;
+  results.push(`${keyboardMaths ? '✅' : '❌'} 3e maths : tri au clavier, retour sur l’erreur, révision contextualisée et résolution ordonnée`);
   if (!keyboardMaths) failed++;
 
   const trace = mathsLessons.find((lesson) => lesson.engine === 'trace');
@@ -1001,14 +1084,17 @@ if (!$('.subject-card')) { console.error('❌ la page d’accueil ne s’affiche
     const topics = new Set(chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.topic)));
     tap($('.start'));
     let prematureFeedback = false;
+    let contextualSort = false;
     const ended = await until(() => {
       prematureFeedback ||= Boolean($('.stage .choice.right, .stage .choice.wrong, .feedback'));
+      contextualSort ||= Boolean($('.stage .question')?.textContent.includes(sort.params.recallPrompt));
       return $('.score20');
     }, 400);
     const corrections = $$('.corr');
     const ok = selected === chapters.map((chapter) => chapter.id).sort().join() && ended >= 0 && !prematureFeedback
       && corrections.length === 20 && corrections.every((entry) => [...topics].some((topic) => entry.textContent.includes(topic)))
-      && corrections.some((entry) => entry.querySelector('.corr-body .center svg'));
+      && corrections.some((entry) => entry.querySelector('.corr-body .center svg'))
+      && (chapters !== mathsChapters || contextualSort);
     results.push(`${ok ? '✅' : '❌'} 3e ${chapters[0].subject} : contrôle des chapitres ciblés, 20 corrections et visuel`);
     if (!ok) failed++;
   }
@@ -1357,6 +1443,33 @@ if (errors.length) { failed += errors.length; console.log('Erreurs :\n' + [...ne
 if (REAL_KEYS.some((k) => w.localStorage.getItem(k) !== SENTINEL)) { failed++; console.log('❌ le mode test a modifié la progression réelle'); }
 else if (!w.localStorage.getItem('revisions-scolaires.test.v1') || !d.querySelector('.test-badge')) { failed++; console.log('❌ profil de test non utilisé'); }
 else console.log('✅ mode test : progression réelle intacte');
+
+// A returning 3e profile should keep its progress and unrelated review snapshots.
+{
+  const returning = new JSDOM(html, { url: 'http://rev6.local/?test=1#/review', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+  const oldWindow = returning.window;
+  oldWindow.scrollTo = () => {}; oldWindow.matchMedia = w.matchMedia;
+  oldWindow.structuredClone ??= structuredClone;
+  const lessonId = '3e-maths-geometrie-hypotheses';
+  oldWindow.localStorage.setItem('revisions-scolaires.test.v1', JSON.stringify({
+    level: '3e', xp: 361, stars: { [lessonId]: 3 }, plays: { [lessonId]: 2 },
+    review: [
+      { level: '3e', lessonId, prompt: ' <b>Triangle ABC</b> : dans quelle catégorie ?' },
+      { level: '3e', prompt: 'Diminuer un prix de 30 %, c’est le multiplier par quel nombre ?', explain: 'Il reste 100 % − 30 % : 30 % = 70 % = 0,7.' },
+      { level: '3e', lessonId: '3e-svt-sante-doc', prompt: '<div>Deux virus</div><div>Les anticorps produits sont-ils efficaces contre un autre virus ?</div>' },
+      { level: '3e', lessonId, prompt: 'Quel outil permet de répondre d’après ces données ?<br> <b>Triangle ABC</b>' },
+      { level: '6e', prompt: ' <b>Le lait</b> : dans quelle catégorie ?' },
+    ],
+  }));
+  oldWindow.eval(bundle);
+  const progress = oldWindow.__rev6.state;
+  const ok = progress.xp === 361 && progress.stars[lessonId] === 3 && progress.plays[lessonId] === 2
+    && progress.review.length === 2 && progress.review.some((q) => q.level === '6e')
+    && progress.review.some((q) => q.prompt.startsWith('Quel outil'));
+  returning.window.close();
+  console.log(`${ok ? '✅' : '❌'} ancien profil 3e : XP, étoiles et parties intactes, trois instantanés obsolètes écartés`);
+  if (!ok) failed++;
+}
 
 // migration in a real (non-test) page: progress of the former "Révisions 6e" app is kept
 {
